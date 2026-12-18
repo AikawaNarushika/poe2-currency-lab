@@ -66,10 +66,11 @@ python -m http.server 8000
 │   └── preview.png                 # 页面预览图
 ├── poe2-currency-lab.backup.html   # 早期版本备份，可忽略
 ├── video-helper.js                 # 录制时用于读取窗口尺寸的辅助脚本
+├── CHANGELOG.md                    # 版本记录与发行说明
 └── README.md
 ```
 
-开源时可忽略 `.workbuddy/`（本地工作数据）与 `*.backup.html`。
+本地工作数据 `.workbuddy/` 与发行包 `*.zip` 由 `.gitignore` 排除；发行包在各平台的 Release 附件中提供。
 
 ---
 
@@ -102,7 +103,7 @@ python -m http.server 8000
 
 ## 反馈与贡献
 
-发现译名、数值、词缀或对应关系有误，欢迎提 Issue；也欢迎 PR 补充底材、术语与图鉴条目。改文案或数据后刷新页面即可看到效果，无需重新构建。
+发现译名、数值、词缀或对应关系有误，欢迎提 Issue；也欢迎 PR 补充底材、术语与图鉴条目。改文案或数据后刷新页面即可看到效果，无需重新构建。版本记录与发行说明见 [CHANGELOG.md](CHANGELOG.md)。
 
 ---
 
