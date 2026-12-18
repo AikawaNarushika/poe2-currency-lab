@@ -109,8 +109,8 @@ python -m http.server 8000
 
 ## 开源地址
 
-- GitHub：（待补充）
-- Gitee：（待补充）
+- GitHub：https://github.com/AikawaNarushika/poe2-currency-lab
+- Gitee：https://gitee.com/aikawanaru3hika/poe2-currency-lab
 
 ## 许可证
 
