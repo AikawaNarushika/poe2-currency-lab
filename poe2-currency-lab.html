@@ -152,7 +152,22 @@
   /* ---------- Base / rarity selector ---------- */
   .bench-config{padding:12px 22px 13px;border-bottom:1px solid var(--rule);display:flex;flex-direction:column;gap:9px;background:rgba(0,0,0,.16)}
   .bc-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
-  .bc-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:#8a7c60;flex:0 0 auto;min-width:38px}
+  .bc-label{font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:#8a7c60;flex:0 0 auto;min-width:56px}
+  /* ---------- Item level slider ---------- */
+  .ilvl-ctl{display:flex;align-items:center;gap:10px;flex:1 1 380px;min-width:260px}
+  .ilvl-ctl input[type=range]{
+    -webkit-appearance:none;appearance:none;width:100%;max-width:240px;height:4px;border-radius:3px;outline:none;cursor:pointer;
+    background:linear-gradient(90deg,#d8b86a 0%,#d8b86a var(--ilvl-pct,80%),#2e2820 var(--ilvl-pct,80%),#2e2820 100%);
+  }
+  .ilvl-ctl input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:13px;height:13px;border-radius:50%;
+    background:#f0d28c;border:2px solid #100d09;box-shadow:0 0 0 1px #d8b86a;
+  }
+  .ilvl-ctl input[type=range]::-moz-range-thumb{width:13px;height:13px;border-radius:50%;background:#f0d28c;border:2px solid #100d09;box-shadow:0 0 0 1px #d8b86a}
+  .ilvl-out{font-family:var(--mono);font-size:12px;color:#ffdf9a;min-width:26px;text-align:right}
+  .ilvl-info{font-size:10px;color:#9a8f7a;letter-spacing:.02em;white-space:nowrap}
+  .ilvl-info b{color:var(--accent);font-weight:600}
+  .ilvl-hint{font-size:9.5px;color:#7b7059}
   .bc-chips{display:flex;gap:6px;flex-wrap:wrap}
   .bchip{
     display:flex;align-items:center;gap:8px;padding:4px 11px 4px 6px;border:1px solid #2b251c;
@@ -396,6 +411,7 @@
   .log-detail .ld-rarity,.log-detail .ld-name{color:#e8d3a0}
   .log-detail .ld-undo{color:#c9b68c}
   .log-detail .ld-anoint{color:#c9a0e8}
+  .log-detail .ld-ilvl{color:#e0b96e}
 
   /* ---------- Orbs & tone ---------- */
   .orb{
@@ -591,6 +607,7 @@
     transition:opacity .14s ease,transform .14s ease,visibility 0s linear .14s;
   }
   .gtip.show{opacity:1;visibility:visible;transform:none;pointer-events:auto;transition:opacity .14s ease,transform .14s ease}
+  .gtip.long{max-width:min(460px,calc(100vw - 24px))}
   .gtip .gt-title{display:flex;align-items:baseline;gap:8px;font-family:var(--serif);font-size:14.5px;color:#f2ddae;letter-spacing:.08em;line-height:1.3}
   .gtip .gt-en{font-family:var(--mono);font-size:8.5px;color:#8a7c60;letter-spacing:.06em;font-weight:400}
   .gtip .gt-body{margin-top:6px;color:#cfc5b0}
@@ -762,6 +779,15 @@
             <button type="button" class="rchip" data-rarity="unique" title="棕色：词缀固定的传奇装备"><i></i>传奇</button>
           </div>
         </div>
+        <div class="bc-row" id="ilvlRow">
+          <span class="bc-label"><span class="term" data-term="物品等级">物品等级</span></span>
+          <div class="ilvl-ctl">
+            <input type="range" id="ilvlRange" min="1" max="100" step="1" value="80" aria-label="调整物品等级">
+            <output class="ilvl-out" id="ilvlOut">80</output>
+            <span class="ilvl-info" id="ilvlInfo"></span>
+            <span class="ilvl-hint" id="ilvlNext"></span>
+          </div>
+        </div>
       </div>
 
       <div class="bench-body">
@@ -842,6 +868,23 @@
     </div>
 
     <div class="rules-grid">
+      <div class="rule-card wide">
+        <h3>物品等级与词缀池<small>ITEM LEVEL / MOD POOL</small></h3>
+        <div class="table-wrap">
+          <table data-nogloss>
+            <thead><tr><th>物品等级</th><th>可出最高阶</th><th>词缀池变化（本页简化模型）</th></tr></thead>
+            <tbody>
+              <tr><td>1 – 24</td><td>T4</td><td>只有池内前 1–2 条词缀解锁，数值落在最低区间</td></tr>
+              <tr><td>25 – 49</td><td>T3</td><td>更多词缀解锁，数值上探一档</td></tr>
+              <tr><td>50 – 74</td><td>T2</td><td>大部分词缀可用，仍出不了 T1</td></tr>
+              <tr><td>75 – 100</td><td>T1</td><td>全部词缀与顶级数值段解锁</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>阶门槛：<b>T4 ≥ 1、T3 ≥ 25、T2 ≥ 50、T1 ≥ 75</b>；词缀解锁按池内顺序每往后一条 +14 物等（5 / 19 / 33 / 47 / 61 / 75…）。词缀池按装备类型与前缀 / 后缀分开，物等不足的词缀不会进入随机范围。</p>
+        <p>物等<b>只影响新生成的词缀</b>：蜕变、增幅、富豪、崇高、混沌、精髓等 roll 词缀时才会查池子。调低物等不会把已有词缀降级或删掉；隐含词缀、传奇固定词缀、品质与腐化结果都不吃物等，词缀名额也与物等无关。面板上的滑动条可把物等设为 1–100，切换底材、稀有度或重置后仍保留当前设定，撤回会一并还原物等。</p>
+      </div>
+
       <div class="rule-card">
         <h3>稀有度与词缀容量<small>MOD CAPACITY</small></h3>
         <div class="table-wrap">
@@ -861,7 +904,7 @@
       <div class="rule-card">
         <h3>标准做装顺序<small>SAFE ORDER</small></h3>
         <div class="steps">
-          <div class="step"><span class="step-n">1</span><div><b>选底材</b> · 物品等级决定可出的词缀阶级<span class="mini"><br>先看基底、物等与隐含词缀</span></div></div>
+          <div class="step"><span class="step-n">1</span><div><b>选底材与物等</b> · 物品等级决定能出哪些词缀与最高阶<span class="mini"><br>用滑动条确认物等，再看基底与隐含词缀</span></div></div>
           <div class="step"><span class="step-n">2</span><div><b>蜕变 → 增幅</b> · 白装变蓝，检查前两条词缀<span class="mini"><br>词缀不对就换底材，别急着投入</span></div></div>
           <div class="step"><span class="step-n">3</span><div><b>富豪 / 精髓</b> · 蓝装转黄，补上关键一条<span class="mini"><br>精髓可保证指定词缀</span></div></div>
           <div class="step"><span class="step-n">4</span><div><b>崇高 → 混沌 / 无效</b> · 补词缀，剥废词缀<span class="mini"><br>配合预兆可定向处理前缀/后缀</span></div></div>
@@ -1223,6 +1266,51 @@
     gem: {prefix:[], suffix:[]}
   };
 
+  /* ---------- 物品等级 → 词缀池（演示用简化模型） ----------
+     真实规则：每条词缀的每个 T 阶都有「所需物品等级」门槛，roll 词缀时
+     只从 ilvl 达到门槛的 (词缀, 阶) 组合里随机，物等不够就出不了高阶。
+     本页简化为两条：
+       1) 词缀解锁：同池内按排列顺序，每往后一条 +14 物等（5/19/33/47/61/75…）；
+       2) 阶级解锁：T4 ≥ 1、T3 ≥ 25、T2 ≥ 50、T1 ≥ 75（T1 数值最好）。 */
+  const TIER_REQ = {1:75, 2:50, 3:25, 4:1};
+  const MOD_REQ_BASE = 5, MOD_REQ_STEP = 14;
+  function modReq(idx){ return MOD_REQ_BASE + idx * MOD_REQ_STEP; }
+  function tierReq(t){ return TIER_REQ[t] || 1; }
+  function bestTier(ilvl){
+    for(let t=1;t<=4;t++){ if(ilvl >= tierReq(t)) return t; }
+    return 4;
+  }
+  /* 当前物等下已解锁的词缀池；每项带原始下标与解锁门槛 */
+  function poolFor(target, ilvl){
+    const pools = MOD_POOLS[target] || {};
+    const lv = ilvl == null ? 100 : ilvl;
+    const out = {prefix:[], suffix:[], total:0, unlocked:0};
+    ["prefix","suffix"].forEach(function(type){
+      const all = pools[type] || [];
+      out[type] = all.map(function(def, idx){ return {def:def, idx:idx, req:modReq(idx)}; })
+                     .filter(function(x){ return lv >= x.req; });
+      out.total += all.length;
+    });
+    out.unlocked = out.prefix.length + out.suffix.length;
+    return out;
+  }
+  /* 下一档会解锁什么（词缀或 T 阶），用于滑动条旁提示 */
+  function nextUnlock(target, ilvl){
+    const pools = MOD_POOLS[target] || {};
+    const cand = [];
+    ["prefix","suffix"].forEach(function(type){
+      (pools[type] || []).forEach(function(def, idx){
+        const r = modReq(idx);
+        if(r > ilvl) cand.push({req:r, label:"解锁新词缀"});
+      });
+    });
+    [1,2,3].forEach(function(t){
+      if(tierReq(t) > ilvl) cand.push({req:tierReq(t), label:"可出 T" + t + " 阶"});
+    });
+    cand.sort(function(a,b){ return a.req - b.req; });
+    return cand[0] || null;
+  }
+
   const RARITY_LABEL = {normal:"普通", magic:"魔法", rare:"稀有", unique:"传奇", gem:"宝石"};
   const OMEN_LABEL = {
     sin:"左旋剥离", dex:"右旋剥离", greater:"强效剥离",
@@ -1394,7 +1482,7 @@
   function ok(msg, changes){ return {ok:true, msg:msg, changes:changes||null}; }
   function fail(msg){ return {ok:false, msg:msg}; }
 
-  function createItem(target, baseId, rarity){
+  function createItem(target, baseId, rarity, ilvl){
     const base = getBase(target, baseId);
     const isGem = target === "gem";
     const it = {
@@ -1403,7 +1491,7 @@
       rarity: isGem ? "gem" : "normal",
       name: base.name,
       base: base.type,
-      ilvl: base.ilvl,
+      ilvl: ilvl == null ? base.ilvl : ilvl,
       implicits: (base.implicits || []).map(function(im){
         return {text:im.text, cur:im.cur, min:im.min, max:im.max};
       }),
@@ -1474,12 +1562,20 @@
     return null;
   }
 
-  function makeMod(target,type,maxTier){
-    const pools = MOD_POOLS[target];
-    if(!pools || !pools[type] || !pools[type].length) return null;
-    const base = pick(pools[type]);
-    const tier = rnd(1, maxTier || 4);
-    const value = rnd(base.min, base.max);
+  function makeMod(target,type,maxTier,ilvl){
+    /* 只从「当前物等已解锁」的词缀里挑，阶级也受物等限制 */
+    const lv = ilvl == null ? 100 : ilvl;
+    const pool = poolFor(target, lv)[type];
+    if(!pool || !pool.length) return null;
+    const base = pick(pool).def;
+    const cap = Math.min(4, maxTier || 4);   // 该通货允许到的最差阶
+    const best = bestTier(lv);               // 物等允许到的最好阶
+    const tier = best > cap ? best : rnd(best, cap);
+    /* 数值按 T 阶分段：T1 落在最高 1/4 区间，T4 落在最低 1/4 */
+    const span = base.max - base.min;
+    const lo = base.min + span * (4 - tier) / 4;
+    const hi = base.min + span * (5 - tier) / 4;
+    const value = Math.round(lo + Math.random() * (hi - lo));
     return {
       id: ++MOD_ID,
       type: type,
@@ -1510,10 +1606,10 @@
   function makeModForItem(item,type,maxTier){
     const used = item.mods.map(function(m){ return m.tmpl; }).filter(Boolean);
     for(let i=0;i<8;i++){
-      const m = makeMod(item.target,type,maxTier);
+      const m = makeMod(item.target,type,maxTier,item.ilvl);
       if(m && used.indexOf(m.tmpl) === -1) return m;
     }
-    return makeMod(item.target,type,maxTier);
+    return makeMod(item.target,type,maxTier,item.ilvl);
   }
 
   function removable(item, filter){
@@ -2142,6 +2238,19 @@
     });
   }
 
+  /* 物等滑动条旁的实时说明：可用词缀数、最高可出阶、下一档解锁 */
+  function updateIlvlPreview(v){
+    const range = $("#ilvlRange"), out = $("#ilvlOut"), info = $("#ilvlInfo"), next = $("#ilvlNext");
+    if(range) range.style.setProperty("--ilvl-pct", ((v - 1) / 99 * 100).toFixed(1) + "%");
+    if(out) out.textContent = v;
+    const p = poolFor(state.target, v);
+    if(info) info.innerHTML = "词缀池 <b>" + p.unlocked + "/" + p.total + "</b> 条 · 最高 <b>T" + bestTier(v) + "</b>";
+    if(next){
+      const n = nextUnlock(state.target, v);
+      next.textContent = n ? "下一档：物等 " + n.req + " " + n.label : "已达上限";
+    }
+  }
+
   /* 底材 / 稀有度选择条 */
   function renderBenchConfig(){
     const it = state.item;
@@ -2169,6 +2278,11 @@
     });
     const meta = $("#benchMeta");
     if(meta) meta.textContent = "TARGET / " + state.target.toUpperCase() + (curBase ? " · " + curBase.toUpperCase() : "");
+    /* 物等滑动条随物品状态同步：撤回 / 重置 / 切底材都会走这里 */
+    const ilvlRow = $("#ilvlRow"), range = $("#ilvlRange");
+    const showIlvl = !!(it && it.ilvl != null && state.target !== "gem");
+    if(ilvlRow) ilvlRow.style.display = showIlvl ? "" : "none";
+    if(showIlvl && range){ range.value = it.ilvl; updateIlvlPreview(it.ilvl); }
   }
 
   function renderItem(changes){
@@ -2392,6 +2506,11 @@
     } else if(b.name !== a.name){
       lines.push({k:"name", html:"名称：" + b.name + " → " + a.name});
     }
+    if(b.ilvl !== a.ilvl && b.ilvl != null && a.ilvl != null){
+      const bp = poolFor(a.target, b.ilvl), ap = poolFor(a.target, a.ilvl);
+      lines.push({k:"ilvl", html:"物品等级：" + b.ilvl + " → " + a.ilvl +
+        "（可用词缀 " + bp.unlocked + " → " + ap.unlocked + " 条 · 最高 T" + bestTier(b.ilvl) + " → T" + bestTier(a.ilvl) + "）"});
+    }
     if(b.quality !== a.quality) lines.push({k:"quality", html:"品质：+" + b.quality + "% → +" + a.quality + "%"});
     if(b.sockets !== a.sockets) lines.push({k:"socket", html:"符文插槽：" + b.sockets + " → " + a.sockets});
     const bImp = b.implicits || [], aImp = a.implicits || [];
@@ -2574,7 +2693,7 @@
     state.foreseen = null;
     state.clone = null;
     state.busy = false;
-    state.item = createItem(target, null, keep);
+    state.item = createItem(target, null, keep, state.item ? state.item.ilvl : null);
     clearHistory();
     $("#dockGrid").classList.remove("disabled");
     renderAll();
@@ -2591,7 +2710,7 @@
     state.foreseen = null;
     state.clone = null;
     state.busy = false;
-    state.item = createItem(state.target, baseId, keep);
+    state.item = createItem(state.target, baseId, keep, state.item ? state.item.ilvl : null);
     clearHistory();
     $("#dockGrid").classList.remove("disabled");
     renderAll();
@@ -2607,7 +2726,7 @@
     state.foreseen = null;
     state.clone = null;
     state.busy = false;
-    state.item = createItem(state.target, state.item ? state.item.baseId : null, r);
+    state.item = createItem(state.target, state.item ? state.item.baseId : null, r, state.item ? state.item.ilvl : null);
     clearHistory();
     $("#dockGrid").classList.remove("disabled");
     renderAll();
@@ -2622,7 +2741,7 @@
     state.foreseen = null;
     state.clone = null;
     state.busy = false;
-    state.item = createItem(cat, baseId, "normal");
+    state.item = createItem(cat, baseId, "normal", state.item ? state.item.ilvl : null);
     clearHistory();
     $("#dockGrid").classList.remove("disabled");
     renderAll();
@@ -2638,7 +2757,7 @@
     state.foreseen = null;
     state.clone = null;
     state.busy = false;
-    state.item = createItem(state.target, state.item ? state.item.baseId : null, "normal");
+    state.item = createItem(state.target, state.item ? state.item.baseId : null, "normal", state.item ? state.item.ilvl : null);
     clearHistory();
     $("#dockGrid").classList.remove("disabled");
     renderAll();
@@ -3073,7 +3192,12 @@
     "前缀": {en:"Prefix", rel:["后缀","词缀"], body:"词缀的两大类之一，多为“增加 / 附加”类效果（伤害、生命、护甲、法术伤害等）。稀有装备最多 3 条前缀，魔法装备最多 1 条。"},
     "后缀": {en:"Suffix", rel:["前缀","词缀"], body:"词缀的另一大类，多为“+数值 / 速度 / 抗性 / 属性”类效果（攻击速度、施法速度、抗性、力量等）。稀有装备最多 3 条后缀，魔法装备最多 1 条。"},
     "底材": {en:"Base Type", rel:["物品等级","隐含词缀"], body:"装备的“坯子”，决定它属于哪类武器 / 护甲、能出哪些词缀、自带什么隐含词缀。做装第一步永远是选对底材。"},
-    "物品等级": {en:"Item Level (ilvl)", rel:["底材","T阶"], body:"底材自带的等级（本页写在装备名下方）。它决定这件装备能出多高阶级的词缀——物等不够，再贵的通货也点不出顶级词缀。"},
+    "物品等级": {en:"Item Level (ilvl)", long:true, rel:["底材","T阶","词缀池","隐含词缀"], body:
+      "掉落时由<b>掉落区域的怪物等级</b>决定的隐藏属性（本页写在装备名下方），不是角色等级，也不是装备的需求等级。<br><br>" +
+      "它只管一件事：<b>能 roll 出哪些词缀、这些词缀能到多高的 T 阶</b>。游戏里每条词缀的每个 T 阶都有自己的物等门槛，用通货新生成词缀时只会从 <b>ilvl ≥ 门槛</b> 的组合里随机；物等不够，再点多少混沌石也出不了 T1。<br><br>" +
+      "本页用简化模型还原这一点：<b>T4 ≥ 1、T3 ≥ 25、T2 ≥ 50、T1 ≥ 75</b>；词缀池里每往后一条词缀，解锁物等 +14（5 / 19 / 33 / 47 / 61 / 75…）。拖上面的滑动条，就能看到「可用词缀 X/Y 条 · 最高 T?」实时变化。<br><br>" +
+      "注意它<b>只影响新生成的词缀</b>：调低物等不会把已有词缀降级或删掉；<b>隐含词缀、传奇固定词缀、品质、腐化结果</b>都不吃物等，词缀名额（魔法 1+1 / 稀有 3+3）也和物等无关。所以追顶级数值得先挑高物等底材再投入通货，顺序反了就白点。"},
+    "词缀池": {en:"Modifier Pool", rel:["物品等级","词缀","前缀","后缀"], body:"某类装备能随机到的所有词缀的集合，按<b>装备类型</b>与<b>前缀 / 后缀</b>分开。每次用通货 roll 词缀时，先从池子里挑词缀种类，再按物等决定它的 T 阶与数值区间；物等不足的词缀根本不进池子，这也是高物等底材更值钱的原因。"},
     "品质": {en:"Quality", rel:["催化剂","军用武器"], body:"装备的 0%–20% 加成（部分通货可突破到 30%）。武器品质提高物理伤害，护甲品质提高防御，药剂 / 宝石品质强化其效果；每类装备只能用对应的品质通货提升。"},
     "军用武器": {en:"Martial Weapon", rel:["法系武器","品质"], body:"剑、斧、锤、匕首、爪、矛、连枷、长棍、弓、弩等以武力输出的武器，用<b>磨刀石</b>提升品质。法杖 / 长杖 / 权杖不属于军用武器，它们归为法系武器。"},
     "法系武器": {en:"Caster Weapon", rel:["军用武器","品质"], body:"法杖、长杖、权杖三类。它们吃法术伤害 / 施法速度类词缀，用<b>奥术蚀刻师</b>提升品质，不能用磨刀石。"},
@@ -3090,7 +3214,7 @@
     "蓝装": {en:"Magic (slang)", rel:["魔法"], body:"玩家对“魔法（蓝色）装备”的俗称，见“魔法”。"},
     "黄装": {en:"Rare (slang)", rel:["稀有"], body:"玩家对“稀有（黄色）装备”的俗称，见“稀有”。"},
     "镜子装": {en:"Mirror-tier", body:"值得用卡兰德的魔镜复制的顶级成品装备。魔镜复制出的“镜像复制品”不能再被任何通货修改。"},
-    "T阶": {en:"Tier", rel:["词缀","物品等级"], body:"同一种词缀按数值高低分阶级：<b>T1 最强</b>，数字越大越弱（演示里每条词缀左侧的 T1–T4 就是它）。物等越高，能出的最高阶越好。"},
+    "T阶": {en:"Tier", rel:["词缀","物品等级","词缀池"], body:"同一种词缀按数值高低分阶级：<b>T1 最强</b>，数字越大越弱（演示里每条词缀左侧的 T1–T4 就是它）。本页按物等解锁：T4 ≥ 1、T3 ≥ 25、T2 ≥ 50、T1 ≥ 75；阶级越好，数值越靠近该词缀的上限。"},
     "工艺": {en:"Crafting", rel:["通货","圣化","腐化"], body:"用通货一步步改造装备的过程。被<b>圣化</b>或<b>腐化</b>之后，装备通常无法继续工艺。"},
     "重 roll": {en:"Reroll", rel:["词缀","T阶"], body:"保持词缀种类不变，只把数值重新随机一遍（神圣石的用途）。也泛指“洗掉重来”。"},
     "剥离": {en:"Annul", rel:["预兆","破溃"], body:"玩家对<b>无效石</b>的俗称。无效石随机移除 1 条词缀，是定向做装的核心；配合预兆可以只剥前缀、只剥后缀或一次剥 2 条。"},
@@ -3305,7 +3429,7 @@
     state.foreseen = null;
     state.clone = null;
     state.busy = false;
-    state.item = createItem(target, baseId, "normal");
+    state.item = createItem(target, baseId, "normal", state.item ? state.item.ilvl : null);
     clearHistory();
     $("#dockGrid").classList.remove("disabled");
     setDockTabFor(actionId);
@@ -3366,6 +3490,7 @@
     const el = tipEl();
     if(tip.anchor && tip.anchor !== anchorEl) tip.anchor.classList.remove("on");
     if(tip.cur !== term) el.innerHTML = renderTip(term);
+    el.classList.toggle("long", !!(GLOSSARY[term] && GLOSSARY[term].long));
     tip.cur = term;
     tip.anchor = anchorEl || null;
     tip.rect = rect || (anchorEl ? anchorEl.getBoundingClientRect() : null);
@@ -3704,6 +3829,37 @@
       log("日志已清空。", "info");
     });
 
+    /* 物等滑动条：拖动时实时预览，松手才记一步历史 / 写明细日志 */
+    const ilvlRange = $("#ilvlRange");
+    let ilvlFrom = null;
+    if(ilvlRange){
+      ilvlRange.addEventListener("input", function(){
+        const it = state.item;
+        if(!it || state.busy) { if(it) this.value = it.ilvl; return; }
+        const v = +this.value;
+        if(ilvlFrom == null) ilvlFrom = it.ilvl;
+        it.ilvl = v;
+        renderItem({});
+        updateIlvlPreview(v);
+      });
+      ilvlRange.addEventListener("change", function(){
+        const it = state.item;
+        if(!it) return;
+        const v = +this.value;
+        const from = ilvlFrom == null ? it.ilvl : ilvlFrom;
+        ilvlFrom = null;
+        if(state.busy){ this.value = it.ilvl; updateIlvlPreview(it.ilvl); return; }
+        if(from === v) return;
+        it.ilvl = from;                               // 让快照记录拖动前的物等
+        const snapBefore = pushHistory("调整物品等级");
+        it.ilvl = v;
+        renderAll();
+        const p = poolFor(state.target, v);
+        log("物品等级设为 " + v + " · 可用词缀 " + p.unlocked + "/" + p.total + " 条 · 最高可出 T" + bestTier(v), "info",
+          diffState(snapBefore, currentSnap()));
+      });
+    }
+
     $("#baseChips").addEventListener("click", function(e){
       const btn = e.target.closest(".bchip");
       if(!btn) return;
@@ -3774,7 +3930,7 @@
     log("提示：先用蜕变石把白装变蓝，再用增幅 / 富豪 / 崇高继续做装。", "info");
     log("提示：页面中带虚线的词可悬停查看解释；按 / 或 Ctrl+K 可快速检索通货与术语。", "info");
     log("提示：每一步操作都能撤回——点右上角「撤回」或按 Ctrl+Z，瓦尔 / 机会石点坏了可以退回重来。", "info");
-    log("提示：每一步操作都能撤回——点右上角「撤回」或按 Ctrl+Z，瓦尔 / 机会石点坏了可以退回重来。", "info");
+    log("提示：物品等级决定能出哪些词缀、能到几阶，用「物品等级」滑动条调整；悬停标签可看详细说明。", "info");
   }
 
   init();
