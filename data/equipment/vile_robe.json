@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "vile_robe",
+    "target": "armour",
+    "name": "邪恶束衣",
+    "sub": "胸甲",
+    "type": "邪恶束衣 · 胸甲 · 护甲",
+    "icon": "base_vile_robe",
+    "ilvl": 82,
+    "order": 10,
+    "stats": [
+      [
+        "能量护盾",
+        "171"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ]
+    ],
+    "req": "等级 65 · 智慧 121",
+    "implicits": [],
+    "modPool": "Body_Armours_int"
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Vile_Robe",
+    "contributor": "community",
+    "note": "纯能量护盾胸甲（int_armour），无传奇版本；数据按 1.0 / 0.5 后基底数值"
+  }
+}

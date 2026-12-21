@@ -169,18 +169,49 @@
   .ilvl-info b{color:var(--accent);font-weight:600}
   .ilvl-hint{font-size:9.5px;color:#7b7059}
   .bc-chips{display:flex;gap:6px;flex-wrap:wrap}
-  .bchip{
-    display:flex;align-items:center;gap:8px;padding:4px 11px 4px 6px;border:1px solid #2b251c;
-    background:linear-gradient(180deg,rgba(31,26,19,.65),rgba(17,15,11,.65));transition:.18s;text-align:left;
+  /* 底材选择器：触发器 + 可搜索弹层（装备多了也不用平铺） */
+  .bc-base-row{align-items:flex-start}
+  .base-picker{position:relative;flex:1 1 auto;min-width:0;max-width:560px}
+  .bp-trigger{
+    display:flex;align-items:center;gap:10px;width:100%;padding:5px 11px 5px 6px;border:1px solid #2b251c;
+    background:linear-gradient(180deg,rgba(31,26,19,.72),rgba(17,15,11,.72));transition:.18s;text-align:left;cursor:pointer;
   }
-  .bchip img{width:34px;height:36px;padding:2px;object-fit:contain;display:block;background:radial-gradient(circle,rgba(201,164,92,.2),rgba(201,164,92,.04) 62%,transparent 75%);filter:brightness(1.3) drop-shadow(0 2px 3px rgba(0,0,0,.7)) drop-shadow(0 0 3px rgba(232,214,170,.3))}
-  .bchip-txt{display:flex;flex-direction:column;line-height:1.25}
-  .bchip-txt b{font-size:11px;font-weight:500;color:#d5cbb7;letter-spacing:.03em;white-space:nowrap}
-  .bchip-txt em{font-style:normal;font-size:8.5px;color:#7b7059;letter-spacing:.03em;white-space:nowrap}
-  .bchip:hover{border-color:rgba(201,164,92,.55);background:rgba(201,164,92,.06);transform:translateY(-1px)}
-  .bchip.active{border-color:#d8b86a;background:linear-gradient(180deg,rgba(201,164,92,.22),rgba(201,164,92,.07));box-shadow:0 0 0 1px rgba(201,164,92,.22)}
-  .bchip.active b{color:#f6e6bd}
-  .bchip.active em{color:#b9a071}
+  .bp-trigger:hover{border-color:rgba(201,164,92,.55);background:rgba(201,164,92,.06)}
+  .base-picker.open .bp-trigger{border-color:#d8b86a;background:linear-gradient(180deg,rgba(201,164,92,.14),rgba(201,164,92,.04));box-shadow:0 0 0 1px rgba(201,164,92,.2)}
+  .bp-ico{width:40px;height:44px;flex:0 0 40px;display:flex;align-items:center;justify-content:center;background:radial-gradient(circle,rgba(201,164,92,.2),rgba(201,164,92,.04) 62%,transparent 75%)}
+  .bp-ico img{width:100%;height:100%;object-fit:contain;display:block;filter:brightness(1.3) drop-shadow(0 2px 3px rgba(0,0,0,.7)) drop-shadow(0 0 3px rgba(232,214,170,.3))}
+  .bp-txt{display:flex;flex-direction:column;line-height:1.3;min-width:0}
+  .bp-txt b{font-size:12.5px;font-weight:500;color:#e4d8bd;letter-spacing:.04em;white-space:nowrap}
+  .bp-txt em{font-style:normal;font-size:9px;color:#7b7059;letter-spacing:.04em;white-space:nowrap}
+  .bp-stat{font-family:var(--mono);font-size:9.5px;color:#a99d87;margin-left:auto;white-space:nowrap;letter-spacing:.02em}
+  .bp-caret{width:0;height:0;border-left:4px solid transparent;border-right:4px solid transparent;border-top:5px solid #b9a071;flex:0 0 auto;margin-left:4px;transition:transform .2s}
+  .base-picker.open .bp-caret{transform:rotate(180deg)}
+  .bp-pop{
+    position:absolute;top:calc(100% + 6px);left:0;width:min(560px,calc(100vw - 56px));z-index:60;
+    background:linear-gradient(180deg,#1b1610,#0d0b08);border:1px solid rgba(201,164,92,.48);
+    box-shadow:0 20px 46px rgba(0,0,0,.7),0 0 0 1px rgba(0,0,0,.55);padding:10px;
+  }
+  .bp-pop[hidden]{display:none}
+  .bp-search-wrap{display:flex;align-items:center;gap:8px;border:1px solid #2f2820;background:#0c0a07;padding:6px 9px;margin-bottom:8px;transition:border-color .15s}
+  .bp-search-wrap:focus-within{border-color:rgba(201,164,92,.6)}
+  .bp-search{flex:1;min-width:0;background:transparent;border:0;outline:none;color:#ead9ab;font-family:var(--mono);font-size:11px;letter-spacing:.02em}
+  .bp-search::placeholder{color:#5f5748}
+  .bp-total{font-family:var(--mono);font-size:8.5px;color:#7b7059;white-space:nowrap;letter-spacing:.04em}
+  .bp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-height:300px;overflow-y:auto;padding-right:2px;scrollbar-width:thin;scrollbar-color:#4a4030 transparent}
+  .bp-item{
+    display:flex;align-items:center;gap:8px;padding:5px 8px;border:1px solid #2b251c;background:rgba(16,13,9,.7);
+    transition:.15s;text-align:left;cursor:pointer;min-width:0;
+  }
+  .bp-item:hover{border-color:rgba(201,164,92,.5);background:rgba(201,164,92,.06)}
+  .bp-item.active{border-color:#d8b86a;background:linear-gradient(180deg,rgba(201,164,92,.2),rgba(201,164,92,.05))}
+  .bp-item img{width:30px;height:34px;flex:0 0 30px;object-fit:contain;filter:brightness(1.25) drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+  .bp-item-txt{display:flex;flex-direction:column;line-height:1.35;min-width:0}
+  .bp-item-txt b{font-size:10.5px;font-weight:500;color:#d5cbb7;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bp-item-txt em{font-style:normal;font-size:8.5px;color:#7b7059;letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .bp-item.active b{color:#f6e6bd}
+  .bp-empty{grid-column:1/-1;padding:20px 0;text-align:center;font-size:10px;color:#6f6655;line-height:1.7}
+  .bp-foot{margin-top:8px;padding-top:7px;border-top:1px dashed rgba(255,255,255,.07);font-size:9px;color:#6f6655;line-height:1.6}
+  .bp-foot kbd{font-family:var(--mono);font-size:8.5px;border:1px solid #3a3226;padding:0 4px;color:#a99d87}
   .rchip{
     display:flex;align-items:center;gap:6px;padding:5px 11px;border:1px solid #2b251c;font-size:10.5px;color:#b9ad96;
     letter-spacing:.05em;transition:.18s;background:rgba(0,0,0,.15);--rc:#cfcfcf;
@@ -265,6 +296,9 @@
   .stat-k{color:#8b7f68;letter-spacing:.03em}
   .stat-v{color:#d8cdb6;font-family:var(--mono);font-size:10px;white-space:nowrap}
   .stat-q{color:#8fd8b8;font-style:normal;margin-left:5px}
+  .stat-add{color:#e6b56b}
+  .stat-calc-note{margin-top:4px;font-size:9px;line-height:1.4;color:#6f8f7c;letter-spacing:.02em;text-align:left}
+  .stat-row.calc{cursor:help}
   .item-stats.qanim{animation:rerollFlash .6s ease}
   .item-req{font-size:9.5px;color:#7a705c;margin:4px 0 0;text-align:center;letter-spacing:.03em}
   .item-req b{font-weight:500;color:#9a8d73}
@@ -315,6 +349,10 @@
   .socket.filled{border-style:solid;border-color:#8d7438;color:#e8d3a0;box-shadow:0 0 12px rgba(201,164,92,.18),inset 0 0 8px rgba(201,164,92,.12);animation:socketPop .4s ease}
   @keyframes socketPop{from{transform:scale(.55);opacity:0}to{transform:scale(1);opacity:1}}
   .sockets .none{font-size:9.5px;color:#5f5748;letter-spacing:.06em}
+  .socket-more{font-size:9px;color:#6b7f72;letter-spacing:.03em}
+  .rune-lines{display:flex;flex-direction:column;gap:3px;margin-top:8px;padding-top:8px;border-top:1px dashed #241f18;text-align:left}
+  .rune-line{display:flex;gap:6px;align-items:baseline;font-size:9.5px;line-height:1.45;color:#bfb08e}
+  .rune-line b{color:#e8d3a0;font-weight:500;white-space:nowrap}
   .anoint-row{margin-top:10px;padding-top:9px;border-top:1px solid #241f18;text-align:center;font-size:10.5px;color:#c9a0e8;letter-spacing:.04em}
   .corrupt-stamp{
     position:absolute;right:12px;top:78px;padding:3px 9px;border:2px solid var(--corrupt);
@@ -374,6 +412,20 @@
   .dtab:hover{color:var(--ink)}
   .dtab.active{color:var(--accent);border-color:rgba(201,164,92,.55);background:rgba(201,164,92,.07)}
   .dock-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-content:start}
+  .dock-grid.rune-grid{max-height:356px;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:#4a4130 transparent}
+  .rune-bar{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
+  .rune-bar[hidden]{display:none}
+  .rune-tiers{display:flex;gap:5px;flex-wrap:wrap}
+  .rune-chip{font-size:10px;letter-spacing:.08em;color:var(--muted);padding:4px 9px;border:1px solid var(--rule);background:transparent;transition:.18s}
+  .rune-chip:hover{color:var(--ink);border-color:rgba(201,164,92,.4)}
+  .rune-chip.active{color:var(--accent);border-color:rgba(201,164,92,.6);background:rgba(201,164,92,.09)}
+  .rune-select-row{display:flex;align-items:center;gap:7px;font-size:10px;color:#807663}
+  .rune-select{flex:1;min-width:0;background:#14110c;color:#d5cbb7;border:1px solid #2b251c;padding:4px 6px;font-size:10px;font-family:inherit}
+  .mini-orb .rt-badge{position:absolute;right:-3px;top:-3px;width:15px;height:15px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:8px;line-height:1;color:#15110b;background:#c9a45c;border:1px solid #15110b;letter-spacing:0}
+  .mini-orb .rt-badge.rt-lesser{background:#8fa6b8}
+  .mini-orb .rt-badge.rt-greater{background:#7fc8a4}
+  .mini-orb .rt-badge.rt-perfect{background:#f0d27a;box-shadow:0 0 6px rgba(240,210,122,.55)}
+  .mini-orb .rt-badge.rt-unique{background:#e07a4f;color:#1a0f08;box-shadow:0 0 6px rgba(224,122,79,.6)}
   .dock-grid.disabled{opacity:.45;pointer-events:none}
   .cur-btn{
     display:flex;align-items:center;gap:8px;padding:7px 8px;border:1px solid #2b251c;
@@ -784,9 +836,11 @@
     .bc-row{gap:8px}
     .bc-label{min-width:34px;font-size:9px}
     .bc-chips{flex-wrap:nowrap;overflow-x:auto;padding-bottom:5px;max-width:100%;scrollbar-width:thin;scrollbar-color:#4a4030 transparent}
-    .bchip{flex:0 0 auto;padding:3px 9px 3px 5px;gap:6px}
-    .bchip img{width:28px;height:30px}
-    .bchip-txt b{font-size:10.5px}
+    .base-picker{max-width:none;flex:1 1 100%}
+    .bp-ico{width:34px;height:38px;flex-basis:34px}
+    .bp-pop{width:calc(100vw - 36px);left:0;padding:8px}
+    .bp-grid{grid-template-columns:1fr;max-height:44vh}
+    .bp-stat{font-size:9px}
     .rchip{padding:4px 9px;font-size:10px}
     .bench-body{display:block}
     .stage{padding:22px 12px 26px;min-height:440px}
@@ -953,9 +1007,24 @@
 
       <!-- 底材 / 稀有度选择 -->
       <div class="bench-config">
-        <div class="bc-row">
+        <div class="bc-row bc-base-row">
           <span class="bc-label">底材</span>
-          <div class="bc-chips" id="baseChips"></div>
+          <div class="base-picker" id="basePicker">
+            <button type="button" class="bp-trigger" id="bpTrigger" aria-haspopup="listbox" aria-expanded="false" title="点击切换底材，支持搜索">
+              <span class="bp-ico" id="bpIco"></span>
+              <span class="bp-txt"><b id="bpName">—</b><em id="bpSub"></em></span>
+              <span class="bp-stat" id="bpStat"></span>
+              <span class="bp-caret" aria-hidden="true"></span>
+            </button>
+            <div class="bp-pop" id="bpPop" hidden>
+              <div class="bp-search-wrap">
+                <input type="text" class="bp-search" id="bpSearch" placeholder="搜索底材名称 / 类型…" autocomplete="off" spellcheck="false" aria-label="搜索底材">
+                <span class="bp-total" id="bpTotal"></span>
+              </div>
+              <div class="bp-grid" id="bpGrid" role="listbox" aria-label="底材列表"></div>
+              <div class="bp-foot" id="bpFoot"></div>
+            </div>
+          </div>
         </div>
         <div class="bc-row" id="rarityRow">
           <span class="bc-label">稀有度</span>
@@ -992,9 +1061,11 @@
             <button class="dtab" data-tab="gem">技能宝石</button>
             <button class="dtab" data-tab="forgemark">熔炉印记</button>
             <button class="dtab" data-tab="quality">品质</button>
+            <button class="dtab" data-tab="rune">符文</button>
             <button class="dtab" data-tab="craft">工艺材料</button>
             <button class="dtab" data-tab="key">终局 / 其他</button>
           </div>
+          <div class="rune-bar" id="runeBar" hidden></div>
           <div class="dock-grid" id="dockGrid"></div>
           <div class="dock-hint" id="dockHint">悬停查看说明。点击通货即可作用于左侧物品。</div>
           </div>
@@ -1073,18 +1144,30 @@
         <h3>物品等级与词缀池<small>ITEM LEVEL / MOD POOL</small></h3>
         <div class="table-wrap">
           <table data-nogloss>
-            <thead><tr><th>物品等级</th><th>可出最高阶</th><th>词缀池变化（本页简化模型）</th></tr></thead>
+            <thead><tr><th>装备底材</th><th>对应真实词缀池</th><th>例子</th></tr></thead>
             <tbody>
-              <tr><td>1 – 24</td><td>T4</td><td>只有池内前 1–2 条词缀解锁，数值落在最低区间</td></tr>
-              <tr><td>25 – 49</td><td>T3</td><td>更多词缀解锁，数值上探一档</td></tr>
-              <tr><td>50 – 74</td><td>T2</td><td>大部分词缀可用，仍出不了 T1</td></tr>
-              <tr><td>75 – 100</td><td>T1</td><td>全部词缀与顶级数值段解锁</td></tr>
+              <tr><td>环锁甲（胸甲 str_dex）</td><td>Body_Armours_str_dex</td><td>21 条基础词缀：7 前缀 + 14 后缀</td></tr>
+              <tr><td>短剑（单手剑）/ 双手剑</td><td>One_Hand_Swords / Two_Hand_Swords</td><td>物理%、附加点伤、攻速、暴击、格挡等武器词缀</td></tr>
+              <tr><td>法杖 / 长杖 / 权杖</td><td>Wands / Staves / Sceptres</td><td>法术伤害%、施法速度、法术暴击、精魂等</td></tr>
+              <tr><td>戒指 / 项链 / 腰带</td><td>Rings / Amulets / Belts</td><td>生命、魔力、抗性、点伤、药剂回复等</td></tr>
             </tbody>
           </table>
         </div>
-        <p>阶门槛：<b>T4 ≥ 1、T3 ≥ 25、T2 ≥ 50、T1 ≥ 75</b>；词缀解锁按池内顺序每往后一条 +14 物等（5 / 19 / 33 / 47 / 61 / 75…）。词缀池按装备类型与前缀 / 后缀分开，物等不足的词缀不会进入随机范围。</p>
-        <p>物等<b>只影响新生成的词缀</b>：蜕变、增幅、富豪、崇高、混沌、精髓等 roll 词缀时才会查池子。调低物等不会把已有词缀降级或删掉；隐含词缀、传奇固定词缀、品质与腐化结果都不吃物等，词缀名额也与物等无关。面板上的滑动条可把物等设为 1–100，切换底材、稀有度或重置后仍保留当前设定，撤回会一并还原物等。</p>
-        <p><b>例外：天赋树珠宝不吃物等</b>。红玉 / 蓝玉 / 翡翠 / 宝钻等珠宝的词缀不按物品等级分阶——poe2db 的「Jewel Mods」205 条词缀「等级」列全是 1，绝大多数只有一档（记为 T1，ilvl 1），亵渎词缀 32 条、腐化词缀 11 条同样等级 1，堆物等也解锁不了更高阶。少数「范围珠宝」词缀记了 2 档数值（如增加锤伤害 T2 (1–2)%、T1 (6–16)%），但两档同为 ilvl 1，是范围版 / 普通版的数值差别，不是物等门槛；数据库还会把「T1」当作文件编号里的最低档，别和玩家习惯的「T1 最强」混起来。<b>本页的「珠宝」目标</b>就是这类天赋树珠宝：它的词缀池不走上表的物等模型——全部词缀始终可用、只有一档并恒记为 T1，数值取真实全范围，物等滑动条在该目标下自动隐藏；「戒指 / 项链」属于饰品，仍按上表分阶。</p>
+        <p>词缀池按<b>具体装备类型</b>分开（不再让军用武器、护甲、法系共用一套演示池）。真实数据来自 poe2.site 的「基础前缀 / 基础后缀」词缀表：每条词缀（modifier）有真实词缀组、多个阶级（Tier，<b>T1 最强</b>），每个阶级都有独立的<b>物品等级门槛 lv</b> 与<b>权重 w</b>。</p>
+        <ul class="rule-list">
+          <li><b>物等门槛</b>：roll 词缀时只保留 <b>lv ≤ 物品等级</b> 的 (词缀, 阶级) 组合。例如胸甲「+10–19 生命上限」物等 1 就能出（T13），「+200–214 生命上限」要物等 80（T1）；单手剑「物理伤害提高 40–49%」物等 1 解锁（T8），「170–179%」要物等 82（T1）。</li>
+          <li><b>权重加权</b>：满足物等的候选按 w 加权随机，权重越高的词缀越常见。例如胸甲后缀火焰/冰霜/闪电抗性 w=1000、力量 w=500、混沌抗性 w=250；前缀精魂从物等 16 的 w=500 逐步降到物等 78 的 w=100。</li>
+          <li><b>同组唯一</b>：每个词缀组全装备只能出现一条（见下方「词缀组与复合词缀」）；生成新词缀时会排除已占用的词缀组。</li>
+          <li><b>数值变量</b>：复合词缀的每个数值变量都在该阶级的 [min, max] 内独立 roll，小数区间保留同样精度（如暴击几率 +1.01–1.50%）。</li>
+        </ul>
+        <p>物等<b>只影响新生成的词缀</b>：蜕变、增幅、富豪、崇高、混沌、精髓等 roll 词缀时才会查池子。调低物等不会把已有词缀降级或删掉；隐含词缀、传奇固定词缀、品质与腐化结果都不吃物等，词缀名额也与物等无关。面板上的滑动条可把物等设为 1–100，「词缀池 X/Y 条 · 最高 T? · 下一档」会随底材与物等实时变化。</p>
+        <p><b>未收录真实数据的底材</b>：药剂、路径石仍用本页简化池（4 档：T4 ≥ 1、T3 ≥ 25、T2 ≥ 50、T1 ≥ 75，等权）；<b>天赋树珠宝</b>不按物等分阶，所有词缀恒可用、只有一档 T1（poe2db Jewel Mods 等级全为 1），物等滑动条自动隐藏。单手剑 / 双手剑 / 连枷在 poe2.site 暂无独立数据，按同系近战武器池近似，并补入剑类的敏捷后缀。</p>
+      </div>
+
+      <div class="rule-card wide">
+        <h3>词缀组与复合词缀<small>MOD GROUPS / HYBRID MODS</small></h3>
+        <p><b>同组唯一</b>：同一件装备上，每个「词缀组（Mod Group）」只能出现一条。纯百分比的「增加 X% 能量护盾」、纯固定的「+X 能量护盾上限」、以及复合词缀「增加 X% 能量护盾，+X 能量护盾上限」分属三个不同的词缀组，所以<b>纯百分比 + 复合</b>、<b>纯固定 + 复合</b>可以共存；但<b>两条纯百分比能量护盾不能同时出现</b>，换成任意通货重 roll 也不会绕过这条规则。</p>
+        <p><b>复合词缀（Hybrid）</b>在面板上会拆成两行显示（一行百分比、一行固定值），本质仍只占用<b>一条前缀</b>。例如一件胸甲可以同时拥有「增加 37% 能量护盾」与「增加 24% 能量护盾，+18 能量护盾上限」——看起来有两条百分比护盾，其实是纯百分比组 + 复合组各一条。本页的护甲前缀池已加入复合能量护盾与纯固定能量护盾词缀，词缀生成时会自动跳过装备上已占用的词缀组。</p>
       </div>
 
       <div class="rule-card">
@@ -1164,6 +1247,8 @@
         <p><b>0.1.1 起可覆盖替换</b>：官方改动原文「Socketables such as Runes can now be overwritten by placing another socketable item into the socket」。0.1.0 时符文 / 灵魂核心一旦装上就取不下来，现在往已满的插槽里再放一颗新的，会直接覆盖旧的那颗。</p>
         <p><b>旧的会永久消失</b>：替换不等于「卸下」，被覆盖的符文 / 灵魂核心 / 神像不会回到背包，也没有返还手段。想拿回镶嵌物只能用提取宝珠摧毁整件装备来返还；个别「插槽绑定」的特殊镶嵌物仍然焊死不能换。</p>
         <p>演示说明：本页没有点选插槽的交互，插槽放满后再点任意符文，会固定覆盖<b>第 1 个插槽</b>，并在日志里写出「旧 → 新」明细，可用撤回退回。替换不消耗词缀名额，也不影响品质与稀有度；腐化 / 圣化后的装备不能再改镶嵌物。</p>
+        <p><b>巧匠石开孔上限</b>：<b>胸甲最多 2 个符文插槽</b>（需要 2 颗巧匠石），其他武器与护甲最多 1 个。物品卡会显示当前孔数与「还可再开几个」的提示。</p>
+        <p><b>符文品阶</b>：钢铁、沙漠、冰川、风暴、身躯、心灵、重生、启迪、磐石、幻象十大门类各有<b>次级（Lesser，无等级需求）/ 普通（15 级）/ 高级（30 级）/ 完美（50 级）</b>四档，数值逐档提高；此外还有健壮 / 行家 / 坚毅（全装备属性）、淬炼 / 结界 / 充能（防御）、高级领袖 / 奉纳 / 迅捷 / 尊贵（高级特殊）与仅限特定装备部位的传奇首领符文（每件装备最多 1 个）。同一颗符文嵌在军用武器、法杖或长杖、护甲上的效果不同，会实时结算进基底属性。</p>
       </div>
 
       <div class="rule-card wide">
@@ -1246,7 +1331,7 @@
             </tbody>
           </table>
         </div>
-        <p style="margin-top:10px"><b>译名提示：</b>poe2db 简中把 Jeweller's Orb 三档记作「低等 / 高等 / 完美工匠石」，本页图鉴沿用了「初级 / 高阶 / 完美珠宝匠石」；给装备「打符文插槽」的 Artificer's Orb 在简中图鉴里叫「巧匠石」，本页叫「工匠石」，两者不是同一颗通货。</p>
+        <p style="margin-top:10px"><b>译名提示：</b>poe2db 简中把 Jeweller's Orb 三档记作「低等 / 高等 / 完美工匠石」，本页图鉴沿用了「初级 / 高阶 / 完美珠宝匠石」；给装备「打符文插槽」的 Artificer's Orb 简中叫「巧匠石」，本页统一使用「巧匠石」，两者不是同一颗通货。</p>
       </div>
 
       <div class="rule-card wide">
@@ -1266,7 +1351,7 @@
     </div>
 
     <div class="warnbox">
-      <b>国服版本差异提示：</b>PoE2 已移除改造石、重铸石、链结石、幻色石、祝福石等 PoE1 通货；装备插槽由工匠石开孔，孔内镶嵌符文 / 灵魂核心 / 神像。0.1.1 起镶嵌物可用新的覆盖替换，旧的永久消失且无法取下。品质通货的单次提升量按物品等级递减（宝石匠的棱镜固定 +5%），不是 PoE1 的按稀有度 5 / 2 / 1；本页用分档近似演示。页面中的数值与词缀为教学演示，实际以国服当前版本游戏内为准。
+      <b>国服版本差异提示：</b>PoE2 已移除改造石、重铸石、链结石、幻色石、祝福石等 PoE1 通货；装备插槽由巧匠石开孔（胸甲最多 2 个，其他装备 1 个），孔内镶嵌符文 / 灵魂核心 / 神像。0.1.1 起镶嵌物可用新的覆盖替换，旧的永久消失且无法取下。品质通货的单次提升量按物品等级递减（宝石匠的棱镜固定 +5%），不是 PoE1 的按稀有度 5 / 2 / 1；本页用分档近似演示。页面中的数值与词缀为教学演示，实际以国服当前版本游戏内为准。
     </div>
 
     <details>
@@ -1278,7 +1363,7 @@
           <span>点金石碎片 ×10 → 点金石</span>
           <span>机会石碎片 ×10 → 机会石</span>
           <span>富豪石碎片 ×10 → 富豪石</span>
-          <span>工匠石碎片 ×10 → 工匠石</span>
+          <span>巧匠石碎片 ×10 → 巧匠石</span>
         </div>
       </div>
     </details>
@@ -1373,19 +1458,32 @@
     return list[0];
   }
   /* 稀有装备的随机名字（按分类区分，避免腰带叫「之刃」） */
-  const RARE_NAMES = {
-    martial: ["星陨之刃","裂空之牙","血誓之锋","暗影之刺","霜噬之刃","雷霆之怒"],
-    armour:  ["龙鳞之护","磐石之壁","夜行之衣","铁誓之铠","月蚀之袍"],
-    caster:  ["秘术之杖","星辉之杖","虚空之触","元素之怒"],
-    jewel:   ["月光之环","星语之链","猎风之戒"],
-    treejewel: ["赤焰之核","深渊之眼","星陨之晶","苍穹之髓","怒涛之核"],
-    belt:    ["巨兽之束","风暴之带","铁血之带","暗影之束"],
-    flask:   ["不竭之泉","生命之潮","魔力之涌"],
-    waystone: []
+  /* 稀有物品命名：与国服一致，由「名字词 + 类型词」两段组成，下面另起一行显示基底名，
+     例如「灾祸 夜幕」+「邪恶束衣」。第一段来自通用词表，第二段随装备类型变化。 */
+  const RARE_PRE_WORDS = [
+    "灾祸","毁灭","恐惧","风暴","暗影","烈焰","寒霜","雷霆","血誓","幽魂",
+    "永恒","黎明","黄昏","命运","腐蚀","猩红","苍白","咆哮","低语","铁誓",
+    "星辰","月蚀","虚空","深渊","龙骨","狮心","鹰眼","狼魂","巨兽","寒冬",
+    "炽阳","迷雾","哀伤","狂怒","寂静","破碎","守护","猎杀","诅咒","神圣",
+    "禁忌","混沌","秩序","裂空","霜噬","暗夜","血月","末日","预言","余烬",
+    "星陨","苍穹","怒涛","荆棘","毒牙","白骨","青铜","黄金","翡翠","黑曜",
+    "霜羽","冰心","风语","影舞","晨曦","暮光","星河","天罚","冥火","龙息",
+    "鸦羽","凤羽","暴雨","熔岩","极光","幻梦","孤寂","腐朽","轮回","审判"
+  ];
+  const RARE_SUF_WORDS = {
+    martial:   ["利刃","锋刃","尖牙","穿刺","裁决","裂斩","寒光","血刃","断罪","重击","战歌","破晓"],
+    armour:    ["夜幕","壁垒","战甲","长袍","披风","斗篷","护胸","外衣","甲胄","城墙","铁壁","守护"],
+    caster:    ["星辉","秘典","低语","咒文","虚妄","咏唱","灵光","奥术","天启","回响","法印","灵视"],
+    jewel:     ["指环","吊坠","护符","项圈","印记","神像","线圈","结扣"],
+    treejewel: ["核心","眼眸","心晶","碎晶","髓质","星核","灵核","源质"],
+    belt:      ["腰带","束带","系带","锁链","缠带","扣环"],
+    flask:     ["灵泉","甘露","秘药","酊剂","原液","精华"],
+    waystone:  []
   };
   function rareName(it){
-    const pool = RARE_NAMES[it.target];
-    return (pool && pool.length) ? pick(pool) : getBase(it.target, it.baseId).name;
+    const suf = RARE_SUF_WORDS[it.target] || [];
+    if(!suf.length) return getBase(it.target, it.baseId).name;
+    return pick(RARE_PRE_WORDS) + " " + pick(suf);
   }
 
   const MOD_POOLS = {
@@ -1408,11 +1506,15 @@
     },
     armour: {
       prefix: [
-        {t:"增加 {v} 点最大生命", min:40, max:99},
-        {t:"增加 {v}% 护甲", min:30, max:120},
-        {t:"增加 {v}% 闪避", min:30, max:120},
-        {t:"增加 {v}% 能量护盾", min:25, max:90},
-        {t:"增加 {v} 点最大魔力", min:30, max:79}
+        {t:"增加 {v} 点最大生命", min:40, max:99, group:"life"},
+        {t:"增加 {v}% 护甲", min:30, max:120, group:"def_armour_pct"},
+        {t:"增加 {v}% 闪避", min:30, max:120, group:"def_evasion_pct"},
+        {t:"增加 {v}% 能量护盾", min:25, max:90, group:"def_es_pct"},
+        {t:"增加 {v} 点最大魔力", min:30, max:79, group:"mana"},
+        /* 复合词缀（hybrid）：同一条前缀同时提供百分比与固定值，面板上会拆成两行显示；
+           它与纯百分比能量护盾属于不同词缀组，因此可以同时出现在同一件装备上。 */
+        {t:"增加 {v}% 能量护盾，+{v2} 能量护盾上限", min:19, max:37, min2:8, max2:22, group:"def_es_hybrid"},
+        {t:"+{v} 能量护盾上限", min:15, max:45, group:"def_es_flat"}
       ],
       suffix: [
         {t:"+{v}% 火焰抗性", min:10, max:45},
@@ -1526,51 +1628,115 @@
     gem: {prefix:[], suffix:[]}
   };
 
-  /* ---------- 物品等级 → 词缀池（演示用简化模型） ----------
-     真实规则：每条词缀的每个 T 阶都有「所需物品等级」门槛，roll 词缀时
-     只从 ilvl 达到门槛的 (词缀, 阶) 组合里随机，物等不够就出不了高阶。
-     本页简化为两条：
-       1) 词缀解锁：同池内按排列顺序，每往后一条 +14 物等（5/19/33/47/61/75…）；
-       2) 阶级解锁：T4 ≥ 1、T3 ≥ 25、T2 ≥ 50、T1 ≥ 75（T1 数值最好）。 */
-  const TIER_REQ = {1:75, 2:50, 3:25, 4:1};
-  const MOD_REQ_BASE = 5, MOD_REQ_STEP = 14;
-  function modReq(idx){ return MOD_REQ_BASE + idx * MOD_REQ_STEP; }
-  function tierReq(t){ return TIER_REQ[t] || 1; }
-  function bestTier(ilvl){
-    for(let t=1;t<=4;t++){ if(ilvl >= tierReq(t)) return t; }
-    return 4;
+  /* ---------- 真实词缀池（data/mods.json，来自 poe2.site 基础前缀 / 基础后缀） ----------
+     每个底材通过 base.modPool 指向对应装备类型（如 Body_Armours_str_dex、One_Hand_Maces、Rings）；
+     每个词缀（def）带真实词缀组 group 与多档 tiers：[{lv 物品等级门槛, tier 游戏内阶级(T1 最好), w 权重, r 各数值变量[min,max]}]。
+     roll 规则与游戏一致：
+       1) 先过滤掉物品等级 < 词缀阶级门槛的档位；
+       2) 同一词缀组（mod group）全装备只能出现一条；
+       3) 在剩余 (词缀, 阶级) 组合中按权重 w 加权随机（高物等池更大，也更容易出高阶）；
+       4) 每个数值变量在对应区间内独立 roll，保留区间的小数精度。
+     未收录真实数据的底材（药剂 / 路径石 / 天赋树珠宝 / 技能宝石）回退到下方简化的 MOD_POOLS。 */
+  const REAL_MOD_POOLS_RAW = (POE2_DATA && POE2_DATA.mods && POE2_DATA.mods.pools) ? POE2_DATA.mods.pools : {};
+  const MOD_POOLS_RT = {};
+
+  function expandRealPool(raw){
+    function convDef(d){
+      return { t:d.t, group:d.g, tiers:(d.tiers || []).map(function(x){ return {lv:x[0], tier:x[1], w:x[2], r:x[3]}; }) };
+    }
+    return { prefix:(raw.prefix || []).map(convDef), suffix:(raw.suffix || []).map(convDef) };
   }
-  /* 当前物等下已解锁的词缀池；每项带原始下标与解锁门槛 */
-  function poolFor(target, ilvl){
+  function legacyToDefs(target, type){
     const pools = MOD_POOLS[target] || {};
+    const all = pools[type] || [];
+    const noTier = isNoTier(target);
+    return all.map(function(d){
+      const tmpl = String(d.t).replace("{v}", "{v1}");
+      const tiers = [];
+      if(noTier){
+        const r = [[d.min, d.max]];
+        if(typeof d.min2 === "number") r.push([d.min2, d.max2]);
+        tiers.push({lv:1, tier:1, w:1000, r:r});
+      } else {
+        [4,3,2,1].forEach(function(tier){
+          const lv = tier === 1 ? 75 : (tier === 2 ? 50 : (tier === 3 ? 25 : 1));
+          const span = d.max - d.min;
+          const r = [[Math.round(d.min + span * (4 - tier) / 4), Math.round(d.min + span * (5 - tier) / 4)]];
+          if(typeof d.min2 === "number"){
+            const span2 = d.max2 - d.min2;
+            r.push([Math.round(d.min2 + span2 * (4 - tier) / 4), Math.round(d.min2 + span2 * (5 - tier) / 4)]);
+          }
+          tiers.push({lv:lv, tier:tier, w:1000, r:r});
+        });
+      }
+      return { t:tmpl, group:d.group || ("legacy:" + target + ":" + type + ":" + d.t), tiers:tiers };
+    });
+  }
+  Object.keys(REAL_MOD_POOLS_RAW).forEach(function(k){ MOD_POOLS_RT[k] = expandRealPool(REAL_MOD_POOLS_RAW[k]); });
+  ["flask","waystone","treejewel","gem"].forEach(function(k){
+    if(!MOD_POOLS_RT[k]) MOD_POOLS_RT[k] = {prefix:legacyToDefs(k, "prefix"), suffix:legacyToDefs(k, "suffix")};
+  });
+
+  function modPoolKeyFor(target, baseId){
+    if(target === "gem") return "gem";
+    if(baseId){
+      const b = getBase(target, baseId);
+      if(b && b.modPool && MOD_POOLS_RT[b.modPool]) return b.modPool;
+    }
+    const list = BASES[target] || [];
+    for(let i=0;i<list.length;i++){
+      if(list[i].modPool && MOD_POOLS_RT[list[i].modPool]) return list[i].modPool;
+    }
+    return target;
+  }
+
+  /* 当前物等下的可用词缀池：按装备类型取对应真实池；
+     每项包含 def、可用档位 tiers（已按物等过滤）、最低门槛 req、当前可出最好阶级 bestTier。 */
+  function poolFor(target, ilvl, baseId){
+    const key = modPoolKeyFor(target, baseId);
+    const pools = MOD_POOLS_RT[key] || {prefix:[], suffix:[]};
     const lv = ilvl == null ? 100 : ilvl;
-    const noTier = isNoTier(target);   // 珠宝词缀不看物等，全池始终可用
-    const out = {prefix:[], suffix:[], total:0, unlocked:0};
+    const noTier = isNoTier(target);
+    const out = {key:key, prefix:[], suffix:[], total:0, unlocked:0, bestTier:null};
     ["prefix","suffix"].forEach(function(type){
       const all = pools[type] || [];
-      out[type] = all.map(function(def, idx){ return {def:def, idx:idx, req:noTier ? 1 : modReq(idx)}; })
-                     .filter(function(x){ return noTier || lv >= x.req; });
       out.total += all.length;
-    });
-    out.unlocked = out.prefix.length + out.suffix.length;
-    return out;
-  }
-  /* 下一档会解锁什么（词缀或 T 阶），用于滑动条旁提示 */
-  function nextUnlock(target, ilvl){
-    if(isNoTier(target)) return null;   // 珠宝没有「下一档」，词缀与阶级都不随物等解锁
-    const pools = MOD_POOLS[target] || {};
-    const cand = [];
-    ["prefix","suffix"].forEach(function(type){
-      (pools[type] || []).forEach(function(def, idx){
-        const r = modReq(idx);
-        if(r > ilvl) cand.push({req:r, label:"解锁新词缀"});
+      all.forEach(function(def, idx){
+        const tiers = def.tiers.filter(function(t){ return noTier || t.lv <= lv; });
+        if(!tiers.length) return;
+        let best = Infinity, req = Infinity;
+        tiers.forEach(function(t){ if(t.tier < best) best = t.tier; if(t.lv < req) req = t.lv; });
+        out[type].push({def:def, idx:idx, req:req, tiers:tiers, bestTier:best});
       });
     });
-    [1,2,3].forEach(function(t){
-      if(tierReq(t) > ilvl) cand.push({req:tierReq(t), label:"可出 T" + t + " 阶"});
+    out.unlocked = out.prefix.length + out.suffix.length;
+    ["prefix","suffix"].forEach(function(type){
+      out[type].forEach(function(x){ if(out.bestTier == null || x.bestTier < out.bestTier) out.bestTier = x.bestTier; });
+    });
+    return out;
+  }
+  /* 下一档会解锁什么（新词缀或更高阶级），用于滑动条旁提示 */
+  function nextUnlock(target, ilvl, baseId){
+    if(isNoTier(target)) return null;
+    const pools = poolFor(target, ilvl, baseId);
+    const key = modPoolKeyFor(target, baseId);
+    const raw = MOD_POOLS_RT[key] || {prefix:[],suffix:[]};
+    const lv = ilvl == null ? 100 : ilvl;
+    const cand = [];
+    ["prefix","suffix"].forEach(function(type){
+      (raw[type] || []).forEach(function(def){
+        const avail = def.tiers.filter(function(t){ return t.lv <= lv; });
+        const next = def.tiers.filter(function(t){ return t.lv > lv; }).sort(function(a,b){ return a.lv - b.lv || a.tier - b.tier; })[0];
+        if(!next) return;
+        cand.push({req:next.lv,
+          label:(avail.length ? "可出 T" + next.tier + " 阶" : "解锁新词缀「" + baseNameOfTemplate(def.t) + "」")});
+      });
     });
     cand.sort(function(a,b){ return a.req - b.req; });
     return cand[0] || null;
+  }
+  function baseNameOfTemplate(t){
+    return String(t || "").replace(/\{v\d+\}/g, "…").replace(/\{v\}/g, "…");
   }
 
   const RARITY_LABEL = {normal:"普通", magic:"魔法", rare:"稀有", unique:"传奇", gem:"宝石"};
@@ -1578,13 +1744,352 @@
     sin:"左旋剥离", dex:"右旋剥离", greater:"强效剥离",
     whittle:"削切", sanctify:"圣化", erasure_sin:"左旋抹除", erasure_dex:"右旋抹除", light:"光明"
   };
-  const RUNES = [
-    {name:"铁符文", short:"铁", effect:"+20% 护甲"},
-    {name:"冰川符文", short:"冰", effect:"+15% 冰霜抗性"},
-    {name:"风暴符文", short:"雷", effect:"+15% 闪电抗性"},
-    {name:"身体符文", short:"体", effect:"+40 最大生命"},
-    {name:"心灵符文", short:"心", effect:"+40 最大魔力"}
+  /* ====================== 符文体系 ======================
+     数据来自 poe2db.cn「符文 / Rune」：钢铁、沙漠、冰川、风暴、身躯、心灵、重生、启迪、磐石、幻象
+     十大系列各有次级 / 普通 / 高级 / 完美四档；另有属性符文（健壮 / 行家 / 坚毅）、防御符文
+     （淬炼 / 结界 / 充能）、高级特殊符文（领袖 / 奉纳 / 迅捷 / 尊贵）与传奇首领符文。
+     同一颗符文嵌在军用武器、法杖或长杖、护甲上的效果不同；效果数值按装备类型真实结算到基底属性。
+     注：Lesser 在 poe2db 简中译作「次级」（玩家也常叫「次要」）。 */
+  const RUNE_TIER_ORDER = ["lesser","base","greater","perfect"];
+  const RUNE_TIER_LABEL = {lesser:"次级", base:"普通", greater:"高级", perfect:"完美", unique:"传奇"};
+  const RUNE_TIER_PREFIX = {lesser:"次级", base:"", greater:"高级", perfect:"完美", unique:""};
+  const RUNE_TIER_BADGE = {lesser:"次", base:"", greater:"高", perfect:"完", unique:"传"};
+  const RUNE_SLOT_LABEL = {martial:"军用武器", caster:"法杖 / 长杖", armour:"护甲"};
+
+  function rc(key, mode, value, value2){ return {key:key, mode:mode, value:value, value2:value2}; }
+  const BASE_SUB_CACHE = {};
+  function baseSubOf(it){
+    if(!it) return "";
+    const key = it.target + "|" + it.baseId;
+    if(!(key in BASE_SUB_CACHE)) BASE_SUB_CACHE[key] = getBase(it.target, it.baseId).sub || "";
+    return BASE_SUB_CACHE[key];
+  }
+  function armourSlotIs(it, word){
+    return !!it && it.target === "armour" && baseSubOf(it).indexOf(word) !== -1;
+  }
+  const RUNE_SLOT_ONLY = {
+    boots: function(it){ return armourSlotIs(it, "靴"); },
+    gloves: function(it){ return armourSlotIs(it, "手套"); },
+    helmet: function(it){ return armourSlotIs(it, "头盔"); },
+    body: function(it){ return armourSlotIs(it, "胸甲"); },
+    bow: function(it){ return !!it && it.target === "martial" && baseSubOf(it).indexOf("弓") !== -1; }
+  };
+
+  const RUNE_FAMILIES = [
+    { id:"iron", name:"钢铁", short:"钢", icon:"rune_iron", tone:"bronze", group:"core", allowedSlots:["martial","caster","armour"],
+      tiers:[
+        {tier:"lesser", req:0, p:14, c:25, a:14},
+        {tier:"base", req:15, p:16, c:40, a:16},
+        {tier:"greater", req:30, p:18, c:50, a:18},
+        {tier:"perfect", req:50, p:20, c:60, a:20}
+      ],
+      effect:function(slot, v){
+        if(slot === "martial") return {lines:["物理伤害提高 " + v.p + "%"], contribs:[rc("phys","inc",v.p)]};
+        if(slot === "caster") return {lines:["法术伤害提高 " + v.c + "%"], contribs:[rc("spellDmg","inc",v.c)]};
+        return {lines:["护甲、闪避和能量护盾提高 " + v.a + "%"], contribs:[rc("armour","inc",v.a), rc("evasion","inc",v.a), rc("es","inc",v.a)]};
+      } },
+    { id:"desert", name:"沙漠", short:"沙", icon:"rune_fire", tone:"amber", group:"core", allowedSlots:["martial","caster","armour"],
+      tiers:[
+        {tier:"lesser", req:0, lo:4, hi:6, x:12, res:10},
+        {tier:"base", req:15, lo:7, hi:11, x:14, res:14},
+        {tier:"greater", req:30, lo:13, hi:16, x:16, res:18},
+        {tier:"perfect", req:50, lo:17, hi:20, x:18, res:22}
+      ],
+      effect:function(slot, v){
+        if(slot === "martial") return {lines:["附加 " + v.lo + " - " + v.hi + " 火焰伤害"], contribs:[rc("addFire","add",v.lo,v.hi)]};
+        if(slot === "caster") return {lines:["获得等同于 " + v.x + "% 伤害的额外火焰伤害"], contribs:[rc("extraFire","inc",v.x)]};
+        return {lines:["火焰抗性 +" + v.res + "%"], contribs:[rc("resFire","flat",v.res)]};
+      } },
+    { id:"glacial", name:"冰川", short:"冰", icon:"rune_cold", tone:"azure", group:"core", allowedSlots:["martial","caster","armour"],
+      tiers:[
+        {tier:"lesser", req:0, lo:3, hi:5, x:12, res:10},
+        {tier:"base", req:15, lo:6, hi:10, x:14, res:14},
+        {tier:"greater", req:30, lo:9, hi:15, x:16, res:18},
+        {tier:"perfect", req:50, lo:16, hi:20, x:18, res:22}
+      ],
+      effect:function(slot, v){
+        if(slot === "martial") return {lines:["附加 " + v.lo + " - " + v.hi + " 冰霜伤害"], contribs:[rc("addCold","add",v.lo,v.hi)]};
+        if(slot === "caster") return {lines:["获得等同于 " + v.x + "% 伤害的额外冰霜伤害"], contribs:[rc("extraCold","inc",v.x)]};
+        return {lines:["冰霜抗性 +" + v.res + "%"], contribs:[rc("resCold","flat",v.res)]};
+      } },
+    { id:"storm", name:"风暴", short:"雷", icon:"rune_storm", tone:"violet", group:"core", allowedSlots:["martial","caster","armour"],
+      tiers:[
+        {tier:"lesser", req:0, lo:1, hi:10, x:12, res:10},
+        {tier:"base", req:15, lo:1, hi:20, x:14, res:14},
+        {tier:"greater", req:30, lo:1, hi:30, x:16, res:18},
+        {tier:"perfect", req:50, lo:1, hi:40, x:18, res:22}
+      ],
+      effect:function(slot, v){
+        if(slot === "martial") return {lines:["附加 " + v.lo + " - " + v.hi + " 闪电伤害"], contribs:[rc("addLightning","add",v.lo,v.hi)]};
+        if(slot === "caster") return {lines:["获得等同于 " + v.x + "% 伤害的额外闪电伤害"], contribs:[rc("extraLightning","inc",v.x)]};
+        return {lines:["闪电抗性 +" + v.res + "%"], contribs:[rc("resLightning","flat",v.res)]};
+      } },
+    { id:"body", name:"身躯", short:"躯", icon:"rune_iron", tone:"crimson", group:"core", allowedSlots:["martial","caster","armour"],
+      tiers:[
+        {tier:"lesser", req:0, m:5, c:30, a:30},
+        {tier:"base", req:15, m:6, c:45, a:60},
+        {tier:"greater", req:30, m:7, c:60, a:75},
+        {tier:"perfect", req:50, m:8, c:75, a:90}
+      ],
+      effect:function(slot, v){
+        if(slot === "martial") return {lines:["物理伤害的 " + v.m + "% 转化为生命偷取"], contribs:[rc("lifeLeech","flat",v.m)]};
+        if(slot === "caster") return {lines:["+" + v.c + " 能量护盾上限"], contribs:[rc("es","flat",v.c)]};
+        return {lines:["+" + v.a + " 生命上限"], contribs:[rc("life","flat",v.a)]};
+      } },
+    { id:"mind", name:"心灵", short:"心", icon:"rune_storm", tone:"violet", group:"core", allowedSlots:["martial","caster","armour"],
+      tiers:[
+        {tier:"lesser", req:0, m:5, c:45, a:20},
+        {tier:"base", req:15, m:6, c:60, a:30},
+        {tier:"greater", req:30, m:7, c:75, a:40},
+        {tier:"perfect", req:50, m:8, c:90, a:50}
+      ],
+      effect:function(slot, v){
+        if(slot === "martial") return {lines:["物理伤害的 " + v.m + "% 转化为魔力偷取"], contribs:[rc("manaLeech","flat",v.m)]};
+        if(slot === "caster") return {lines:["+" + v.c + " 魔力上限"], contribs:[rc("mana","flat",v.c)]};
+        return {lines:["+" + v.a + " 魔力上限"], contribs:[rc("mana","flat",v.a)]};
+      } },
+    { id:"rebirth", name:"重生", short:"生", icon:"rune_cold", tone:"green", group:"core", allowedSlots:["martial","caster","armour"],
+      tiers:[
+        {tier:"lesser", req:0, k:15, e:6, r:0.35},
+        {tier:"base", req:15, k:25, e:8, r:0.4},
+        {tier:"greater", req:30, k:35, e:10, r:0.45},
+        {tier:"perfect", req:50, k:45, e:12, r:0.5}
+      ],
+      effect:function(slot, v){
+        if(slot === "martial") return {lines:["每击败一名敌人获得 " + v.k + " 点生命"], contribs:[rc("lifeOnKill","flat",v.k)]};
+        if(slot === "caster") return {lines:["能量护盾充能率提高 " + v.e + "%"], contribs:[rc("esRecharge","inc",v.e)]};
+        return {lines:["生命每秒再生 " + v.r + "%"], contribs:[rc("lifeRegen","flat",v.r)]};
+      } },
+    { id:"inspiration", name:"启迪", short:"启", icon:"rune_storm", tone:"teal", group:"core", allowedSlots:["martial","caster","armour"],
+      tiers:[
+        {tier:"lesser", req:0, k:10, c:20, a:12},
+        {tier:"base", req:15, k:20, c:25, a:15},
+        {tier:"greater", req:30, k:30, c:30, a:18},
+        {tier:"perfect", req:50, k:40, c:35, a:21}
+      ],
+      effect:function(slot, v){
+        if(slot === "martial") return {lines:["每击败一名敌人获得 " + v.k + " 点魔力"], contribs:[rc("manaOnKill","flat",v.k)]};
+        if(slot === "caster") return {lines:["魔力再生率提高 " + v.c + "%"], contribs:[rc("manaRegen","inc",v.c)]};
+        return {lines:["魔力再生率提高 " + v.a + "%"], contribs:[rc("manaRegen","inc",v.a)]};
+      } },
+    { id:"stone", name:"磐石", short:"磐", icon:"rune_iron", tone:"slate", group:"core", allowedSlots:["martial","caster","armour"],
+      tiers:[
+        {tier:"lesser", req:0, m:20, c:10, a:50},
+        {tier:"base", req:15, m:30, c:12, a:80},
+        {tier:"greater", req:30, m:40, c:14, a:110},
+        {tier:"perfect", req:50, m:50, c:16, a:140}
+      ],
+      effect:function(slot, v){
+        if(slot === "martial") return {lines:["造成的晕眩积蓄值提高 " + v.m + "%"], contribs:[rc("stunBuildup","inc",v.m)]};
+        if(slot === "caster") return {lines:["最大能量护盾的 " + v.c + "% 加入你的晕眩阈值"], contribs:[rc("esToStun","inc",v.c)]};
+        return {lines:["+" + v.a + " 晕眩和异常状态阈值"], contribs:[rc("stunThreshold","flat",v.a)]};
+      } },
+    { id:"vision", name:"幻象", short:"幻", icon:"rune_cold", tone:"azure", group:"core", allowedSlots:["martial","caster","armour"],
+      tiers:[
+        {tier:"lesser", req:0, m:60, c:16, a:8},
+        {tier:"base", req:15, m:90, c:20, a:12},
+        {tier:"greater", req:30, m:120, c:24, a:16},
+        {tier:"perfect", req:50, m:150, c:28, a:20}
+      ],
+      effect:function(slot, v){
+        if(slot === "martial") return {lines:["+" + v.m + " 命中值"], contribs:[rc("accuracy","flat",v.m)]};
+        if(slot === "caster") return {lines:["法术暴击率提高 " + v.c + "%"], contribs:[rc("spellCrit","inc",v.c)]};
+        return {lines:["药剂的生命和魔力回复提高 " + v.a + "%"], contribs:[rc("flaskRecovery","inc",v.a)]};
+      } },
+
+    /* ---- 属性符文：所有装备通用 ---- */
+    { id:"robust", name:"健壮", short:"力", icon:"rune_iron", tone:"crimson", group:"attr", allowedSlots:["martial","caster","armour"],
+      tiers:[{tier:"lesser",req:0,v:6},{tier:"base",req:15,v:9},{tier:"greater",req:30,v:12},{tier:"perfect",req:50,v:15}],
+      effect:function(slot, v){ return {lines:["+" + v.v + " 力量"], contribs:[rc("attrStr","flat",v.v)]}; } },
+    { id:"adept", name:"行家", short:"敏", icon:"rune_storm", tone:"green", group:"attr", allowedSlots:["martial","caster","armour"],
+      tiers:[{tier:"lesser",req:0,v:6},{tier:"base",req:15,v:9},{tier:"greater",req:30,v:12},{tier:"perfect",req:50,v:15}],
+      effect:function(slot, v){ return {lines:["+" + v.v + " 敏捷"], contribs:[rc("attrDex","flat",v.v)]}; } },
+    { id:"resolve", name:"坚毅", short:"智", icon:"rune_cold", tone:"azure", group:"attr", allowedSlots:["martial","caster","armour"],
+      tiers:[{tier:"lesser",req:0,v:6},{tier:"base",req:15,v:9},{tier:"greater",req:30,v:12},{tier:"perfect",req:50,v:15}],
+      effect:function(slot, v){ return {lines:["+" + v.v + " 智慧"], contribs:[rc("attrInt","flat",v.v)]}; } },
+
+    /* ---- 防御符文：护甲 / 武器专属 ---- */
+    { id:"tempering", name:"淬炼", short:"淬", icon:"rune_fire", tone:"amber", group:"def", allowedSlots:["martial","armour"],
+      tiers:[
+        {tier:"lesser", req:0, lo:3, hi:4, tlo:6, thi:9},
+        {tier:"base", req:15, lo:6, hi:9, tlo:14, thi:21},
+        {tier:"greater", req:30, lo:9, hi:12, tlo:31, thi:52}
+      ],
+      effect:function(slot, v){
+        if(slot === "martial") return {lines:["附加 " + v.lo + " - " + v.hi + " 物理伤害"], contribs:[rc("addPhys","add",v.lo,v.hi)]};
+        if(slot === "armour") return {lines:[v.tlo + " - " + v.thi + " 物理荆棘伤害"], contribs:[rc("thornsPhys","flat",v.tlo,v.thi)]};
+        return null;
+      } },
+    { id:"ward", name:"结界", short:"界", icon:"rune_iron", tone:"bronze", group:"def", allowedSlots:["armour"],
+      tiers:[{tier:"lesser",req:0,v:15},{tier:"base",req:15,v:20},{tier:"greater",req:30,v:25},{tier:"perfect",req:50,v:30}],
+      effect:function(slot, v){ return slot === "armour" ? {lines:["+" + v.v + " 符文结界上限"], contribs:[rc("runicWard","flat",v.v)]} : null; } },
+    { id:"charging", name:"充能", short:"充", icon:"rune_storm", tone:"teal", group:"def", allowedSlots:["armour"],
+      tiers:[{tier:"lesser",req:0,v:8},{tier:"base",req:15,v:12},{tier:"greater",req:30,v:16},{tier:"perfect",req:50,v:20}],
+      effect:function(slot, v){ return slot === "armour" ? {lines:["符文结界再生率提高 " + v.v + "%"], contribs:[rc("runicWardRegen","inc",v.v)]} : null; } },
+
+    /* ---- 高级特殊符文：只有高级档 ---- */
+    { id:"leadership", name:"领袖", short:"领", icon:"rune_iron", tone:"gold", group:"special", allowedSlots:["martial","armour"],
+      tiers:[{tier:"greater", req:30}],
+      effect:function(slot){
+        if(slot === "martial") return {lines:["召唤生物获得等同于其 10% 物理伤害的额外闪电伤害"], contribs:[]};
+        if(slot === "armour") return {lines:["召唤生物受到物理伤害的 10% 转化为闪电伤害"], contribs:[]};
+        return null;
+      } },
+    { id:"tithing", name:"奉纳", short:"奉", icon:"rune_fire", tone:"amber", group:"special", allowedSlots:["martial","armour"],
+      tiers:[{tier:"greater", req:30}],
+      effect:function(slot){
+        if(slot === "martial") return {lines:["非凡技能获得的能量提高 10%"], contribs:[]};
+        if(slot === "armour") return {lines:["1 - 100 闪电荆棘伤害"], contribs:[]};
+        return null;
+      } },
+    { id:"alacrity", name:"迅捷", short:"迅", icon:"rune_storm", tone:"teal", group:"special", allowedSlots:["martial","armour"],
+      tiers:[{tier:"greater", req:30}],
+      effect:function(slot){
+        if(slot === "martial") return {lines:["技能速度提高 8%"], contribs:[]};
+        if(slot === "armour") return {lines:["你身上的减益消失速度加快 8%"], contribs:[]};
+        return null;
+      } },
+    { id:"nobility", name:"尊贵", short:"贵", icon:"rune_cold", tone:"violet", group:"special", allowedSlots:["martial","armour"],
+      tiers:[{tier:"greater", req:30}],
+      effect:function(slot){
+        if(slot === "martial") return {lines:["使用该武器攻击时有 10% 的几率造成曝露"], contribs:[]};
+        if(slot === "armour") return {lines:["你受到的感电效果降低 10%"], contribs:[]};
+        return null;
+      } },
+
+    /* ---- 传奇 / 首领符文：每件装备只能镶嵌 1 个，部分仅限特定部位 ---- */
+    { id:"assandra_wisdom", fullName:"女巫阿桑德拉的智慧符文", name:"阿桑德拉的智慧", short:"智", icon:"rune_cold", tone:"gold", group:"legendary", unique:true,
+      allowedSlots:["caster"], slotOnly:null, slotName:"法杖 / 长杖",
+      tiers:[{tier:"unique", req:50}],
+      effect:function(slot){
+        return slot === "caster" ? {lines:["所有法术技能等级 +1"], contribs:[]} : null;
+      } },
+    { id:"saqawal_sky", fullName:"萨奇沃的苍空符文", name:"萨奇沃的苍空", short:"空", icon:"rune_storm", tone:"gold", group:"legendary", unique:true,
+      allowedSlots:["martial","caster"], slotOnly:null, slotName:"军用武器 / 法杖或长杖",
+      tiers:[{tier:"unique", req:50}],
+      effect:function(slot){
+        if(slot === "martial") return {lines:["获得等同于 5% 伤害的额外所有元素伤害"], contribs:[]};
+        if(slot === "caster") return {lines:["获得等同于 7% 伤害的额外所有元素伤害"], contribs:[]};
+        return null;
+      } },
+    { id:"fenumus_agony", fullName:"费努姆斯的痛苦符文", name:"费努姆斯的痛苦", short:"痛", icon:"rune_fire", tone:"gold", group:"legendary", unique:true,
+      allowedSlots:["martial","caster"], slotOnly:null, slotName:"军用武器 / 法杖或长杖",
+      tiers:[{tier:"unique", req:50}],
+      effect:function(slot){
+        if(slot === "martial" || slot === "caster") return {lines:["获得等同于 13% 伤害的额外混沌伤害"], contribs:[]};
+        return null;
+      } },
+    { id:"farrul_chase", fullName:"法瑞尔的追逐符文", name:"法瑞尔的追逐", short:"逐", icon:"rune_cold", tone:"gold", group:"legendary", unique:true,
+      allowedSlots:["armour"], slotOnly:RUNE_SLOT_ONLY.boots, slotName:"靴子",
+      tiers:[{tier:"unique", req:50}],
+      effect:function(slot){
+        return slot === "armour" ? {lines:["移动速度提高 5%"], contribs:[rc("move","inc",5)]} : null;
+      } },
+    { id:"farrul_hunt", fullName:"法瑞尔的狩猎符文", name:"法瑞尔的狩猎", short:"猎", icon:"rune_fire", tone:"gold", group:"legendary", unique:true,
+      allowedSlots:["martial"], slotOnly:null, slotName:"军用武器",
+      tiers:[{tier:"unique", req:50}],
+      effect:function(slot){
+        return slot === "martial" ? {lines:["对稀有或传奇敌人的攻击伤害提高 50%"], contribs:[]} : null;
+      } },
+    { id:"fenumus_spinning", fullName:"费努姆斯的飞旋符文", name:"费努姆斯的飞旋", short:"旋", icon:"rune_storm", tone:"gold", group:"legendary", unique:true,
+      allowedSlots:["armour"], slotOnly:RUNE_SLOT_ONLY.gloves, slotName:"手套",
+      tiers:[{tier:"unique", req:50}],
+      effect:function(slot){
+        return slot === "armour" ? {lines:["施法速度提高 8%"], contribs:[]} : null;
+      } },
+    { id:"craiceann_recovery", fullName:"克林斯昂的回复符文", name:"克林斯昂的回复", short:"复", icon:"rune_iron", tone:"gold", group:"legendary", unique:true,
+      allowedSlots:["armour"], slotOnly:null, slotName:"护甲",
+      tiers:[{tier:"unique", req:50}],
+      effect:function(slot){
+        return slot === "armour" ? {lines:["能量护盾充能率提高 30%"], contribs:[]} : null;
+      } },
+    { id:"craiceann_warding", fullName:"克林斯昂的守护符文", name:"克林斯昂的守护", short:"守", icon:"rune_iron", tone:"gold", group:"legendary", unique:true,
+      allowedSlots:["armour"], slotOnly:null, slotName:"护甲",
+      tiers:[{tier:"unique", req:50}],
+      effect:function(slot){
+        return slot === "armour" ? {lines:["你受到的诅咒效果降低 50%"], contribs:[]} : null;
+      } },
+    { id:"countess_archery", fullName:"塞丝克伯爵夫人的箭术符文", name:"塞丝克伯爵夫人的箭术", short:"箭", icon:"rune_storm", tone:"gold", group:"legendary", unique:true,
+      allowedSlots:["martial"], slotOnly:RUNE_SLOT_ONLY.bow, slotName:"弓",
+      tiers:[{tier:"unique", req:50}],
+      effect:function(slot){
+        return slot === "martial" ? {lines:["弓类攻击发射 1 支额外箭矢"], contribs:[]} : null;
+      } },
+    { id:"wolf_claw", fullName:"巨狼之利爪符文", name:"巨狼之利爪", short:"爪", icon:"rune_fire", tone:"gold", group:"legendary", unique:true,
+      allowedSlots:["armour"], slotOnly:RUNE_SLOT_ONLY.gloves, slotName:"手套",
+      tiers:[{tier:"unique", req:50}],
+      effect:function(slot){
+        return slot === "armour" ? {lines:["攻击附加 5 - 12 物理伤害"], contribs:[]} : null;
+      } }
   ];
+
+  const RUNE_FAMILY_BY_ID = {};
+  const RUNE_GROUP_LABEL = {core:"核心十系", attr:"属性符文", def:"防御符文", special:"高级特殊", legendary:"传奇 / 首领"};
+  const RUNE_GROUP_ORDER = ["core","attr","def","special","legendary"];
+  const RUNES = [];
+  const RUNE_BY_ID = {};
+  RUNE_FAMILIES.forEach(function(fam){
+    RUNE_FAMILY_BY_ID[fam.id] = fam;
+    fam.tiers.forEach(function(tv){
+      const tier = tv.tier;
+      const def = {
+        id: fam.id + "_" + tier,
+        family: fam.id,
+        familyName: fam.name,
+        tier: tier,
+        tierLabel: RUNE_TIER_LABEL[tier] || "",
+        name: fam.fullName || ((RUNE_TIER_PREFIX[tier] || "") + fam.name + "符文"),
+        short: fam.short,
+        icon: fam.icon,
+        tone: fam.tone,
+        group: fam.group,
+        allowedSlots: fam.allowedSlots.slice(),
+        slotOnly: fam.slotOnly || null,
+        slotName: fam.slotName || "",
+        unique: !!fam.unique,
+        req: tv.req == null ? 0 : tv.req,
+        vals: tv,
+        effectFn: fam.effect
+      };
+      RUNES.push(def);
+      RUNE_BY_ID[def.id] = def;
+    });
+  });
+  function runeSlotKey(it){
+    if(!it) return null;
+    if(it.target === "martial" || it.target === "caster" || it.target === "armour") return it.target;
+    return null;
+  }
+  function runeAllowedOn(rune, it){
+    const slot = runeSlotKey(it);
+    if(!slot || rune.allowedSlots.indexOf(slot) === -1) return false;
+    if(rune.slotOnly && !rune.slotOnly(it)) return false;
+    return true;
+  }
+  /* 返回 {lines:[对当前装备的实际效果文本], contribs:[结算贡献]}；不适用时返回 null */
+  function runeEffectOn(rune, it){
+    if(!rune) return null;
+    const slot = runeSlotKey(it);
+    if(!slot || rune.allowedSlots.indexOf(slot) === -1) return null;
+    if(rune.slotOnly && !rune.slotOnly(it)) return null;
+    const eff = rune.effectFn(slot, rune.vals, it);
+    if(!eff) return null;
+    return eff;
+  }
+  function runeRequirementText(rune){
+    let s = rune.allowedSlots.map(function(sl){ return RUNE_SLOT_LABEL[sl]; }).join(" / ");
+    if(rune.slotName && rune.slotOnly) s += "（仅限" + rune.slotName + "）";
+    return s;
+  }
+  function runeSummary(rune){
+    return rune.allowedSlots.map(function(sl){
+      const eff = rune.effectFn(sl, rune.vals, null);
+      return RUNE_SLOT_LABEL[sl] + "：" + (eff ? eff.lines.join("；") : "—");
+    }).join(" · ");
+  }
+  function runeReqText(rune){
+    return rune.req ? ("需求等级 " + rune.req) : "无等级需求";
+  }
 
   const ESSENCE_QUICK = [
     {name:"身体精髓", text:"+40 点最大生命", type:"prefix"},
@@ -1597,7 +2102,7 @@
 
   /* 魔法装备名字：由第一条前缀 / 后缀词缀决定，例如「锋利的短剑·迅捷」 */
   const MAGIC_PRE_WORDS = {
-    "物理伤害":"锋利", "火焰伤害":"炽热", "冰霜伤害":"冰寒", "闪电伤害":"鸣雷", "最大生命":"坚韧", "最大魔力":"冥想",
+    "物理伤害":"锋利", "火焰伤害":"炽热", "冰霜伤害":"冰寒", "闪电伤害":"鸣雷", "最大生命":"坚韧", "生命上限":"坚韧", "最大魔力":"冥想", "魔力上限":"冥想",
     "护甲":"坚固", "闪避":"轻盈", "能量护盾":"灵能", "法术伤害":"秘术", "元素伤害":"元素", "暴击":"精准", "伤害":"锐利",
     "充能回复":"涌动", "每秒回复":"再生", "怪物群规模":"拥挤", "物品稀有度":"幸运", "怪物生命":"强壮", "区域额外":"成群"
   };
@@ -1645,10 +2150,12 @@
     foreseen:null,
     clone:null,
     pick:null,   /* 手动选词缀状态：{actionId, kind:"forgemark"} */
+    bpOpen:false, bpQuery:"",   /* 底材选择器：弹层开合与搜索词 */
     wb:"craft",  /* 当前工作台：craft / reforge / forge / salvage / souls / custom */
     soulOptions:null, soulTarget:null,   /* 灵魂之井揭示出的三个候选 */
-    editMod:null,   /* 自定义词缀表单：{kind:"add"|"edit", type, index, tmpl, tier, value} */
+    editMod:null,   /* 自定义词缀表单：{kind:"add"|"edit", type, index, tmpl, tier, values:[...]} */
     filter:"all",
+    runeTier:"all", runeFamily:"all",   /* 符文页签：品阶 / 系列筛选 */
     history:[],
     query:"",
     qsIndex:[],
@@ -1768,57 +2275,103 @@
     return null;
   }
 
-  /* 高级 / 完美通货的「最低词缀等级」：35 / 44 / 50 / 70。
-     本页把词缀的解锁门槛 modReq(idx) 当作词缀等级，据此过滤词缀池并抬高阶级下限。 */
-  function levelCap(minLevel){
-    if(!minLevel) return 4;
-    if(minLevel >= 70) return 1;
-    if(minLevel >= 50) return 2;
-    return 3;
+  /* 数值变量：按区间精度随机（整数区间出整数，小数区间保留同样位数） */
+  function decimalsOf(n){
+    const s = String(n);
+    const i = s.indexOf(".");
+    return i < 0 ? 0 : Math.min(2, s.length - i - 1);
   }
-  function makeMod(target,type,maxTier,ilvl,minLevel){
-    /* 只从「当前物等已解锁」的词缀里挑，阶级也受物等限制 */
+  function rollRange(lo, hi){
+    if(hi <= lo) return lo;
+    const dec = Math.max(decimalsOf(lo), decimalsOf(hi));
+    if(dec === 0) return Math.floor(Math.random() * (hi - lo + 1)) + lo;
+    const p = Math.pow(10, dec);
+    const steps = Math.round((hi - lo) * p);
+    return Math.round((lo + Math.floor(Math.random() * (steps + 1)) / p) * p) / p;
+  }
+  function fillTemplate(tmpl, vals, ranges){
+    let out = String(tmpl).replace(/\{v(\d+)\}/g, function(_, idx){
+      const i = Number(idx) - 1;
+      const rg = (ranges && ranges[i]) || [0, 0];
+      return fmtNum(vals[i] == null ? 0 : vals[i], Math.max(decimalsOf(rg[0]), decimalsOf(rg[1])));
+    });
+    if(out.indexOf("{v}") !== -1) out = out.replace(/\{v\}/g, vals[0]);
+    return out;
+  }
+  /* 词缀组（mod group）：同一件装备上每个词缀组只能出现一条。
+     真实词缀池里同一词缀族的不同 T 阶属于同一组（共用模板与 group），
+     复合词缀（如「% 能量护盾 + 固定能量护盾」）的词缀组与纯百分比组不同，可以共存。 */
+  function modGroupOf(def){ return def.group || def.t; }
+  function modGroupKey(m){ return m.group || m.tmpl || m.text; }
+  function itemHasGroup(item, group, exceptIndex){
+    return (item.mods || []).some(function(m, i){ return i !== exceptIndex && modGroupKey(m) === group; });
+  }
+  function makeMod(target,type,maxTier,ilvl,minLevel,exclude,baseId){
     const lv = ilvl == null ? 100 : ilvl;
-    let pool = poolFor(target, lv)[type];
-    if(!pool || !pool.length) return null;
+    let pool = poolFor(target, lv, baseId)[type] || [];
+    if(!pool.length) return null;
+    if(exclude){
+      pool = pool.filter(function(x){
+        const g = modGroupOf(x.def);
+        if(exclude.groups && exclude.groups[g]) return false;
+        if(exclude.tmpls && exclude.tmpls[x.def.t]) return false;
+        return true;
+      });
+      if(!pool.length) return null;
+    }
+    /* 展开为 (词缀, 可用阶级) 候选，按权重加权随机 */
+    let cands = [];
+    pool.forEach(function(x){
+      x.tiers.forEach(function(tr){ cands.push({def:x.def, tr:tr}); });
+    });
+    if(!cands.length) return null;
+    /* 高级 / 完美通货：只生成「最低词缀等级」达标的阶级（门槛 lv ≥ minLevel），没有则回退 */
     if(minLevel && !isNoTier(target)){
-      const hi = pool.filter(function(x){ return x.req >= minLevel; });
-      /* 底材物等不够时没有达标词缀，退回普通池，避免高级通货直接失效 */
-      if(hi.length) pool = hi;
+      const hi = cands.filter(function(c){ return c.tr.lv >= minLevel; });
+      if(hi.length) cands = hi;
     }
-    const base = pick(pool).def;
-    const noTier = isNoTier(target);
-    const cap = Math.min(4, maxTier || 4, noTier ? 4 : levelCap(minLevel));   // 该通货允许到的最差阶
-    const best = bestTier(lv);               // 物等允许到的最好阶
-    /* 珠宝词缀只有一档（等级 1），恒记 T1，数值走真实全范围 */
-    const tier = noTier ? 1 : (best > cap ? best : rnd(best, cap));
-    const span = base.max - base.min;
-    let value;
-    if(noTier){
-      value = Math.round(base.min + Math.random() * span);
+    let totalW = 0;
+    cands.forEach(function(c){ totalW += Math.max(c.tr.w == null ? 1 : c.tr.w, 0); });
+    let chosen = null;
+    if(totalW <= 0){
+      chosen = cands[Math.floor(Math.random() * cands.length)];
     } else {
-      /* 数值按 T 阶分段：T1 落在最高 1/4 区间，T4 落在最低 1/4 */
-      const lo = base.min + span * (4 - tier) / 4;
-      const hi = base.min + span * (5 - tier) / 4;
-      value = Math.round(lo + Math.random() * (hi - lo));
+      let roll = Math.random() * totalW;
+      for(let i=0;i<cands.length;i++){
+        roll -= Math.max(cands[i].tr.w == null ? 1 : cands[i].tr.w, 0);
+        if(roll <= 0){ chosen = cands[i]; break; }
+      }
+      if(!chosen) chosen = cands[cands.length - 1];
     }
-    return {
+    const def = chosen.def, tr = chosen.tr;
+    const vals = tr.r.map(function(rg){ return rollRange(rg[0], rg[1]); });
+    const text = fillTemplate(def.t, vals, tr.r);
+    const out = {
       id: ++MOD_ID,
       type: type,
-      tier: tier,
-      value: value,
-      min: base.min,
-      max: base.max,
-      tmpl: base.t,
-      text: base.t.replace("{v}", value)
+      tier: tr.tier,
+      value: vals[0],
+      min: tr.r[0][0],
+      max: tr.r[0][1],
+      values: vals,
+      ranges: tr.r.map(function(r){ return [r[0], r[1]]; }),
+      value2: vals.length > 1 ? vals[1] : null,
+      min2: tr.r.length > 1 ? tr.r[1][0] : null,
+      max2: tr.r.length > 1 ? tr.r[1][1] : null,
+      composite: vals.length > 1,
+      group: modGroupOf(def),
+      tmpl: def.t,
+      text: text
     };
+    return out;
   }
 
   function addMod(item,type,maxTier,minLevel){
     const t = type || pickType(item);
     if(!t || !canAdd(item,t)) return null;
     const lv = minLevel || state.__minLevel;
-    if(state.foreseen && state.foreseen.mod && canAdd(item,state.foreseen.mod.type)){
+    if(state.foreseen && state.foreseen.mod && canAdd(item,state.foreseen.mod.type) &&
+       !itemHasGroup(item, modGroupKey(state.foreseen.mod), -1)){
       const m = Object.assign({}, state.foreseen.mod, {id:++MOD_ID});
       state.foreseen = null;
       item.mods.push(m);
@@ -1831,12 +2384,13 @@
   }
 
   function makeModForItem(item,type,maxTier,minLevel){
-    const used = item.mods.map(function(m){ return m.tmpl; }).filter(Boolean);
-    for(let i=0;i<8;i++){
-      const m = makeMod(item.target,type,maxTier,item.ilvl,minLevel);
-      if(m && used.indexOf(m.tmpl) === -1) return m;
-    }
-    return makeMod(item.target,type,maxTier,item.ilvl,minLevel);
+    const groups = {}, tmpls = {};
+    (item.mods || []).forEach(function(m){
+      if(m.tmpl) tmpls[m.tmpl] = 1;
+      groups[modGroupKey(m)] = 1;
+    });
+    /* 只从「尚未占用词缀组」的词缀里挑；没有可用条目就返回 null，绝不绕过同组唯一 */
+    return makeMod(item.target,type,maxTier,item.ilvl,minLevel,{groups:groups, tmpls:tmpls},item.baseId);
   }
 
   function removable(item, filter){
@@ -1870,12 +2424,34 @@
     if(!item.mods.some(function(m){ return m.type === "suffix"; })) addMod(item,"suffix");
   }
 
+  function refreshModText(m){
+    if(!m.tmpl) return;
+    let t = m.tmpl;
+    if(m.values && m.values.length){
+      t = t.replace(/\{v(\d+)\}/g, function(_, idx){
+        const i = Number(idx) - 1;
+        const rg = (m.ranges && m.ranges[i]) || [m.min || 0, m.max || 0];
+        return fmtNum(m.values[i] == null ? 0 : m.values[i], Math.max(decimalsOf(rg[0]), decimalsOf(rg[1])));
+      });
+    }
+    if(t.indexOf("{v}") !== -1) t = t.replace(/\{v\}/g, m.value);
+    if(t.indexOf("{v2}") !== -1 && m.value2 != null) t = t.replace(/\{v2\}/g, m.value2);
+    m.text = (m.desecrated ? "亵渎：" : "") + t;
+  }
   function rerollValues(item){
     const changed = [];
     item.mods.forEach(function(m){
-      if(m.tmpl && typeof m.min === "number" && typeof m.max === "number"){
-          m.value = rnd(m.min,m.max);
-          m.text = (m.desecrated ? "亵渎：" : "") + m.tmpl.replace("{v}",m.value);
+      if(!m.tmpl) return;
+      if(m.ranges && m.ranges.length){
+        m.values = m.ranges.map(function(rg){ return rollRange(rg[0], rg[1]); });
+        m.value = m.values[0]; m.min = m.ranges[0][0]; m.max = m.ranges[0][1];
+        if(m.values.length > 1){ m.value2 = m.values[1]; m.min2 = m.ranges[1][0]; m.max2 = m.ranges[1][1]; }
+        refreshModText(m);
+        changed.push(m);
+      } else if(typeof m.min === "number" && typeof m.max === "number"){
+        m.value = rnd(m.min, m.max);
+        if(typeof m.min2 === "number" && typeof m.max2 === "number") m.value2 = rnd(m.min2, m.max2);
+        refreshModText(m);
         changed.push(m);
       }
     });
@@ -1912,18 +2488,362 @@
     return ok("品质提升至 +" + item.quality + "%（本次 +" + gain + "%，" + qualityWhy(item, gain) + "）", {quality:true});
   }
 
+  /* ====================== 基底属性结算 ======================
+     以 it.stats 的原始基底值为基准，叠加品质、前缀 / 后缀 / 传奇 / 精髓词缀与已镶嵌符文。
+     公式： (基底 + 固定加成) × (1 + 品质% + 词缀% + 符文%)；
+     百分比来源全部加法叠加；附加点伤先加回基底区间，再吃物理百分比。
+     词缀、符文对基底数值的改动会实时显示在物品卡上（悬停可看明细）。 */
+  const STAT_ADD_LABEL = {addPhys:"物理伤害", addFire:"火焰伤害", addCold:"冰霜伤害", addLightning:"闪电伤害", addChaos:"混沌伤害"};
+  function fmtNum(v, dec){
+    const p = Math.pow(10, dec == null ? 2 : dec);
+    const r = Math.round(v * p) / p;
+    return String(r);
+  }
+  function signedNum(v, dec){
+    return (v >= 0 ? "+" : "-") + fmtNum(Math.abs(v), dec);
+  }
+  function fmtRange(a, b, dec){
+    const x = fmtNum(a, dec == null ? 2 : dec);
+    const y = fmtNum(b, dec == null ? 2 : dec);
+    return x === y ? x : x + "-" + y;
+  }
+  function parseStatRange(raw){
+    const m = String(raw == null ? "" : raw).match(/^(-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)$/);
+    return m ? [parseFloat(m[1]), parseFloat(m[2])] : null;
+  }
+  function parseModContribs(m, list){
+    if(!m || m.unrevealed || m.forgemark) return;
+    const txt = String(m.text || "").trim().replace(/^(?:亵渎|工艺)：/, "");
+    if(!txt) return;
+    /* 复合词缀（如「增加 37% 能量护盾，+22 能量护盾上限」）拆成各条效果分别结算 */
+    const clauses = txt.split(/[，；\n]+/).filter(function(x){ return x.trim(); });
+    if(clauses.length > 1){
+      clauses.forEach(function(c){ parseModContribs({text:c, type:m.type, essence:m.essence}, list); });
+      return;
+    }
+    const kind = m.type === "unique" ? "unique" : "mod";
+    const src = (m.type === "unique" ? "传奇词缀" : (m.essence ? "精髓词缀" : "词缀")) + "「" + txt + "」";
+    function add(key, mode, v, v2){
+      if(v == null || isNaN(v)) return;
+      if(!v && !v2) return;
+      list.push({key:key, mode:mode, value:Number(v), value2:(v2 == null ? null : Number(v2)), src:src, kind:kind});
+    }
+    let mm;
+    /* ---------- 真实词缀文本（data/mods.json）扫描：一条词缀可能拼接多个效果 ---------- */
+    let hit = false;
+    function scan(re, fn){
+      re.lastIndex = 0;
+      let x;
+      while((x = re.exec(txt))){ fn(x); hit = true; }
+    }
+    /* 固定防御 / 精魂 */
+    scan(/\+(\d+(?:\.\d+)?) 护甲/g, function(x){ add("armour","flat",+x[1]); });
+    scan(/\+(\d+(?:\.\d+)?) 点闪避值/g, function(x){ add("evasion","flat",+x[1]); });
+    scan(/\+(\d+(?:\.\d+)?) 能量护盾上限/g, function(x){ add("es","flat",+x[1]); });
+    scan(/\+(\d+(?:\.\d+)?) 精魂/g, function(x){ add("spirit","flat",+x[1]); });
+    /* 防御 / 精魂百分比：「护甲与闪避提高 X%」「护甲提高 X%」「该装备的闪避值提高 X%」「能量护盾上限提高 X%」等 */
+    scan(/(护甲与闪避|护甲与能量护盾|闪避与能量护盾|护甲、闪避和能量护盾|该装备的闪避值|闪避值|护甲|能量护盾上限|能量护盾|该装备精魂|精魂)提高 (\d+(?:\.\d+)?)%/g, function(x){
+      const ph = x[1], v = +x[2];
+      if(ph === "护甲与闪避"){ add("armour","inc",v); add("evasion","inc",v); }
+      else if(ph === "护甲与能量护盾"){ add("armour","inc",v); add("es","inc",v); }
+      else if(ph === "闪避与能量护盾"){ add("evasion","inc",v); add("es","inc",v); }
+      else if(ph === "护甲、闪避和能量护盾"){ add("armour","inc",v); add("evasion","inc",v); add("es","inc",v); }
+      else if(ph === "该装备的闪避值" || ph === "闪避值") add("evasion","inc",v);
+      else if(ph === "护甲") add("armour","inc",v);
+      else if(ph === "能量护盾上限" || ph === "能量护盾") add("es","inc",v);
+      else if(ph === "该装备精魂" || ph === "精魂") add("spirit","inc",v);
+    });
+    /* 武器：物理伤害百分比（含与命中值的复合）、攻击速度、暴击、范围 */
+    scan(/物理伤害提高 (\d+(?:\.\d+)?)%/g, function(x){ add("phys","inc",+x[1]); });
+    scan(/攻击速度提高 (\d+(?:\.\d+)?)%/g, function(x){ add("atkSpeed","inc",+x[1]); });
+    scan(/暴击几率 \+(\d+(?:\.\d+)?)%/g, function(x){ add("crit","flat",+x[1]); });
+    scan(/暴击率提高 (\d+(?:\.\d+)?)%/g, function(x){ add("crit","inc",+x[1]); });
+    scan(/此武器的近战打击范围提高 (\d+(?:\.\d+)?)%/g, function(x){ add("range","inc",+x[1]); });
+    /* 移动速度 / 格挡 */
+    scan(/移动速度提高 (\d+(?:\.\d+)?)%/g, function(x){ add("move","inc",+x[1]); });
+    scan(/格挡几率提高 (\d+(?:\.\d+)?)%/g, function(x){ add("block","inc",+x[1]); });
+    /* 附加点伤区间：「附加 1 - 4 火焰伤害」「攻击附加 1 - 3 基础冰霜伤害」 */
+    scan(/附加\s*(\d+(?:\.\d+)?)\s*-\s*(\d+(?:\.\d+)?)\s*(?:基础)?(物理|火焰|冰霜|闪电|混沌)伤害/g, function(x){
+      const el = x[3];
+      const key = el === "物理" ? "addPhys" : (el === "火焰" ? "addFire" : (el === "冰霜" ? "addCold" : (el === "闪电" ? "addLightning" : "addChaos")));
+      add(key,"add",+x[1],+x[2]);
+    });
+    if(hit) return;
+    /* ---------- 旧简化词缀池 / 传奇词缀文本 ---------- */
+    /* 防御百分比 / 固定值 */
+    if((mm = txt.match(/^增加 (\d+(?:\.\d+)?)% 护甲$/))) return add("armour","inc",+mm[1]);
+    if((mm = txt.match(/^护甲提高 (\d+(?:\.\d+)?)%$/))) return add("armour","inc",+mm[1]);
+    if((mm = txt.match(/^增加 (\d+(?:\.\d+)?)% 闪避$/))) return add("evasion","inc",+mm[1]);
+    if((mm = txt.match(/^增加 (\d+(?:\.\d+)?)% 能量护盾$/))) return add("es","inc",+mm[1]);
+    if((mm = txt.match(/^护甲与闪避提高 (\d+(?:\.\d+)?)%$/))){ add("armour","inc",+mm[1]); return add("evasion","inc",+mm[1]); }
+    if((mm = txt.match(/^护甲、闪避和能量护盾提高 (\d+(?:\.\d+)?)%$/))){ add("armour","inc",+mm[1]); add("evasion","inc",+mm[1]); return add("es","inc",+mm[1]); }
+    if((mm = txt.match(/^\+(\d+(?:\.\d+)?) 点闪避值$/))) return add("evasion","flat",+mm[1]);
+    if((mm = txt.match(/^\+(\d+(?:\.\d+)?) 护甲$/))) return add("armour","flat",+mm[1]);
+    if((mm = txt.match(/^\+(\d+(?:\.\d+)?) 能量护盾上限$/))) return add("es","flat",+mm[1]);
+    /* 武器：物理百分比、攻速、暴击、范围 */
+    if((mm = txt.match(/^增加 (\d+(?:\.\d+)?)% 物理伤害$/))) return add("phys","inc",+mm[1]);
+    if((mm = txt.match(/^物理伤害提高 (\d+(?:\.\d+)?)%$/))) return add("phys","inc",+mm[1]);
+    if((mm = txt.match(/^增加 (\d+(?:\.\d+)?)% 攻击速度$/))) return add("atkSpeed","inc",+mm[1]);
+    if((mm = txt.match(/^攻击速度提高 (\d+(?:\.\d+)?)%$/))) return add("atkSpeed","inc",+mm[1]);
+    if((mm = txt.match(/^攻击速度降低 (\d+(?:\.\d+)?)%$/))) return add("atkSpeed","inc",-mm[1]);
+    if((mm = txt.match(/^增加 (\d+(?:\.\d+)?)% 暴击几率$/))) return add("crit","inc",+mm[1]);
+    if((mm = txt.match(/^暴击几率 \+(\d+(?:\.\d+)?)%$/))) return add("crit","flat",+mm[1]);
+    if((mm = txt.match(/^基础战斗武器攻击时的暴击率为 (\d+(?:\.\d+)?)%$/))) return add("crit","set",+mm[1]);
+    if((mm = txt.match(/^此武器的近战打击范围提高 (\d+(?:\.\d+)?)%$/))) return add("range","inc",+mm[1]);
+    /* 移动速度 / 格挡 / 精魂 / 药剂回复 */
+    if((mm = txt.match(/^增加 (\d+(?:\.\d+)?)% 移动速度$/))) return add("move","inc",+mm[1]);
+    if((mm = txt.match(/^移动速度提高 (\d+(?:\.\d+)?)%$/))) return add("move","inc",+mm[1]);
+    if((mm = txt.match(/^移动速度降低 (\d+(?:\.\d+)?)%$/))) return add("move","inc",-mm[1]);
+    if((mm = txt.match(/^格挡几率 \+(\d+(?:\.\d+)?)%$/))) return add("block","flat",+mm[1]);
+    if((mm = txt.match(/^格挡几率提高 (\d+(?:\.\d+)?)%$/))) return add("block","inc",+mm[1]);
+    if((mm = txt.match(/^\+(\d+(?:\.\d+)?) 精魂$/))) return add("spirit","flat",+mm[1]);
+    if((mm = txt.match(/^该装备精魂降低 (\d+(?:\.\d+)?)%$/))) return add("spirit","inc",-mm[1]);
+    if((mm = txt.match(/^回复量降低 (\d+(?:\.\d+)?)%$/))) return add("flaskHeal","inc",-mm[1]);
+    /* 附加点伤：单词缀简化文本「附加 8 点物理伤害」与传奇区间文本 */
+    if((mm = txt.match(/^附加 (\d+(?:\.\d+)?) 点(物理|火焰|冰霜|闪电|混沌)伤害$/))){
+      const el = mm[2];
+      const key = el === "物理" ? "addPhys" : (el === "火焰" ? "addFire" : (el === "冰霜" ? "addCold" : (el === "闪电" ? "addLightning" : "addChaos")));
+      return add(key,"add",+mm[1],+mm[1]);
+    }
+    if((mm = txt.match(/^(?:攻击)?附加\s*(\d+(?:\.\d+)?)[–\-](\d+(?:\.\d+)?)\s*至\s*(\d+(?:\.\d+)?)[–\-](\d+(?:\.\d+)?)\s*(?:基础)?(物理|火焰|冰霜|闪电|混沌)伤害$/))){
+      const el = mm[5];
+      const key = el === "物理" ? "addPhys" : (el === "火焰" ? "addFire" : (el === "冰霜" ? "addCold" : (el === "闪电" ? "addLightning" : "addChaos")));
+      return add(key,"add",+mm[1],+mm[4]);
+    }
+  }
+
+  function computeItemStats(it){
+    const bdef = getBase(it.target, it.baseId);
+    const baseStats = (it.stats || bdef.stats || []).map(function(s){ return [s[0], String(s[1])]; });
+    const contribs = [];
+    (it.mods || []).forEach(function(m){ parseModContribs(m, contribs); });
+    (it.runes || []).forEach(function(r){
+      const def = r && r.id ? RUNE_BY_ID[r.id] : null;
+      if(!def) return;
+      const eff = runeEffectOn(def, it);
+      if(!eff || !eff.contribs) return;
+      eff.contribs.forEach(function(c){
+        if(c.value == null || isNaN(c.value)) return;
+        contribs.push({key:c.key, mode:c.mode, value:Number(c.value), value2:(c.value2 == null ? null : Number(c.value2)), src:r.name, kind:"rune"});
+      });
+    });
+    const q = it.quality || 0;
+    function byKey(key, mode){ return contribs.filter(function(c){ return c.key === key && c.mode === mode; }); }
+    function sum(list){ return list.reduce(function(a, c){ return a + (c.value || 0); }, 0); }
+    function addSum(list){ return list.reduce(function(a, c){ return a + (c.value2 == null ? c.value : c.value2); }, 0); }
+    function incList(key, withQ){
+      const out = [];
+      if(withQ && q) out.push({src:"品质", value:q, kind:"quality"});
+      byKey(key, "inc").forEach(function(c){ if(c.value) out.push({src:c.src, value:c.value, kind:c.kind}); });
+      return out;
+    }
+    function srcText(incs, flats){
+      const out = [];
+      (flats || []).forEach(function(c){ out.push(c.src + " " + signedNum(c.value, 1)); });
+      (incs || []).forEach(function(c){ out.push(c.src + " " + signedNum(c.value, 1) + "%"); });
+      return out;
+    }
+    function titleFor(label, formula, srcs){
+      return label + "结算：" + formula + (srcs.length ? "；来源：" + srcs.join("；") : "");
+    }
+    const rows = [];
+    const extras = [];
+
+    function calcDefense(label, raw, key){
+      const rawN = parseFloat(raw);
+      if(isNaN(rawN)){ rows.push({label:label, rawText:raw, text:raw, changed:false}); return; }
+      const flats = byKey(key, "flat").filter(function(c){ return c.value; });
+      const flat = sum(flats);
+      const incs = incList(key, true);
+      const inc = sum(incs);
+      const val = (rawN + flat) * (1 + inc / 100);
+      const out = fmtNum(val, 1);
+      const changed = (flat !== 0 || inc !== 0) && out !== fmtNum(rawN, 1);
+      const formula = (flat !== 0 ? "(" + fmtNum(rawN, 1) + " + " + fmtNum(flat, 1) + ")" : fmtNum(rawN, 1)) + " × (1 + " + fmtNum(inc, 1) + "%) = " + out;
+      rows.push({label:label, rawText:raw, text:out, changed:changed, title:changed ? titleFor(label, formula, srcText(incs, flats)) : ""});
+    }
+    function calcWeaponDamage(label, raw){
+      const rg = parseStatRange(raw);
+      if(!rg){ rows.push({label:label, rawText:raw, text:raw, changed:false}); return; }
+      const incs = incList("phys", true);
+      const inc = sum(incs);
+      const adds = byKey("addPhys", "add");
+      const addMin = sum(adds), addMax = addSum(adds);
+      const a = (rg[0] + addMin) * (1 + inc / 100);
+      const b = (rg[1] + addMax) * (1 + inc / 100);
+      const out = fmtRange(a, b, 2);
+      const changed = (inc !== 0 || adds.length > 0) && out !== raw;
+      let formula = (addMin || addMax ? "(" + fmtRange(rg[0], rg[1], 2) + " + " + fmtRange(addMin, addMax, 2) + ")" : fmtRange(rg[0], rg[1], 2)) +
+        " × (1 + " + fmtNum(inc, 1) + "%) = " + out;
+      const srcs = srcText(incs, []);
+      adds.forEach(function(c){ srcs.push(c.src + " " + fmtRange(c.value, c.value2 == null ? c.value : c.value2, 2)); });
+      rows.push({label:label, rawText:raw, text:out, changed:changed, title:changed ? titleFor(label, formula, srcs) : ""});
+    }
+    function calcElementBase(label, raw, addKey){
+      const rg = parseStatRange(raw);
+      if(!rg){ rows.push({label:label, rawText:raw, text:raw, changed:false}); return; }
+      const adds = byKey(addKey, "add");
+      if(!adds.length){ rows.push({label:label, rawText:raw, text:raw, changed:false}); return; }
+      const addMin = sum(adds), addMax = addSum(adds);
+      const out = fmtRange(rg[0] + addMin, rg[1] + addMax, 2);
+      const changed = out !== raw;
+      const formula = raw + " + " + fmtRange(addMin, addMax, 2) + " = " + out;
+      const srcs = adds.map(function(c){ return c.src + " " + fmtRange(c.value, c.value2 == null ? c.value : c.value2, 2); });
+      rows.push({label:label, rawText:raw, text:out, changed:changed, title:changed ? titleFor(label, formula, srcs) : ""});
+    }
+    function calcPct(label, raw, key, dec, suffix, noQuality){
+      const rawN = parseFloat(String(raw).replace(/%$/, ""));
+      if(isNaN(rawN)){ rows.push({label:label, rawText:raw, text:raw, changed:false}); return; }
+      const incs = incList(key, false);
+      const inc = sum(incs);
+      const val = rawN * (1 + inc / 100);
+      const out = fmtNum(val, dec) + (suffix || "");
+      const changed = inc !== 0 && fmtNum(val, dec) !== fmtNum(rawN, dec);
+      const formula = fmtNum(rawN, dec) + (suffix || "") + " × (1 + " + fmtNum(inc, 1) + "%) = " + out;
+      rows.push({label:label, rawText:raw, text:out, changed:changed, title:changed ? titleFor(label, formula, srcText(incs, [])) : ""});
+    }
+    function calcCrit(raw){
+      const rawN = parseFloat(String(raw).replace(/%$/, ""));
+      if(isNaN(rawN)){ rows.push({label:"暴击率", rawText:raw, text:raw, changed:false}); return; }
+      const sets = byKey("crit", "set");
+      const fl = byKey("crit", "flat").filter(function(c){ return c.value; });
+      const incs = incList("crit", false);
+      const base = sets.length ? sets[sets.length - 1].value : rawN;
+      const flat = sum(fl), inc = sum(incs);
+      const val = (base + flat) * (1 + inc / 100);
+      const out = fmtNum(val, 2) + "%";
+      const changed = (sets.length > 0 || flat !== 0 || inc !== 0) && fmtNum(val, 2) !== fmtNum(rawN, 2);
+      const formula = (flat !== 0 ? "(" + fmtNum(base, 2) + " + " + fmtNum(flat, 2) + ")" : fmtNum(base, 2)) +
+        " × (1 + " + fmtNum(inc, 1) + "%) = " + out;
+      const srcs = srcText(incs, fl);
+      sets.forEach(function(c){ srcs.push(c.src + " 基础暴击率设为 " + fmtNum(c.value, 2) + "%"); });
+      rows.push({label:"暴击率", rawText:raw, text:out, changed:changed, title:changed ? titleFor("暴击率", formula, srcs) : ""});
+    }
+    function calcMove(raw){
+      const rawN = parseFloat(raw);
+      if(isNaN(rawN)){ rows.push({label:"基础移动速度", rawText:raw, text:raw, changed:false}); return; }
+      const basePct = Math.round(rawN * 1000) / 10;
+      const incs = incList("move", false);
+      const inc = sum(incs);
+      const val = basePct + inc;
+      const rawText = (basePct >= 0 ? "+" : "") + fmtNum(basePct, 1) + "%";
+      const out = (val >= 0 ? "+" : "") + fmtNum(val, 1) + "%";
+      const changed = inc !== 0 && out !== rawText;
+      const formula = rawText + " " + (inc >= 0 ? "+" : "-") + " " + fmtNum(Math.abs(inc), 1) + "% = " + out;
+      rows.push({label:"基础移动速度", rawText:rawText, text:out, changed:changed, title:changed ? titleFor("基础移动速度", formula, srcText(incs, [])) : ""});
+    }
+    function calcBlock(raw){
+      const rawN = parseFloat(String(raw).replace(/%$/, ""));
+      if(isNaN(rawN)){ rows.push({label:"格挡几率", rawText:raw, text:raw, changed:false}); return; }
+      const fl = byKey("block", "flat").filter(function(c){ return c.value; });
+      const flat = sum(fl), incs = incList("block", false), inc = sum(incs);
+      const val = (rawN + flat) * (1 + inc / 100);
+      const out = fmtNum(val, 2) + "%";
+      const changed = (flat !== 0 || inc !== 0) && out !== fmtNum(rawN, 2) + "%";
+      const formula = (flat !== 0 ? "(" + fmtNum(rawN, 2) + " + " + fmtNum(flat, 2) + ")" : fmtNum(rawN, 2)) +
+        " × (1 + " + fmtNum(inc, 1) + "%) = " + out;
+      rows.push({label:"格挡几率", rawText:raw, text:out, changed:changed, title:changed ? titleFor("格挡几率", formula, srcText(incs, fl)) : ""});
+    }
+    function calcSpirit(raw){
+      const rawN = parseFloat(raw);
+      if(isNaN(rawN)){ rows.push({label:"精魂", rawText:raw, text:raw, changed:false}); return; }
+      const fl = byKey("spirit", "flat").filter(function(c){ return c.value; });
+      const flat = sum(fl), incs = incList("spirit", true), inc = sum(incs);
+      const val = (rawN + flat) * (1 + inc / 100);
+      const out = fmtNum(val, 1);
+      const changed = (flat !== 0 || inc !== 0) && out !== fmtNum(rawN, 1);
+      const formula = (flat !== 0 ? "(" + fmtNum(rawN, 1) + " + " + fmtNum(flat, 1) + ")" : fmtNum(rawN, 1)) +
+        " × (1 + " + fmtNum(inc, 1) + "%) = " + out;
+      rows.push({label:"精魂", rawText:raw, text:out, changed:changed, title:changed ? titleFor("精魂", formula, srcText(incs, fl)) : ""});
+    }
+    function calcFlask(raw){
+      const mm = String(raw).match(/^(.*?)(\d+)(\s*(?:生命|魔力))$/);
+      if(!mm){ rows.push({label:"回复", rawText:raw, text:raw, changed:false}); return; }
+      const baseN = parseInt(mm[2], 10);
+      const incs = incList("flaskHeal", true);
+      const inc = sum(incs);
+      const val = Math.round(baseN * (1 + inc / 100));
+      const out = mm[1] + val + mm[3];
+      const changed = inc !== 0 && val !== baseN;
+      const formula = baseN + " × (1 + " + fmtNum(inc, 1) + "%) = " + val;
+      rows.push({label:"回复", rawText:raw, text:out, changed:changed, title:changed ? titleFor("回复", formula, srcText(incs, [])) : ""});
+    }
+
+    const handled = {};
+    baseStats.forEach(function(s){
+      const label = s[0], raw = s[1];
+      if(label === "护甲"){ handled[label] = true; return calcDefense(label, raw, "armour"); }
+      if(label === "闪避值"){ handled[label] = true; return calcDefense(label, raw, "evasion"); }
+      if(label === "能量护盾"){ handled[label] = true; return calcDefense(label, raw, "es"); }
+      if(label === "物理伤害"){ handled[label] = true; return calcWeaponDamage(label, raw); }
+      if(label === "暴击率"){ handled[label] = true; return calcCrit(raw); }
+      if(label === "每秒攻击次数"){ handled[label] = true; return calcPct(label, raw, "atkSpeed", 2, ""); }
+      if(label === "武器范围"){ handled[label] = true; return calcPct(label, raw, "range", 2, ""); }
+      if(label === "基础移动速度"){ handled[label] = true; return calcMove(raw); }
+      if(label === "格挡几率"){ handled[label] = true; return calcBlock(raw); }
+      if(label === "精魂"){ handled[label] = true; return calcSpirit(raw); }
+      if(label === "回复"){ handled[label] = true; return calcFlask(raw); }
+      if(label === "冰霜伤害"){ handled[label] = true; return calcElementBase(label, raw, "addCold"); }
+      if(label === "火焰伤害"){ handled[label] = true; return calcElementBase(label, raw, "addFire"); }
+      if(label === "闪电伤害"){ handled[label] = true; return calcElementBase(label, raw, "addLightning"); }
+      rows.push({label:label, rawText:raw, text:raw, changed:false});
+    });
+
+    /* 基础属性里没有的元素 / 物理附加伤害，单独列一行展示（例如沙漠 / 冰川 / 风暴符文、附加点伤词缀） */
+    [["addPhys","附加物理伤害"],["addFire","附加火焰伤害"],["addCold","附加冰霜伤害"],["addLightning","附加闪电伤害"],["addChaos","附加混沌伤害"]].forEach(function(x){
+      const adds = byKey(x[0], "add");
+      if(!adds.length) return;
+      const baseLbl = STAT_ADD_LABEL[x[0]];
+      if(handled[baseLbl]) return;   // 已并入同名基底行（物理伤害 / 冰霜伤害等）
+      const mn = sum(adds), mx = addSum(adds);
+      const srcs = adds.map(function(c){ return c.src + " " + fmtRange(c.value, c.value2 == null ? c.value : c.value2, 2); });
+      extras.push({label:x[1], text:fmtRange(mn, mx, 2), title:"来源：" + srcs.join("；")});
+    });
+
+    const hasModOrRune = contribs.some(function(c){ return c.kind !== "quality" && c.value; });
+    return {rows:rows, extras:extras, hasModOrRune:hasModOrRune};
+  }
+
+  /* 装备能通过巧匠石开到的最多插槽数：胸甲 2 个，其他武器 / 护甲 1 个 */
+  function isBodyArmour(it){
+    return !!it && it.target === "armour" && (getBase(it.target, it.baseId).sub || "") === "胸甲";
+  }
+  function maxArtificerSockets(it){
+    if(!it || EQUIP.indexOf(it.target) === -1) return 0;
+    return isBodyArmour(it) ? 2 : 1;
+  }
+  function makeStoredRune(rune, item){
+    const eff = runeEffectOn(rune, item);
+    return {id:rune.id, name:rune.name, short:rune.short, tier:rune.tier, unique:!!rune.unique,
+      effect:eff ? eff.lines.join("；") : (rune.effect || "")};
+  }
+  function runeOfStored(r){ return r && r.id ? RUNE_BY_ID[r.id] || null : null; }
+
   function socketRune(item, rune){
     if(EQUIP.indexOf(item.target) === -1) return fail("符文只能嵌入武器或护甲的符文插槽");
-    if(item.sockets === 0) return fail("没有符文插槽，请先用工匠石开孔");
+    if(item.sockets === 0) return fail("没有符文插槽，请先用巧匠石开孔");
+    let stored, effectText;
+    if(rune && rune.id && RUNE_BY_ID[rune.id]){
+      const def = RUNE_BY_ID[rune.id];
+      const eff = runeEffectOn(def, item);
+      if(!eff) return fail("「" + rune.name + "」无法嵌入当前装备（" + runeRequirementText(def) + "）");
+      if(def.unique && (item.runes || []).some(function(r){ const d = runeOfStored(r); return d && d.unique; }))
+        return fail("每件装备只能镶嵌 1 个传奇 / 首领符文");
+      stored = makeStoredRune(def, item);
+      effectText = stored.effect;
+    } else {
+      stored = {name:rune.name, short:rune.short, effect:rune.effect};
+      effectText = rune.effect;
+    }
     if(item.runes.length < item.sockets){
-      item.runes.push(rune);
-      return ok("嵌入「" + rune.name + "」：" + rune.effect, {socket:true});
+      item.runes.push(stored);
+      return ok("嵌入「" + stored.name + "」：" + effectText, {socket:true});
     }
     /* 0.1.1 起：插槽放满后仍可放新的覆盖旧的，旧镶嵌物永久消失、无法取下返还。
        演示里没有点选插槽的交互，固定覆盖第 1 个插槽。 */
     const old = item.runes[0];
-    item.runes[0] = rune;
-    return ok("替换插槽 1：「" + old.name + "」→「" + rune.name + "」" + rune.effect + "；旧的已永久消失", {socket:true});
+    item.runes[0] = stored;
+    return ok("替换插槽 1：「" + old.name + "」→「" + stored.name + "」：" + effectText + "；旧的已永久消失", {socket:true});
   }
 
   /* ====================== 通货行为 ====================== */
@@ -2017,6 +2937,7 @@
         }
         // 只消耗混沌石自己的预兆（削切 / 抹除），不会误吃掉剥离、圣化等其他预兆
         if(omen === "whittle" || omen === "erasure_sin" || omen === "erasure_dex") state.omen = null;
+        it.name = rareName(it);
         return ok("移除「" + old.text + "」，新增「" + m.text + "」", {removed:[old], add:[m]});
       }
     },
@@ -2056,10 +2977,25 @@
         if(state.omen === "sanctify"){
           const changed = rerollValues(it);
           it.mods.forEach(function(m){
-            if(m.tmpl){
-              const factor = 0.78 + Math.random()*0.44;
-              m.value = Math.round(m.value * factor);
-              m.text = (m.desecrated ? "亵渎：" : "") + m.tmpl.replace("{v}",m.value);
+            if(!m.tmpl) return;
+            const factor = 0.78 + Math.random()*0.44;
+            if(m.values && m.values.length){
+              m.values = m.values.map(function(v, i){
+                const rg = (m.ranges && m.ranges[i]) || [0, 0];
+                const dec = Math.max(decimalsOf(rg[0]), decimalsOf(rg[1]));
+                if(dec){
+                  const p = Math.pow(10, dec);
+                  return Math.round(v * factor * p) / p;
+                }
+                return Math.max(1, Math.round(v * factor));
+              });
+              m.value = m.values[0];
+              if(m.values.length > 1) m.value2 = m.values[1];
+              refreshModText(m);
+            } else if(typeof m.value === "number"){
+              m.value = Math.max(1, Math.round(m.value * factor));
+              if(typeof m.value2 === "number") m.value2 = Math.round(m.value2 * factor);
+              refreshModText(m);
             }
           });
           (it.implicits || []).forEach(function(im){
@@ -2101,12 +3037,17 @@
       }
     },
     artificer: {
-      name:"工匠石", icon:"socket", tone:"bronze", targets:EQUIP,
-      desc:"为装备添加 1 个符文插槽",
+      name:"巧匠石", icon:"socket", tone:"bronze", targets:EQUIP,
+      desc:"为装备添加 1 个符文插槽（胸甲最多 2 个，其他装备 1 个）",
       run: function(it){
-        if(it.sockets >= 1) return fail("该装备已有符文插槽");
-        it.sockets = 1;
-        return ok("添加了 1 个符文插槽", {socket:true});
+        const max = maxArtificerSockets(it);
+        if(max === 0) return fail("巧匠石只能用于武器或护甲");
+        if(it.sockets >= max){
+          return fail(isBodyArmour(it) ? "胸甲最多只能开 2 个符文插槽（当前已有 " + it.sockets + " 个）" : "该装备只能开 1 个符文插槽（当前已有 " + it.sockets + " 个）；胸甲才能开第 2 个孔");
+        }
+        it.sockets += 1;
+        const tip = (isBodyArmour(it) && it.sockets === 1) ? "（胸甲还可以再用 1 颗开第 2 个孔）" : "";
+        return ok("添加了 1 个符文插槽" + tip + "（当前 " + it.sockets + "/" + max + "）", {socket:true});
       }
     },
     jeweller_lesser: {
@@ -2222,21 +3163,6 @@
       }
     },
 
-    rune_0: {
-      name:"铁符文", icon:"rune", tone:"bronze", targets:EQUIP,
-      desc:"嵌入插槽：+20% 护甲",
-      run: function(it){ return socketRune(it,RUNES[0]); }
-    },
-    rune_1: {
-      name:"冰川符文", icon:"rune", tone:"azure", targets:EQUIP,
-      desc:"嵌入插槽：+15% 冰霜抗性",
-      run: function(it){ return socketRune(it,RUNES[1]); }
-    },
-    rune_2: {
-      name:"风暴符文", icon:"rune", tone:"violet", targets:EQUIP,
-      desc:"嵌入插槽：+15% 闪电抗性",
-      run: function(it){ return socketRune(it,RUNES[2]); }
-    },
     soulcore: {
       name:"灵魂核心", icon:"spark", tone:"violet", targets:EQUIP,
       desc:"嵌入插槽：+12% 混沌抗性、+8 全属性",
@@ -2434,6 +3360,18 @@
     }
   };
 
+  /* 符文动作：每颗符文注册成独立动作（rune_<系列>_<品阶>），由符文页签按品阶 / 系列筛选展示 */
+  RUNES.forEach(function(rune){
+    const aid = "rune_" + rune.id;
+    const targets = rune.allowedSlots.slice();
+    ACTIONS[aid] = {
+      name: rune.name, icon: rune.icon, tone: rune.tone, targets: targets,
+      desc: "嵌入插槽：" + runeSummary(rune),
+      rune: rune,
+      run: function(it){ return socketRune(it, rune); }
+    };
+  });
+
   /* 精髓快捷动作 */
   ESSENCE_QUICK.forEach(function(e,i){
     ACTIONS["essence_" + i] = {
@@ -2594,7 +3532,8 @@
     gem: ["uncut_skill","prism","jeweller_lesser","jeweller_greater","jeweller_perfect","vaal","crystallised"],
     forgemark: ["forgemark_crimson_iron","forgemark_sanguine_iron","forgemark_sovereign_iron","forgemark_scarlet_hide","forgemark_incurable_hide","forgemark_undying_hide","forgemark_vermilion_gold","forgemark_auric_gold","forgemark_eternal_gold","forgemark_raw_bloodstone","reforge"],
     quality: ["whetstone","scrap","etcher","bauble","prism","catalyst"],
-    craft: ["essence_0","essence_1","essence_2","essence_3","essence_4","essence_5","rune_0","rune_1","rune_2","soulcore","bone","emotion",
+    rune: RUNES.map(function(r){ return "rune_" + r.id; }),
+    craft: ["essence_0","essence_1","essence_2","essence_3","essence_4","essence_5","soulcore","idol","bone","emotion",
             "omen_sin","omen_dex","omen_greater","omen_whittle","omen_erasure_sin","omen_erasure_dex","omen_light","omen_sanctify","omen_amelio"],
     key: ["waystone","breachstone","simulacrum","audience","ultimatum","barya","logbook","tablet","gold"]
   };
@@ -2620,9 +3559,7 @@
     bauble:"bauble", prism:"prism", catalyst:"catalyst",
     essence_0:"essence_body", essence_1:"essence_fire", essence_2:"essence_cold",
     essence_3:"essence_lightning", essence_4:"essence_chaos", essence_5:"essence_infinite",
-    rune_0:"rune_iron", rune_1:"rune_cold", rune_2:"rune_storm",
-    soulcore:"soulcore", idol:"idol", bone:"bone", emotion:"emotion_envy",
-    omen_sin:"omen_sin_annul", omen_dex:"omen_dex_annul", omen_greater:"omen_greater_annul",
+    soulcore:"soulcore", idol:"idol", bone:"bone", emotion:"emotion_envy",    omen_sin:"omen_sin_annul", omen_dex:"omen_dex_annul", omen_greater:"omen_greater_annul",
     omen_whittle:"omen_whittle", omen_sanctify:"omen_sanctify", omen_amelio:"omen_amelio",
     omen_erasure_sin:"omen_erasure", omen_erasure_dex:"omen_erasure",
     omen_erasure:"omen_erasure", omen_light:"omen_light", omen_exalt:"omen_exalt",
@@ -2635,6 +3572,8 @@
     meta_rune:"rune_fire", breach:"breach_splinter", shards:"shards", wisdom:"wisdom_scroll",
     feather:"feather", exotic:"exotic_coinage", artifacts:"artifacts", keys:"trial_keys"
   };
+  /* 符文动作的图标映射：每颗符文按自己的系列图标显示 */
+  RUNES.forEach(function(r){ ICON_MAP["rune_" + r.id] = r.icon; });
   function iconImg(id, fallback){
     const file = ICON_MAP[id] || fallback;
     return '<img src="icons/' + file + '.webp" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'icons/' + fallback + '.webp\'">';
@@ -2652,11 +3591,77 @@
     const range = $("#ilvlRange"), out = $("#ilvlOut"), info = $("#ilvlInfo"), next = $("#ilvlNext");
     if(range) range.style.setProperty("--ilvl-pct", ((v - 1) / 99 * 100).toFixed(1) + "%");
     if(out) out.textContent = v;
-    const p = poolFor(state.target, v);
-    if(info) info.innerHTML = "词缀池 <b>" + p.unlocked + "/" + p.total + "</b> 条 · 最高 <b>T" + bestTier(v) + "</b>";
+    const baseId = state.item ? state.item.baseId : null;
+    const p = poolFor(state.target, v, baseId);
+    if(info) info.innerHTML = "词缀池 <b>" + p.unlocked + "/" + p.total + "</b> 条 · 最高 <b>" + (p.bestTier != null ? "T" + p.bestTier : "—") + "</b>";
     if(next){
-      const n = nextUnlock(state.target, v);
+      const n = nextUnlock(state.target, v, baseId);
       next.textContent = n ? "下一档：物等 " + n.req + " " + n.label : "已达上限";
+    }
+  }
+
+  /* 底材选择器：触发器显示当前底材，点开弹层可按名称 / 类型搜索 */
+  function baseSummary(b){
+    const s = (b.stats || [])[0];
+    return s ? s[0] + " " + s[1] : "";
+  }
+  function filteredBases(){
+    const bases = BASES[state.target] || [];
+    const q = String(state.bpQuery || "").trim().toLowerCase();
+    if(!q) return bases;
+    return bases.filter(function(b){
+      return (b.name + " " + (b.sub || "") + " " + (b.type || "") + " " + b.id).toLowerCase().indexOf(q) !== -1;
+    });
+  }
+  function renderBaseGrid(){
+    const grid = $("#bpGrid");
+    if(!grid) return;
+    const it = state.item;
+    const curBase = it ? it.baseId : null;
+    const list = filteredBases();
+    const total = (BASES[state.target] || []).length;
+    if(!list.length){
+      grid.innerHTML = '<div class="bp-empty">没有匹配「' + escAttr(state.bpQuery) + '」的底材<br>换个关键词试试，比如「胸甲」「护盾」</div>';
+    } else {
+      grid.innerHTML = list.map(function(b){
+        const meta = (b.sub || "") + (baseSummary(b) ? " · " + baseSummary(b) : "");
+        return '<button type="button" class="bp-item' + (b.id === curBase ? " active" : "") + '" data-base="' + b.id + '" role="option" aria-selected="' + (b.id === curBase ? "true" : "false") + '" title="' + escAttr(b.type || b.name) + '">' +
+          '<img src="icons/' + b.icon + '.webp" alt="" loading="lazy">' +
+          '<span class="bp-item-txt"><b>' + escAttr(b.name) + '</b><em>' + escAttr(meta) + '</em></span></button>';
+      }).join("");
+    }
+    const totalEl = $("#bpTotal");
+    if(totalEl) totalEl.textContent = list.length === total ? ("共 " + total + " 件") : (list.length + " / " + total + " 件");
+    const foot = $("#bpFoot");
+    if(foot) foot.innerHTML = "按名称 / 类型搜索 · 点击选择 · <kbd>Esc</kbd> 关闭";
+  }
+  function renderBasePicker(bases, curBase){
+    const b = bases.filter(function(x){ return x.id === curBase; })[0] || bases[0] || null;
+    const ico = $("#bpIco"), name = $("#bpName"), sub = $("#bpSub"), stat = $("#bpStat");
+    if(ico) ico.innerHTML = b ? '<img src="icons/' + b.icon + '.webp" alt="">' : "";
+    if(name) name.textContent = b ? b.name : "—";
+    if(sub) sub.textContent = b ? (b.sub || "") : "";
+    if(stat) stat.textContent = b ? baseSummary(b) : "";
+    const picker = $("#basePicker"), pop = $("#bpPop"), trig = $("#bpTrigger"), search = $("#bpSearch");
+    if(picker) picker.classList.toggle("open", !!state.bpOpen);
+    if(pop) pop.hidden = !state.bpOpen;
+    if(trig) trig.setAttribute("aria-expanded", state.bpOpen ? "true" : "false");
+    if(search && search.value !== state.bpQuery) search.value = state.bpQuery;
+    renderBaseGrid();
+  }
+  function toggleBasePicker(open){
+    state.bpOpen = !!open;
+    if(open) state.bpQuery = "";
+    const picker = $("#basePicker"), pop = $("#bpPop"), trig = $("#bpTrigger"), search = $("#bpSearch");
+    if(picker) picker.classList.toggle("open", state.bpOpen);
+    if(pop) pop.hidden = !state.bpOpen;
+    if(trig) trig.setAttribute("aria-expanded", state.bpOpen ? "true" : "false");
+    if(search && !open) search.value = "";
+    renderBaseGrid();
+    if(open){
+      const act = document.querySelector("#bpGrid .bp-item.active");
+      if(act && act.scrollIntoView) act.scrollIntoView({block:"nearest"});
+      if(search) setTimeout(function(){ search.focus(); }, 30);
     }
   }
 
@@ -2665,14 +3670,7 @@
     const it = state.item;
     const bases = BASES[state.target] || [];
     const curBase = it ? it.baseId : (bases[0] && bases[0].id);
-    const box = $("#baseChips");
-    if(box){
-      box.innerHTML = bases.map(function(b){
-        return '<button type="button" class="bchip' + (b.id === curBase ? " active" : "") + '" data-base="' + b.id + '" title="' + escAttr(b.type) + '">' +
-          '<img src="icons/' + b.icon + '.webp" alt="" loading="lazy">' +
-          '<span class="bchip-txt"><b>' + b.name + '</b><em>' + (b.sub || "") + '</em></span></button>';
-      }).join("");
-    }
+    renderBasePicker(bases, curBase);
     const isGem = state.target === "gem";
     const row = $("#rarityRow");
     if(row) row.style.display = isGem ? "none" : "";
@@ -2719,23 +3717,22 @@
     return fmtQ(parseFloat(m[1]) * f);
   }
   function renderBaseStats(it, bdef, changes){
-    const stats = it.stats || bdef.stats || [];
     const req = it.req != null ? it.req : (bdef.req || "");
     const gearLike = ["martial", "armour", "caster", "jewel", "belt"].indexOf(it.target) !== -1;
-    if(!stats.length && !req && !gearLike) return "";
+    const calc = computeItemStats(it);
+    if(!calc.rows.length && !calc.extras.length && !req && !gearLike) return "";
     let html = "";
-    if(stats.length){
+    if(calc.rows.length || calc.extras.length){
       html += '<div class="item-stats' + (changes.quality ? " qanim" : "") + '">';
-      stats.forEach(function(s){
-        const label = s[0], val = s[1];
-        const scaled = scaleStatText(label, val, it.quality);
-        html += '<div class="stat-row"><span class="stat-k">' + gloss(label) + '</span><span class="stat-v">' + gloss(val);
-        if(scaled && scaled !== val){
-          const short = label === "回复" ? scaled.replace(/^.*?(\d+)\s*(生命|魔力)$/, "$1 $2") : scaled;
-          html += '<em class="stat-q">→ ' + short + '</em>';
-        }
+      calc.rows.forEach(function(r){
+        html += '<div class="stat-row' + (r.changed ? " calc" : "") + '"' + (r.title ? ' title="' + escAttr(r.title) + '"' : '') + '><span class="stat-k">' + gloss(r.label) + '</span><span class="stat-v">' + gloss(r.rawText);
+        if(r.changed) html += '<em class="stat-q">→ ' + gloss(r.text) + '</em>';
         html += '</span></div>';
       });
+      calc.extras.forEach(function(r){
+        html += '<div class="stat-row calc extra" title="' + escAttr(r.title || "") + '"><span class="stat-k">' + gloss(r.label) + '</span><span class="stat-v stat-add">' + gloss(r.text) + '</span></div>';
+      });
+      if(calc.hasModOrRune) html += '<div class="stat-calc-note">已按词缀 / 符文实时结算 · 悬停数值看明细</div>';
       html += '</div>';
     } else if(!req){
       html += '<div class="item-req item-req-none">基底属性：无固有数值 · 仅附带技能 / 隐含词缀</div>';
@@ -2828,16 +3825,33 @@
     html += '</div>';
 
     if(EQUIP.indexOf(it.target) !== -1){
+      const maxSock = maxArtificerSockets(it);
       html += '<div class="sockets">';
       if(it.sockets === 0){
-        html += '<span class="none">' + gloss("无符文插槽 · 使用工匠石开孔") + '</span>';
+        html += '<span class="none">' + gloss("无符文插槽 · 使用巧匠石开孔" + (maxSock > 1 ? "（胸甲最多 2 个）" : "")) + '</span>';
       } else {
         for(let i=0;i<it.sockets;i++){
           const r = it.runes[i];
-          html += '<span class="socket ' + (r ? "filled" : "") + '" title="' + (r ? r.effect : "空插槽") + '">' + (r ? r.short : "+") + '</span>';
+          const rdef = runeOfStored(r);
+          const reff = rdef ? runeEffectOn(rdef, it) : null;
+          const rtip = r ? (r.name + "：" + (reff ? reff.lines.join("；") : (r.effect || ""))) : "空插槽";
+          html += '<span class="socket ' + (r ? "filled" : "") + '" title="' + escAttr(rtip) + '">' + (r ? r.short : "+") + '</span>';
+        }
+        if(it.sockets < maxSock){
+          html += '<span class="socket-more">还可再用巧匠石开 ' + (maxSock - it.sockets) + ' 个孔</span>';
         }
       }
       html += '</div>';
+      if(it.runes && it.runes.length){
+        html += '<div class="rune-lines">';
+        it.runes.forEach(function(r){
+          if(!r) return;
+          const rdef = runeOfStored(r);
+          const reff = rdef ? runeEffectOn(rdef, it) : null;
+          html += '<div class="rune-line"><b>' + escAttr(r.name) + '</b><span>' + gloss(reff ? reff.lines.join("；") : (r.effect || "")) + '</span></div>';
+        });
+        html += '</div>';
+      }
     }
 
     if(it.anointed){
@@ -2880,9 +3894,63 @@
     return '当前底材：<b>' + TARGETS[state.target].label + (b ? ' · ' + b.name : '') + '</b> · 悬停查看说明，点击直接试用。';
   }
 
+  function renderRuneBar(){
+    const bar = $("#runeBar");
+    if(!bar) return;
+    const on = state.tab === "rune";
+    bar.hidden = !on;
+    if(!on){ bar.innerHTML = ""; return; }
+    const tiers = [["all","全部品阶"],["lesser","次级"],["base","普通"],["greater","高级"],["perfect","完美"]];
+    let html = '<div class="rune-tiers">' + tiers.map(function(t){
+      return '<button type="button" class="rune-chip' + (state.runeTier === t[0] ? " active" : "") + '" data-rune-tier="' + t[0] + '">' + t[1] + '</button>';
+    }).join("") + '</div>';
+    html += '<div class="rune-select-row"><label for="runeFamily">系列</label><select id="runeFamily" class="rune-select">';
+    html += '<option value="all"' + (state.runeFamily === "all" ? " selected" : "") + '>全部系列（' + RUNES.length + ' 颗）</option>';
+    RUNE_GROUP_ORDER.forEach(function(g){
+      const fams = RUNE_FAMILIES.filter(function(f){ return f.group === g; });
+      if(!fams.length) return;
+      html += '<optgroup label="' + RUNE_GROUP_LABEL[g] + '">';
+      fams.forEach(function(f){
+        const count = RUNES.filter(function(r){ return r.family === f.id; }).length;
+        const label = f.fullName ? f.fullName : (f.name + "符文");
+        html += '<option value="' + f.id + '"' + (state.runeFamily === f.id ? " selected" : "") + '>' + label + '（' + count + ' 档）</option>';
+      });
+      html += '</optgroup>';
+    });
+    html += '</select></div>';
+    bar.innerHTML = html;
+  }
+
   function renderDock(){
-    const ids = DOCK_ITEMS[state.tab] || [];
     const grid = $("#dockGrid");
+    const isRune = state.tab === "rune";
+    grid.classList.toggle("rune-grid", isRune);
+    renderRuneBar();
+    if(isRune){
+      if(EQUIP.indexOf(state.target) === -1){
+        grid.innerHTML = '<div class="dock-empty">符文只能镶嵌在军用武器、法系武器或护甲上。<br>请先切换左侧目标。</div>';
+        $("#dockHint").innerHTML = dockHintDefault();
+        return;
+      }
+      const list = RUNES.filter(function(r){
+        if(state.runeTier !== "all" && r.tier !== state.runeTier) return false;
+        if(state.runeFamily !== "all" && r.family !== state.runeFamily) return false;
+        return r.allowedSlots.indexOf(state.target) !== -1;
+      });
+      if(!list.length){
+        grid.innerHTML = '<div class="dock-empty">当前筛选条件下没有可用的符文。<br>换一个品阶或系列试试。</div>';
+      } else {
+        grid.innerHTML = list.map(function(r){
+          const badge = RUNE_TIER_BADGE[r.tier] || "";
+          return '<button type="button" class="cur-btn rune-btn" data-id="rune_' + r.id + '" title="' + escAttr(runeSummary(r)) + '">' +
+            '<span class="mini-orb ' + r.tone + '">' + iconImg("rune_" + r.id, "rune") + (badge ? '<i class="rt-badge rt-' + r.tier + '">' + badge + '</i>' : '') + '</span>' +
+            '<span class="cur-btn-name">' + escAttr(r.name) + '</span></button>';
+        }).join("");
+      }
+      $("#dockHint").innerHTML = '<b>符文</b> · 当前装备：' + escAttr(TARGETS[state.target].label) + '。先用巧匠石开孔，再点符文嵌入；悬停可看它在各类装备上的效果。';
+      return;
+    }
+    const ids = DOCK_ITEMS[state.tab] || [];
     const avail = ids.map(function(id){ return {id:id, a:ACTIONS[id]}; }).filter(function(x){
       return x.a && x.a.targets.indexOf(state.target) !== -1;
     });
@@ -3057,9 +4125,9 @@
       if(cur) plan.push({name:cur.name, n:n, why:"品质 +" + it.quality + "%"});
     }
     if(it.target === "gem"){
-      if(it.gemSockets > 2) plan.push({name:"工匠石碎片", n:it.gemSockets - 2, why:"辅助插槽 ×" + (it.gemSockets - 2)});
+      if(it.gemSockets > 2) plan.push({name:"巧匠石碎片", n:it.gemSockets - 2, why:"辅助插槽 ×" + (it.gemSockets - 2)});
     } else if(it.sockets > 0){
-      plan.push({name:"工匠石碎片", n:it.sockets, why:"插槽 ×" + it.sockets});
+      plan.push({name:"巧匠石碎片", n:it.sockets, why:"插槽 ×" + it.sockets});
     }
     return plan;
   }
@@ -3068,7 +4136,7 @@
     if(!el) return;
     const it = state.item;
     const plan = salvagePlan(it);
-    let html = '<div class="wb-head"><h3>分解台<small>SALVAGE BENCH</small></h3><p>第一章 · 奥格姆村解锁。拆解带品质或带插槽的装备与技能宝石，返还对应的品质通货与工匠石碎片。</p></div>';
+    let html = '<div class="wb-head"><h3>分解台<small>SALVAGE BENCH</small></h3><p>第一章 · 奥格姆村解锁。拆解带品质或带插槽的装备与技能宝石，返还对应的品质通货与巧匠石碎片。</p></div>';
     html += '<div class="wb-slot"><div class="wb-slot-label">待分解物品</div>';
     if(!it || it.destroyed) html += '<div class="wb-slot-empty">物品已销毁或不存在，点右上角「重置物品」重新开始。</div>';
     else {
@@ -3083,11 +4151,11 @@
           html += '<div class="wb-kv"><span>' + p.name + ' <small style="color:#6f6655">· ' + p.why + '</small></span><b>×' + p.n + '</b></div>';
         });
       } else {
-        html += '<div class="wb-state">这件物品没有可分解的内容。分解台只收带<b>品质</b>或带<b>插槽</b>的装备 / 技能宝石；可以先用磨刀石、护甲片或工匠石处理一下。</div>';
+        html += '<div class="wb-state">这件物品没有可分解的内容。分解台只收带<b>品质</b>或带<b>插槽</b>的装备 / 技能宝石；可以先用磨刀石、护甲片或巧匠石处理一下。</div>';
       }
     }
     html += '<button type="button" class="wb-bigbtn red" id="wbSalvageBtn"' + (it && !it.destroyed && plan.length ? '' : ' disabled') + '>分 解</button>';
-    html += '<p class="wb-note">返还规则：带品质的装备按品质折算对应品质通货（演示按每 5% 品质 ×1）；带插槽的装备返还<b>工匠石碎片</b>（每插槽 ×1）。<b>镶嵌物不返还</b>——想拿回符文 / 灵魂核心要用提取宝珠。物品本身会被消耗。</p>';
+    html += '<p class="wb-note">返还规则：带品质的装备按品质折算对应品质通货（演示按每 5% 品质 ×1）；带插槽的装备返还<b>巧匠石碎片</b>（每插槽 ×1）。<b>镶嵌物不返还</b>——想拿回符文 / 灵魂核心要用提取宝珠。物品本身会被消耗。</p>';
     el.innerHTML = html;
   }
   function doSalvage(){
@@ -3106,19 +4174,23 @@
   function soulOptionsFor(it, m){
     const type = m.type;
     const out = [];
-    const used = {};
+    const usedGroups = {}, usedTmpls = {};
+    const baseGroups = {};
+    it.mods.forEach(function(x){ if(x !== m) baseGroups[modGroupKey(x)] = 1; });
+    /* 优先给出三条词缀组互不相同的候选（与装备已有词缀组也不冲突） */
     for(let i=0;i<60 && out.length<3;i++){
-      const c = makeMod(it.target, type, 3, it.ilvl);
+      const c = makeMod(it.target, type, 3, it.ilvl, null, {groups:usedGroups, tmpls:usedTmpls}, it.baseId);
       if(!c) break;
-      if(used[c.tmpl]) continue;
-      used[c.tmpl] = true;
+      usedGroups[c.group] = 1;
+      usedTmpls[c.tmpl] = 1;
       out.push(c);
     }
-    /* 低物等时词缀池很小，允许同模板不同数值补足三个选项 */
+    /* 词缀池较小的底材：允许候选之间同组，但仍不能与装备已有词缀组冲突 */
     let guard = 0;
-    while(out.length < 3 && guard++ < 30){
-      const c = makeMod(it.target, type, 3, it.ilvl);
+    while(out.length < 3 && guard++ < 60){
+      const c = makeMod(it.target, type, 3, it.ilvl, null, {groups:baseGroups, tmpls:usedTmpls}, it.baseId);
       if(!c) break;
+      usedTmpls[c.tmpl] = 1;
       out.push(c);
     }
     return out;
@@ -3194,21 +4266,18 @@
 
 
   /* ====================== 自定义编辑（词缀 / 基底） ======================
-     限制：词缀只能从当前物等已解锁的词缀池里选，阶级不超过物等允许的上限，
-     数值限制在对应 T 阶区间；基底属性以底材原值为基准，下限 50%、上限原值 × (1 + 物等/100)。 */
-  function allowedTiers(it){
-    if(isNoTier(it.target)) return [1];
-    const best = bestTier(it.ilvl == null ? 100 : it.ilvl);
-    const out = [];
-    for(let t = best; t <= 4; t++) out.push(t);
-    return out;
+     限制：词缀只能从当前底材对应真实词缀池里、当前物等已解锁的词缀与阶级中选，
+     数值限制在该阶级的数值区间；多变量复合词缀按变量分别填写数值。
+     基底属性以底材原值为基准，下限 50%、上限原值 × (1 + 物等/100)。 */
+  function modTierRange(it, def, tierNo){
+    const lv = it.ilvl == null ? 100 : it.ilvl;
+    const tr = (def.tiers || []).filter(function(t){ return t.tier === tierNo && (isNoTier(it.target) || t.lv <= lv); })[0];
+    if(!tr) return [0, 0];
+    return [tr.r[0][0], tr.r[0][1]];
   }
-  function modTierRange(target, def, tier){
-    if(isNoTier(target)) return [def.min, def.max];
-    const span = def.max - def.min;
-    const lo = def.min + span * (4 - tier) / 4;
-    const hi = def.min + span * (5 - tier) / 4;
-    return [Math.round(lo), Math.round(hi)];
+  function tierObjFor(it, def, tierNo){
+    const lv = it.ilvl == null ? 100 : it.ilvl;
+    return (def.tiers || []).filter(function(t){ return t.tier === tierNo && (isNoTier(it.target) || t.lv <= lv); })[0] || null;
   }
   function modCap(it){
     if(it.rarity === "magic") return 1;
@@ -3275,12 +4344,23 @@
     if(o.int != null) parts.push("智慧 " + o.int);
     return parts.join(" · ");
   }
+  function isCompositeMod(m){ return m && (typeof m.value2 === "number" || (m.tmpl && /\{v[2-9]\d*\}/.test(m.tmpl))); }
+  /* 自定义编辑开放当前池内全部词缀（含多变量的复合词缀）：表单按变量个数生成对应的数值输入 */
+  function cePoolList(it, type){
+    return (poolFor(it.target, it.ilvl, it.baseId)[type] || []);
+  }
+  function ceRangesText(ranges){ return ranges.map(function(r){ return r[0] + "–" + r[1]; }).join(" / "); }
   function cePreviewText(){
     const it = state.item, e = state.editMod;
     if(!it || !e) return "";
-    const list = poolFor(it.target, it.ilvl)[e.type] || [];
+    const list = cePoolList(it, e.type);
     const cur = list.filter(function(x){ return x.def.t === e.tmpl; })[0];
-    return cur ? "预览：" + cur.def.t.replace("{v}", e.value) : "";
+    if(!cur) return "";
+    const tr = tierObjFor(it, cur.def, e.tier);
+    if(!tr) return "";
+    const vals = Array.isArray(e.values) ? e.values.slice() : [];
+    tr.r.forEach(function(rg, i){ if(vals[i] == null) vals[i] = rg[0]; });
+    return "预览：" + fillTemplate(cur.def.t, vals, tr.r);
   }
   function renderCustomPane(){
     const el = $("#paneCustom");
@@ -3290,17 +4370,16 @@
       el.innerHTML = '<div class="wb-head"><h3>自定义编辑<small>CUSTOM EDIT</small></h3><p>在物等与词缀池允许的范围内改写词缀和基底属性。</p></div><div class="wb-empty">没有可编辑的物品，点右上角「重置物品」重新开始。</div>';
       return;
     }
-    const pool = poolFor(it.target, it.ilvl);
-    const tiers = allowedTiers(it);
+    const pool = poolFor(it.target, it.ilvl, it.baseId);
     const noTier = isNoTier(it.target);
     const cap = modCap(it);
     const nPre = it.mods.filter(function(m){ return m.type === "prefix"; }).length;
     const nSuf = it.mods.filter(function(m){ return m.type === "suffix"; }).length;
 
-    let html = '<div class="wb-head"><h3>自定义编辑<small>CUSTOM EDIT</small></h3><p>在<b>当前装备与物品等级允许的范围</b>内改写词缀与基底属性：词缀只能从已解锁的词缀池里选，阶级不超过物等上限，数值限制在对应 T 阶区间；基底属性以底材原值为基准，下限 50%、上限随物等提高（原值 × (1 + 物等/100)）。</p></div>';
+    let html = '<div class="wb-head"><h3>自定义编辑<small>CUSTOM EDIT</small></h3><p>在<b>当前装备与物品等级允许的范围</b>内改写词缀与基底属性：词缀只能从当前底材对应真实词缀池里、物等已解锁的词缀与阶级中选择，数值限制在该阶级区间；多变量复合词缀会按变量个数提供多个数值输入。基底属性以底材原值为基准，下限 50%、上限随物等提高（原值 × (1 + 物等/100)）。</p></div>';
 
     /* ---- 词缀列表 ---- */
-    html += '<div class="ce-sec"><div class="ce-sec-title"><span>词缀 · 前缀 ' + nPre + '/' + cap + ' · 后缀 ' + nSuf + '/' + cap + '</span><span>物等 ' + (it.ilvl == null ? "—" : it.ilvl) + ' · 最高 T' + bestTier(it.ilvl == null ? 100 : it.ilvl) + '</span></div>';
+    html += '<div class="ce-sec"><div class="ce-sec-title"><span>词缀 · 前缀 ' + nPre + '/' + cap + ' · 后缀 ' + nSuf + '/' + cap + '</span><span>物等 ' + (it.ilvl == null ? "—" : it.ilvl) + ' · 最高 T' + (pool.bestTier != null ? pool.bestTier : "—") + '</span></div>';
     if(!it.mods.length) html += '<div class="ce-empty">暂无词缀，用下面的按钮添加。</div>';
     it.mods.forEach(function(m, i){
       const locked = m.fractured || m.forgemark || m.unrevealed || m.essence || m.crafted;
@@ -3323,24 +4402,40 @@
     /* ---- 词缀表单 ---- */
     if(state.editMod){
       const e = state.editMod;
-      const list = pool[e.type] || [];
+      const list = cePoolList(it, e.type);
       const cur = list.filter(function(x){ return x.def.t === e.tmpl; })[0] || list[0];
       if(cur){
-        const rg = modTierRange(it.target, cur.def, e.tier);
-        if(e.value < rg[0]) e.value = rg[0];
-        if(e.value > rg[1]) e.value = rg[1];
+        const curTiers = cur.tiers.slice().sort(function(a, b){ return a.tier - b.tier; });
+        let selTier = curTiers.filter(function(t){ return t.tier === e.tier; })[0];
+        if(!selTier){ selTier = curTiers[curTiers.length - 1]; e.tier = selTier.tier; }
+        /* 多变量复合词缀：按变量个数准备 values 数组，并夹到当前阶级区间内 */
+        if(!Array.isArray(e.values) || e.values.length !== selTier.r.length){
+          const old = Array.isArray(e.values) ? e.values : (e.value != null ? [e.value] : []);
+          e.values = selTier.r.map(function(rg, i){ return old[i] != null ? old[i] : rg[0]; });
+        }
+        selTier.r.forEach(function(rg, i){
+          const dec = Math.max(decimalsOf(rg[0]), decimalsOf(rg[1]));
+          const p = Math.pow(10, dec);
+          const v = Number(e.values[i]);
+          e.values[i] = Math.max(rg[0], Math.min(rg[1], Math.round((isNaN(v) ? rg[0] : v) * p) / p));
+        });
         html += '<div class="ce-form">';
         html += '<div class="ce-form-row"><span class="ce-lbl">词缀</span><select class="ce-sel" id="ceTmpl">' +
-          list.map(function(x){ return '<option value="' + escAttr(x.def.t) + '"' + (x.def.t === cur.def.t ? ' selected' : '') + '>' + x.def.t.replace("{v}", "…") + '（解锁 ' + x.req + '）</option>'; }).join("") +
+          list.map(function(x){ return '<option value="' + escAttr(x.def.t) + '"' + (x.def.t === cur.def.t ? ' selected' : '') + '>' + baseNameOfTemplate(x.def.t) + '（' + x.tiers.length + ' 档 · 最低物等 ' + x.req + '）</option>'; }).join("") +
           '</select></div>';
         html += '<div class="ce-form-row"><span class="ce-lbl">阶级</span><select class="ce-sel" id="ceTier">' +
-          tiers.map(function(t){ return '<option value="' + t + '"' + (t === e.tier ? ' selected' : '') + '>T' + t + '</option>'; }).join("") +
+          curTiers.map(function(t){ return '<option value="' + t.tier + '"' + (t.tier === e.tier ? ' selected' : '') + '>T' + t.tier + '（需物等 ' + t.lv + '）</option>'; }).join("") +
           '</select></div>';
-        html += '<div class="ce-form-row"><span class="ce-lbl">数值</span><div class="ce-num">' +
-          '<input type="range" class="ce-range" id="ceVal" min="' + rg[0] + '" max="' + rg[1] + '" step="1" value="' + e.value + '">' +
-          '<input type="number" class="ce-input" id="ceValNum" min="' + rg[0] + '" max="' + rg[1] + '" step="1" value="' + e.value + '">' +
-          '</div></div>';
-        html += '<div class="ce-hint">' + (noTier ? '珠宝词缀不分阶，数值范围 ' + cur.def.min + '–' + cur.def.max : 'T' + e.tier + ' 数值区间 ' + rg[0] + '–' + rg[1] + '；当前物等可用 T' + tiers.join(' / T')) + ' · <span id="cePreview">' + gloss(cePreviewText()) + '</span></div>';
+        selTier.r.forEach(function(rg, i){
+          const dec = Math.max(decimalsOf(rg[0]), decimalsOf(rg[1]));
+          const step = dec ? Math.pow(10, -dec) : 1;
+          const lbl = selTier.r.length > 1 ? ("数值 " + (i + 1)) : "数值";
+          html += '<div class="ce-form-row"><span class="ce-lbl">' + lbl + '</span><div class="ce-num">' +
+            '<input type="range" class="ce-range" id="ceVal' + i + '" data-ce-var="' + i + '" min="' + rg[0] + '" max="' + rg[1] + '" step="' + step + '" value="' + e.values[i] + '">' +
+            '<input type="number" class="ce-input" id="ceValNum' + i + '" data-ce-var="' + i + '" min="' + rg[0] + '" max="' + rg[1] + '" step="' + step + '" value="' + e.values[i] + '">' +
+            '</div></div>';
+        });
+        html += '<div class="ce-hint">T' + selTier.tier + ' 数值区间 ' + ceRangesText(selTier.r) + '（物等门槛 ' + selTier.lv + '）；当前物等可用阶级 T' + curTiers.map(function(t){ return t.tier; }).join(' / T') + ' · <span id="cePreview">' + gloss(cePreviewText()) + '</span></div>';
         html += '<div class="ce-actions"><button type="button" class="ce-btn primary" id="ceApply">' + (e.kind === "add" ? "添加词缀" : "保存修改") + '</button><button type="button" class="ce-btn" id="ceCancel">取消</button></div>';
         html += '</div>';
       }
@@ -3399,13 +4494,12 @@
   function startAddMod(type){
     const it = state.item;
     if(!it || !canAdd(it, type)){ log("自定义词缀：该槽位已满", "warn"); return; }
-    const list = poolFor(it.target, it.ilvl)[type] || [];
+    const list = cePoolList(it, type);
     if(!list.length){ log("自定义词缀：当前物等没有解锁的" + (type === "prefix" ? "前缀" : "后缀") + "词缀", "warn"); return; }
-    const tiers = allowedTiers(it);
-    const def = list[0].def;
-    const tier = tiers[tiers.length - 1];
-    const rg = modTierRange(it.target, def, tier);
-    state.editMod = {kind:"add", type:type, index:null, tmpl:def.t, tier:tier, value:rg[0]};
+    const cur = list[0];
+    const curTiers = cur.tiers.slice().sort(function(a, b){ return a.tier - b.tier; });
+    const pickTier = curTiers[curTiers.length - 1];
+    state.editMod = {kind:"add", type:type, index:null, tmpl:cur.def.t, tier:pickTier.tier, values:pickTier.r.map(function(r){ return r[0]; })};
     renderCustomPane();
   }
   function startEditMod(i){
@@ -3413,38 +4507,67 @@
     const m = it.mods[i];
     if(!m) return;
     if(m.fractured || m.forgemark || m.unrevealed || m.essence || m.crafted){ log("自定义词缀：这条词缀被锁定，无法编辑", "warn"); return; }
-    const list = poolFor(it.target, it.ilvl)[m.type] || [];
-    if(!list.some(function(x){ return x.def.t === m.tmpl; })){
+    const list = cePoolList(it, m.type);
+    const cur = list.filter(function(x){ return x.def.t === m.tmpl; })[0];
+    if(!cur){
       log("自定义词缀：这条词缀不在当前物等解锁的词缀池里，无法编辑", "warn"); return;
     }
-    state.editMod = {kind:"edit", type:m.type, index:i, tmpl:m.tmpl, tier:m.tier || 1, value: typeof m.value === "number" ? m.value : 0};
+    let vals = Array.isArray(m.values) ? m.values.slice() : (typeof m.value === "number" ? [m.value] : []);
+    const tr = tierObjFor(it, cur.def, m.tier || 1);
+    if(tr && vals.length !== tr.r.length){
+      vals = tr.r.map(function(rg, k){ return (m.values && m.values[k] != null) ? m.values[k] : rg[0]; });
+    }
+    state.editMod = {kind:"edit", type:m.type, index:i, tmpl:m.tmpl, tier:m.tier || 1, values: vals.length ? vals : null};
     renderCustomPane();
   }
   function applyModEdit(){
     const it = state.item, e = state.editMod;
     if(!it || !e) return;
-    const list = poolFor(it.target, it.ilvl)[e.type] || [];
+    const list = cePoolList(it, e.type);
     const cur = list.filter(function(x){ return x.def.t === e.tmpl; })[0];
     if(!cur){ log("自定义词缀：该词缀在当前物等未解锁", "warn"); return; }
-    const tiers = allowedTiers(it);
-    if(tiers.indexOf(e.tier) === -1){ log("自定义词缀：当前物等不能出 T" + e.tier + "（可用 T" + tiers.join(" / T") + "）", "warn"); return; }
+    const tierObj = tierObjFor(it, cur.def, e.tier);
+    if(!tierObj){ log("自定义词缀：当前物等不能出 T" + e.tier + "（该词缀可用阶级：" + cur.tiers.map(function(t){ return "T" + t.tier; }).join(" / ") + "）", "warn"); return; }
     if(e.kind === "add" && !canAdd(it, e.type)){ log("自定义词缀：该槽位已满", "warn"); return; }
-    const rg = modTierRange(it.target, cur.def, e.tier);
-    const val = Math.max(rg[0], Math.min(rg[1], Math.round(e.value)));
-    const text = cur.def.t.replace("{v}", val);
+    /* 同组唯一：同一词缀组在装备上只能出现一条（不同复合词缀属于不同组，可共存） */
+    const newGroup = cur.def.group || cur.def.t;
+    if(itemHasGroup(it, newGroup, e.kind === "edit" ? e.index : -1)){
+      log("自定义词缀：同一词缀组只能存在一条 ——「" + baseNameOfTemplate(e.tmpl) + "」与已有词缀同组，不能重复添加", "warn");
+      return;
+    }
+    const ranges = tierObj.r.map(function(r){ return [r[0], r[1]]; });
+    const vals = ranges.map(function(rg, i){
+      const dec = Math.max(decimalsOf(rg[0]), decimalsOf(rg[1]));
+      const p = Math.pow(10, dec);
+      const raw = (Array.isArray(e.values) && e.values[i] != null) ? e.values[i] : (i === 0 && e.value != null ? e.value : rg[0]);
+      const v = Number(raw);
+      return Math.max(rg[0], Math.min(rg[1], Math.round((isNaN(v) ? rg[0] : v) * p) / p));
+    });
+    const text = fillTemplate(cur.def.t, vals, ranges);
+    const composite = vals.length > 1;
+    const fields = {
+      tier: tierObj.tier, value: vals[0], min: ranges[0][0], max: ranges[0][1],
+      values: vals, ranges: ranges,
+      value2: composite ? vals[1] : null,
+      min2: composite ? ranges[1][0] : null,
+      max2: composite ? ranges[1][1] : null,
+      composite: composite, group: newGroup, tmpl: cur.def.t
+    };
     if(e.kind === "add"){
       const snapBefore = pushHistory("自定义 · 添加词缀");
-      const m = {id:++MOD_ID, type:e.type, tier:e.tier, value:val, min:cur.def.min, max:cur.def.max, tmpl:cur.def.t, text:text};
+      const m = Object.assign({id:++MOD_ID, type:e.type, text:text}, fields);
       it.mods.push(m);
       state.editMod = null;
-      log("自定义词缀：添加 " + (e.type === "prefix" ? "前缀" : "后缀") + " T" + e.tier + "「" + text + "」", "ok", diffState(snapBefore, currentSnap()));
+      log("自定义词缀：添加 " + (e.type === "prefix" ? "前缀" : "后缀") + " T" + tierObj.tier + "「" + text + "」", "ok", diffState(snapBefore, currentSnap()));
       renderItem({add:[m]});
       renderWorkbench();
     } else {
       const m = it.mods[e.index];
       if(!m || m.fractured || m.forgemark || m.unrevealed || m.essence || m.crafted){ log("自定义词缀：这条词缀被锁定，无法编辑", "warn"); return; }
       const snapBefore = pushHistory("自定义 · 修改词缀");
-      m.type = e.type; m.tier = e.tier; m.value = val; m.min = cur.def.min; m.max = cur.def.max; m.tmpl = cur.def.t; m.text = text;
+      Object.assign(m, fields);
+      m.text = (m.desecrated ? "亵渎：" : "") + text;
+      m.type = e.type;
       state.editMod = null;
       log("自定义词缀：修改为 T" + e.tier + "「" + text + "」", "ok", diffState(snapBefore, currentSnap()));
       renderItem({add:[m]});
@@ -3633,9 +4756,9 @@
       lines.push({k:"name", html:"名称：" + b.name + " → " + a.name});
     }
     if(b.ilvl !== a.ilvl && b.ilvl != null && a.ilvl != null){
-      const bp = poolFor(a.target, b.ilvl), ap = poolFor(a.target, a.ilvl);
+      const bp = poolFor(a.target, b.ilvl, b.baseId), ap = poolFor(a.target, a.ilvl, a.baseId);
       lines.push({k:"ilvl", html:"物品等级：" + b.ilvl + " → " + a.ilvl +
-        "（可用词缀 " + bp.unlocked + " → " + ap.unlocked + " 条 · 最高 T" + bestTier(b.ilvl) + " → T" + bestTier(a.ilvl) + "）"});
+        "（可用词缀 " + bp.unlocked + " → " + ap.unlocked + " 条 · 最高 T" + (bp.bestTier != null ? bp.bestTier : "—") + " → T" + (ap.bestTier != null ? ap.bestTier : "—") + "）"});
     }
     if(b.quality !== a.quality) lines.push({k:"quality", html:"品质：+" + b.quality + "% → +" + a.quality + "%"});
     if(b.sockets !== a.sockets) lines.push({k:"socket", html:"符文插槽：" + b.sockets + " → " + a.sockets});
@@ -3824,6 +4947,7 @@
 
   function setTarget(target){
     cancelPending();
+    state.bpOpen = false; state.bpQuery = "";
     const prev = state.item;
     // 切换目标时保留已选的稀有度（普通 / 魔法 / 稀有），方便先选稀有度再选装备
     let keep = "normal";
@@ -3843,6 +4967,7 @@
   /* 切换底材：保留当前稀有度（传奇不跨底材，回落到普通） */
   function setBase(baseId){
     cancelPending();
+    state.bpOpen = false; state.bpQuery = "";
     const prev = state.item;
     let keep = "normal";
     if(prev && state.target !== "gem" && (prev.rarity === "magic" || prev.rarity === "rare")) keep = prev.rarity;
@@ -4045,10 +5170,10 @@
      fx:[["成品装备","rare"],["镜像复制品","unique"]],
      variants:"不能复制已镜像的物品",
      use:"复制毕业神装；镜子装是游戏中最昂贵的物品之一。"},
-    {id:"artificer",cat:"orb",icon:"socket",tone:"bronze",name:"工匠石",en:"Artificer's Orb",action:"artificer",
-     desc:"为军用武器、法杖、长杖或护甲添加 1 个符文插槽。",
-     fx:[["无插槽","normal"],["符文插槽 ×1","plus"]],
-     variants:"插槽用于镶嵌符文 / 灵魂核心 / 神像",
+    {id:"artificer",cat:"orb",icon:"socket",tone:"bronze",name:"巧匠石",en:"Artificer's Orb",action:"artificer",
+     desc:"为军用武器、法系武器或护甲添加 1 个符文插槽。胸甲可以再用第 2 颗开第 2 个孔（最多 2 个），其他装备最多 1 个。",
+     fx:[["无插槽","normal"],["符文插槽 +1","plus"]],
+     variants:"胸甲最多 2 个符文插槽（需 2 颗巧匠石）· 其他武器 / 护甲最多 1 个 · 插槽用于镶嵌符文 / 灵魂核心 / 神像",
      use:"开孔后再插符文；符文提供稳定的固定加成。0.1.1 起插槽放满也能用新的覆盖替换，旧的会消失。"},
     {id:"jeweller_lesser",cat:"orb",icon:"gem",tone:"teal",name:"初级珠宝匠石",en:"Lesser Jeweller's Orb",action:"jeweller_lesser",
      desc:"把技能宝石的辅助宝石插槽设为 3 个。",
@@ -4158,7 +5283,7 @@
      desc:"角色的主动技能载体，拥有等级、品质与辅助宝石插槽三条属性线；品质效果因技能而异。",
      fx:[["等级 / 品质 / 插槽","normal"],["三条线分别提升","plus"]],
      variants:"品质上限 20%，腐化可突破到 23%；辅助宝石不能拥有品质",
-     use:"宝石匠的棱镜、工匠石、瓦尔宝珠、结晶腐化都是专门 / 主要作用于它的通货。"},
+     use:"宝石匠的棱镜、巧匠石、瓦尔宝珠、结晶腐化都是专门 / 主要作用于它的通货。"},
     {id:"support_gem",cat:"gemitem",icon:"gem",tone:"azure",name:"辅助宝石",en:"Support Gem",
      desc:"串在技能宝石的辅助插槽里改变技能表现；自身没有等级和品质，同名全身限一颗。",
      fx:[["辅助插槽","normal"],["串联生效","plus"]],
@@ -4314,11 +5439,11 @@
      use:"补齐缺失的一侧词缀，或加速填满黄装。"},
 
     /* --- 符文核心 --- */
-    {id:"rune",cat:"rune",icon:"rune",tone:"bronze",name:"符文",en:"Rune",action:"rune_0",demoTarget:"martial",
-     desc:"插入符文插槽，提供固定加成。基础符文包括铁、冰川、风暴、身体、心灵、重生、灵感、石、视觉、坚韧、熟练、决心等；还有高阶、传奇首领、远古与神话符文。",
+    {id:"rune",cat:"rune",icon:"rune",tone:"bronze",name:"符文",en:"Rune",action:"rune_iron_perfect",demoTarget:"armour",demoBase:"chain_mail",
+     desc:"插入符文插槽，按装备类型提供固定加成。钢铁、沙漠、冰川、风暴、身躯、心灵、重生、启迪、磐石、幻象十大系列各有次级 / 普通 / 高级 / 完美四档；另有健壮 / 行家 / 坚毅（属性）、淬炼 / 结界 / 充能（防御）、高级领袖 / 奉纳 / 迅捷 / 尊贵（高阶特殊）与传奇首领符文。同一颗符文嵌在军用武器、法杖或长杖、护甲上的效果各不相同。",
      fx:[["空插槽","normal"],["符文加成","plus"]],
-     variants:"铁 · 冰川 · 风暴 · 身体 · 心灵 · 重生 · 灵感 · 石 · 视觉 · 坚韧 · 熟练 · 决心 · 高阶 · 传奇首领（萨夸瓦尔 / 费努姆斯 / 法鲁尔 / 克雷希安）· 远古 / 神话",
-     use:"先用工匠石开孔，再按 BD 缺口选择符文；0.1.1 起插槽满了可直接放新的覆盖旧的，旧的永久消失、取不下来。"},
+     variants:"次级 / 普通 / 高级 / 完美四档 · 钢铁 · 沙漠 · 冰川 · 风暴 · 身躯 · 心灵 · 重生 · 启迪 · 磐石 · 幻象 · 健壮 · 行家 · 坚毅 · 淬炼 · 结界 · 充能 · 高级领袖 · 高级奉纳 · 高级迅捷 · 高级尊贵 · 传奇首领（阿桑德拉 / 萨奇沃 / 费努姆斯 / 法瑞尔 / 克林斯昂 / 塞丝克 / 巨狼）",
+     use:"先用巧匠石开孔（胸甲最多 2 孔），再按 BD 缺口选择符文；0.1.1 起插槽满了可直接放新的覆盖旧的，旧的永久消失、取不下来。工艺台「符文」页签可按品阶与系列筛选。"},
     {id:"soulcore",cat:"rune",icon:"spark",tone:"violet",name:"灵魂核心",en:"Soul Core",action:"soulcore",demoTarget:"martial",
      desc:"插入符文插槽的强力增幅，通常由首领掉落；提供抗性、属性或特殊效果。核心失稳器可改造，但有摧毁风险。",
      fx:[["空插槽","normal"],["核心增幅","plus"]],
@@ -4452,7 +5577,7 @@
 
     /* --- 其他 --- */
     {id:"shards",cat:"misc",icon:"gem",tone:"slate",name:"宝珠碎片",en:"Currency Shards",
-     desc:"10 个同类碎片合成 1 个宝珠：蜕变石、点金石、机会石、富豪石、工匠石。",
+     desc:"10 个同类碎片合成 1 个宝珠：蜕变石、点金石、机会石、富豪石、巧匠石。",
      fx:[["碎片 ×10","normal"],["完整宝珠","plus"]],
      variants:"蜕变 · 点金 · 机会 · 富豪 · 工匠",
      use:"碎片别丢，攒满 10 个自动变成完整通货。"},
@@ -4506,24 +5631,24 @@
     "物品等级": {en:"Item Level (ilvl)", long:true, rel:["底材","T阶","词缀池","隐含词缀"], body:
       "掉落时由<b>掉落区域的怪物等级</b>决定的隐藏属性（本页写在装备名下方），不是角色等级，也不是装备的需求等级。<br><br>" +
       "它只管一件事：<b>能 roll 出哪些词缀、这些词缀能到多高的 T 阶</b>。游戏里每条词缀的每个 T 阶都有自己的物等门槛，用通货新生成词缀时只会从 <b>ilvl ≥ 门槛</b> 的组合里随机；物等不够，再点多少混沌石也出不了 T1。<br><br>" +
-      "本页用简化模型还原这一点：<b>T4 ≥ 1、T3 ≥ 25、T2 ≥ 50、T1 ≥ 75</b>；词缀池里每往后一条词缀，解锁物等 +14（5 / 19 / 33 / 47 / 61 / 75…）。拖上面的滑动条，就能看到「可用词缀 X/Y 条 · 最高 T?」实时变化。<br><br>" +
+      "本页按真实词缀表还原这一点：每条词缀的每个阶级都有自己的物等门槛 lv，roll 词缀时只从 <b>lv ≤ 物品等级</b> 的 (词缀, 阶级) 候选中按权重 w 加权随机。例如胸甲「+10–19 生命上限」物等 1 解锁（T13），「+200–214 生命上限」要物等 80（T1）；单手剑「物理伤害提高 40–49%」物等 1 解锁（T8），「170–179%」要物等 82（T1）。拖上面的滑动条就能看到「词缀池 X/Y 条 · 最高 T? · 下一档」实时变化。<br><br>" +
       "注意它<b>只影响新生成的词缀</b>：调低物等不会把已有词缀降级或删掉；<b>隐含词缀、传奇固定词缀、品质、腐化结果</b>都不吃物等，词缀名额（魔法 1+1 / 稀有 3+3）也和物等无关。所以追顶级数值得先挑高物等底材再投入通货，顺序反了就白点。<br><br><b>例外</b>：镶嵌天赋树的珠宝词缀不走这套门槛，等级列全是 1、只有一档，本页「珠宝」目标因此隐藏滑动条并恒记 T1。"},
-    "词缀池": {en:"Modifier Pool", rel:["物品等级","词缀","前缀","后缀"], body:"某类装备能随机到的所有词缀的集合，按<b>装备类型</b>与<b>前缀 / 后缀</b>分开。每次用通货 roll 词缀时，先从池子里挑词缀种类，再按物等决定它的 T 阶与数值区间；物等不足的词缀根本不进池子，这也是高物等底材更值钱的原因。天赋树珠宝是例外：词缀不按物等分阶，只有一档。"},
+    "词缀池": {en:"Modifier Pool", rel:["物品等级","词缀","前缀","后缀","词缀组"], body:"某类装备能随机到的所有基础词缀的集合，按<b>具体装备类型</b>（如胸甲 str_dex、单手剑、法杖、戒指）与<b>前缀 / 后缀</b>分开，数据取自 poe2.site 基础词缀表。每条词缀带真实词缀组与多个阶级；每次用通货 roll 时，先按物等过滤掉门槛 lv 高于物品等级的阶级，再排除装备上已占用的词缀组，最后按阶级权重 w 加权随机并 roll 数值区间。物等不足的阶级根本不进池子，这也是高物等底材更值钱的原因。天赋树珠宝是例外：词缀不按物等分阶，只有一档。"},
     "品质": {en:"Quality", long:true, rel:["催化剂","军用武器","物品等级"], body:"装备的 0%–20% 加成（部分通货可突破到 30%）。武器品质提高物理伤害，护甲品质提高防御，药剂 / 宝石品质强化其效果；每类装备只能用对应的品质通货提升。<br><br><b>单颗提升量按物品等级递减</b>：国服与 poe2wiki 都写明「物品等级 1 的装备，一个通货可提升 5% 品质；物品等级越高，提升幅度越低」，<b>不是</b> PoE1 那套按稀有度给的 5 / 2 / 1。所以低级白装几颗就能打满 20%，高物等底材要点很多颗；传奇物品固定 +1%。唯一例外是<b>宝石匠的棱镜</b>，对技能宝石恒定 +5%／颗。<br><br>本页用 5 / 4 / 3 / 2 / 1 五档近似演示（物等 1、10、20、40、60 分界），日志里会写出本次提升量和依据；游戏内没有公开精确公式，具体数值以国服客户端为准。把物等滑动条拉低，就能看到同一颗磨刀石给的品质变多。"},
     "技能宝石": {en:"Skill Gem", long:true, rel:["品质","辅助插槽","未切割的技能宝石"], body:"PoE2 里角色的主动技能不是从地上捡的，而是用<b>未切割的技能宝石</b>铭刻出来的，共 20 个阶级。它有三条独立的成长线：<b>等级</b>（未切割宝石升级）、<b>品质</b>（宝石匠的棱镜，恒定 +5%／颗）、<b>辅助插槽</b>（低等 / 高等 / 完美工匠石设为 3 / 4 / 5 个）。<br><br>品质效果随技能而变，通常改善伤害、范围或异常状态；<b>辅助宝石不能加品质</b>。瓦尔宝珠腐化技能宝石可能提升或降低等级 / 品质 / 插槽数，品质还能突破 20% 上限到 23%；结晶腐化则专门改造已腐化的技能宝石。<br><br>注意与「珠宝」区分：镶嵌在天赋树插槽里的红玉 / 蓝玉等是珠宝（Jewel），不吃品质通货；技能宝石（Skill Gem）走的是上面这套独立规则。"},
     "未切割的技能宝石": {en:"Uncut Skill Gem", rel:["技能宝石","辅助插槽"], body:"一类<b>基础物品</b>，右键铭刻一颗技能宝石，或把已有技能宝石升级到它对应的阶级。技能宝石没有其他获取途径，所以收集未切割宝石是提升技能等级的唯一方式。另有未切割的辅助宝石（5 阶）与未切割的精魂宝石（最低 4 阶）两条支线。"},
-    "辅助插槽": {en:"Support Gem Socket", rel:["技能宝石"], body:"技能宝石上用来串联辅助宝石的插槽，初始 2 个，由低等 / 高等 / 完美工匠石分别设为 3 / 4 / 5 个。它和装备上镶嵌符文的「增幅器插槽」是两套完全不同的系统：前者由工匠石（Jeweller's Orb）扩张，后者由巧匠石（Artificer's Orb，本页称工匠石）开孔。"},
+    "辅助插槽": {en:"Support Gem Socket", rel:["技能宝石","符文插槽"], body:"技能宝石上用来串联辅助宝石的插槽，初始 2 个，由低等 / 高等 / 完美工匠石（Jeweller's Orb）分别设为 3 / 4 / 5 个。它和装备上镶嵌符文的「符文插槽」是两套完全不同的系统：前者由工匠石（Jeweller's Orb）扩张，后者由巧匠石（Artificer's Orb）开孔。"},
     "熔炉印记": {en:"Forgemark", long:true, rel:["重铸台","分裂词缀","鲜血印记"], body:"1.0「瓦尔克拉斯征服者」联盟的<b>未完成词缀</b>：用赤红之铁 / 猩红之皮 / 赤红之金 / 原生血石等材料，把稀有物品上<b>你手动点选的一条词缀</b>替换成印记；再放进<b>重铸台</b>重铸，印记就会变成该物品正常词缀池里随机的<b>分裂词缀</b>（永久锁定，之后任何通货都改不动）。你只能决定换掉哪条，不能指定换上来什么。<br><br><b>限制</b>：只能用于稀有物品；普通 / 强效 / 完美印记都可以替换<b>前缀或后缀</b>，由你手动点选（游戏内文本只写「你选择的一条词缀」，没有后缀限制）；基础三档只能用于<b>物等 ≤ 64</b> 的物品（原生血石不受限）；已经有分裂词缀的物品不能再加印记；<b>每件物品只能重铸一次</b>，所以要在重铸前一次标好所有想换的后缀。强效印记保证分裂词缀最低词缀等级 35（poe2wiki 记作 Level 30+），完美为 50。<br><br>重铸后的物品属于「瓦尔克拉斯征服者」属性，名板有特殊图标；该属性取代「亵渎」标记，所以仍可用遗存骨类通货再加一条亵渎词缀。<br><br>两种特殊印记：<b>鲜血印记</b>只替换后缀、每件最多 1 条，重铸时转为专属血锻词缀池；<b>升阶熔炉印记</b>不 roll 新词缀，而是把标记词缀升 1 阶（含精髓词缀），可选前缀或后缀，只在第一 / 二章产出且不能用于物等 &gt; 35 的物品。"},
     "重铸台": {en:"Reforging Bench", rel:["熔炉印记","分裂词缀"], body:"完成第一章任务「Forged in Blood」后解锁的工作台，用于揭示熔炉印记：每个印记变成一条随机分裂词缀并锁定，每件物品只能重铸一次。<br><br>同名工作台还有经典的 <b>3 换 1</b> 配方（3 件同类物品合成 1 件新物品）：要求 3 件都已鉴定、同稀有度、同基底、非普通，不能腐化或镜像，传奇必须同名；圣化物品可以参与。输出物等取三件最低，词缀 / 插槽 / 品质全部重 roll 不保留，镶嵌物丢失。别和第三章的「铸造大师工作台」以及旧版重铸台译名搞混。"},
     "分裂词缀": {en:"Fractured Modifier", rel:["熔炉印记","破溃"], body:"被永久锁定在物品上的词缀，之后混沌石、无效石、精髓等都无法改动或移除。熔炉印记重铸后的产物就是分裂词缀；本页与「破溃宝珠」共用「破溃」标记显示。"},
     "鲜血印记": {en:"Bloodmark", rel:["熔炉印记"], body:"运作方式与熔炉印记相同，但物品重铸时会转化为专属的「血锻词缀」，而不是普通词缀池里的随机词缀。每件物品最多只能有 1 条鲜血印记词缀。"},
     "军用武器": {en:"Martial Weapon", rel:["法系武器","品质"], body:"剑、斧、锤、匕首、爪、矛、连枷、长棍、弓、弩等以武力输出的武器，用<b>磨刀石</b>提升品质。法杖 / 长杖 / 权杖不属于军用武器，它们归为法系武器。"},
     "法系武器": {en:"Caster Weapon", rel:["军用武器","品质"], body:"法杖、长杖、权杖三类。它们吃法术伤害 / 施法速度类词缀，用<b>奥术蚀刻师</b>提升品质，不能用磨刀石。"},
-    "符文插槽": {en:"Rune Socket", rel:["插槽","符文","灵魂核心"], body:"装备上用来镶嵌符文 / 灵魂核心 / 神像的孔位，用<b>工匠石</b>开出。插槽本身不加属性，镶进去的东西才加。0.1.1 起孔内镶嵌物可以被新的覆盖替换，旧的直接消失、取不下来。"},
-    "插槽": {en:"Socket", rel:["符文插槽","辅助宝石"], body:"装备上的“符文插槽”用来镶符文 / 灵魂核心 / 神像；技能宝石上的“辅助插槽”用来连接辅助宝石。开孔分别用工匠石与珠宝匠石。"},
+    "符文插槽": {en:"Rune Socket", rel:["插槽","符文","灵魂核心"], body:"装备上用来镶嵌符文 / 灵魂核心 / 神像的孔位，用<b>巧匠石</b>开出：<b>胸甲最多 2 个</b>（需 2 颗巧匠石），其他武器 / 护甲最多 1 个。插槽本身不加属性，镶进去的东西才加。0.1.1 起孔内镶嵌物可以被新的覆盖替换，旧的直接消失、取不下来。"},
+    "插槽": {en:"Socket", rel:["符文插槽","辅助宝石"], body:"装备上的“符文插槽”用来镶符文 / 灵魂核心 / 神像（巧匠石开孔，胸甲最多 2 个）；技能宝石上的“辅助插槽”用来连接辅助宝石（由低等 / 高等 / 完美工匠石扩到 3 / 4 / 5 个）。"},
     "辅助宝石": {en:"Support Gem", rel:["插槽"], body:"镶在技能宝石的辅助插槽里，用来强化主动技能（加伤害、改形态、加效果）。插槽越多，能连接的辅助宝石越多。"},
     "隐含词缀": {en:"Implicit Modifier", rel:["底材","词缀"], body:"单独写在装备名称下方、和普通词缀隔开的那一行（如“增加 8% 攻击速度”）。它由底材类型固定带来，<b>不占</b>前缀 / 后缀名额，也不会被混沌石、无效石洗掉。"},
-    "稀有度": {en:"Rarity", rel:["普通","魔法","稀有","传奇"], body:"普通（白）→ 魔法（蓝）→ 稀有（黄）→ 传奇（棕）。稀有度越高，词缀名额越多：魔法 1 前 1 后，稀有 3 前 3 后。"},
+    "稀有度": {en:"Rarity", rel:["普通","魔法","稀有","传奇"], body:"普通（白）→ 魔法（蓝）→ 稀有（黄）→ 传奇（棕）。稀有度越高，词缀名额越多：魔法 1 前 1 后，稀有 3 前 3 后。<br><br><b>名字规则：</b>稀有装备名由两段名字词组成（如「灾祸 夜幕」），下面一行才是基底名（如「邪恶束衣」）；第一段来自通用词表、第二段随装备类型变化，用混沌石等重 roll 词缀后名字也会重新生成。"},
     "普通": {en:"Normal", rel:["魔法","稀有"], body:"白色装备，没有前缀 / 后缀，只有隐含词缀。用蜕变石、点金石、机会石从它起步，玩家常叫<b>白装</b>。"},
     "魔法": {en:"Magic", rel:["普通","稀有"], body:"蓝色装备，最多 1 条前缀 + 1 条后缀。用蜕变石 / 增幅石做，用富豪石转黄，玩家常叫<b>蓝装</b>。"},
     "稀有": {en:"Rare", rel:["魔法","传奇"], body:"黄色装备，最多 3 条前缀 + 3 条后缀，是做装的主体，玩家常叫<b>黄装</b>。"},
@@ -4532,7 +5657,7 @@
     "蓝装": {en:"Magic (slang)", rel:["魔法"], body:"玩家对“魔法（蓝色）装备”的俗称，见“魔法”。"},
     "黄装": {en:"Rare (slang)", rel:["稀有"], body:"玩家对“稀有（黄色）装备”的俗称，见“稀有”。"},
     "镜子装": {en:"Mirror-tier", body:"值得用卡兰德的魔镜复制的顶级成品装备。魔镜复制出的“镜像复制品”不能再被任何通货修改。"},
-    "T阶": {en:"Tier", rel:["词缀","物品等级","词缀池"], body:"同一种词缀按数值高低分阶级：<b>T1 最强</b>，数字越大越弱（演示里每条词缀左侧的 T1–T4 就是它）。本页按物等解锁：T4 ≥ 1、T3 ≥ 25、T2 ≥ 50、T1 ≥ 75；阶级越好，数值越靠近该词缀的上限。"},
+    "T阶": {en:"Tier", rel:["词缀","物品等级","词缀池"], body:"同一种词缀按数值高低分阶级：<b>T1 最强</b>，数字越大越弱（物品卡词缀左侧的 T 数字就是它，真实词缀可达 T10 以上）。每个阶级都有自己的物品等级门槛 lv，只有物等达到门槛的阶级才会进入 roll 池；阶级越好，数值区间越靠近该词缀的上限。"},
     "工艺": {en:"Crafting", rel:["通货","圣化","腐化"], body:"用通货一步步改造装备的过程。被<b>圣化</b>或<b>腐化</b>之后，装备通常无法继续工艺。"},
     "重 roll": {en:"Reroll", rel:["词缀","T阶"], body:"保持词缀种类不变，只把数值重新随机一遍（神圣石的用途）。也泛指“洗掉重来”。"},
     "剥离": {en:"Annul", rel:["预兆","破溃"], body:"玩家对<b>无效石</b>的俗称。无效石随机移除 1 条词缀，是定向做装的核心；配合预兆可以只剥前缀、只剥后缀或一次剥 2 条。"},
@@ -4550,7 +5675,7 @@
       "与普通装备最大的不同：<b>珠宝词缀不按物品等级分阶</b>。poe2db 的「Jewel Mods /205」等级列全是 1，绝大多数词缀只有一档，堆物等也换不出更高阶；本页「珠宝」目标的词缀恒记 T1、数值取真实范围，物等滑动条在该目标下隐藏。<br><br>" +
       "液化情感对稀有珠宝另有特殊用法：移除 1 条随机词缀并添加 1 条必定出现的工艺词缀；深渊骨、献祭宝珠等也有面向珠宝的工艺。"},
     "涂油": {en:"Anoint", rel:["催化剂"], body:"给项链注入一个核心天赋（需要特定液化情感组合，在指定 NPC 处操作）。本页「戒指 / 项链」目标演示的就是涂油：把底材切成「星辉项链」，再用液化情感注入核心天赋——<b>这个目标指饰品，不是天赋树珠宝</b>。游戏里液化情感另有一套珠宝用法：右键点一件稀有珠宝，会移除 1 条随机词缀并添加 1 条必出的工艺词缀；本页「珠宝」目标可演示这一条——先把珠宝点成稀有，再用液化情感即可。"},
-    "符文": {en:"Rune", rel:["符文插槽","灵魂核心","神像"], long:true, body:"镶进符文插槽的固定加成道具（如铁符文 +20% 护甲）。先用工匠石开孔，再按 BD 缺口选符文。<b>0.1.1 起可以替换</b>：插槽放满后再放一颗新的，会直接覆盖旧的那颗——<b>旧的永久消失、无法卸下返还</b>，灵魂核心、神像等可镶嵌物同理。想拿回镶嵌物，只能用提取宝珠摧毁整件装备来返还；腐化 / 圣化后的装备也不能再改镶嵌物。本页演示里没有点选插槽的交互，固定覆盖第 1 个插槽。"},
+    "符文": {en:"Rune", rel:["符文插槽","灵魂核心","神像"], long:true, body:"镶进符文插槽的固定加成道具。钢铁、沙漠、冰川、风暴、身躯、心灵、重生、启迪、磐石、幻象十大门类各有<b>次级 / 普通 / 高级 / 完美</b>四档，另有属性、防御、高级特殊与传奇首领符文；同一颗符文嵌在军用武器、法杖或长杖、护甲上的效果不同，会实时结算进基底属性。先用<b>巧匠石</b>开孔（胸甲最多 2 孔），再按 BD 缺口选符文。<b>0.1.1 起可以替换</b>：插槽放满后再放一颗新的，会直接覆盖旧的那颗——<b>旧的永久消失、无法卸下返还</b>，灵魂核心、神像等可镶嵌物同理。想拿回镶嵌物，只能用提取宝珠摧毁整件装备来返还；腐化 / 圣化后的装备也不能再改镶嵌物。本页演示里没有点选插槽的交互，固定覆盖第 1 个插槽。"},
     "灵魂核心": {en:"Soul Core", rel:["符文插槽","符文"], body:"与符文共用插槽的强力增幅，多由首领掉落，常用来补抗性或属性。同样可以被新的覆盖替换，旧的永久消失。"},
     "神像": {en:"Idol", rel:["符文插槽","符文"], body:"与符文 / 灵魂核心共用插槽的特殊增幅物，提供独特效果。同样遵循可覆盖替换、旧的消失的规则。"},
     "终局": {en:"Endgame", rel:["路径石"], body:"通关主线后的后期内容：刷路径石地图、打终局 Boss、玩各种赛季机制。"},
@@ -4718,15 +5843,16 @@
     if(id === "artificer"){ makeRare(it,3); return; }
     if(id === "extraction"){
       makeRare(it,3);
-      it.sockets = 1;
-      it.runes = [{name:RUNES[0].name, short:RUNES[0].short, effect:RUNES[0].effect}];
+      it.sockets = maxArtificerSockets(it) || 1;
+      const er = RUNE_BY_ID["iron_perfect"] || RUNES[0];
+      it.runes = [makeStoredRune(er, it)];
       return;
     }
     if(id.indexOf("jeweller") === 0){ it.gemSockets = 2; return; }
     if(["whetstone","scrap","etcher"].indexOf(id) !== -1){ makeRare(it,3); it.quality = 10; return; }
     if(["bauble","prism","catalyst"].indexOf(id) !== -1){ it.quality = 10; return; }
     if(id.indexOf("essence_") === 0){ itemToMagic(it); addMod(it,"prefix"); addMod(it,"suffix"); it.name = magicName(it); return; }
-    if(id.indexOf("rune_") === 0 || id === "soulcore" || id === "idol"){ makeRare(it,3); it.sockets = 1; it.runes = []; return; }
+    if(id.indexOf("rune_") === 0 || id === "soulcore" || id === "idol"){ makeRare(it,3); it.sockets = maxArtificerSockets(it) || 1; it.runes = []; return; }
     if(id === "bone"){ makeRare(it,5); return; }
     if(id === "emotion"){ return; }
     if(id === "omen_light"){
@@ -5165,6 +6291,8 @@
     const dockEl = $(".dock");
     if(dockEl) dockEl.addEventListener("click", function(e){
       const t = e.target;
+      const rt = t.closest("[data-rune-tier]");
+      if(rt){ state.runeTier = rt.dataset.runeTier; renderDock(); return; }
       if(t.closest("#wbReforgeBtn")){ useAction("reforge"); return; }
       if(t.closest("#wbForgeBtn")){ doThreeToOne(); return; }
       if(t.closest("#wbSalvageBtn")){ doSalvage(); return; }
@@ -5185,6 +6313,7 @@
     });
     if(dockEl) dockEl.addEventListener("change", function(e){
       const el = e.target;
+      if(el.id === "runeFamily"){ state.runeFamily = el.value; renderDock(); return; }
       if(state.editMod){
         if(el.id === "ceTmpl"){
           state.editMod.tmpl = el.value;
@@ -5194,9 +6323,14 @@
           state.editMod.tier = parseInt(el.value, 10);
           renderCustomPane(); return;
         }
-        if(el.id === "ceValNum"){
-          const v = parseInt(el.value, 10);
-          if(!isNaN(v)) state.editMod.value = v;
+        const vm = /^ceValNum(\d+)$/.exec(el.id);
+        if(vm){
+          const idx = Number(vm[1]);
+          const v = parseFloat(el.value);
+          if(!isNaN(v)){
+            if(!Array.isArray(state.editMod.values)) state.editMod.values = [];
+            state.editMod.values[idx] = v;
+          }
           renderCustomPane(); return;
         }
       }
@@ -5204,11 +6338,14 @@
     if(dockEl) dockEl.addEventListener("input", function(e){
       const el = e.target;
       if(!state.editMod) return;
-      if(el.id === "ceVal" || el.id === "ceValNum"){
-        const v = parseInt(el.value, 10);
+      const vm = /^ceVal(Num)?(\d+)$/.exec(el.id);
+      if(vm){
+        const idx = Number(vm[2]);
+        const v = parseFloat(el.value);
         if(isNaN(v)) return;
-        state.editMod.value = v;
-        const other = el.id === "ceVal" ? document.querySelector("#ceValNum") : document.querySelector("#ceVal");
+        if(!Array.isArray(state.editMod.values)) state.editMod.values = [];
+        state.editMod.values[idx] = v;
+        const other = document.getElementById((vm[1] ? "ceVal" : "ceValNum") + idx);
         if(other) other.value = String(v);
         const pv = document.querySelector("#cePreview");
         if(pv) pv.textContent = cePreviewText();
@@ -5255,16 +6392,37 @@
         const snapBefore = pushHistory("调整物品等级");
         it.ilvl = v;
         renderAll();
-        const p = poolFor(state.target, v);
-        log("物品等级设为 " + v + " · 可用词缀 " + p.unlocked + "/" + p.total + " 条 · 最高可出 T" + bestTier(v), "info",
+        const p = poolFor(state.target, v, it.baseId);
+        log("物品等级设为 " + v + " · 可用词缀 " + p.unlocked + "/" + p.total + " 条 · 最高可出 T" + (p.bestTier != null ? p.bestTier : "—"), "info",
           diffState(snapBefore, currentSnap()));
       });
     }
 
-    $("#baseChips").addEventListener("click", function(e){
-      const btn = e.target.closest(".bchip");
+    $("#bpTrigger").addEventListener("click", function(e){
+      e.stopPropagation();
+      toggleBasePicker(!state.bpOpen);
+    });
+    $("#bpSearch").addEventListener("input", function(){
+      state.bpQuery = this.value;
+      renderBaseGrid();
+    });
+    $("#bpSearch").addEventListener("keydown", function(e){
+      if(e.key === "Enter"){
+        e.preventDefault();
+        const first = document.querySelector("#bpGrid .bp-item");
+        if(first) setBase(first.dataset.base);
+      } else if(e.key === "Escape"){
+        e.preventDefault();
+        toggleBasePicker(false);
+      }
+    });
+    $("#bpGrid").addEventListener("click", function(e){
+      const btn = e.target.closest(".bp-item");
       if(!btn) return;
       setBase(btn.dataset.base);
+    });
+    document.addEventListener("click", function(e){
+      if(state.bpOpen && !e.target.closest("#basePicker")) toggleBasePicker(false);
     });
 
     $("#rarityChips").addEventListener("click", function(e){
@@ -5301,7 +6459,14 @@
       const btn = e.target.closest(".cur-btn");
       if(!btn) return;
       const a = ACTIONS[btn.dataset.id];
-      if(a) $("#dockHint").innerHTML = '<b>' + a.name + '</b> · ' + gloss(a.desc);
+      if(!a) return;
+      if(a.rune){
+        const cur = runeEffectOn(a.rune, state.item);
+        const curTxt = cur ? ('当前装备：' + cur.lines.join("；")) : ('当前装备不可用（' + runeRequirementText(a.rune) + '）');
+        $("#dockHint").innerHTML = '<b>' + a.rune.name + '</b>（' + runeReqText(a.rune) + '）· ' + gloss(curTxt) + '<br>' + gloss(runeSummary(a.rune));
+      } else {
+        $("#dockHint").innerHTML = '<b>' + a.name + '</b> · ' + gloss(a.desc);
+      }
     });
     dockGrid.addEventListener("mouseleave", function(){
       $("#dockHint").innerHTML = dockHintDefault();

@@ -9,6 +9,7 @@
     "icon": "base_wide_belt",
     "ilvl": 80,
     "order": 4,
+    "modPool": "Belts",
     "req": "等级 14",
     "implicits": [{"text": "具有 {v} 个咒符位", "cur": 1, "min": 1, "max": 3}, {"text": "获得的药剂充能提高 {v}%", "cur": 20, "min": 20, "max": 30}]
   },

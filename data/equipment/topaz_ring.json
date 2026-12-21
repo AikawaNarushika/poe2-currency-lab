@@ -9,6 +9,7 @@
     "icon": "base_topaz_ring",
     "ilvl": 80,
     "order": 4,
+    "modPool": "Rings",
     "req": "等级 16",
     "implicits": [{"text": "+{v}% 闪电抗性", "cur": 20, "min": 20, "max": 30}]
   },

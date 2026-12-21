@@ -9,6 +9,7 @@
     "icon": "base_utility_belt",
     "ilvl": 80,
     "order": 0,
+    "modPool": "Belts",
     "req": "等级 54",
     "implicits": [{"text": "具有 {v} 个咒符位", "cur": 1, "min": 1, "max": 3}, {"text": "20% 的药剂回复量立即生效"}]
   },

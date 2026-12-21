@@ -9,6 +9,7 @@
     "icon": "base_withered_wand",
     "ilvl": 82,
     "order": 0,
+    "modPool": "Wands",
     "implicits": [{"text": "获得技能：混沌箭"}]
   },
   "unique": {

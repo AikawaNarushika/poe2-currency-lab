@@ -9,6 +9,7 @@
     "icon": "base_gem_support",
     "ilvl": null,
     "order": 1,
+    "modPool": "gem",
     "implicits": []
   },
   "meta": {

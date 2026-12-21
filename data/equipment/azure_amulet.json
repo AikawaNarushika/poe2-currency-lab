@@ -9,6 +9,7 @@
     "icon": "base_azure_amulet",
     "ilvl": 80,
     "order": 18,
+    "modPool": "Amulets",
     "implicits": [{"text": "魔力再生率提高 {v}%", "cur": 20, "min": 20, "max": 30}]
   },
   "unique": {

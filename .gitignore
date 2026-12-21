@@ -1,6 +1,7 @@
 # 本地工作数据，不随仓库发布
 .workbuddy/
 .trae-html-share-packages/
+.idea/
 
 # 发行包由 Release 附件提供，不入库
 *.zip

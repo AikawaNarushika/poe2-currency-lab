@@ -9,6 +9,7 @@
     "icon": "base_sanctuary_sword",
     "ilvl": 82,
     "order": 1,
+    "modPool": "One_Hand_Swords",
     "stats": [["物理伤害", "10-17"], ["暴击率", "5%"], ["每秒攻击次数", "1.45"], ["武器范围", "1.3"]],
     "req": "等级 10 · 力量 11 · 敏捷 15",
     "implicits": [{"text": "获得技能：招架"}, {"text": "被招架减益额外持续 +1 秒"}]

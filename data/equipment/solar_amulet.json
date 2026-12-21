@@ -9,6 +9,7 @@
     "icon": "base_solar_amulet",
     "ilvl": 80,
     "order": 14,
+    "modPool": "Amulets",
     "req": "等级 30",
     "implicits": [{"text": "+{v} 精魂", "cur": 10, "min": 10, "max": 15}]
   },

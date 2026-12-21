@@ -9,6 +9,7 @@
     "icon": "base_lunar_amulet",
     "ilvl": 80,
     "order": 15,
+    "modPool": "Amulets",
     "req": "等级 14",
     "implicits": [{"text": "+{v} 能量护盾上限", "cur": 20, "min": 20, "max": 30}]
   },

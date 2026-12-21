@@ -9,6 +9,7 @@
     "icon": "base_gargantuan_mana_flask",
     "ilvl": 80,
     "order": 3,
+    "modPool": "flask",
     "stats": [["回复", "2 秒内回复 185 魔力"], ["充能", "75 上限 · 每次消耗 10"]],
     "req": "等级 40",
     "implicits": []

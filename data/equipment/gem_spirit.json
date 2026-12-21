@@ -9,6 +9,7 @@
     "icon": "base_gem_spirit",
     "ilvl": null,
     "order": 2,
+    "modPool": "gem",
     "implicits": []
   },
   "meta": {

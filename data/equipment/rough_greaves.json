@@ -9,6 +9,7 @@
     "icon": "base_rough_greaves",
     "ilvl": 82,
     "order": 6,
+    "modPool": "Boots_str",
     "stats": [["护甲", "22"]],
     "implicits": [{"text": "移动速度提高 10%"}]
   },

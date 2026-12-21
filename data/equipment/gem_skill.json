@@ -9,6 +9,7 @@
     "icon": "base_gem_skill",
     "ilvl": null,
     "order": 0,
+    "modPool": "gem",
     "implicits": []
   },
   "meta": {

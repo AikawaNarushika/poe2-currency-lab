@@ -9,6 +9,7 @@
     "icon": "base_stellar_amulet",
     "ilvl": 80,
     "order": 13,
+    "modPool": "Amulets",
     "req": "等级 25",
     "implicits": [{"text": "+{v} 全属性", "cur": 5, "min": 5, "max": 7}]
   },

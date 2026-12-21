@@ -9,6 +9,7 @@
     "icon": "base_amethyst_ring",
     "ilvl": 80,
     "order": 5,
+    "modPool": "Rings",
     "req": "等级 20",
     "implicits": [{"text": "+{v}% 混沌抗性", "cur": 7, "min": 7, "max": 13}]
   },
