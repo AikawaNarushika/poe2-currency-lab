@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "sapphire_ring",
+    "target": "jewel",
+    "name": "蓝玉戒指",
+    "sub": "戒指",
+    "type": "蓝玉戒指 · 戒指 · 饰品",
+    "icon": "base_sapphire_ring",
+    "ilvl": 80,
+    "order": 3,
+    "req": "等级 12",
+    "implicits": [{"text": "+{v}% 冰霜抗性", "cur": 20, "min": 20, "max": 30}]
+  },
+  "unique": {
+    "name": "梦语之痕",
+    "en": "Dream Fragments",
+    "icon": "uniq_sapphire_ring",
+    "mods": [{"tmpl": "魔力上限提高 {v}%", "min": 10, "max": 15}, {"tmpl": "魔力再生率提高 {v}%", "min": 30, "max": 50}, {"tmpl": "无法被冰缓或冻结"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

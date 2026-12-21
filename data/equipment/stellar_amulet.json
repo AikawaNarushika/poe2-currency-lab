@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "stellar_amulet",
+    "target": "jewel",
+    "name": "星辉项链",
+    "sub": "项链",
+    "type": "星辉项链 · 项链 · 饰品",
+    "icon": "base_stellar_amulet",
+    "ilvl": 80,
+    "order": 13,
+    "req": "等级 25",
+    "implicits": [{"text": "+{v} 全属性", "cur": 5, "min": 5, "max": 7}]
+  },
+  "unique": {
+    "name": "均衡之符",
+    "en": "Astramentis",
+    "icon": "uniq_stellar_amulet",
+    "mods": [{"tmpl": "+{v} 全属性", "min": 50, "max": 100}, {"tmpl": "攻击击中承受 -4 物理伤害"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

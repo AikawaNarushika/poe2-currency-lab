@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "heavy_belt",
+    "target": "belt",
+    "name": "重革腰带",
+    "sub": "腰带 · 猎首底材",
+    "type": "重革腰带 · 腰带 · 饰品",
+    "icon": "base_heavy_belt",
+    "ilvl": 80,
+    "order": 1,
+    "req": "等级 50",
+    "implicits": [{"text": "具有 {v} 个咒符位", "cur": 1, "min": 1, "max": 3}, {"text": "晕眩阈值提高 {v}%", "cur": 20, "min": 20, "max": 30}]
+  },
+  "unique": {
+    "name": "猎首",
+    "en": "Headhunter",
+    "icon": "uniq_heavy_belt",
+    "mods": [{"tmpl": "+{v} 生命上限", "min": 40, "max": 60}, {"tmpl": "+{v} 力量", "min": 10, "max": 20}, {"tmpl": "+{v} 敏捷", "min": 10, "max": 20}, {"tmpl": "当你击败稀有怪物时，获得它的词缀，持续 60 秒"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

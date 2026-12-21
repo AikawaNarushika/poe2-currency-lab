@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "waystone14",
+    "target": "waystone",
+    "name": "路径石（14 阶）",
+    "sub": "怪物等级 78",
+    "type": "路径石 · 终局地图 · 怪物等级 78",
+    "icon": "base_waystone14",
+    "ilvl": 78,
+    "order": 1,
+    "stats": [["怪物等级", "78"], ["物品等级", "78"]],
+    "implicits": [{"text": "物品数量 +{v}%", "cur": 12, "min": 5, "max": 20}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

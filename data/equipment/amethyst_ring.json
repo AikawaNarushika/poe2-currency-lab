@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "amethyst_ring",
+    "target": "jewel",
+    "name": "紫晶戒指",
+    "sub": "戒指",
+    "type": "紫晶戒指 · 戒指 · 饰品",
+    "icon": "base_amethyst_ring",
+    "ilvl": 80,
+    "order": 5,
+    "req": "等级 20",
+    "implicits": [{"text": "+{v}% 混沌抗性", "cur": 7, "min": 7, "max": 13}]
+  },
+  "unique": {
+    "name": "原初之罪",
+    "en": "Original Sin",
+    "icon": "uniq_amethyst_ring",
+    "mods": [{"tmpl": "元素伤害的 100% 转化为混沌伤害"}, {"tmpl": "混沌抗性 +{v}%", "min": 17, "max": 23}, {"tmpl": "你在场范围内敌人的混沌抗性为 0"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

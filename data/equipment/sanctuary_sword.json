@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "sanctuary_sword",
+    "target": "martial",
+    "name": "庇护之剑",
+    "sub": "单手剑",
+    "type": "庇护之剑 · 单手剑 · 军用武器",
+    "icon": "base_sanctuary_sword",
+    "ilvl": 82,
+    "order": 1,
+    "stats": [["物理伤害", "10-17"], ["暴击率", "5%"], ["每秒攻击次数", "1.45"], ["武器范围", "1.3"]],
+    "req": "等级 10 · 力量 11 · 敏捷 15",
+    "implicits": [{"text": "获得技能：招架"}, {"text": "被招架减益额外持续 +1 秒"}]
+  },
+  "unique": {
+    "name": "翠绿獠牙",
+    "en": "Greentusk",
+    "icon": "uniq_sanctuary_sword",
+    "mods": [{"tmpl": "附加 8–12 至 14–20 物理伤害"}, {"tmpl": "攻击速度提高 {v}%", "min": 10, "max": 15}, {"tmpl": "+{v} 敏捷", "min": 10, "max": 20}, {"tmpl": "副手装备时，迅猛突刺击中时会施加被招架"}, {"tmpl": "主手装备时，击中时不会移除被招架减益"}, {"tmpl": "主手装备时，所有击中均视作消耗了被招架减益"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

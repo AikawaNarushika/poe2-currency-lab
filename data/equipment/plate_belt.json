@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "plate_belt",
+    "target": "belt",
+    "name": "嵌板腰带",
+    "sub": "腰带",
+    "type": "嵌板腰带 · 腰带 · 饰品",
+    "icon": "base_plate_belt",
+    "ilvl": 80,
+    "order": 6,
+    "req": "等级 25",
+    "implicits": [{"text": "具有 {v} 个咒符位", "cur": 1, "min": 1, "max": 3}, {"text": "+{v} 护甲", "cur": 140, "min": 140, "max": 180}]
+  },
+  "unique": {
+    "name": "熔火信条",
+    "en": "Molten Tenet",
+    "icon": "uniq_plate_belt",
+    "mods": [{"tmpl": "获得等同于10%物理伤害的额外火焰伤害"}, {"tmpl": "+{v} 力量", "min": 10, "max": 20}, {"tmpl": "火焰抗性 +{v}%", "min": 25, "max": 50}, {"tmpl": "+{v}% 的护甲同样作用于火焰伤害", "min": 25, "max": 50}, {"tmpl": "在场的敌人获得等同于物理伤害 10% 的额外火焰伤害"}, {"tmpl": "将避免的火焰伤害的 10% 吸纳为生命"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

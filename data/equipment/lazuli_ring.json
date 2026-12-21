@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "lazuli_ring",
+    "target": "jewel",
+    "name": "青金戒指",
+    "sub": "戒指",
+    "type": "青金戒指 · 戒指 · 饰品",
+    "icon": "base_lazuli_ring",
+    "ilvl": 80,
+    "order": 1,
+    "implicits": [{"text": "+{v} 魔力上限", "cur": 20, "min": 20, "max": 30}]
+  },
+  "unique": {
+    "name": "德瑞的魔具",
+    "en": "Doedres Damning",
+    "icon": "uniq_lazuli_ring",
+    "mods": [{"tmpl": "所有元素抗性 +{v}%", "min": 5, "max": 15}, {"tmpl": "每击败一名敌人获得 {v} 点魔力", "min": 1, "max": 10}, {"tmpl": "你能施加一个额外诅咒"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

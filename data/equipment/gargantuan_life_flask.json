@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "gargantuan_life_flask",
+    "target": "flask",
+    "name": "恢弘生命药剂",
+    "sub": "生命药剂",
+    "type": "恢弘生命药剂 · 生命药剂 · 药剂",
+    "icon": "base_gargantuan_life_flask",
+    "ilvl": 80,
+    "order": 1,
+    "stats": [["回复", "5 秒内回复 710 生命"], ["充能", "75 上限 · 每次消耗 10"]],
+    "req": "等级 40",
+    "implicits": []
+  },
+  "unique": {
+    "name": "战士之血",
+    "en": "Blood of the Warrior",
+    "icon": "uniq_gargantuan_life_flask",
+    "mods": [{"tmpl": "生命回复总降 90%"}, {"tmpl": "未保留的生命全满时不移除效果"}, {"tmpl": "效果期间将所受伤害的 {v}% 吸纳为生命", "min": 15, "max": 30}, {"tmpl": "效果期间被敌人击中时获得 {v} 点怒火", "min": 3, "max": 5}, {"tmpl": "效果期间不具有固有的怒火损失"}, {"tmpl": "持续时间延长 {v}%", "min": 25, "max": 50}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

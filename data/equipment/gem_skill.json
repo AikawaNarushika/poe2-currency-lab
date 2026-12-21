@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "gem_skill",
+    "target": "gem",
+    "name": "未切割的技能宝石",
+    "sub": "技能宝石",
+    "type": "未切割的技能宝石 · 技能宝石",
+    "icon": "base_gem_skill",
+    "ilvl": null,
+    "order": 0,
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

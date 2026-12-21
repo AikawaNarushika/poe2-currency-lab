@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "ultimate_mana_flask",
+    "target": "flask",
+    "name": "终极魔力药剂",
+    "sub": "魔力药剂",
+    "type": "终极魔力药剂 · 魔力药剂 · 药剂",
+    "icon": "base_ultimate_mana_flask",
+    "ilvl": 80,
+    "order": 2,
+    "stats": [["回复", "3 秒内回复 310 魔力"], ["充能", "75 上限 · 每次消耗 10"]],
+    "req": "等级 60",
+    "implicits": []
+  },
+  "unique": {
+    "name": "消融漩涡",
+    "en": "Melting Maelstrom",
+    "icon": "uniq_ultimate_mana_flask",
+    "mods": [{"tmpl": "未保留的魔力全满时不移除效果"}, {"tmpl": "持续时间延长 {v}%", "min": 200, "max": 250}, {"tmpl": "生效期间每过 3 秒，对 3 米内的敌人造成这几秒内消耗魔力的 100% 的混沌伤害"}, {"tmpl": "效果结束时对你造成当前魔力 25% 的混沌伤害"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

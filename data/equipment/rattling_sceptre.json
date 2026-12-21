@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "rattling_sceptre",
+    "target": "caster",
+    "name": "罪孽权杖",
+    "sub": "权杖",
+    "type": "罪孽权杖 · 权杖 · 法系武器",
+    "icon": "base_rattling_sceptre",
+    "ilvl": 82,
+    "order": 4,
+    "stats": [["投掷时间", "0.80 秒"], ["引爆类型", "邻近"], ["精魂", "100"]],
+    "implicits": [{"text": "获得技能：魔侍武士"}]
+  },
+  "unique": {
+    "name": "黑暗渎神",
+    "en": "The Dark Defiler",
+    "icon": "uniq_rattling_sceptre",
+    "mods": [{"tmpl": "每个亡灵召唤生物使你获得相当于 5% 伤害的混沌伤害"}, {"tmpl": "+{v} 魔力上限", "min": 20, "max": 30}, {"tmpl": "+{v} 智慧", "min": 5, "max": 10}, {"tmpl": "魔力再生率提高 {v}%", "min": 10, "max": 30}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

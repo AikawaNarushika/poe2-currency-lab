@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "waystone15",
+    "target": "waystone",
+    "name": "路径石（15 阶）",
+    "sub": "怪物等级 79",
+    "type": "路径石 · 终局地图 · 怪物等级 79",
+    "icon": "base_waystone15",
+    "ilvl": 79,
+    "order": 0,
+    "stats": [["怪物等级", "79"], ["物品等级", "79"]],
+    "implicits": [{"text": "物品数量 +{v}%", "cur": 12, "min": 5, "max": 20}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

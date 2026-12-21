@@ -13,7 +13,7 @@
 
 - **快速检索**：按 `/` 或 `Ctrl+K` 唤起，通货、装备底材、术语分组列出，上下键选择、回车直达
 - **术语解释**：页面里带虚线下划线的词都能悬停查看说明（前缀、后缀、品质、基底属性、熔炉印记、灵魂之井等 80 余条），点击可固定，`Esc` 关闭
-- **游戏工作台切换**：左侧 6 个工作台——通货工艺台 / 重铸台 / 铸造大师（3→1）/ 分解台 / 灵魂之井 / 通货兑换，共享同一件演示物品，界面按游戏风格重做
+- **游戏工作台切换**：左侧 6 个工作台——通货工艺台 / 重铸台 / 铸造大师（3→1）/ 分解台 / 灵魂之井 / 自定义编辑，共享同一件演示物品，界面按游戏风格重做
 - **通货工艺台**：9 大目标分类、81 种真实底材（含 8 个天赋树珠宝），图标与隐含词缀按游戏内素材制作；稀有度可提前设定（白 / 蓝 / 黄 / 传奇），传奇取该底材对应的真实传奇（64 个），名称、图标、词缀各自独立
 - **基底属性**：武器物理伤害 / 暴击 / 攻速 / 范围、护甲 / 闪避 / 护盾 / 格挡 / 移动速度、权杖精魂、药剂回复与需求等级和属性全部来自 poe2db.cn；品质提升时被放大的数值用绿色标出
 - **完整做装流程**：蜕变 → 增幅 → 富豪 → 崇高 → 混沌，以及高级 / 完美版本、无效石、神圣石、瓦尔宝珠、机会石、镜子等；黄装上限 3 前缀 + 3 后缀
@@ -65,10 +65,19 @@ python -m http.server 8000
 
 ```
 .
-├── poe2-currency-lab.html          # 页面全部结构、样式与逻辑（单文件）
+├── poe2-currency-lab.html          # 页面结构、样式与逻辑（数据从 data/bundle.js 读取）
+├── data/
+│   ├── targets.json                # 目标分类
+│   ├── equipment/*.json            # 每件装备一个文件：底材 + 可选传奇
+│   └── bundle.js                   # 构建产物：页面加载的合并数据
 ├── icons/                          # 235 个 WebP 图标：通货 / 底材 / 传奇 / 珠宝 / 熔炉印记
+├── tools/
+│   ├── validate_data.py            # 校验装备 JSON 与图标
+│   └── build_data.py               # 生成 bundle.js；--check / --inline
 ├── docs/
-│   └── preview.png                 # 页面预览图
+│   ├── preview.png                 # 页面预览图
+│   └── CONTRIBUTING.md             # 贡献指南：提交一件装备的完整步骤
+├── .github/                        # PR 模板与 CI 校验
 ├── poe2-currency-lab.backup.html   # 早期版本备份，可忽略
 ├── video-helper.js                 # 录制时用于读取窗口尺寸的辅助脚本
 ├── CHANGELOG.md                    # 版本记录与发行说明
@@ -107,9 +116,16 @@ python -m http.server 8000
 
 ---
 
-## 反馈与贡献
+## 参与贡献
 
-发现译名、数值、词缀或对应关系有误，欢迎提 Issue；也欢迎 PR 补充底材、术语与图鉴条目。改文案或数据后刷新页面即可看到效果，无需重新构建。版本记录与发行说明见 [CHANGELOG.md](CHANGELOG.md)。
+装备数据已经接口化：**一件装备 = `data/equipment/<id>.json` + 一张图标**。改完运行 `python tools/build_data.py` 生成 `data/bundle.js` 即可提 PR，不需要改 HTML / JS。
+
+- 字段说明、图标规范与完整步骤见 [docs/CONTRIBUTING.md](docs/CONTRIBUTING.md)
+- 本地自检：`python tools/validate_data.py` 与 `python tools/build_data.py --check`
+- 行为逻辑（通货作用、工作台结算）仍在页面 JS 里；纯数据贡献只碰 `data/` 与 `icons/`
+- 发版单文件：`python tools/build_data.py --inline` 生成 `dist/poe2-currency-lab.html`
+
+发现译名、数值、词缀或对应关系有误，欢迎提 Issue；也欢迎 PR 补充底材、传奇、术语与图鉴条目。版本记录与发行说明见 [CHANGELOG.md](CHANGELOG.md)。
 
 ---
 

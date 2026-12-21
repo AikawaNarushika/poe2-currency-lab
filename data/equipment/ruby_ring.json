@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "ruby_ring",
+    "target": "jewel",
+    "name": "红玉戒指",
+    "sub": "戒指",
+    "type": "红玉戒指 · 戒指 · 饰品",
+    "icon": "base_ruby_ring",
+    "ilvl": 80,
+    "order": 2,
+    "req": "等级 8",
+    "implicits": [{"text": "+{v}% 火焰抗性", "cur": 20, "min": 20, "max": 30}]
+  },
+  "unique": {
+    "name": "沸腾桎梏",
+    "en": "Blistering Bond",
+    "icon": "uniq_ruby_ring",
+    "mods": [{"tmpl": "+{v} 生命上限", "min": 40, "max": 60}, {"tmpl": "火焰抗性 +{v}%", "min": 20, "max": 30}, {"tmpl": "冰霜抗性 {v}%", "min": -15, "max": -10}, {"tmpl": "你受到的流血物理伤害改为火焰伤害"}, {"tmpl": "火焰伤害也作用于流血强度"}, {"tmpl": "你施加的流血造成火焰伤害而非物理伤害"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

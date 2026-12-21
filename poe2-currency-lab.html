@@ -479,6 +479,46 @@
   .wb-table tr:last-child td{border-bottom:0}
   .wb-table td:last-child,.wb-table th:last-child{text-align:right;font-family:var(--mono)}
 
+  /* ---------- 自定义编辑 ---------- */
+  .ce-sec{margin-bottom:14px}
+  .ce-sec-title{font-family:var(--mono);font-size:8.5px;letter-spacing:.18em;color:#7a705c;text-transform:uppercase;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}
+  .ce-mod{display:flex;align-items:center;gap:8px;padding:6px 8px;border:1px solid #2b251c;background:rgba(16,13,9,.7);margin-bottom:5px}
+  .ce-mod .ce-type{font-family:var(--mono);font-size:8px;letter-spacing:.08em;padding:1px 5px;border:1px solid #3a3226;color:#a99d87;flex:0 0 auto}
+  .ce-mod .ce-type.prefix{color:#9fb6e8;border-color:#33415e}
+  .ce-mod .ce-type.suffix{color:#c9a0e8;border-color:#4a3760}
+  .ce-mod .ce-tier{font-family:var(--mono);font-size:9px;color:#8b7f68;min-width:20px}
+  .ce-mod .ce-text{flex:1;font-size:10.5px;color:#d5cbb7;line-height:1.4}
+  .ce-mod .ce-lock{font-family:var(--mono);font-size:8px;color:#6f6655;letter-spacing:.06em}
+  .ce-btn{font-size:10px;padding:2px 8px;border:1px solid #3a3226;color:#b8a678;background:transparent;transition:.15s;cursor:pointer;flex:0 0 auto}
+  .ce-btn:hover{border-color:rgba(201,164,92,.6);color:var(--accent);background:rgba(201,164,92,.06)}
+  .ce-btn:disabled{opacity:.35;cursor:not-allowed}
+  .ce-btn.primary{border-color:rgba(201,164,92,.55);background:rgba(201,164,92,.12);color:#f0dfb6}
+  .ce-btn.danger{color:#d99a8a;border-color:#5a3028}
+  .ce-btn.danger:hover{border-color:#c0573f;background:rgba(192,57,63,.08);color:#f0b4a4}
+  .ce-form{border:1px solid rgba(201,164,92,.35);background:linear-gradient(180deg,rgba(28,23,16,.85),rgba(13,11,8,.9));padding:10px 11px;margin:8px 0 10px}
+  .ce-form-row{display:flex;align-items:center;gap:8px;margin-bottom:7px}
+  .ce-form-row:last-child{margin-bottom:0}
+  .ce-lbl{font-size:9.5px;color:#8b7f68;min-width:44px;letter-spacing:.04em}
+  .ce-sel,.ce-input{
+    flex:1;min-width:0;background:#0c0a07;border:1px solid #2f2820;color:#e0cf9f;
+    font-family:var(--mono);font-size:10px;padding:4px 6px;outline:none;
+  }
+  .ce-sel:focus,.ce-input:focus{border-color:rgba(201,164,92,.6)}
+  .ce-num{display:flex;align-items:center;gap:6px;flex:1;min-width:0}
+  .ce-num .ce-input{width:100%;flex:1;text-align:right}
+  .ce-range{flex:1;accent-color:#c9a45c;min-width:60px}
+  .ce-val{font-family:var(--mono);font-size:10px;color:#e0cf9f;min-width:34px;text-align:right}
+  .ce-hint{font-size:9px;color:#6f6655;line-height:1.6}
+  .ce-actions{display:flex;gap:6px;margin-top:8px}
+  .ce-basetable{display:flex;flex-direction:column;gap:5px}
+  .ce-baserow{display:flex;align-items:center;gap:8px}
+  .ce-baserow .ce-k{width:86px;flex:0 0 86px;font-size:10px;color:#a99d87;letter-spacing:.02em}
+  .ce-baserow .ce-num{flex:0 0 auto;width:auto}
+  .ce-baserow .ce-num .ce-input{width:82px;flex:0 0 82px}
+  .ce-baserow .ce-hint{min-width:84px;text-align:right;flex:0 0 auto;margin-left:auto}
+  .ce-empty{font-size:10px;color:#6c6353;padding:8px 0;line-height:1.7}
+
+
 
   .console-wrap{border-top:1px solid var(--rule);background:#080706}
   .console-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 18px 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:#6f6655}
@@ -882,9 +922,9 @@
           <span class="wb-ico"><img src="icons/bone.webp" alt=""></span>
           <span class="wb-txt"><b>灵魂之井</b><em>Well of Souls</em></span>
         </button>
-        <button type="button" class="wb-tab" data-wb="exchange" title="通货兑换：玩家挂单撮合的通货交易">
-          <span class="wb-ico"><img src="icons/gold.webp" alt=""></span>
-          <span class="wb-txt"><b>通货兑换</b><em>Exchange</em></span>
+        <button type="button" class="wb-tab" data-wb="custom" title="自定义编辑：在物等与词缀池允许的范围内改写词缀和基底属性">
+          <span class="wb-ico"><img src="icons/divine.webp" alt=""></span>
+          <span class="wb-txt"><b>自定义</b><em>Custom Edit</em></span>
         </button>
         <div class="wb-rail-foot">PoE2 1.0<br>工作台</div>
       </aside>
@@ -962,7 +1002,7 @@
           <div class="ops-pane" data-ops="forge" id="paneForge"></div>
           <div class="ops-pane" data-ops="salvage" id="paneSalvage"></div>
           <div class="ops-pane" data-ops="souls" id="paneSouls"></div>
-          <div class="ops-pane" data-ops="exchange" id="paneExchange"></div>
+          <div class="ops-pane" data-ops="custom" id="paneCustom"></div>
         </div>
       </div>
 
@@ -1208,6 +1248,21 @@
         </div>
         <p style="margin-top:10px"><b>译名提示：</b>poe2db 简中把 Jeweller's Orb 三档记作「低等 / 高等 / 完美工匠石」，本页图鉴沿用了「初级 / 高阶 / 完美珠宝匠石」；给装备「打符文插槽」的 Artificer's Orb 在简中图鉴里叫「巧匠石」，本页叫「工匠石」，两者不是同一颗通货。</p>
       </div>
+
+      <div class="rule-card wide">
+        <h3>自定义编辑<small>CUSTOM EDIT · SANDBOX</small></h3>
+        <p>左侧「自定义」工作台允许在<b>当前装备与物品等级允许的范围内</b>手动改写词缀与基底属性，方便对照游戏内数值做实验；它不改变物等与词缀池规则，只是把「随机 roll」换成「你自己填」。</p>
+        <ul class="rule-list">
+          <li><b>词缀池</b>：只能选当前目标 + 当前物等已解锁的词缀（与工艺台共用同一套解锁门槛）；未解锁的词缀不会出现在下拉里。</li>
+          <li><b>阶级</b>：只能选当前物等允许的 T 阶（物等 75+ 才可选 T1，25 以下只能 T4）；珠宝不分阶，恒 T1。</li>
+          <li><b>数值</b>：限制在所选 T 阶的区间内（T1 取词缀范围最高 1/4，T4 取最低 1/4），滑块与数字框都会按区间截断。</li>
+          <li><b>槽位</b>：前缀 / 后缀各 3 条（魔法 1 / 1）；添加时受上限约束，删除后空出槽位。</li>
+          <li><b>锁定词缀</b>：破溃 / 分裂词缀、熔炉印记、未揭露的亵渎词缀、精髓与工艺词缀不可编辑或删除。</li>
+          <li><b>基底属性</b>：以底材原值为基准，下限 50%、上限原值 × (1 + 物等/100)（物等 100 最多 2 倍）；区间型（物理伤害）分别限制并保证最小值 ≤ 最大值。</li>
+          <li><b>需求</b>：需求等级限制在 1 ~ 物等，力量 / 敏捷 / 智慧限制 0 ~ 200；没有需求的底材不显示需求编辑。</li>
+        </ul>
+        <p>所有修改都走同一套撤回与日志：点右上角「撤回」或 Ctrl+Z 可退回，日志会写出「基底 · 物理伤害：6-9 → 8-12」这样的明细。真实游戏中基底属性由底材固定，这里是教学用的可调模拟。</p>
+      </div>
     </div>
 
     <div class="warnbox">
@@ -1257,23 +1312,30 @@
 <!-- 术语悬浮提示 -->
 <div class="gtip" id="gtip" role="tooltip" aria-hidden="true"></div>
 
+<script src="data/bundle.js"></script>
 <script>
 (function(){
   "use strict";
 
   /* ====================== 基础数据 ====================== */
   /* 目标分类（工艺台页签） */
-  const TARGETS = {
-    martial:  {label:"军用武器"},
-    armour:   {label:"护甲"},
-    caster:   {label:"法系武器"},
-    jewel:    {label:"戒指 / 项链"},
-    belt:     {label:"腰带"},
-    flask:    {label:"药剂"},
-    gem:      {label:"技能宝石"},
-    waystone: {label:"路径石"},
-    treejewel:{label:"珠宝"}
-  };
+  /* ====================== 数据接口（data/bundle.js） ======================
+     装备数据由 data/equipment/*.json 维护，运行 python tools/build_data.py 生成 data/bundle.js。
+     页面用经典 <script src="data/bundle.js"> 加载，兼容 file:// 双击打开。 */
+  const POE2_DATA = window.POE2_DATA || null;
+  if(!POE2_DATA){
+    document.addEventListener("DOMContentLoaded", function(){
+      var b = document.createElement("div");
+      b.style.cssText = "position:fixed;left:0;right:0;top:0;z-index:9999;background:#5a1f16;color:#ffd9c9;padding:10px 16px;font:13px/1.6 sans-serif;text-align:center";
+      b.textContent = "缺少 data/bundle.js：请把 data/ 目录与 HTML 放在同一级，或运行 python tools/build_data.py 重新生成。";
+      document.body.appendChild(b);
+    });
+  }
+  /* 目标分类（来自 data/targets.json，顺序即分组顺序） */
+  const TARGETS = {};
+  if(POE2_DATA && POE2_DATA.targets){
+    Object.keys(POE2_DATA.targets).forEach(function(k){ TARGETS[k] = {label: POE2_DATA.targets[k]}; });
+  }
   const EQUIP = ["martial","armour","caster"];
   /* "jewel" = 戒指 / 项链（饰品）；"treejewel" = 镶嵌天赋树插槽的珠宝 */
   const ALL_TARGETS = EQUIP.concat(["jewel","treejewel","belt","flask","gem","waystone"]);
@@ -1286,107 +1348,25 @@
 
   /* 每个分类下可自由选择的底材（图标均为 PoE2DB 游戏素材，已打包在 icons/base_*.webp）
      implicits：不写 min/max 表示固定文字（不参与重 roll） */
-  const BASES = {
-    martial: [
-      {id:"shortsword", name:"短剑", sub:"单手剑", type:"短剑 · 单手剑 · 军用武器", icon:"base_shortsword", ilvl:82, stats:[["物理伤害","6-9"],["暴击率","5%"],["每秒攻击次数","1.55"],["武器范围","1.3"]], implicits:[{text:"获得技能：招架"}]},
-      {id:"sanctuary_sword", name:"庇护之剑", sub:"单手剑", type:"庇护之剑 · 单手剑 · 军用武器", icon:"base_sanctuary_sword", ilvl:82, stats:[["物理伤害","10-17"],["暴击率","5%"],["每秒攻击次数","1.45"],["武器范围","1.3"]], req:"等级 10 · 力量 11 · 敏捷 15", implicits:[{text:"获得技能：招架"}, {text:"被招架减益额外持续 +1 秒"}]},
-      {id:"claymore", name:"双刃砍刀", sub:"双手剑（大剑）· 无传奇", type:"双刃砍刀 · 双手剑 · 军用武器", icon:"base_claymore", ilvl:82, stats:[["物理伤害","67-91"],["暴击率","5%"],["每秒攻击次数","1.2"],["武器范围","1.6"]], req:"等级 51 · 力量 59 · 敏捷 42", implicits:[{text:"对传奇的敌人造成终结打击"}]},
-      {id:"bastard_sword", name:"步兵巨剑", sub:"双手剑", type:"步兵巨剑 · 双手剑 · 军用武器", icon:"base_bastard_sword", ilvl:82, stats:[["物理伤害","12-22"],["暴击率","5%"],["每秒攻击次数","1.25"],["武器范围","1.6"]], req:"等级 5 · 力量 9 · 敏捷 8", implicits:[{text:"获得技能：等级 2 极寒旋风斩"}]},
-      {id:"vampiric_longsword", name:"吸血长剑", sub:"双手剑", type:"吸血长剑 · 双手剑 · 军用武器", icon:"base_vampiric_longsword", ilvl:82, stats:[["物理伤害","15-25"],["暴击率","5%"],["每秒攻击次数","1.25"],["武器范围","1.6"]], req:"等级 9 · 力量 14 · 敏捷 11", implicits:[{text:"物理伤害的 {v}% 转化为生命偷取", cur:8, min:8, max:12}]},
-      {id:"wooden_club", name:"木棒", sub:"单手锤", type:"木棒 · 单手锤 · 军用武器", icon:"base_wooden_club", ilvl:82, stats:[["物理伤害","6-10"],["暴击率","5%"],["每秒攻击次数","1.45"],["武器范围","1.3"]], implicits:[]},
-      {id:"slim_mace", name:"细柄钉锤", sub:"单手锤", type:"细柄钉锤 · 单手锤 · 军用武器", icon:"base_slim_mace", ilvl:82, stats:[["物理伤害","12-18"],["暴击率","5%"],["每秒攻击次数","1.45"],["武器范围","1.3"]], req:"等级 10 · 力量 21", implicits:[]},
-      {id:"oak_greathammer", name:"橡木大锤", sub:"双手锤", type:"橡木大锤 · 双手锤 · 军用武器", icon:"base_oak_greathammer", ilvl:82, stats:[["物理伤害","14-25"],["暴击率","5%"],["每秒攻击次数","1.05"],["武器范围","1.5"]], req:"等级 4 · 力量 11", implicits:[{text:"造成的晕眩积蓄值提高 {v}%", cur:20, min:20, max:40}]},
-      {id:"recurve_bow", name:"反曲弓", sub:"弓", type:"反曲弓 · 弓 · 军用武器", icon:"base_recurve_bow", ilvl:82, stats:[["物理伤害","15-31"],["暴击率","5%"],["每秒攻击次数","1.1"]], req:"等级 16 · 敏捷 31", implicits:[]},
-      {id:"tense_crossbow", name:"紧弦战弩", sub:"战弩", type:"紧弦战弩 · 战弩 · 军用武器", icon:"base_tense_crossbow", ilvl:82, stats:[["物理伤害","9-16"],["暴击率","5%"],["每秒攻击次数","1.6"],["装填时间","0.85"]], req:"等级 5 · 力量 9 · 敏捷 9", implicits:[{text:"弩箭速度提高 {v}%", cur:20, min:20, max:30}]},
-      {id:"hardwood_spear", name:"硬木长矛", sub:"长矛", type:"硬木长矛 · 长矛 · 军用武器", icon:"base_hardwood_spear", ilvl:82, stats:[["物理伤害","5-9"],["暴击率","5%"],["每秒攻击次数","1.6"],["武器范围","1.5"]], implicits:[{text:"获得技能：战矛飞掷"}]},
-      {id:"glass_shank", name:"玻璃利片", sub:"匕首", type:"玻璃利片 · 匕首 · 军用武器", icon:"base_glass_shank", ilvl:82, stats:[["物理伤害","4-7"],["暴击率","15%"],["每秒攻击次数","1.85"],["武器范围","1.4"]], implicits:[]},
-      {id:"crone_knife", name:"巫妪小刀", sub:"匕首", type:"巫妪小刀 · 匕首 · 军用武器", icon:"base_crone_knife", ilvl:82, stats:[["物理伤害","4.5-9.75"],["冰霜伤害","1.5-3.25"],["暴击率","17%"],["每秒攻击次数","1.8"],["武器范围","1.4"]], req:"等级 5 · 敏捷 9 · 智慧 8", implicits:[]},
-      {id:"crude_claw", name:"粗制利爪", sub:"爪 · 无传奇", type:"粗制利爪 · 爪 · 军用武器", icon:"base_crude_claw", ilvl:82, stats:[["物理伤害","4-10"],["暴击率","5%"],["每秒攻击次数","1.65"],["武器范围","1.1"]], implicits:[]},
-      {id:"splintered_flail", name:"碎裂连枷", sub:"连枷 · 无传奇", type:"碎裂连枷 · 连枷 · 军用武器", icon:"base_splintered_flail", ilvl:82, stats:[["物理伤害","6-9"],["暴击率","10%"],["每秒攻击次数","1.45"],["武器范围","1.3"]], implicits:[]},
-      {id:"wrapped_quarterstaff", name:"裹布节杖", sub:"长棍（节杖）", type:"裹布节杖 · 长棍 · 军用武器", icon:"base_wrapped_quarterstaff", ilvl:82, stats:[["物理伤害","7-12"],["暴击率","10%"],["每秒攻击次数","1.4"],["武器范围","1.4"]], implicits:[{text:"你造成的流血强度提高 50%"}]},
-      {id:"long_quarterstaff", name:"长柄节杖", sub:"长棍", type:"长柄节杖 · 长棍 · 军用武器", icon:"base_long_quarterstaff", ilvl:82, stats:[["物理伤害","8-17"],["暴击率","10%"],["每秒攻击次数","1.35"],["武器范围","1.4"]], req:"等级 4 · 敏捷 9", implicits:[{text:"此武器的近战打击范围提高 16%"}]}
-    ],
-    armour: [
-      {id:"rusted_cuirass", name:"锈蚀胸甲", sub:"胸甲", type:"锈蚀胸甲 · 胸甲 · 护甲", icon:"base_rusted_cuirass", ilvl:82, stats:[["护甲","45"],["基础移动速度","-0.05"]], implicits:[]},
-      {id:"chain_mail", name:"环锁甲", sub:"胸甲", type:"环锁甲 · 胸甲 · 护甲", icon:"base_chain_mail", ilvl:82, stats:[["护甲","25"],["闪避值","16"],["基础移动速度","-0.04"]], implicits:[]},
-      {id:"rusted_greathelm", name:"锈蚀巨盔", sub:"头盔", type:"锈蚀巨盔 · 头盔 · 护甲", icon:"base_rusted_greathelm", ilvl:82, stats:[["护甲","29"]], implicits:[]},
-      {id:"shabby_hood", name:"破旧兜帽", sub:"头盔", type:"破旧兜帽 · 头盔 · 护甲", icon:"base_shabby_hood", ilvl:82, stats:[["闪避值","19"]], implicits:[]},
-      {id:"riveted_mitts", name:"铆接护手", sub:"手套", type:"铆接护手 · 手套 · 护甲", icon:"base_riveted_mitts", ilvl:82, stats:[["护甲","38"]], req:"等级 11 · 力量 16", implicits:[]},
-      {id:"suede_bracers", name:"绒皮护腕", sub:"手套", type:"绒皮护腕 · 手套 · 护甲", icon:"base_suede_bracers", ilvl:82, stats:[["闪避值","10"]], implicits:[]},
-      {id:"rough_greaves", name:"粗制胫甲", sub:"靴子", type:"粗制胫甲 · 靴子 · 护甲", icon:"base_rough_greaves", ilvl:82, stats:[["护甲","22"]], implicits:[{text:"移动速度提高 10%"}]},
-      {id:"laced_boots", name:"花边靴", sub:"靴子", type:"花边靴 · 靴子 · 护甲", icon:"base_laced_boots", ilvl:82, stats:[["闪避值","47"]], req:"等级 11 · 敏捷 17", implicits:[{text:"移动速度提高 5%"}]},
-      {id:"effigial_tower_shield", name:"塑像塔盾", sub:"盾牌（塔盾）", type:"塑像塔盾 · 盾牌 · 护甲", icon:"base_effigial_tower_shield", ilvl:82, stats:[["格挡几率","26%"],["护甲","76"],["基础移动速度","-0.03"]], req:"等级 21 · 力量 32", implicits:[{text:"获得技能：架盾"}]},
-      {id:"leather_buckler", name:"皮制轻盾", sub:"盾牌（轻盾）", type:"皮制轻盾 · 盾牌 · 护甲", icon:"base_leather_buckler", ilvl:82, stats:[["格挡几率","20%"],["闪避值","10"]], implicits:[{text:"获得技能：招架"}]}
-    ],
-    caster: [
-      {id:"withered_wand", name:"凋零法杖", sub:"法杖", type:"凋零法杖 · 法杖 · 法系武器", icon:"base_withered_wand", ilvl:82, implicits:[{text:"获得技能：混沌箭"}]},
-      {id:"frigid_wand", name:"严寒法杖", sub:"法杖", type:"严寒法杖 · 法杖 · 法系武器", icon:"base_frigid_wand", ilvl:82, req:"等级 45 · 智慧 80", implicits:[{text:"获得技能：凛冬碎片"}]},
-      {id:"ashen_staff", name:"枯灰长杖", sub:"长杖", type:"枯灰长杖 · 长杖 · 法系武器", icon:"base_ashen_staff", ilvl:82, implicits:[{text:"获得技能：火焰弹"}]},
-      {id:"voltaic_staff", name:"雷霆长杖", sub:"长杖", type:"雷霆长杖 · 长杖 · 法系武器", icon:"base_voltaic_staff", ilvl:82, req:"等级 2", implicits:[{text:"获得技能：闪电"}]},
-      {id:"rattling_sceptre", name:"罪孽权杖", sub:"权杖", type:"罪孽权杖 · 权杖 · 法系武器", icon:"base_rattling_sceptre", ilvl:82, stats:[["投掷时间","0.80 秒"],["引爆类型","邻近"],["精魂","100"]], implicits:[{text:"获得技能：魔侍武士"}]},
-      {id:"shrine_sceptre", name:"圣地权杖", sub:"权杖", type:"圣地权杖 · 权杖 · 法系武器", icon:"base_shrine_sceptre", ilvl:82, stats:[["精魂","100"]], req:"等级 26 · 力量 17 · 智慧 38", implicits:[{text:"获得技能：火焰净化"}]}
-    ],
-    jewel: [
-      {id:"iron_ring", name:"锻铁戒指", sub:"戒指", type:"锻铁戒指 · 戒指 · 饰品", icon:"base_iron_ring", ilvl:80, implicits:[{text:"攻击附加 1 - 4 物理伤害"}]},
-      {id:"lazuli_ring", name:"青金戒指", sub:"戒指", type:"青金戒指 · 戒指 · 饰品", icon:"base_lazuli_ring", ilvl:80, implicits:[{text:"+{v} 魔力上限", cur:20, min:20, max:30}]},
-      {id:"ruby_ring", name:"红玉戒指", sub:"戒指", type:"红玉戒指 · 戒指 · 饰品", icon:"base_ruby_ring", ilvl:80, req:"等级 8", implicits:[{text:"+{v}% 火焰抗性", cur:20, min:20, max:30}]},
-      {id:"sapphire_ring", name:"蓝玉戒指", sub:"戒指", type:"蓝玉戒指 · 戒指 · 饰品", icon:"base_sapphire_ring", ilvl:80, req:"等级 12", implicits:[{text:"+{v}% 冰霜抗性", cur:20, min:20, max:30}]},
-      {id:"topaz_ring", name:"黄玉戒指", sub:"戒指", type:"黄玉戒指 · 戒指 · 饰品", icon:"base_topaz_ring", ilvl:80, req:"等级 16", implicits:[{text:"+{v}% 闪电抗性", cur:20, min:20, max:30}]},
-      {id:"amethyst_ring", name:"紫晶戒指", sub:"戒指", type:"紫晶戒指 · 戒指 · 饰品", icon:"base_amethyst_ring", ilvl:80, req:"等级 20", implicits:[{text:"+{v}% 混沌抗性", cur:7, min:7, max:13}]},
-      {id:"emerald_ring", name:"翡翠戒指", sub:"戒指", type:"翡翠戒指 · 戒指 · 饰品", icon:"base_emerald_ring", ilvl:80, req:"等级 26", implicits:[{text:"+{v} 命中值", cur:120, min:120, max:160}]},
-      {id:"pearl_ring", name:"珠玉戒指", sub:"戒指", type:"珠玉戒指 · 戒指 · 饰品", icon:"base_pearl_ring", ilvl:80, req:"等级 32", implicits:[{text:"施法速度提高 {v}%", cur:7, min:7, max:10}]},
-      {id:"prismatic_ring", name:"三相戒指", sub:"戒指", type:"三相戒指 · 戒指 · 饰品", icon:"base_prismatic_ring", ilvl:80, req:"等级 35", implicits:[{text:"+{v}% 所有元素抗性", cur:7, min:7, max:10}]},
-      {id:"gold_ring", name:"金光戒指", sub:"戒指", type:"金光戒指 · 戒指 · 饰品", icon:"base_gold_ring", ilvl:80, req:"等级 40", implicits:[{text:"物品稀有度提高 {v}%", cur:6, min:6, max:15}]},
-      {id:"unset_ring", name:"潜能之戒", sub:"戒指", type:"潜能之戒 · 戒指 · 饰品", icon:"base_unset_ring", ilvl:80, req:"等级 44", implicits:[{text:"获得 1 个额外技能栏位"}]},
-      {id:"crimson_amulet", name:"赤红项链", sub:"项链", type:"赤红项链 · 项链 · 饰品", icon:"base_crimson_amulet", ilvl:80, implicits:[{text:"生命每秒再生 {v}", cur:2, min:2, max:4}]},
-      {id:"amber_amulet", name:"琥珀项链", sub:"项链", type:"琥珀项链 · 项链 · 饰品", icon:"base_amber_amulet", ilvl:80, req:"等级 8", implicits:[{text:"+{v} 力量", cur:10, min:10, max:15}]},
-      {id:"stellar_amulet", name:"星辉项链", sub:"项链", type:"星辉项链 · 项链 · 饰品", icon:"base_stellar_amulet", ilvl:80, req:"等级 25", implicits:[{text:"+{v} 全属性", cur:5, min:5, max:7}]},
-      {id:"solar_amulet", name:"日曜项链", sub:"项链", type:"日曜项链 · 项链 · 饰品", icon:"base_solar_amulet", ilvl:80, req:"等级 30", implicits:[{text:"+{v} 精魂", cur:10, min:10, max:15}]},
-      {id:"lunar_amulet", name:"月影项链", sub:"项链", type:"月影项链 · 项链 · 饰品", icon:"base_lunar_amulet", ilvl:80, req:"等级 14", implicits:[{text:"+{v} 能量护盾上限", cur:20, min:20, max:30}]},
-      {id:"lapis_amulet", name:"海玉项链", sub:"项链", type:"海玉项链 · 项链 · 饰品", icon:"base_lapis_amulet", ilvl:80, req:"等级 8", implicits:[{text:"+{v} 智慧", cur:10, min:10, max:15}]},
-      {id:"jade_amulet", name:"翠玉项链", sub:"项链", type:"翠玉项链 · 项链 · 饰品", icon:"base_jade_amulet", ilvl:80, req:"等级 8", implicits:[{text:"+{v} 敏捷", cur:10, min:10, max:15}]},
-      {id:"azure_amulet", name:"碧蓝项链", sub:"项链", type:"碧蓝项链 · 项链 · 饰品", icon:"base_azure_amulet", ilvl:80, implicits:[{text:"魔力再生率提高 {v}%", cur:20, min:20, max:30}]}
-    ],
-    belt: [
-      {id:"utility_belt", name:"万用腰带", sub:"腰带 · 法师之血底材", type:"万用腰带 · 腰带 · 饰品", icon:"base_utility_belt", ilvl:80, req:"等级 54", implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"20% 的药剂回复量立即生效"}]},
-      {id:"heavy_belt", name:"重革腰带", sub:"腰带 · 猎首底材", type:"重革腰带 · 腰带 · 饰品", icon:"base_heavy_belt", ilvl:80, req:"等级 50", implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"晕眩阈值提高 {v}%", cur:20, min:20, max:30}]},
-      {id:"rawhide_belt", name:"生皮腰带", sub:"腰带", type:"生皮腰带 · 腰带 · 饰品", icon:"base_rawhide_belt", ilvl:80, implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"药剂的生命回复提高 {v}%", cur:30, min:30, max:40}]},
-      {id:"linen_belt", name:"亚麻腰带", sub:"腰带", type:"亚麻腰带 · 腰带 · 饰品", icon:"base_linen_belt", ilvl:80, implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"药剂的魔力回复提高 {v}%", cur:30, min:30, max:40}]},
-      {id:"wide_belt", name:"宽大腰带", sub:"腰带", type:"宽大腰带 · 腰带 · 饰品", icon:"base_wide_belt", ilvl:80, req:"等级 14", implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"获得的药剂充能提高 {v}%", cur:20, min:20, max:30}]},
-      {id:"long_belt", name:"加长腰带", sub:"腰带", type:"加长腰带 · 腰带 · 饰品", icon:"base_long_belt", ilvl:80, req:"等级 20", implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"咒符效果的持续时间延长 {v}%", cur:15, min:15, max:20}]},
-      {id:"plate_belt", name:"嵌板腰带", sub:"腰带", type:"嵌板腰带 · 腰带 · 饰品", icon:"base_plate_belt", ilvl:80, req:"等级 25", implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"+{v} 护甲", cur:140, min:140, max:180}]},
-      {id:"ornate_belt", name:"华丽腰带", sub:"腰带", type:"华丽腰带 · 腰带 · 饰品", icon:"base_ornate_belt", ilvl:80, req:"等级 31", implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"使用的咒符充能降低 {v}%", cur:10, min:10, max:15}]},
-      {id:"mail_belt", name:"环锁腰带", sub:"腰带", type:"环锁腰带 · 腰带 · 饰品", icon:"base_mail_belt", ilvl:80, req:"等级 40", implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"使用的药剂充能降低 {v}%", cur:10, min:10, max:15}]},
-      {id:"double_belt", name:"双重腰带", sub:"腰带", type:"双重腰带 · 腰带 · 饰品", icon:"base_double_belt", ilvl:80, req:"等级 44", implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"获得的咒符充能提高 {v}%", cur:20, min:20, max:30}]},
-      {id:"fine_belt", name:"精致腰带", sub:"腰带", type:"精致腰带 · 腰带 · 饰品", icon:"base_fine_belt", ilvl:80, req:"等级 61", implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"药剂每秒获得 {v} 次充能", cur:0.25, min:0.25, max:0.33}]}
-    ],
-    flask: [
-      {id:"ultimate_life_flask", name:"终极生命药剂", sub:"生命药剂", type:"终极生命药剂 · 生命药剂 · 药剂", icon:"base_ultimate_life_flask", ilvl:80, stats:[["回复","3 秒内回复 920 生命"],["充能","75 上限 · 每次消耗 10"]], req:"等级 60", implicits:[]},
-      {id:"gargantuan_life_flask", name:"恢弘生命药剂", sub:"生命药剂", type:"恢弘生命药剂 · 生命药剂 · 药剂", icon:"base_gargantuan_life_flask", ilvl:80, stats:[["回复","5 秒内回复 710 生命"],["充能","75 上限 · 每次消耗 10"]], req:"等级 40", implicits:[]},
-      {id:"ultimate_mana_flask", name:"终极魔力药剂", sub:"魔力药剂", type:"终极魔力药剂 · 魔力药剂 · 药剂", icon:"base_ultimate_mana_flask", ilvl:80, stats:[["回复","3 秒内回复 310 魔力"],["充能","75 上限 · 每次消耗 10"]], req:"等级 60", implicits:[]},
-      {id:"gargantuan_mana_flask", name:"恢弘魔力药剂", sub:"魔力药剂", type:"恢弘魔力药剂 · 魔力药剂 · 药剂", icon:"base_gargantuan_mana_flask", ilvl:80, stats:[["回复","2 秒内回复 185 魔力"],["充能","75 上限 · 每次消耗 10"]], req:"等级 40", implicits:[]}
-    ],
-    gem: [
-      {id:"gem_skill", name:"未切割的技能宝石", sub:"技能宝石", type:"未切割的技能宝石 · 技能宝石", icon:"base_gem_skill", ilvl:null, implicits:[]},
-      {id:"gem_support", name:"未切割的辅助宝石", sub:"辅助宝石", type:"未切割的辅助宝石 · 辅助宝石", icon:"base_gem_support", ilvl:null, implicits:[]},
-      {id:"gem_spirit", name:"未切割的精魂宝石", sub:"精魂宝石", type:"未切割的精魂宝石 · 精魂宝石", icon:"base_gem_spirit", ilvl:null, implicits:[]}
-    ],
-    treejewel: [
-      {id:"jewel_ruby", name:"红玉", sub:"基本珠宝 · 力量", type:"红玉 · 珠宝 · 天赋树珠宝", icon:"base_jewel_ruby", ilvl:null, implicits:[]},
-      {id:"jewel_sapphire", name:"蓝玉", sub:"基本珠宝 · 智慧", type:"蓝玉 · 珠宝 · 天赋树珠宝", icon:"base_jewel_sapphire", ilvl:null, implicits:[]},
-      {id:"jewel_emerald", name:"翡翠", sub:"基本珠宝 · 敏捷", type:"翡翠 · 珠宝 · 天赋树珠宝", icon:"base_jewel_emerald", ilvl:null, implicits:[]},
-      {id:"jewel_diamond", name:"宝钻", sub:"基本珠宝", type:"宝钻 · 珠宝 · 天赋树珠宝", icon:"base_jewel_diamond", ilvl:null, implicits:[]},
-      {id:"jewel_timelost_ruby", name:"失落的红玉", sub:"失落珠宝 · 范围效果", type:"失落的红玉 · 珠宝 · 天赋树珠宝", icon:"base_jewel_timelost_ruby", ilvl:null, implicits:[]},
-      {id:"jewel_timelost_sapphire", name:"失落的蓝玉", sub:"失落珠宝 · 范围效果", type:"失落的蓝玉 · 珠宝 · 天赋树珠宝", icon:"base_jewel_timelost_sapphire", ilvl:null, implicits:[]},
-      {id:"jewel_timelost_emerald", name:"失落的翡翠", sub:"失落珠宝 · 范围效果", type:"失落的翡翠 · 珠宝 · 天赋树珠宝", icon:"base_jewel_timelost_emerald", ilvl:null, implicits:[]},
-      {id:"jewel_timelost_diamond", name:"失落的宝钻", sub:"失落珠宝 · 范围效果", type:"失落的宝钻 · 珠宝 · 天赋树珠宝", icon:"base_jewel_timelost_diamond", ilvl:null, implicits:[]}
-    ],
-    waystone: [
-      {id:"waystone15", name:"路径石（15 阶）", sub:"怪物等级 79", type:"路径石 · 终局地图 · 怪物等级 79", icon:"base_waystone15", ilvl:79, stats:[["怪物等级","79"],["物品等级","79"]], implicits:[{text:"物品数量 +{v}%", cur:12, min:5, max:20}]},
-      {id:"waystone14", name:"路径石（14 阶）", sub:"怪物等级 78", type:"路径石 · 终局地图 · 怪物等级 78", icon:"base_waystone14", ilvl:78, stats:[["怪物等级","78"],["物品等级","78"]], implicits:[{text:"物品数量 +{v}%", cur:12, min:5, max:20}]},
-      {id:"waystone13", name:"路径石（13 阶）", sub:"怪物等级 77", type:"路径石 · 终局地图 · 怪物等级 77", icon:"base_waystone13", ilvl:77, stats:[["怪物等级","77"],["物品等级","77"]], implicits:[{text:"物品数量 +{v}%", cur:12, min:5, max:20}]}
-    ]
-  };
+  /* 每个目标下的底材与传奇（来自 data/equipment/*.json；同目标内按 base.order 排序） */
+  const BASES = {};
+  Object.keys(TARGETS).forEach(function(k){ BASES[k] = []; });
+  const UNIQUE_BY_BASE = {};
+  if(POE2_DATA && POE2_DATA.equipment){
+    Object.keys(POE2_DATA.equipment).map(function(k){ return POE2_DATA.equipment[k]; })
+      .filter(function(eq){ return eq && eq.base && eq.base.id; })
+      .sort(function(a, b){
+        var oa = (a.base.order == null ? 999 : a.base.order), ob = (b.base.order == null ? 999 : b.base.order);
+        if(oa !== ob) return oa - ob;
+        return String(a.base.id).localeCompare(String(b.base.id));
+      })
+      .forEach(function(eq){
+        var b = eq.base;
+        if(!BASES[b.target]) return;
+        BASES[b.target].push(b);
+        if(eq.unique) UNIQUE_BY_BASE[b.id] = eq.unique;
+      });
+  }
   function getBase(target, baseId){
     const list = BASES[target] || [];
     for(let i=0;i<list.length;i++){ if(list[i].id === baseId) return list[i]; }
@@ -1641,73 +1621,6 @@
     return (pw ? pw + "的" : "") + baseName + (sw ? "·" + sw : "");
   }
 
-  /* 每个底材对应的真实传奇（国服译名 / 英文名 / 专属图标 / 真实词缀）；无传奇的底材不在此表 */
-  const UNIQUE_BY_BASE = {
-    shortsword: {name:"赤红短刃", en:"Redbeak", icon:"uniq_shortsword", mods:[{tmpl:"附加 13–16 至 21–24 物理伤害"}, {tmpl:"暴击几率 +5%"}, {tmpl:"攻击速度提高 10%"}, {tmpl:"若你在过去 20 秒内曾达到低血，则仍被视为处于低血"}, {tmpl:"伤害在低血时提高 100%"}]},
-    sanctuary_sword: {name:"翠绿獠牙", en:"Greentusk", icon:"uniq_sanctuary_sword", mods:[{tmpl:"附加 8–12 至 14–20 物理伤害"}, {tmpl:"攻击速度提高 {v}%", min:10, max:15}, {tmpl:"+{v} 敏捷", min:10, max:20}, {tmpl:"副手装备时，迅猛突刺击中时会施加被招架"}, {tmpl:"主手装备时，击中时不会移除被招架减益"}, {tmpl:"主手装备时，所有击中均视作消耗了被招架减益"}]},
-    bastard_sword: {name:"寒光剑", en:"Shiversting", icon:"uniq_bastard_sword", mods:[{tmpl:"物理伤害提高 {v}%", min:60, max:90}, {tmpl:"附加 15–20 至 30–40 冰霜伤害"}, {tmpl:"物理伤害的 {v}% 转化为魔力偷取", min:8, max:10}, {tmpl:"冻结积蓄值提高 50%"}, {tmpl:"无法被冻结"}]},
-    vampiric_longsword: {name:"阿格纳", en:"Agnar", icon:"uniq_vampiric_longsword", mods:[{tmpl:"使用该武器击中时，每有一级玩家等级，附加 2–4 至 5–7 的冰霜伤害"}, {tmpl:"暴击几率 +{v}%", min:5, max:8}, {tmpl:"+{v}% 暴击伤害加成", min:10, max:20}, {tmpl:"使用该武器击中时穿透被冻结敌人 50% 的冰霜抗性"}, {tmpl:"不可移动积蓄提高 {v}%", min:50, max:100}, {tmpl:"生命偷取回复量由你的冰霜伤害和物理伤害决定"}]},
-    wooden_club: {name:"布琳翰德印记", en:"Brynhands Mark", icon:"uniq_wooden_club", mods:[{tmpl:"附加 10–14 至 16–20 物理伤害"}, {tmpl:"+{v} 命中值", min:30, max:50}, {tmpl:"攻击速度降低 20%"}, {tmpl:"+{v} 力量", min:10, max:20}, {tmpl:"造成的晕眩积蓄值翻倍"}]},
-    slim_mace: {name:"霜息", en:"Frostbreath", icon:"uniq_slim_mace", mods:[{tmpl:"附加 8–12 至 16–20 物理伤害"}, {tmpl:"附加 8–12 至 16–20 冰霜伤害"}, {tmpl:"暴击几率 +5%"}, {tmpl:"对冻结的敌人具有终结效果"}, {tmpl:"此武器击中造成的所有伤害作用于冻结积蓄"}]},
-    oak_greathammer: {name:"雷姆诺的夺命凶器", en:"Hrimnors Hymn", icon:"uniq_oak_greathammer", mods:[{tmpl:"物理伤害提高 {v}%", min:80, max:120}, {tmpl:"+{v} 力量", min:10, max:15}, {tmpl:"每击败一名敌人获得 {v} 点生命", min:10, max:20}, {tmpl:"你自己使用的猛击技能造成一次额外余震"}]},
-    recurve_bow: {name:"裂心之弦", en:"Splinterheart", icon:"uniq_recurve_bow", mods:[{tmpl:"物理伤害提高 {v}%", min:120, max:160}, {tmpl:"+{v} 命中值", min:50, max:70}, {tmpl:"投射物速度提高 {v}%", min:20, max:30}, {tmpl:"投射物的分裂目标 +2"}]},
-    tense_crossbow: {name:"要塞的猛禽", en:"Rampart Raptor", icon:"uniq_tense_crossbow", mods:[{tmpl:"物理伤害提高 {v}%", min:40, max:60}, {tmpl:"攻击速度提高 {v}%", min:30, max:40}, {tmpl:"装填速度降低 30%"}, {tmpl:"若你近期内装填过弹药则获得，战弩攻击有 100% 几率不消耗弹药"}]},
-    hardwood_spear: {name:"罗瑞塔的破片", en:"Splinter of Lorrata", icon:"uniq_hardwood_spear", mods:[{tmpl:"附加 2–3 至 6–8 物理伤害"}, {tmpl:"无法造成元素伤害"}, {tmpl:"此武器的近战打击范围提高 20%"}, {tmpl:"使用该武器施加中毒为腐化"}, {tmpl:"此武器击中时必定使目标中毒"}]},
-    glass_shank: {name:"寒冬噬咬", en:"Winters Bite", icon:"uniq_glass_shank", mods:[{tmpl:"没有物理伤害"}, {tmpl:"附加 8–10 至 15–18 冰霜伤害"}, {tmpl:"使用此武器击中时会穿刺冻结的敌人 5 次"}, {tmpl:"计算穿刺强度时，将冰霜伤害视作物理伤害"}, {tmpl:"起手重击会冻结目标"}, {tmpl:"敌人被冻结的持续时间总降 {v}%", min:40, max:50}]},
-    crone_knife: {name:"塞丝克的汤匙", en:"Seskes Spoon", icon:"uniq_crone_knife", mods:[{tmpl:"附加 6–9 至 11–16 物理伤害"}, {tmpl:"暴击几率 +8%"}, {tmpl:"伏击技能的暴击率提高 100%"}, {tmpl:"击中满血的敌人会使其恍惚"}, {tmpl:"使用暴击击败敌人时，回复 {v} 点魔力", min:22, max:33}]},
-    wrapped_quarterstaff: {name:"血棘", en:"The Blood Thorn", icon:"uniq_wrapped_quarterstaff", mods:[{tmpl:"附加 8–12 至 16–18 物理伤害"}, {tmpl:"+{v} 力量", min:10, max:15}, {tmpl:"击中造成流血"}, {tmpl:"4–5 至 8–10 物理荆棘伤害"}]},
-    long_quarterstaff: {name:"囚神杵", en:"Pillar of the Caged God", icon:"uniq_long_quarterstaff", mods:[{tmpl:"每 10 智慧使攻击效果范围提高 1%"}, {tmpl:"每 10 敏捷使攻击速度提高 1%"}, {tmpl:"每 10 力量使武器伤害提高 10%"}]},
-    rusted_cuirass: {name:"刺棘宝甲", en:"Bramblejack", icon:"uniq_rusted_cuirass", mods:[{tmpl:"+{v} 生命上限", min:60, max:100}, {tmpl:"+{v} 晕眩阈值", min:60, max:100}, {tmpl:"无法闪避敌人攻击"}, {tmpl:"受到近战物理伤害的 250% 会反射给攻击者"}, {tmpl:"被包围每秒再生 5% 生命"}]},
-    chain_mail: {name:"赤红外套", en:"Coat of Red", icon:"uniq_chain_mail", mods:[{tmpl:"护甲与闪避提高 {v}%", min:80, max:100}, {tmpl:"+{v} 生命上限", min:80, max:100}, {tmpl:"+{v} 晕眩阈值", min:75, max:150}, {tmpl:"被击中时有 25% 的几率受到流血"}]},
-    rusted_greathelm: {name:"凯琳飞翼", en:"Wings of Caelyn", icon:"uniq_rusted_greathelm", mods:[{tmpl:"+20 护甲"}, {tmpl:"物品稀有度提高 {v}%", min:5, max:15}, {tmpl:"+{v} 敏捷", min:20, max:30}, {tmpl:"近战击中时获得 1 怒火"}, {tmpl:"每一点怒火还会使晕眩阈值提高 1%"}]},
-    shabby_hood: {name:"印斯茅斯", en:"Innsmouth", icon:"uniq_shabby_hood", mods:[{tmpl:"+{v} 点闪避值", min:20, max:30}, {tmpl:"魔力上限降低 25%"}, {tmpl:"冰霜抗性 +{v}%", min:10, max:20}, {tmpl:"混沌抗性 +{v}%", min:13, max:19}, {tmpl:"魔力再生率提高 100%"}]},
-    riveted_mitts: {name:"树之指", en:"Treefingers", icon:"uniq_riveted_mitts", mods:[{tmpl:"护甲提高 {v}%", min:30, max:60}, {tmpl:"攻击附加 6–10 至 12–16 物理伤害"}, {tmpl:"晕眩积蓄值提高 {v}%", min:20, max:30}, {tmpl:"攻击速度降低 5%"}, {tmpl:"+{v} 力量", min:15, max:20}, {tmpl:"无视主手武器的力量需求"}, {tmpl:"巨人之血"}]},
-    suede_bracers: {name:"北境凶爪", en:"Northpaw", icon:"uniq_suede_bracers", mods:[{tmpl:"+{v} 点闪避值", min:15, max:25}, {tmpl:"攻击附加 3–5 至 8–10 物理伤害"}, {tmpl:"暴击伤害加成提高 {v}%", min:10, max:15}, {tmpl:"基础战斗武器攻击时的暴击率为 7%"}]},
-    rough_greaves: {name:"军团的进击", en:"Legionstride", icon:"uniq_rough_greaves", mods:[{tmpl:"+{v} 护甲", min:50, max:70}, {tmpl:"+{v} 晕眩阈值", min:50, max:70}, {tmpl:"格挡几率 +10%"}, {tmpl:"承受投射物攻击造成的物理伤害 -10"}, {tmpl:"奔跑时格挡几率提高 100%"}, {tmpl:"奔跑时移动速度提高 20%"}]},
-    laced_boots: {name:"荆皮护靴", en:"Briarpatch", icon:"uniq_laced_boots", mods:[{tmpl:"移动速度提高 {v}%", min:10, max:20}, {tmpl:"+{v} 生命上限", min:40, max:60}, {tmpl:"+{v} 晕眩阈值", min:60, max:80}, {tmpl:"荆棘暴击几率 +25%"}, {tmpl:"10–15 至 20–25 物理荆棘伤害"}]},
-    effigial_tower_shield: {name:"悲泣之壁", en:"The Wailing Wall", icon:"uniq_effigial_tower_shield", mods:[{tmpl:"移动速度降低 10%"}, {tmpl:"护甲提高 {v}%", min:100, max:150}, {tmpl:"+{v} 晕眩阈值", min:100, max:150}, {tmpl:"无法使用盾牌技能"}]},
-    leather_buckler: {name:"黑暗止步", en:"Dunkelhalt", icon:"uniq_leather_buckler", mods:[{tmpl:"格挡几率提高 {v}%", min:20, max:30}, {tmpl:"+{v} 点闪避值", min:20, max:30}, {tmpl:"击中被格挡时，你承受伤害的 50%"}, {tmpl:"被招架减益状态强度提高 50%"}]},
-    withered_wand: {name:"邪恶之翎", en:"The Wicked Quill", icon:"uniq_withered_wand", mods:[{tmpl:"法术伤害总增 {v}%", min:31, max:41}, {tmpl:"+{v} 魔力上限", min:60, max:100}, {tmpl:"混沌抗性 +{v}%", min:7, max:13}, {tmpl:"法术击中时有 25% 的几率造成 4 秒的死亡凋零"}]},
-    frigid_wand: {name:"裂月", en:"Shattered Moon", icon:"uniq_frigid_wand", mods:[{tmpl:"击中同时流血和冻结的目标时，触发血月水晶"}, {tmpl:"法术冰霜伤害总增 {v}%", min:51, max:63}, {tmpl:"法术暴击击中时有 {v}% 的几率施加流血", min:25, max:50}, {tmpl:"冰霜伤害也作用于流血强度"}, {tmpl:"使你冻结的目标身上的流血效果变为恶性"}]},
-    ashen_staff: {name:"暮色守望", en:"Dusk Vigil", icon:"uniq_ashen_staff", mods:[{tmpl:"获得等同于{v}%伤害的额外火焰伤害", min:30, max:50}, {tmpl:"法术伤害总增 {v}%", min:52, max:59}, {tmpl:"每击败一名敌人获得 {v} 点生命", min:5, max:10}, {tmpl:"魔力再生率提高 25%"}, {tmpl:"施放法术时触发灰烬连射技能"}]},
-    voltaic_staff: {name:"地缚杖", en:"Earthbound", icon:"uniq_voltaic_staff", mods:[{tmpl:"法术伤害总增 {v}%", min:51, max:62}, {tmpl:"感电几率提高 {v}%", min:20, max:40}, {tmpl:"施法速度提高 {v}%", min:10, max:20}, {tmpl:"魔力再生率提高 {v}%", min:20, max:30}, {tmpl:"暴击时触发雷光霹雳技能"}, {tmpl:"击败感电的敌人时触发电球技能"}]},
-    rattling_sceptre: {name:"黑暗渎神", en:"The Dark Defiler", icon:"uniq_rattling_sceptre", mods:[{tmpl:"每个亡灵召唤生物使你获得相当于 5% 伤害的混沌伤害"}, {tmpl:"+{v} 魔力上限", min:20, max:30}, {tmpl:"+{v} 智慧", min:5, max:10}, {tmpl:"魔力再生率提高 {v}%", min:10, max:30}]},
-    shrine_sceptre: {name:"神圣之火", en:"Sacred Flame", icon:"uniq_shrine_sceptre", mods:[{tmpl:"该装备精魂降低 50%"}, {tmpl:"获得等同于{v}%伤害的额外火焰伤害", min:40, max:60}, {tmpl:"在场的友军每秒再生生命上限 {v}% 的生命", min:2, max:3}, {tmpl:"在场的友军获得等同于{v}%伤害的额外火焰伤害", min:20, max:30}, {tmpl:"在场的敌人根据最低的抗性抵抗元素伤害"}]},
-    iron_ring: {name:"幽暗之语", en:"Blackheart", icon:"uniq_iron_ring", mods:[{tmpl:"生命每秒再生 {v}", min:3, max:6}, {tmpl:"攻击附加 4–6 至 8–10 基础混沌伤害"}, {tmpl:"+{v}% 的护甲同样作用于混沌伤害", min:10, max:20}, {tmpl:"击中有 25% 的几率威吓敌人 4 秒"}]},
-    lazuli_ring: {name:"德瑞的魔具", en:"Doedres Damning", icon:"uniq_lazuli_ring", mods:[{tmpl:"所有元素抗性 +{v}%", min:5, max:15}, {tmpl:"每击败一名敌人获得 {v} 点魔力", min:1, max:10}, {tmpl:"你能施加一个额外诅咒"}]},
-    ruby_ring: {name:"沸腾桎梏", en:"Blistering Bond", icon:"uniq_ruby_ring", mods:[{tmpl:"+{v} 生命上限", min:40, max:60}, {tmpl:"火焰抗性 +{v}%", min:20, max:30}, {tmpl:"冰霜抗性 {v}%", min:-15, max:-10}, {tmpl:"你受到的流血物理伤害改为火焰伤害"}, {tmpl:"火焰伤害也作用于流血强度"}, {tmpl:"你施加的流血造成火焰伤害而非物理伤害"}]},
-    sapphire_ring: {name:"梦语之痕", en:"Dream Fragments", icon:"uniq_sapphire_ring", mods:[{tmpl:"魔力上限提高 {v}%", min:10, max:15}, {tmpl:"魔力再生率提高 {v}%", min:30, max:50}, {tmpl:"无法被冰缓或冻结"}]},
-    topaz_ring: {name:"意志呼唤", en:"Call of the Brotherhood", icon:"uniq_topaz_ring", mods:[{tmpl:"100% 的闪电伤害转化为冰霜伤害"}, {tmpl:"+{v} 智慧", min:10, max:20}, {tmpl:"魔力再生率提高 {v}%", min:25, max:35}, {tmpl:"冻结积蓄值提高 {v}%", min:20, max:30}]},
-    amethyst_ring: {name:"原初之罪", en:"Original Sin", icon:"uniq_amethyst_ring", mods:[{tmpl:"元素伤害的 100% 转化为混沌伤害"}, {tmpl:"混沌抗性 +{v}%", min:17, max:23}, {tmpl:"你在场范围内敌人的混沌抗性为 0"}]},
-    emerald_ring: {name:"窃罪", en:"Thiefs Torment", icon:"uniq_emerald_ring", mods:[{tmpl:"物品稀有度提高 {v}%", min:30, max:40}, {tmpl:"所有元素抗性 +{v}%", min:10, max:15}, {tmpl:"攻击每击中一名敌人获得25点生命"}, {tmpl:"不能使用其他戒指"}, {tmpl:"攻击每击中一名敌人获得15点魔力"}, {tmpl:"受到诅咒的持续时间缩短 50%"}]},
-    pearl_ring: {name:"蛇穴", en:"Snakepit", icon:"uniq_pearl_ring", mods:[{tmpl:"法术伤害提高 {v}%", min:20, max:30}, {tmpl:"施法速度提高 {v}%", min:10, max:15}, {tmpl:"左戒指栏位：法术的投射物无法连锁"}, {tmpl:"左戒指栏位：法术的投射物分叉"}, {tmpl:"右戒指栏位：法术的投射物会额外连锁 1 次"}, {tmpl:"右戒指栏位：法术的投射物无法分叉"}, {tmpl:"法术的投射物无法穿透"}]},
-    prismatic_ring: {name:"元素之章", en:"The Taming", icon:"uniq_prismatic_ring", mods:[{tmpl:"所有元素抗性 +{v}%", min:10, max:20}, {tmpl:"敌人每受到一种元素异常状态影响，伤害提高 {v}%", min:10, max:20}, {tmpl:"可被元素地面效果加持的风系技能有:25–50% 的几率视作被点燃地面加持，有 25–50% 的几率视作被感电地面加持，有 25–50% 的几率视作被冰缓地面加持"}]},
-    gold_ring: {name:"赌神芬多", en:"Ventors Gamble", icon:"uniq_gold_ring", mods:[{tmpl:"+{v} 生命上限", min:0, max:80}, {tmpl:"+{v} 精魂", min:0, max:20}, {tmpl:"物品稀有度降低 {v}%", min:-25, max:25}, {tmpl:"火焰抗性 {v}%", min:-40, max:40}, {tmpl:"冰霜抗性 {v}%", min:-40, max:40}, {tmpl:"闪电抗性 {v}%", min:-40, max:40}]},
-    unset_ring: {name:"腐朽迸发", en:"Bursting Decay", icon:"uniq_unset_ring", mods:[{tmpl:"物品稀有度提高 {v}%", min:15, max:25}, {tmpl:"混沌抗性 +{v}%", min:17, max:23}, {tmpl:"每秒失去生命上限的 5%"}, {tmpl:"攻击附加物理伤害，相当于生命上限的 3%"}]},
-    crimson_amulet: {name:"燃印", en:"Igniferis", icon:"uniq_crimson_amulet", mods:[{tmpl:"火焰抗性 +{v}%", min:10, max:20}, {tmpl:"魔力再生率提高 {v}%", min:20, max:30}, {tmpl:"照亮范围提高 25%"}, {tmpl:"生命回复无效"}, {tmpl:"每隔 4 秒，恢复中每有 0.2 点每秒生命回复，为你回复 4 点生命"}]},
-    amber_amulet: {name:"索伏之血", en:"Xophs Blood", icon:"uniq_amber_amulet", mods:[{tmpl:"生命上限提高 {v}%", min:10, max:20}, {tmpl:"火焰抗性 +{v}%", min:50, max:100}, {tmpl:"受到的非火焰伤害的 {v}% 视为火焰伤害", min:10, max:20}, {tmpl:"在场范围内的敌人的火焰抗性 -25%"}, {tmpl:"火之化身"}]},
-    stellar_amulet: {name:"均衡之符", en:"Astramentis", icon:"uniq_stellar_amulet", mods:[{tmpl:"+{v} 全属性", min:50, max:100}, {tmpl:"攻击击中承受 -4 物理伤害"}]},
-    solar_amulet: {name:"烈火繁花", en:"Fireflower", icon:"uniq_solar_amulet", mods:[{tmpl:"物品稀有度提高 {v}%", min:10, max:15}, {tmpl:"所有火焰技能等级 +{v}", min:1, max:4}, {tmpl:"魔力再生率提高 {v}%", min:30, max:40}, {tmpl:"每点燃 1 个敌人，则受到 100 火焰伤害"}]},
-    lunar_amulet: {name:"月夜长啸", en:"Nighthowl", icon:"uniq_lunar_amulet", mods:[{tmpl:"攻击附加 8–13 至 19–25 基础冰霜伤害"}, {tmpl:"+{v} 生命上限", min:40, max:60}, {tmpl:"冰霜抗性 +{v}%", min:30, max:42}, {tmpl:"冻结目标的击中必定施加流血"}, {tmpl:"每点怒火同样使冻结积蓄值提高 2%"}, {tmpl:"奔跑时移动速度提高 10%"}, {tmpl:"狂野"}]},
-    lapis_amulet: {name:"群魔殿", en:"The Pandemonius", icon:"uniq_lapis_amulet", mods:[{tmpl:"冰霜抗性 +{v}%", min:50, max:100}, {tmpl:"击中将冻结的敌方怪物的元素抗性值视作反转"}, {tmpl:"击中冰缓的敌人时使其致盲"}]},
-    jade_amulet: {name:"暴风之语", en:"Choir of the Storm", icon:"uniq_jade_amulet", mods:[{tmpl:"闪电抗性 +{v}%", min:50, max:100}, {tmpl:"暴击忽略敌方怪物的闪电抗性"}, {tmpl:"暴击时触发雷光霹雳技能"}]},
-    azure_amulet: {name:"永恒凝望", en:"The Everlasting Gaze", icon:"uniq_azure_amulet", mods:[{tmpl:"+{v} 魔力上限", min:40, max:60}, {tmpl:"生命每秒再生 {v}", min:4, max:6}, {tmpl:"魔力再生率提高 {v}%", min:40, max:60}, {tmpl:"获得等同魔力上限 {v}% 的额外能量护盾", min:4, max:6}, {tmpl:"狂热誓言"}]},
-    utility_belt: {name:"法师之血", en:"Mageblood", icon:"uniq_utility_belt", mods:[{tmpl:"继承 4 条法师遗产（Mage's Legacy）"}, {tmpl:"你每拥有一个重复的法师遗产，所有法师遗产效果提高 {v}%", min:25, max:50}]},
-    heavy_belt: {name:"猎首", en:"Headhunter", icon:"uniq_heavy_belt", mods:[{tmpl:"+{v} 生命上限", min:40, max:60}, {tmpl:"+{v} 力量", min:10, max:20}, {tmpl:"+{v} 敏捷", min:10, max:20}, {tmpl:"当你击败稀有怪物时，获得它的词缀，持续 60 秒"}]},
-    rawhide_belt: {name:"不朽系命", en:"Umbilicus Immortalis", icon:"uniq_rawhide_belt", mods:[{tmpl:"+{v} 智慧", min:20, max:30}, {tmpl:"召唤生物的生命上限提高 {v}%", min:20, max:30}, {tmpl:"你的生命药剂同样作用于你的召唤生物"}, {tmpl:"生命药剂每秒获得 0.5 次充能"}, {tmpl:"亡灵召唤生物无法被击败"}, {tmpl:"亡灵召唤生物每损失 5% 生命上限，造成的伤害总降 5%"}]},
-    linen_belt: {name:"午夜穗带", en:"Midnight Braid", icon:"uniq_linen_belt", mods:[{tmpl:"+{v} 魔力上限", min:30, max:50}, {tmpl:"所有元素抗性 +{v}%", min:10, max:15}, {tmpl:"将所受伤害的50%吸纳为魔力"}, {tmpl:"使用魔力药剂时获得秘术增强"}]},
-    wide_belt: {name:"狂獠饰带", en:"The Gnashing Sash", icon:"uniq_wide_belt", mods:[{tmpl:"药剂生命回复速度提高 {v}%", min:15, max:35}, {tmpl:"混沌抗性 +{v}%", min:17, max:23}, {tmpl:"每秒失去生命上限的 5%"}, {tmpl:"药剂的生命回复可以溢出生命上限"}]},
-    long_belt: {name:"灵魂羁绊", en:"Soul Tether", icon:"uniq_long_belt", mods:[{tmpl:"+{v} 能量护盾上限", min:40, max:60}, {tmpl:"+{v} 智慧", min:20, max:30}, {tmpl:"每秒失去 5% 能量护盾"}, {tmpl:"偷取的溢出生命回复效果作用于能量护盾"}]},
-    plate_belt: {name:"熔火信条", en:"Molten Tenet", icon:"uniq_plate_belt", mods:[{tmpl:"获得等同于10%物理伤害的额外火焰伤害"}, {tmpl:"+{v} 力量", min:10, max:20}, {tmpl:"火焰抗性 +{v}%", min:25, max:50}, {tmpl:"+{v}% 的护甲同样作用于火焰伤害", min:25, max:50}, {tmpl:"在场的敌人获得等同于物理伤害 10% 的额外火焰伤害"}, {tmpl:"将避免的火焰伤害的 10% 吸纳为生命"}]},
-    ornate_belt: {name:"瑞斯拉萨的线圈", en:"Ryslathas Coil", icon:"uniq_ornate_belt", mods:[{tmpl:"+{v} 生命上限", min:80, max:100}, {tmpl:"药剂生命回复速度提高 {v}%", min:30, max:50}, {tmpl:"物理攻击伤害上限总增 {v}%", min:30, max:40}, {tmpl:"物理攻击伤害下限总降 30%"}]},
-    mail_belt: {name:"懦夫之遗", en:"Cowards Legacy", icon:"uniq_mail_belt", mods:[{tmpl:"移动速度提高 5%"}, {tmpl:"{v} 力量", min:-20, max:-10}, {tmpl:"+{v} 敏捷", min:20, max:30}, {tmpl:"药剂的生命和魔力回复提高 {v}%", min:30, max:40}, {tmpl:"你遭到了绝望诅咒"}, {tmpl:"你视作低血"}]},
-    double_belt: {name:"珠宝承载者", en:"Bijouborne", icon:"uniq_double_belt", mods:[{tmpl:"+{v} 魔力上限", min:50, max:100}, {tmpl:"咒符效果的持续时间缩短 {v}%", min:10, max:50}, {tmpl:"+{v} 敏捷", min:15, max:25}, {tmpl:"咒符栏 +2"}, {tmpl:"获得的咒符充能提高 {v}%", min:20, max:30}]},
-    fine_belt: {name:"薛朗的背包", en:"Shavronnes Satchel", icon:"uniq_fine_belt", mods:[{tmpl:"药剂生命回复速度降低 {v}%", min:20, max:30}, {tmpl:"+{v} 智慧", min:20, max:30}, {tmpl:"获得的药剂充能提高 {v}%", min:20, max:30}, {tmpl:"药剂的生命回复效果也作用于能量护盾"}]},
-    ultimate_life_flask: {name:"欧罗什的决心", en:"Olroths Resolve", icon:"uniq_ultimate_life_flask", mods:[{tmpl:"每次使用消耗的充能次数提高 {v}%", min:100, max:150}, {tmpl:"效果结束时，失去当前 50% 的符文结界，并获得等同于其 200% 的防卫，持续 10 秒"}]},
-    gargantuan_life_flask: {name:"战士之血", en:"Blood of the Warrior", icon:"uniq_gargantuan_life_flask", mods:[{tmpl:"生命回复总降 90%"}, {tmpl:"未保留的生命全满时不移除效果"}, {tmpl:"效果期间将所受伤害的 {v}% 吸纳为生命", min:15, max:30}, {tmpl:"效果期间被敌人击中时获得 {v} 点怒火", min:3, max:5}, {tmpl:"效果期间不具有固有的怒火损失"}, {tmpl:"持续时间延长 {v}%", min:25, max:50}]},
-    ultimate_mana_flask: {name:"消融漩涡", en:"Melting Maelstrom", icon:"uniq_ultimate_mana_flask", mods:[{tmpl:"未保留的魔力全满时不移除效果"}, {tmpl:"持续时间延长 {v}%", min:200, max:250}, {tmpl:"生效期间每过 3 秒，对 3 米内的敌人造成这几秒内消耗魔力的 100% 的混沌伤害"}, {tmpl:"效果结束时对你造成当前魔力 25% 的混沌伤害"}]},
-    gargantuan_mana_flask: {name:"拉维安加之灵", en:"Laviangas Spirits", icon:"uniq_gargantuan_mana_flask", mods:[{tmpl:"此药剂无法使用，但效果持续生效"}, {tmpl:"回复量降低 {v}%", min:70, max:80}]}
-  };
   function applyUniqueMods(it, def){
     it.rarity = "unique";
     it.name = def.name;
@@ -1732,8 +1645,9 @@
     foreseen:null,
     clone:null,
     pick:null,   /* 手动选词缀状态：{actionId, kind:"forgemark"} */
-    wb:"craft",  /* 当前工作台：craft / reforge / forge / salvage / souls / exchange */
+    wb:"craft",  /* 当前工作台：craft / reforge / forge / salvage / souls / custom */
     soulOptions:null, soulTarget:null,   /* 灵魂之井揭示出的三个候选 */
+    editMod:null,   /* 自定义词缀表单：{kind:"add"|"edit", type, index, tmpl, tier, value} */
     filter:"all",
     history:[],
     query:"",
@@ -1765,6 +1679,7 @@
     state.pick = null;
     state.soulOptions = null;
     state.soulTarget = null;
+    state.editMod = null;
   }
 
   function ok(msg, changes){ return {ok:true, msg:msg, changes:changes||null}; }
@@ -1783,6 +1698,9 @@
       implicits: (base.implicits || []).map(function(im){
         return {text:im.text, cur:im.cur, min:im.min, max:im.max};
       }),
+      /* 基底属性与需求拷贝到底材实例上，方便「自定义编辑」在允许范围内改写（不影响 BASES 原始数据） */
+      stats: (base.stats || []).map(function(s){ return [s[0], s[1]]; }),
+      req: base.req || "",
       mods: [],
       quality: 0,
       sockets: 0,
@@ -2801,8 +2719,8 @@
     return fmtQ(parseFloat(m[1]) * f);
   }
   function renderBaseStats(it, bdef, changes){
-    const stats = bdef.stats || [];
-    const req = bdef.req || "";
+    const stats = it.stats || bdef.stats || [];
+    const req = it.req != null ? it.req : (bdef.req || "");
     const gearLike = ["martial", "armour", "caster", "jewel", "belt"].indexOf(it.target) !== -1;
     if(!stats.length && !req && !gearLike) return "";
     let html = "";
@@ -2982,14 +2900,15 @@
 
 
   /* ====================== 工作台（左侧 rail 切换） ======================
-     重铸台 / 铸造大师（3 换 1）/ 分解台 / 灵魂之井 / 通货兑换。
+     重铸台 / 铸造大师（3 换 1）/ 分解台 / 灵魂之井 / 自定义编辑。
      共享同一件演示物品：在通货工艺台做好印记或亵渎词缀，切到对应工作台继续。 */
-  const WB_LABELS = {craft:"通货工艺台", reforge:"重铸台", forge:"铸造大师工作台", salvage:"分解台", souls:"灵魂之井", exchange:"通货兑换"};
+  const WB_LABELS = {craft:"通货工艺台", reforge:"重铸台", forge:"铸造大师工作台", salvage:"分解台", souls:"灵魂之井", custom:"自定义编辑"};
 
   function setWorkbench(id){
     if(!WB_LABELS[id] || state.wb === id) return;
     state.wb = id;
     if(id !== "souls"){ state.soulOptions = null; state.soulTarget = null; }
+    state.editMod = null;
     renderWorkbench();
   }
 
@@ -3004,7 +2923,7 @@
     else if(state.wb === "forge") renderForgePane();
     else if(state.wb === "salvage") renderSalvagePane();
     else if(state.wb === "souls") renderSoulsPane();
-    else if(state.wb === "exchange") renderExchangePane();
+    else if(state.wb === "custom") renderCustomPane();
   }
 
   function slotSummary(it){
@@ -3273,31 +3192,359 @@
     el.innerHTML = html;
   }
 
-  /* ---------- 通货兑换 ---------- */
-  function renderExchangePane(){
-    const el = $("#paneExchange");
-    if(!el || el.dataset.done) return;
-    el.dataset.done = "1";
-    const rows = [
-      ["知识卷轴", 1], ["增幅石", 20], ["蜕变石", 50], ["高级增幅石", 60],
-      ["富豪石", 120], ["崇高石", 120], ["高级蜕变石", 150], ["混沌石", 160], ["瓦尔宝珠", 160],
-      ["完美增幅石", 180], ["点金石", 200], ["低等工匠石", 200],
-      ["护甲片", 250], ["高级富豪石", 360], ["高级崇高石", 360],
-      ["完美蜕变石", 450], ["磨刀石", 500], ["奥术师的铭刻", 500], ["高级混沌石", 500],
-      ["高等工匠石", 600], ["玻璃弹珠", 750], ["神圣石", 800],
-      ["机会石", 1000], ["剥离石", 1000], ["巧匠石", 1000], ["破溃宝珠", 1000], ["宝石匠的棱镜", 1000], ["完美工匠石", 1000], ["完美富豪石", 1000], ["完美崇高石", 1000],
-      ["完美混沌石", 1500], ["卡兰德的魔镜", 25000]
-    ];
-    let html = '<div class="wb-head"><h3>通货兑换<small>CURRENCY EXCHANGE</small></h3><p>玩家挂单撮合的通货交易：按市场比率把一种通货换成另一种，不用面对面交易。价格随供需浮动，下表是 poe2db 通货兑换页的参考金币价。</p></div>';
-    html += '<div class="wb-slot-label" style="margin:2px 0 6px">常见通货 · 金币参考价</div>';
-    html += '<div style="max-height:300px;overflow-y:auto;border:1px solid #2b251c;background:rgba(13,11,8,.6);padding:4px 10px"><table class="wb-table"><thead><tr><th>通货</th><th>参考价（金币）</th></tr></thead><tbody>';
-    rows.forEach(function(r){
-      html += '<tr><td>' + r[0] + '</td><td>' + r[1].toLocaleString() + '</td></tr>';
+
+  /* ====================== 自定义编辑（词缀 / 基底） ======================
+     限制：词缀只能从当前物等已解锁的词缀池里选，阶级不超过物等允许的上限，
+     数值限制在对应 T 阶区间；基底属性以底材原值为基准，下限 50%、上限原值 × (1 + 物等/100)。 */
+  function allowedTiers(it){
+    if(isNoTier(it.target)) return [1];
+    const best = bestTier(it.ilvl == null ? 100 : it.ilvl);
+    const out = [];
+    for(let t = best; t <= 4; t++) out.push(t);
+    return out;
+  }
+  function modTierRange(target, def, tier){
+    if(isNoTier(target)) return [def.min, def.max];
+    const span = def.max - def.min;
+    const lo = def.min + span * (4 - tier) / 4;
+    const hi = def.min + span * (5 - tier) / 4;
+    return [Math.round(lo), Math.round(hi)];
+  }
+  function modCap(it){
+    if(it.rarity === "magic") return 1;
+    if(it.rarity === "rare") return 3;
+    return 0;
+  }
+  function statEditor(it, label, val){
+    const lv = it.ilvl == null ? 100 : it.ilvl;
+    const up = 1 + Math.max(0, Math.min(100, lv)) / 100;
+    const s = String(val);
+    let m;
+    if((m = s.match(/^(-?\d+(?:\.\d+)?)-(-?\d+(?:\.\d+)?)$/))){
+      const a = +m[1], b = +m[2];
+      const dec = /\.\d/.test(s);
+      return {kind:"range", a:a, b:b,
+        aLo:Math.max(0, Math.floor(a * 0.5)), aHi:Math.ceil(a * up),
+        bLo:Math.max(0, Math.floor(b * 0.5)), bHi:Math.ceil(b * up), dec:dec};
+    }
+    if((m = s.match(/^(-?\d+(?:\.\d+)?)%$/))){
+      const a = +m[1];
+      return {kind:"pct", a:a, lo:Math.max(0, Math.floor(a * 0.5)), hi:Math.ceil(a * up)};
+    }
+    if(/^-?\d+(?:\.\d+)?$/.test(s)){
+      const a = +s;
+      const dec = /\.\d/.test(s);
+      if(a < 0) return {kind:"dec", a:a, lo:-0.1, hi:0};
+      return {kind: dec ? "dec" : "int", a:a, lo:Math.max(0, Math.floor(a * 0.5)), hi:Math.ceil(a * up)};
+    }
+    if(label !== "引爆类型"){
+      const nums = s.match(/\d+(?:\.\d+)?/g);
+      if(nums && nums.length){
+        /* 「回复」改的是回复量（最后一个数字）；其他文本改第一个数字（充能上限 / 投掷时间） */
+        const pick = (label === "回复") ? nums[nums.length - 1] : nums[0];
+        const idx = (label === "回复") ? s.lastIndexOf(pick) : s.indexOf(pick);
+        const a = +pick;
+        const dec = /\./.test(pick);
+        return {kind:"textnum", a:a, lo:Math.max(0, Math.floor(a * 0.5)), hi:Math.ceil(a * up), dec:dec,
+          pre:s.slice(0, idx), post:s.slice(idx + pick.length)};
+      }
+    }
+    return {kind:"text", tpl:s};
+  }
+  function withBaseBounds(ed, base){
+    ["aLo", "aHi", "bLo", "bHi", "lo", "hi"].forEach(function(k){ if(base[k] != null) ed[k] = base[k]; });
+    return ed;
+  }
+  function parseReq(req){
+    const out = {lv:null, str:null, dex:null, int:null};
+    String(req || "").split("·").forEach(function(seg){
+      seg = seg.trim();
+      let m;
+      if((m = seg.match(/^等级\s*(\d+)/))) out.lv = +m[1];
+      else if((m = seg.match(/^力量\s*(\d+)/))) out.str = +m[1];
+      else if((m = seg.match(/^敏捷\s*(\d+)/))) out.dex = +m[1];
+      else if((m = seg.match(/^智慧\s*(\d+)/))) out.int = +m[1];
     });
-    html += '</tbody></table></div>';
-    html += '<div class="wb-rules"><b>兑换规则：</b>通货兑换所不是固定商店，而是玩家之间挂单撮合：你挂出 A 通货求 B，系统按当前最优报价成交。<b>碎片合成：</b>10 个宝珠碎片 → 1 颗对应宝珠（蜕变石 / 点金石 / 机会石 / 富豪石 / 巧匠石碎片）。<b>3 合 1：</b>3 个同阶同类型精髓 / 符文 / 灵魂核心 / 催化剂可在铸造大师工作台合成 1 个更高阶或随机同类。</div>';
+    return out;
+  }
+  function buildReq(o){
+    const parts = [];
+    if(o.lv != null) parts.push("等级 " + o.lv);
+    if(o.str != null) parts.push("力量 " + o.str);
+    if(o.dex != null) parts.push("敏捷 " + o.dex);
+    if(o.int != null) parts.push("智慧 " + o.int);
+    return parts.join(" · ");
+  }
+  function cePreviewText(){
+    const it = state.item, e = state.editMod;
+    if(!it || !e) return "";
+    const list = poolFor(it.target, it.ilvl)[e.type] || [];
+    const cur = list.filter(function(x){ return x.def.t === e.tmpl; })[0];
+    return cur ? "预览：" + cur.def.t.replace("{v}", e.value) : "";
+  }
+  function renderCustomPane(){
+    const el = $("#paneCustom");
+    if(!el) return;
+    const it = state.item;
+    if(!it || it.destroyed){
+      el.innerHTML = '<div class="wb-head"><h3>自定义编辑<small>CUSTOM EDIT</small></h3><p>在物等与词缀池允许的范围内改写词缀和基底属性。</p></div><div class="wb-empty">没有可编辑的物品，点右上角「重置物品」重新开始。</div>';
+      return;
+    }
+    const pool = poolFor(it.target, it.ilvl);
+    const tiers = allowedTiers(it);
+    const noTier = isNoTier(it.target);
+    const cap = modCap(it);
+    const nPre = it.mods.filter(function(m){ return m.type === "prefix"; }).length;
+    const nSuf = it.mods.filter(function(m){ return m.type === "suffix"; }).length;
+
+    let html = '<div class="wb-head"><h3>自定义编辑<small>CUSTOM EDIT</small></h3><p>在<b>当前装备与物品等级允许的范围</b>内改写词缀与基底属性：词缀只能从已解锁的词缀池里选，阶级不超过物等上限，数值限制在对应 T 阶区间；基底属性以底材原值为基准，下限 50%、上限随物等提高（原值 × (1 + 物等/100)）。</p></div>';
+
+    /* ---- 词缀列表 ---- */
+    html += '<div class="ce-sec"><div class="ce-sec-title"><span>词缀 · 前缀 ' + nPre + '/' + cap + ' · 后缀 ' + nSuf + '/' + cap + '</span><span>物等 ' + (it.ilvl == null ? "—" : it.ilvl) + ' · 最高 T' + bestTier(it.ilvl == null ? 100 : it.ilvl) + '</span></div>';
+    if(!it.mods.length) html += '<div class="ce-empty">暂无词缀，用下面的按钮添加。</div>';
+    it.mods.forEach(function(m, i){
+      const locked = m.fractured || m.forgemark || m.unrevealed || m.essence || m.crafted;
+      const lockTxt = m.fractured ? "已锁定" : (m.forgemark ? "印记" : (m.unrevealed ? "未揭露" : (m.essence ? "精髓" : "工艺")));
+      html += '<div class="ce-mod">' +
+        '<span class="ce-type ' + m.type + '">' + (m.type === "prefix" ? "前缀" : "后缀") + '</span>' +
+        '<span class="ce-tier">' + (m.unrevealed ? "?" : (m.tier ? "T" + m.tier : "◆")) + '</span>' +
+        '<span class="ce-text">' + gloss(m.text) + '</span>' +
+        (locked ? '<span class="ce-lock">' + lockTxt + '</span>'
+                : '<button type="button" class="ce-btn" data-ce-edit="' + i + '">编辑</button>' +
+                  '<button type="button" class="ce-btn danger" data-ce-del="' + i + '">删除</button>') +
+        '</div>';
+    });
+    const canP = canAdd(it, "prefix"), canS = canAdd(it, "suffix");
+    html += '<div class="ce-actions">' +
+      '<button type="button" class="ce-btn" data-ce-add="prefix"' + (canP ? '' : ' disabled') + '>+ 添加前缀</button>' +
+      '<button type="button" class="ce-btn" data-ce-add="suffix"' + (canS ? '' : ' disabled') + '>+ 添加后缀</button>' +
+      '</div>';
+
+    /* ---- 词缀表单 ---- */
+    if(state.editMod){
+      const e = state.editMod;
+      const list = pool[e.type] || [];
+      const cur = list.filter(function(x){ return x.def.t === e.tmpl; })[0] || list[0];
+      if(cur){
+        const rg = modTierRange(it.target, cur.def, e.tier);
+        if(e.value < rg[0]) e.value = rg[0];
+        if(e.value > rg[1]) e.value = rg[1];
+        html += '<div class="ce-form">';
+        html += '<div class="ce-form-row"><span class="ce-lbl">词缀</span><select class="ce-sel" id="ceTmpl">' +
+          list.map(function(x){ return '<option value="' + escAttr(x.def.t) + '"' + (x.def.t === cur.def.t ? ' selected' : '') + '>' + x.def.t.replace("{v}", "…") + '（解锁 ' + x.req + '）</option>'; }).join("") +
+          '</select></div>';
+        html += '<div class="ce-form-row"><span class="ce-lbl">阶级</span><select class="ce-sel" id="ceTier">' +
+          tiers.map(function(t){ return '<option value="' + t + '"' + (t === e.tier ? ' selected' : '') + '>T' + t + '</option>'; }).join("") +
+          '</select></div>';
+        html += '<div class="ce-form-row"><span class="ce-lbl">数值</span><div class="ce-num">' +
+          '<input type="range" class="ce-range" id="ceVal" min="' + rg[0] + '" max="' + rg[1] + '" step="1" value="' + e.value + '">' +
+          '<input type="number" class="ce-input" id="ceValNum" min="' + rg[0] + '" max="' + rg[1] + '" step="1" value="' + e.value + '">' +
+          '</div></div>';
+        html += '<div class="ce-hint">' + (noTier ? '珠宝词缀不分阶，数值范围 ' + cur.def.min + '–' + cur.def.max : 'T' + e.tier + ' 数值区间 ' + rg[0] + '–' + rg[1] + '；当前物等可用 T' + tiers.join(' / T')) + ' · <span id="cePreview">' + gloss(cePreviewText()) + '</span></div>';
+        html += '<div class="ce-actions"><button type="button" class="ce-btn primary" id="ceApply">' + (e.kind === "add" ? "添加词缀" : "保存修改") + '</button><button type="button" class="ce-btn" id="ceCancel">取消</button></div>';
+        html += '</div>';
+      }
+    }
+    html += '</div>';
+
+    /* ---- 基底属性 ---- */
+    html += '<div class="ce-sec"><div class="ce-sec-title"><span>基底属性</span><span>可调范围随物等提高</span></div>';
+    const stats = it.stats || [];
+    const bdef0 = getBase(it.target, it.baseId);
+    const origStats = bdef0.stats || [];
+    if(stats.length){
+      html += '<div class="ce-basetable">';
+      stats.forEach(function(s, i){
+        const label = s[0], val = s[1];
+        const orig = origStats[i] ? origStats[i][1] : val;
+        const ed = withBaseBounds(statEditor(it, label, val), statEditor(it, label, orig));
+        html += '<div class="ce-baserow"><span class="ce-k">' + gloss(label) + '</span>';
+        if(ed.kind === "range"){
+          html += '<div class="ce-num"><input type="number" class="ce-input" data-stat="' + i + '" data-part="0" min="' + ed.aLo + '" max="' + ed.aHi + '" step="' + (ed.dec ? 0.1 : 1) + '" value="' + ed.a + '">' +
+            '<span class="ce-hint" style="flex:0 0 auto">–</span>' +
+            '<input type="number" class="ce-input" data-stat="' + i + '" data-part="1" min="' + ed.bLo + '" max="' + ed.bHi + '" step="' + (ed.dec ? 0.1 : 1) + '" value="' + ed.b + '"></div>' +
+            '<span class="ce-hint">' + ed.aLo + '–' + ed.aHi + ' / ' + ed.bLo + '–' + ed.bHi + '</span>';
+        } else if(ed.kind === "pct"){
+          html += '<div class="ce-num"><input type="number" class="ce-input" data-stat="' + i + '" data-part="0" min="' + ed.lo + '" max="' + ed.hi + '" step="1" value="' + ed.a + '"></div><span class="ce-hint">' + ed.lo + '–' + ed.hi + '%</span>';
+        } else if(ed.kind === "int" || ed.kind === "dec"){
+          html += '<div class="ce-num"><input type="number" class="ce-input" data-stat="' + i + '" data-part="0" min="' + ed.lo + '" max="' + ed.hi + '" step="' + (ed.kind === "dec" ? 0.01 : 1) + '" value="' + ed.a + '"></div><span class="ce-hint">' + ed.lo + '–' + ed.hi + '</span>';
+        } else if(ed.kind === "textnum"){
+          html += '<div class="ce-num"><span class="ce-hint" style="flex:0 0 auto">' + ed.pre + '</span><input type="number" class="ce-input" data-stat="' + i + '" data-part="0" min="' + ed.lo + '" max="' + ed.hi + '" step="' + (ed.dec ? 0.01 : 1) + '" value="' + ed.a + '"><span class="ce-hint" style="flex:0 0 auto">' + ed.post + '</span></div><span class="ce-hint">' + ed.lo + '–' + ed.hi + '</span>';
+        } else {
+          html += '<div class="ce-num"><span class="ce-hint">' + val + '（不可改）</span></div>';
+        }
+        html += '</div>';
+      });
+      html += '</div>';
+    } else {
+      html += '<div class="ce-empty">该底材没有数值型基底属性。</div>';
+    }
+
+    /* 需求 */
+    const rq = parseReq(it.req || "");
+    const lvMax = Math.max(1, Math.min(100, it.ilvl == null ? 100 : it.ilvl));
+    html += '<div class="ce-sec-title" style="margin-top:12px"><span>需求</span><span>等级 ≤ 物等</span></div><div class="ce-basetable">';
+    if(rq.lv != null) html += '<div class="ce-baserow"><span class="ce-k">需求等级</span><div class="ce-num"><input type="number" class="ce-input" id="ceReqLv" min="1" max="' + lvMax + '" step="1" value="' + rq.lv + '"></div><span class="ce-hint">1–' + lvMax + '</span></div>';
+    [["str", "力量"], ["dex", "敏捷"], ["int", "智慧"]].forEach(function(pair){
+      if(rq[pair[0]] != null) html += '<div class="ce-baserow"><span class="ce-k">' + pair[1] + '需求</span><div class="ce-num"><input type="number" class="ce-input" data-req="' + pair[0] + '" min="0" max="200" step="1" value="' + rq[pair[0]] + '"></div><span class="ce-hint">0–200</span></div>';
+    });
+    if(rq.lv == null && rq.str == null && rq.dex == null && rq.int == null) html += '<div class="ce-empty">该底材没有需求属性（通常为等级 1 装备）。</div>';
+    html += '</div>';
+    html += '<div class="ce-actions"><button type="button" class="ce-btn primary" id="ceBaseApply">应用基底修改</button><button type="button" class="ce-btn" id="ceBaseReset">恢复默认基底</button></div>';
+    html += '<div class="ce-hint" style="margin-top:8px">说明：真实游戏中基底属性由底材固定（品质按百分比放大），这里是教学用的可调模拟——词缀严格限制在物等解锁的词缀池与 T 阶数值区间内；基底下限为原值 50%，上限为原值 × (1 + 物等/100)。</div>';
+    html += '</div>';
+
     el.innerHTML = html;
   }
+  function startAddMod(type){
+    const it = state.item;
+    if(!it || !canAdd(it, type)){ log("自定义词缀：该槽位已满", "warn"); return; }
+    const list = poolFor(it.target, it.ilvl)[type] || [];
+    if(!list.length){ log("自定义词缀：当前物等没有解锁的" + (type === "prefix" ? "前缀" : "后缀") + "词缀", "warn"); return; }
+    const tiers = allowedTiers(it);
+    const def = list[0].def;
+    const tier = tiers[tiers.length - 1];
+    const rg = modTierRange(it.target, def, tier);
+    state.editMod = {kind:"add", type:type, index:null, tmpl:def.t, tier:tier, value:rg[0]};
+    renderCustomPane();
+  }
+  function startEditMod(i){
+    const it = state.item;
+    const m = it.mods[i];
+    if(!m) return;
+    if(m.fractured || m.forgemark || m.unrevealed || m.essence || m.crafted){ log("自定义词缀：这条词缀被锁定，无法编辑", "warn"); return; }
+    const list = poolFor(it.target, it.ilvl)[m.type] || [];
+    if(!list.some(function(x){ return x.def.t === m.tmpl; })){
+      log("自定义词缀：这条词缀不在当前物等解锁的词缀池里，无法编辑", "warn"); return;
+    }
+    state.editMod = {kind:"edit", type:m.type, index:i, tmpl:m.tmpl, tier:m.tier || 1, value: typeof m.value === "number" ? m.value : 0};
+    renderCustomPane();
+  }
+  function applyModEdit(){
+    const it = state.item, e = state.editMod;
+    if(!it || !e) return;
+    const list = poolFor(it.target, it.ilvl)[e.type] || [];
+    const cur = list.filter(function(x){ return x.def.t === e.tmpl; })[0];
+    if(!cur){ log("自定义词缀：该词缀在当前物等未解锁", "warn"); return; }
+    const tiers = allowedTiers(it);
+    if(tiers.indexOf(e.tier) === -1){ log("自定义词缀：当前物等不能出 T" + e.tier + "（可用 T" + tiers.join(" / T") + "）", "warn"); return; }
+    if(e.kind === "add" && !canAdd(it, e.type)){ log("自定义词缀：该槽位已满", "warn"); return; }
+    const rg = modTierRange(it.target, cur.def, e.tier);
+    const val = Math.max(rg[0], Math.min(rg[1], Math.round(e.value)));
+    const text = cur.def.t.replace("{v}", val);
+    if(e.kind === "add"){
+      const snapBefore = pushHistory("自定义 · 添加词缀");
+      const m = {id:++MOD_ID, type:e.type, tier:e.tier, value:val, min:cur.def.min, max:cur.def.max, tmpl:cur.def.t, text:text};
+      it.mods.push(m);
+      state.editMod = null;
+      log("自定义词缀：添加 " + (e.type === "prefix" ? "前缀" : "后缀") + " T" + e.tier + "「" + text + "」", "ok", diffState(snapBefore, currentSnap()));
+      renderItem({add:[m]});
+      renderWorkbench();
+    } else {
+      const m = it.mods[e.index];
+      if(!m || m.fractured || m.forgemark || m.unrevealed || m.essence || m.crafted){ log("自定义词缀：这条词缀被锁定，无法编辑", "warn"); return; }
+      const snapBefore = pushHistory("自定义 · 修改词缀");
+      m.type = e.type; m.tier = e.tier; m.value = val; m.min = cur.def.min; m.max = cur.def.max; m.tmpl = cur.def.t; m.text = text;
+      state.editMod = null;
+      log("自定义词缀：修改为 T" + e.tier + "「" + text + "」", "ok", diffState(snapBefore, currentSnap()));
+      renderItem({add:[m]});
+      renderWorkbench();
+    }
+  }
+  function deleteCustomMod(idx){
+    const it = state.item;
+    const m = it.mods[idx];
+    if(!m) return;
+    if(m.fractured || m.forgemark || m.unrevealed || m.essence || m.crafted){ log("自定义词缀：这条词缀被锁定，无法删除", "warn"); return; }
+    const snapBefore = pushHistory("自定义 · 删除词缀");
+    it.mods.splice(idx, 1);
+    state.editMod = null;
+    log("自定义词缀：删除「" + m.text + "」", "ok", diffState(snapBefore, currentSnap()));
+    renderItem({removed:[m]});
+    renderWorkbench();
+  }
+  function applyCustomBase(){
+    const it = state.item;
+    if(!it) return;
+    const stats = it.stats || [];
+    const next = stats.map(function(s){ return [s[0], s[1]]; });
+    const bdef = getBase(it.target, it.baseId);
+    const origStats = bdef.stats || [];
+    /* 先把所有输入收集起来：区间型需要成对处理，保证 min ≤ max */
+    const raw = {};
+    document.querySelectorAll("#paneCustom [data-stat]").forEach(function(inp){
+      raw[inp.dataset.stat + "|" + (inp.dataset.part || "0")] = parseFloat(inp.value);
+    });
+    for(let i = 0; i < stats.length; i++){
+      const label = stats[i][0], cur = stats[i][1];
+      const orig = origStats[i] ? origStats[i][1] : cur;
+      const ed = withBaseBounds(statEditor(it, label, cur), statEditor(it, label, orig));
+      if(ed.kind === "range"){
+        let a = raw[i + "|0"], b = raw[i + "|1"];
+        if(isNaN(a)) a = ed.a;
+        if(isNaN(b)) b = ed.b;
+        a = Math.max(ed.aLo, Math.min(ed.aHi, a));
+        b = Math.max(ed.bLo, Math.min(ed.bHi, b));
+        if(a > b) b = a;
+        const fmt = function(v){ return ed.dec ? String(Math.round(v * 10) / 10) : String(Math.round(v)); };
+        next[i][1] = fmt(a) + "-" + fmt(b);
+      } else if(ed.kind === "pct"){
+        const v = raw[i + "|0"];
+        if(isNaN(v)) continue;
+        next[i][1] = Math.max(ed.lo, Math.min(ed.hi, Math.round(v))) + "%";
+      } else if(ed.kind === "int" || ed.kind === "dec"){
+        const v = raw[i + "|0"];
+        if(isNaN(v)) continue;
+        const val = Math.max(ed.lo, Math.min(ed.hi, v));
+        next[i][1] = ed.kind === "dec" ? String(Math.round(val * 100) / 100) : String(Math.round(val));
+      } else if(ed.kind === "textnum"){
+        const v = raw[i + "|0"];
+        if(isNaN(v)) continue;
+        const val = Math.max(ed.lo, Math.min(ed.hi, v));
+        const numStr = ed.dec ? String(Math.round(val * 100) / 100) : String(Math.round(val));
+        next[i][1] = ed.pre + numStr + ed.post;
+      }
+    }
+    const rq = parseReq(it.req || "");
+    const lvInp = document.querySelector("#ceReqLv");
+    if(lvInp && rq.lv != null){
+      const lvMax = Math.max(1, Math.min(100, it.ilvl == null ? 100 : it.ilvl));
+      rq.lv = Math.max(1, Math.min(lvMax, Math.round(parseFloat(lvInp.value) || rq.lv)));
+    }
+    document.querySelectorAll("#paneCustom [data-req]").forEach(function(inp){
+      const k = inp.dataset.req;
+      const v = Math.round(parseFloat(inp.value));
+      if(!isNaN(v)) rq[k] = Math.max(0, Math.min(200, v));
+    });
+    const newReq = buildReq(rq);
+    let changed = false;
+    for(let i = 0; i < stats.length; i++){ if(next[i][1] !== stats[i][1]) changed = true; }
+    if(newReq !== (it.req || "")) changed = true;
+    if(!changed){ log("自定义编辑：基底属性与需求没有改动", "info"); return; }
+    const snapBefore = pushHistory("自定义 · 修改基底");
+    it.stats = next;
+    it.req = newReq;
+    log("自定义编辑：基底属性 / 需求已更新", "ok", diffState(snapBefore, currentSnap()));
+    renderItem({});
+    renderWorkbench();
+  }
+  function resetCustomBase(){
+    const it = state.item;
+    if(!it) return;
+    const bdef = getBase(it.target, it.baseId);
+    const defStats = (bdef.stats || []).map(function(s){ return [s[0], s[1]]; });
+    const defReq = bdef.req || "";
+    if(JSON.stringify(defStats) === JSON.stringify(it.stats || []) && defReq === (it.req || "")){
+      log("自定义编辑：基底已经是默认值", "info"); return;
+    }
+    const snapBefore = pushHistory("自定义 · 恢复默认基底");
+    it.stats = defStats;
+    it.req = defReq;
+    log("自定义编辑：基底属性与需求已恢复为底材默认值", "ok", diffState(snapBefore, currentSnap()));
+    renderItem({});
+    renderWorkbench();
+  }
+
 
   function renderAll(){
     renderTargets();
@@ -3392,6 +3639,12 @@
     }
     if(b.quality !== a.quality) lines.push({k:"quality", html:"品质：+" + b.quality + "% → +" + a.quality + "%"});
     if(b.sockets !== a.sockets) lines.push({k:"socket", html:"符文插槽：" + b.sockets + " → " + a.sockets});
+    const bStats = b.stats || [], aStats = a.stats || [];
+    for(let i=0;i<Math.max(bStats.length, aStats.length);i++){
+      const x = bStats[i], y = aStats[i];
+      if(x && y && x[1] !== y[1]) lines.push({k:"stat", html:"基底 · " + x[0] + "：" + x[1] + " → " + y[1]});
+    }
+    if((b.req || "") !== (a.req || "")) lines.push({k:"req", html:"需求：" + (b.req || "无") + " → " + (a.req || "无")});
     const bImp = b.implicits || [], aImp = a.implicits || [];
     for(let i=0;i<Math.max(bImp.length, aImp.length);i++){
       const x = bImp[i], y = aImp[i];
@@ -3718,6 +3971,7 @@
       return;
     }
     state.pick = null;
+    state.editMod = null;
     // 只有真正改动词缀的操作才会让「预知」失效；预兆、品质、开孔、涂油等不会影响预知
     if(state.foreseen && id !== "hinekora" && touchesMods(id)) state.foreseen = null;
     if(it.rarity === "magic") it.name = magicName(it);
@@ -4247,6 +4501,7 @@
     "前缀": {en:"Prefix", rel:["后缀","词缀"], body:"词缀的两大类之一，多为“增加 / 附加”类效果（伤害、生命、护甲、法术伤害等）。稀有装备最多 3 条前缀，魔法装备最多 1 条。"},
     "后缀": {en:"Suffix", rel:["前缀","词缀"], body:"词缀的另一大类，多为“+数值 / 速度 / 抗性 / 属性”类效果（攻击速度、施法速度、抗性、力量等）。稀有装备最多 3 条后缀，魔法装备最多 1 条。"},
     "底材": {en:"Base Type", rel:["物品等级","隐含词缀","基底属性"], body:"装备的“坯子”，决定它属于哪类武器 / 护甲、能出哪些词缀、自带什么隐含词缀。做装第一步永远是选对底材。"},
+    "自定义编辑": {en:"Custom Edit", rel:["词缀","基底属性","物品等级"], body:"左侧「自定义」工作台提供的教学沙盒：在<b>当前装备与物等允许的范围内</b>手动改写词缀与基底属性。词缀只能从已解锁的词缀池里选、阶级不超过物等上限、数值限制在对应 T 阶区间；基底以底材原值为基准，下限 50%、上限原值 × (1 + 物等/100)；需求等级 ≤ 物等。所有修改可撤回、有日志明细。"},
     "基底属性": {en:"Base Stats", long:true, rel:["底材","品质","物品等级"], body:"底材自带的固定数值，和随机词缀无关：武器有<b>物理伤害、暴击率、每秒攻击次数、武器范围</b>（战弩还有装填时间），护甲有<b>护甲 / 闪避值 / 能量护盾、格挡几率、基础移动速度</b>，权杖有<b>精魂</b>，药剂有<b>回复量与充能</b>。<br><br><b>品质会放大其中一部分</b>：武器物理伤害、护甲 / 闪避 / 护盾、权杖精魂、药剂回复量都吃品质；暴击率、攻速、范围、投掷时间、充能次数不吃品质。本页在品质 &gt; 0 时会把放大后的数值用绿色标在原始值后面。<br><br>戒指 / 项链 / 腰带没有数值型基底属性，只有<b>需求等级</b>和<b>隐含词缀</b>；法杖 / 长杖的基底属性是附带技能与施法表现，也没有物理伤害数值；珠宝只有「放置到天赋树插槽」这一条基底说明。基础底材的数据来自 poe2db.cn 各底材页面。"},
     "物品等级": {en:"Item Level (ilvl)", long:true, rel:["底材","T阶","词缀池","隐含词缀"], body:
       "掉落时由<b>掉落区域的怪物等级</b>决定的隐藏属性（本页写在装备名下方），不是角色等级，也不是装备的需求等级。<br><br>" +
@@ -4917,6 +5172,47 @@
       if(t.closest("#wbRevealBtn")){ revealSouls(); return; }
       const opt = t.closest("[data-soul-opt]");
       if(opt){ pickSoulOption(parseInt(opt.dataset.soulOpt, 10)); return; }
+      const ceEdit = t.closest("[data-ce-edit]");
+      if(ceEdit){ startEditMod(parseInt(ceEdit.dataset.ceEdit, 10)); return; }
+      const ceDel = t.closest("[data-ce-del]");
+      if(ceDel){ deleteCustomMod(parseInt(ceDel.dataset.ceDel, 10)); return; }
+      const ceAdd = t.closest("[data-ce-add]");
+      if(ceAdd){ startAddMod(ceAdd.dataset.ceAdd); return; }
+      if(t.closest("#ceApply")){ applyModEdit(); return; }
+      if(t.closest("#ceCancel")){ state.editMod = null; renderCustomPane(); return; }
+      if(t.closest("#ceBaseApply")){ applyCustomBase(); return; }
+      if(t.closest("#ceBaseReset")){ resetCustomBase(); return; }
+    });
+    if(dockEl) dockEl.addEventListener("change", function(e){
+      const el = e.target;
+      if(state.editMod){
+        if(el.id === "ceTmpl"){
+          state.editMod.tmpl = el.value;
+          renderCustomPane(); return;
+        }
+        if(el.id === "ceTier"){
+          state.editMod.tier = parseInt(el.value, 10);
+          renderCustomPane(); return;
+        }
+        if(el.id === "ceValNum"){
+          const v = parseInt(el.value, 10);
+          if(!isNaN(v)) state.editMod.value = v;
+          renderCustomPane(); return;
+        }
+      }
+    });
+    if(dockEl) dockEl.addEventListener("input", function(e){
+      const el = e.target;
+      if(!state.editMod) return;
+      if(el.id === "ceVal" || el.id === "ceValNum"){
+        const v = parseInt(el.value, 10);
+        if(isNaN(v)) return;
+        state.editMod.value = v;
+        const other = el.id === "ceVal" ? document.querySelector("#ceValNum") : document.querySelector("#ceVal");
+        if(other) other.value = String(v);
+        const pv = document.querySelector("#cePreview");
+        if(pv) pv.textContent = cePreviewText();
+      }
     });
 
     $("#targetTabs").addEventListener("click", function(e){

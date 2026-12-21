@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "withered_wand",
+    "target": "caster",
+    "name": "凋零法杖",
+    "sub": "法杖",
+    "type": "凋零法杖 · 法杖 · 法系武器",
+    "icon": "base_withered_wand",
+    "ilvl": 82,
+    "order": 0,
+    "implicits": [{"text": "获得技能：混沌箭"}]
+  },
+  "unique": {
+    "name": "邪恶之翎",
+    "en": "The Wicked Quill",
+    "icon": "uniq_withered_wand",
+    "mods": [{"tmpl": "法术伤害总增 {v}%", "min": 31, "max": 41}, {"tmpl": "+{v} 魔力上限", "min": 60, "max": 100}, {"tmpl": "混沌抗性 +{v}%", "min": 7, "max": 13}, {"tmpl": "法术击中时有 25% 的几率造成 4 秒的死亡凋零"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

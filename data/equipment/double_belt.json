@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "double_belt",
+    "target": "belt",
+    "name": "双重腰带",
+    "sub": "腰带",
+    "type": "双重腰带 · 腰带 · 饰品",
+    "icon": "base_double_belt",
+    "ilvl": 80,
+    "order": 9,
+    "req": "等级 44",
+    "implicits": [{"text": "具有 {v} 个咒符位", "cur": 1, "min": 1, "max": 3}, {"text": "获得的咒符充能提高 {v}%", "cur": 20, "min": 20, "max": 30}]
+  },
+  "unique": {
+    "name": "珠宝承载者",
+    "en": "Bijouborne",
+    "icon": "uniq_double_belt",
+    "mods": [{"tmpl": "+{v} 魔力上限", "min": 50, "max": 100}, {"tmpl": "咒符效果的持续时间缩短 {v}%", "min": 10, "max": 50}, {"tmpl": "+{v} 敏捷", "min": 15, "max": 25}, {"tmpl": "咒符栏 +2"}, {"tmpl": "获得的咒符充能提高 {v}%", "min": 20, "max": 30}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

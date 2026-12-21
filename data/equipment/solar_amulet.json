@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "solar_amulet",
+    "target": "jewel",
+    "name": "日曜项链",
+    "sub": "项链",
+    "type": "日曜项链 · 项链 · 饰品",
+    "icon": "base_solar_amulet",
+    "ilvl": 80,
+    "order": 14,
+    "req": "等级 30",
+    "implicits": [{"text": "+{v} 精魂", "cur": 10, "min": 10, "max": 15}]
+  },
+  "unique": {
+    "name": "烈火繁花",
+    "en": "Fireflower",
+    "icon": "uniq_solar_amulet",
+    "mods": [{"tmpl": "物品稀有度提高 {v}%", "min": 10, "max": 15}, {"tmpl": "所有火焰技能等级 +{v}", "min": 1, "max": 4}, {"tmpl": "魔力再生率提高 {v}%", "min": 30, "max": 40}, {"tmpl": "每点燃 1 个敌人，则受到 100 火焰伤害"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

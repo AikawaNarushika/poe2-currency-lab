@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "lapis_amulet",
+    "target": "jewel",
+    "name": "海玉项链",
+    "sub": "项链",
+    "type": "海玉项链 · 项链 · 饰品",
+    "icon": "base_lapis_amulet",
+    "ilvl": 80,
+    "order": 16,
+    "req": "等级 8",
+    "implicits": [{"text": "+{v} 智慧", "cur": 10, "min": 10, "max": 15}]
+  },
+  "unique": {
+    "name": "群魔殿",
+    "en": "The Pandemonius",
+    "icon": "uniq_lapis_amulet",
+    "mods": [{"tmpl": "冰霜抗性 +{v}%", "min": 50, "max": 100}, {"tmpl": "击中将冻结的敌方怪物的元素抗性值视作反转"}, {"tmpl": "击中冰缓的敌人时使其致盲"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

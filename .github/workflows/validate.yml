@@ -1,0 +1,19 @@
+name: validate-data
+
+on:
+  pull_request:
+  push:
+    branches: [master, main]
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.x"
+      - name: Validate data/ JSON and icons
+        run: python tools/validate_data.py
+      - name: Check data/bundle.js is up to date
+        run: python tools/build_data.py --check

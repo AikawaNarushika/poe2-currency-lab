@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "ashen_staff",
+    "target": "caster",
+    "name": "枯灰长杖",
+    "sub": "长杖",
+    "type": "枯灰长杖 · 长杖 · 法系武器",
+    "icon": "base_ashen_staff",
+    "ilvl": 82,
+    "order": 2,
+    "implicits": [{"text": "获得技能：火焰弹"}]
+  },
+  "unique": {
+    "name": "暮色守望",
+    "en": "Dusk Vigil",
+    "icon": "uniq_ashen_staff",
+    "mods": [{"tmpl": "获得等同于{v}%伤害的额外火焰伤害", "min": 30, "max": 50}, {"tmpl": "法术伤害总增 {v}%", "min": 52, "max": 59}, {"tmpl": "每击败一名敌人获得 {v} 点生命", "min": 5, "max": 10}, {"tmpl": "魔力再生率提高 25%"}, {"tmpl": "施放法术时触发灰烬连射技能"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}
