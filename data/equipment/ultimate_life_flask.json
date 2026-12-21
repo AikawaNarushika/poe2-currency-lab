@@ -9,6 +9,7 @@
     "icon": "base_ultimate_life_flask",
     "ilvl": 80,
     "order": 0,
+    "modPool": "flask",
     "stats": [["回复", "3 秒内回复 920 生命"], ["充能", "75 上限 · 每次消耗 10"]],
     "req": "等级 60",
     "implicits": []

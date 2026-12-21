@@ -9,6 +9,7 @@
     "icon": "base_lazuli_ring",
     "ilvl": 80,
     "order": 1,
+    "modPool": "Rings",
     "implicits": [{"text": "+{v} 魔力上限", "cur": 20, "min": 20, "max": 30}]
   },
   "unique": {

@@ -9,6 +9,7 @@
     "icon": "base_suede_bracers",
     "ilvl": 82,
     "order": 5,
+    "modPool": "Gloves_dex",
     "stats": [["闪避值", "10"]],
     "implicits": []
   },

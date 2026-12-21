@@ -9,6 +9,7 @@
     "icon": "base_plate_belt",
     "ilvl": 80,
     "order": 6,
+    "modPool": "Belts",
     "req": "等级 25",
     "implicits": [{"text": "具有 {v} 个咒符位", "cur": 1, "min": 1, "max": 3}, {"text": "+{v} 护甲", "cur": 140, "min": 140, "max": 180}]
   },

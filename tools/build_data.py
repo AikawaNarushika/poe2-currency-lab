@@ -27,7 +27,12 @@ def build_bundle():
         with open(path, encoding="utf-8") as fh:
             eq = json.load(fh)
         equipment[eq["base"]["id"]] = eq
-    return {"schemaVersion": 1, "targets": targets, "equipment": equipment}
+    mods = {}
+    mods_path = os.path.join(DATA, "mods.json")
+    if os.path.exists(mods_path):
+        with open(mods_path, encoding="utf-8") as fh:
+            mods = json.load(fh)
+    return {"schemaVersion": 1, "targets": targets, "equipment": equipment, "mods": mods}
 
 
 def bundle_js(bundle):

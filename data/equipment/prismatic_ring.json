@@ -9,6 +9,7 @@
     "icon": "base_prismatic_ring",
     "ilvl": 80,
     "order": 8,
+    "modPool": "Rings",
     "req": "等级 35",
     "implicits": [{"text": "+{v}% 所有元素抗性", "cur": 7, "min": 7, "max": 10}]
   },

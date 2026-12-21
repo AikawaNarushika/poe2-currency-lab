@@ -9,6 +9,7 @@
     "icon": "base_fine_belt",
     "ilvl": 80,
     "order": 10,
+    "modPool": "Belts",
     "req": "等级 61",
     "implicits": [{"text": "具有 {v} 个咒符位", "cur": 1, "min": 1, "max": 3}, {"text": "药剂每秒获得 {v} 次充能", "cur": 0.25, "min": 0.25, "max": 0.33}]
   },

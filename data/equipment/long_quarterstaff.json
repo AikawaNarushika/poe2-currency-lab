@@ -9,6 +9,7 @@
     "icon": "base_long_quarterstaff",
     "ilvl": 82,
     "order": 16,
+    "modPool": "Quarterstaves",
     "stats": [["物理伤害", "8-17"], ["暴击率", "10%"], ["每秒攻击次数", "1.35"], ["武器范围", "1.4"]],
     "req": "等级 4 · 敏捷 9",
     "implicits": [{"text": "此武器的近战打击范围提高 16%"}]

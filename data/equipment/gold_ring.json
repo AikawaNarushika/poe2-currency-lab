@@ -9,6 +9,7 @@
     "icon": "base_gold_ring",
     "ilvl": 80,
     "order": 9,
+    "modPool": "Rings",
     "req": "等级 40",
     "implicits": [{"text": "物品稀有度提高 {v}%", "cur": 6, "min": 6, "max": 15}]
   },

@@ -9,6 +9,7 @@
     "icon": "base_sapphire_ring",
     "ilvl": 80,
     "order": 3,
+    "modPool": "Rings",
     "req": "等级 12",
     "implicits": [{"text": "+{v}% 冰霜抗性", "cur": 20, "min": 20, "max": 30}]
   },

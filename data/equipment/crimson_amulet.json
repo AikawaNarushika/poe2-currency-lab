@@ -9,6 +9,7 @@
     "icon": "base_crimson_amulet",
     "ilvl": 80,
     "order": 11,
+    "modPool": "Amulets",
     "implicits": [{"text": "生命每秒再生 {v}", "cur": 2, "min": 2, "max": 4}]
   },
   "unique": {

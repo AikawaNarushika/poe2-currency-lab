@@ -9,6 +9,7 @@
     "icon": "base_pearl_ring",
     "ilvl": 80,
     "order": 7,
+    "modPool": "Rings",
     "req": "等级 32",
     "implicits": [{"text": "施法速度提高 {v}%", "cur": 7, "min": 7, "max": 10}]
   },

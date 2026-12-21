@@ -9,6 +9,7 @@
     "icon": "base_chain_mail",
     "ilvl": 82,
     "order": 1,
+    "modPool": "Body_Armours_str_dex",
     "stats": [["护甲", "25"], ["闪避值", "16"], ["基础移动速度", "-0.04"]],
     "implicits": []
   },

@@ -9,6 +9,7 @@
     "icon": "base_slim_mace",
     "ilvl": 82,
     "order": 6,
+    "modPool": "One_Hand_Maces",
     "stats": [["物理伤害", "12-18"], ["暴击率", "5%"], ["每秒攻击次数", "1.45"], ["武器范围", "1.3"]],
     "req": "等级 10 · 力量 21",
     "implicits": []

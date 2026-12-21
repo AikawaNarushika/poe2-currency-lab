@@ -9,6 +9,7 @@
     "icon": "base_iron_ring",
     "ilvl": 80,
     "order": 0,
+    "modPool": "Rings",
     "implicits": [{"text": "攻击附加 1 - 4 物理伤害"}]
   },
   "unique": {

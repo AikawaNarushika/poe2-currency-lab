@@ -9,6 +9,7 @@
     "icon": "base_emerald_ring",
     "ilvl": 80,
     "order": 6,
+    "modPool": "Rings",
     "req": "等级 26",
     "implicits": [{"text": "+{v} 命中值", "cur": 120, "min": 120, "max": 160}]
   },

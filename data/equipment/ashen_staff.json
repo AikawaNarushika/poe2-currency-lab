@@ -9,6 +9,7 @@
     "icon": "base_ashen_staff",
     "ilvl": 82,
     "order": 2,
+    "modPool": "Staves",
     "implicits": [{"text": "获得技能：火焰弹"}]
   },
   "unique": {

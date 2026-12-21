@@ -9,6 +9,7 @@
     "icon": "base_riveted_mitts",
     "ilvl": 82,
     "order": 4,
+    "modPool": "Gloves_str",
     "stats": [["护甲", "38"]],
     "req": "等级 11 · 力量 16",
     "implicits": []

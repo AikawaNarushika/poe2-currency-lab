@@ -34,6 +34,8 @@ poe2-currency-lab.html      # 页面（通过 <script src="data/bundle.js"> 读�
    ```
 4. 提 PR，带上新 JSON、图标和重新生成的 `data/bundle.js`。
 
+> 可对照两个现成示例：`data/equipment/shortsword.json`（底材 + 传奇）与 `data/equipment/vile_robe.json`（邪恶束衣，纯底材、无传奇）。
+
 本地预览：直接双击 `poe2-currency-lab.html`，或 `python -m http.server 8000` 后打开 `http://localhost:8000/poe2-currency-lab.html`。
 
 ## 装备 JSON 字段
@@ -51,6 +53,7 @@ poe2-currency-lab.html      # 页面（通过 <script src="data/bundle.js"> 读�
     "ilvl": 82,
     "order": 0,
     "stats": [["物理伤害", "6-9"], ["暴击率", "5%"], ["每秒攻击次数", "1.55"], ["武器范围", "1.3"]],
+    "modPool": "One_Hand_Swords",
     "req": "等级 10 · 力量 11 · 敏捷 15",
     "implicits": [{"text": "获得技能：招架"}]
   },
@@ -84,6 +87,7 @@ poe2-currency-lab.html      # 页面（通过 <script src="data/bundle.js"> 读�
 | `ilvl` | 整数或 `null` | 默认物品等级 1–100；不吃物等的底材（技能宝石 / 珠宝）填 `null` |
 | `order` | 整数 | 同目标内的排序，越小越靠前；新装备填大一点的数排在后面 |
 | `stats` | 数组（可选） | 基底属性，每项 `[标签, 数值字符串]`；区间写 `"6-9"`，百分比写 `"5%"`，带数字的长文本也支持（如药剂回复） |
+| `modPool` | 字符串（可选） | 对应 `data/mods.json` 的词缀池键，如 `One_Hand_Swords` / `Body_Armours_str_dex` / `Rings`；未填或未收录时回退到按 `target` 的简化池（`flask` / `waystone` / `treejewel` / `gem`） |
 | `req` | 字符串（可选） | 需求，如 `"等级 10 · 力量 11 · 敏捷 15"` |
 | `implicits` | 数组（可选） | 隐含词缀。固定文字写 `{"text": "获得技能：招架"}`；可重 roll 的写 `{"text": "…{v}…", "cur": 8, "min": 8, "max": 12}` |
 

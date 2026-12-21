@@ -9,6 +9,7 @@
     "icon": "base_jade_amulet",
     "ilvl": 80,
     "order": 17,
+    "modPool": "Amulets",
     "req": "等级 8",
     "implicits": [{"text": "+{v} 敏捷", "cur": 10, "min": 10, "max": 15}]
   },
