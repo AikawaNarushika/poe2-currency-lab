@@ -260,6 +260,15 @@
   .item-name{font-family:var(--serif);font-size:19px;letter-spacing:.08em;color:var(--rarity);text-shadow:0 0 18px rgba(0,0,0,.8)}
   .item-base{font-size:10px;color:var(--muted);margin-top:3px;letter-spacing:.05em}
   .item-line{font-size:10px;color:#7d7360;margin-top:2px;letter-spacing:.04em}
+  .item-stats{margin:9px 0 2px;padding:6px 9px;background:rgba(255,255,255,.022);border:1px solid #241f18;display:flex;flex-direction:column;gap:2px;text-align:left}
+  .stat-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:10.5px;line-height:1.55}
+  .stat-k{color:#8b7f68;letter-spacing:.03em}
+  .stat-v{color:#d8cdb6;font-family:var(--mono);font-size:10px;white-space:nowrap}
+  .stat-q{color:#8fd8b8;font-style:normal;margin-left:5px}
+  .item-stats.qanim{animation:rerollFlash .6s ease}
+  .item-req{font-size:9.5px;color:#7a705c;margin:4px 0 0;text-align:center;letter-spacing:.03em}
+  .item-req b{font-weight:500;color:#9a8d73}
+  .item-req-none{color:#625a49;font-style:italic}
   .item-quality{font-size:11px;color:var(--quality);margin-top:6px;letter-spacing:.06em}
   .quality-line{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:9px;font-size:10px;color:var(--muted)}
   .qbar{flex:1;height:3px;background:#241f17;overflow:hidden}
@@ -285,6 +294,12 @@
   .mod-row.fractured .mod-text{color:#9fd8e6}
   .mod-row.desecrated .mod-text{color:#cba6e8}
   .mod-row.essence .mod-text{color:#e8c98a}
+  .mod-row.forgemark .mod-text{color:#e8a86a;font-style:italic}
+  .mod-row.unrevealed .mod-text{color:#8fd8a0;font-style:italic}
+  .mod-row .badge.fm{border-color:rgba(232,168,106,.55);color:#e8a86a}
+  .mod-row.pickable{cursor:pointer;background:rgba(232,168,106,.07);box-shadow:inset 0 0 0 1px rgba(232,168,106,.28)}
+  .mod-row.pickable:hover{background:rgba(232,168,106,.16);box-shadow:inset 0 0 0 1px rgba(232,168,106,.55)}
+  .pick-hint{font-size:10px;color:#e8a86a;text-align:center;letter-spacing:.04em;padding:6px 4px 8px;border-bottom:1px dashed rgba(232,168,106,.28);margin-bottom:2px}
   .mod-row.new{animation:modIn .5s cubic-bezier(.2,.8,.3,1)}
   @keyframes modIn{from{opacity:0;transform:translateY(-7px);filter:blur(4px)}to{opacity:1;transform:none;filter:none}}
   .mod-row.reroll{animation:rerollFlash .55s ease}
@@ -373,6 +388,97 @@
   .dock-empty{grid-column:1/-1;color:#6c6353;font-size:11px;padding:20px 4px;line-height:1.8}
   .dock-hint{margin-top:auto;padding-top:14px;border-top:1px solid var(--rule);font-size:10.5px;color:#807663;min-height:44px;line-height:1.6}
   .dock-hint b{color:var(--accent);font-weight:500}
+
+  /* ---------- 工作台切换（左侧 rail） ---------- */
+  .wb-shell{display:grid;grid-template-columns:132px minmax(0,1fr);align-items:stretch}
+  .wb-rail{
+    display:flex;flex-direction:column;gap:4px;padding:14px 10px;border-right:1px solid var(--rule);
+    background:linear-gradient(180deg,rgba(20,17,12,.9),rgba(10,9,7,.95));
+  }
+  .wb-rail-head{font-family:var(--mono);font-size:8.5px;letter-spacing:.22em;color:#6f6655;padding:2px 6px 8px;text-transform:uppercase}
+  .wb-tab{
+    display:flex;align-items:center;gap:8px;padding:7px 7px;border:1px solid transparent;
+    background:transparent;text-align:left;transition:.18s;position:relative;cursor:pointer;
+  }
+  .wb-tab:hover{border-color:rgba(201,164,92,.28);background:rgba(201,164,92,.04)}
+  .wb-tab.active{
+    border-color:rgba(201,164,92,.55);
+    background:linear-gradient(90deg,rgba(201,164,92,.16),rgba(201,164,92,.03));
+    box-shadow:inset 2px 0 0 var(--accent);
+  }
+  .wb-ico{width:32px;height:32px;flex:0 0 32px;display:grid;place-items:center;border:1px solid #2b251c;background:radial-gradient(circle at 40% 30%,#1d1811,#0c0a07)}
+  .wb-ico img{width:100%;height:100%;object-fit:contain;display:block;filter:drop-shadow(0 2px 2px rgba(0,0,0,.6))}
+  .wb-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+  .wb-txt b{font-size:11px;font-weight:500;color:#d9cfb9;letter-spacing:.02em;white-space:nowrap}
+  .wb-txt em{font-family:var(--mono);font-size:7.5px;font-style:normal;color:#7a705c;letter-spacing:.08em;text-transform:uppercase}
+  .wb-tab.active .wb-txt b{color:var(--accent)}
+  .wb-rail-foot{margin-top:auto;padding:10px 6px 2px;font-family:var(--mono);font-size:8px;line-height:1.7;color:#544c3d;letter-spacing:.1em;border-top:1px solid var(--rule)}
+  .wb-main{min-width:0;display:flex;flex-direction:column}
+
+  /* ---------- 工作台面板 ---------- */
+  .ops-pane{display:none;flex:1;flex-direction:column;min-height:0}
+  .ops-pane.active{display:flex}
+  .wb-head{padding-bottom:12px;border-bottom:1px solid var(--rule);margin-bottom:12px}
+  .wb-head h3{font-family:var(--serif);font-size:17px;font-weight:500;color:#e5d8bb;letter-spacing:.08em}
+  .wb-head h3 small{font-family:var(--mono);font-size:8.5px;color:#6f6655;letter-spacing:.12em;margin-left:8px}
+  .wb-head p{font-size:10.5px;color:#8b7f68;line-height:1.6;margin-top:4px}
+  .wb-slot{border:1px solid #2b251c;background:linear-gradient(180deg,rgba(26,22,16,.85),rgba(13,11,8,.9));padding:10px 12px;margin-bottom:10px}
+  .wb-slot-label{font-family:var(--mono);font-size:8px;letter-spacing:.18em;color:#6f6655;text-transform:uppercase;margin-bottom:6px}
+  .wb-slot-name{font-family:var(--serif);font-size:13px;color:#e5d8bb;letter-spacing:.04em}
+  .wb-slot-name .rar{font-family:var(--sans);font-size:9px;letter-spacing:.1em;margin-left:6px;padding:1px 5px;border:1px solid currentColor;opacity:.9}
+  .wb-slot-meta{font-size:9.5px;color:#8b7f68;margin-top:4px;line-height:1.5}
+  .wb-slot-empty{font-size:10.5px;color:#6c6353;padding:6px 0}
+  .wb-imprints{display:flex;flex-direction:column;gap:5px;margin-bottom:12px}
+  .wb-imprint{display:flex;align-items:center;gap:8px;padding:6px 9px;border:1px dashed rgba(232,168,106,.4);background:rgba(232,168,106,.05);font-size:10.5px;color:#e8c9a0}
+  .wb-imprint .dot{width:6px;height:6px;background:#e8a86a;transform:rotate(45deg);flex:0 0 6px}
+  .wb-bigbtn{
+    width:100%;padding:11px 12px;border:1px solid rgba(201,164,92,.6);
+    background:linear-gradient(180deg,rgba(201,164,92,.22),rgba(120,92,40,.12));
+    color:#f0dfb6;font-family:var(--serif);font-size:14px;letter-spacing:.3em;text-indent:.3em;
+    transition:.18s;cursor:pointer;
+  }
+  .wb-bigbtn:hover{background:linear-gradient(180deg,rgba(201,164,92,.34),rgba(120,92,40,.18));box-shadow:0 0 22px rgba(201,164,92,.18)}
+  .wb-bigbtn:active{transform:translateY(1px)}
+  .wb-bigbtn:disabled{opacity:.38;cursor:not-allowed;box-shadow:none}
+  .wb-bigbtn.red{border-color:rgba(192,57,43,.65);color:#f0b4a4;background:linear-gradient(180deg,rgba(192,57,43,.22),rgba(90,24,18,.14))}
+  .wb-bigbtn.red:hover{background:linear-gradient(180deg,rgba(192,57,43,.34),rgba(90,24,18,.2));box-shadow:0 0 22px rgba(192,57,43,.2)}
+  .wb-bigbtn.green{border-color:rgba(111,191,149,.6);color:#bfe0cf;background:linear-gradient(180deg,rgba(111,191,149,.18),rgba(40,80,60,.1))}
+  .wb-bigbtn.green:hover{background:linear-gradient(180deg,rgba(111,191,149,.3),rgba(40,80,60,.16));box-shadow:0 0 22px rgba(111,191,149,.18)}
+  .wb-note{font-size:10px;color:#7a705c;line-height:1.7;margin-top:10px}
+  .wb-note b{color:#b8a678;font-weight:500}
+  .wb-state{margin:8px 0;padding:8px 10px;border-left:2px solid #b8934a;background:rgba(201,164,92,.05);font-size:10.5px;color:#c9bda4;line-height:1.6}
+  .wb-state.ok{border-left-color:#6fbf95;background:rgba(111,191,149,.06);color:#a8d8bd}
+  .wb-state.warn{border-left-color:#c0573f;background:rgba(192,87,63,.07);color:#e0a090}
+  .wb-kv{display:flex;justify-content:space-between;gap:10px;font-size:10.5px;padding:4px 0;border-bottom:1px dashed rgba(255,255,255,.06);color:#a99d87}
+  .wb-kv:last-child{border-bottom:0}
+  .wb-kv b{color:#e0cf9f;font-weight:500}
+  .wb-opts{display:grid;grid-template-columns:1fr;gap:7px;margin:10px 0}
+  .wb-opt{
+    display:flex;align-items:center;gap:9px;padding:9px 11px;text-align:left;
+    border:1px solid rgba(111,191,149,.35);background:linear-gradient(180deg,rgba(20,40,32,.55),rgba(10,18,14,.6));
+    transition:.18s;cursor:pointer;
+  }
+  .wb-opt:hover{border-color:rgba(111,191,149,.8);background:rgba(20,50,38,.7);transform:translateX(2px)}
+  .wb-opt .tier{font-family:var(--mono);font-size:9px;color:#6fbf95;min-width:20px}
+  .wb-opt .txt{font-size:11px;color:#bfe0cf;line-height:1.45;flex:1}
+  .wb-opt .pick{font-family:var(--mono);font-size:8px;color:#6fbf95;letter-spacing:.1em;border:1px solid rgba(111,191,149,.4);padding:1px 5px}
+  .wb-empty{padding:16px 12px;border:1px dashed #2b251c;text-align:center;font-size:10.5px;color:#6c6353;line-height:1.8}
+  .wb-rules{font-size:10px;color:#7a705c;line-height:1.75;margin-top:10px;padding-top:10px;border-top:1px solid var(--rule)}
+  .wb-rules b{color:#b8a678;font-weight:500}
+  .wb-item3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin-bottom:10px}
+  .wb-mini{border:1px solid #2b251c;background:rgba(16,13,9,.8);padding:8px;text-align:center}
+  .wb-mini .n{font-size:10px;color:#d9cfb9;line-height:1.4;margin-top:5px}
+  .wb-mini .m{font-family:var(--mono);font-size:8px;color:#7a705c;margin-top:2px}
+  .wb-mini.ghost{border-style:dashed;opacity:.75}
+  .wb-mini .mk{display:inline-block;margin-top:4px;font-size:8px;padding:1px 5px;border:1px solid rgba(201,164,92,.4);color:#c9a45c}
+  .wb-mini .mi{width:34px;height:34px;margin:0 auto;display:grid;place-items:center}
+  .wb-mini .mi img{width:100%;height:100%;object-fit:contain;display:block}
+  .wb-table{width:100%;border-collapse:collapse;font-size:10px}
+  .wb-table th{font-weight:500;color:#8b7f68;text-align:left;padding:4px 6px;border-bottom:1px solid #2b251c;font-size:9px;letter-spacing:.08em}
+  .wb-table td{padding:4px 6px;border-bottom:1px dashed rgba(255,255,255,.05);color:#c9bda4}
+  .wb-table tr:last-child td{border-bottom:0}
+  .wb-table td:last-child,.wb-table th:last-child{text-align:right;font-family:var(--mono)}
+
 
   .console-wrap{border-top:1px solid var(--rule);background:#080706}
   .console-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 18px 0;font-family:var(--mono);font-size:9.5px;letter-spacing:.2em;color:#6f6655}
@@ -487,6 +593,10 @@
   .rule-card p{font-size:11.5px;color:#a99d87;line-height:1.75}
   .rule-card p + p{margin-top:8px}
   .rule-card b{color:var(--accent);font-weight:500}
+  .rule-list{margin:8px 0 10px;padding:0;list-style:none;display:grid;gap:5px}
+  .rule-list li{position:relative;padding-left:12px;font-size:11px;color:#a99d87;line-height:1.65}
+  .rule-list li::before{content:"";position:absolute;left:0;top:.62em;width:4px;height:4px;background:#b8934a;transform:rotate(45deg)}
+  .rule-list li b{color:#e0cf9f}
   .table-wrap{overflow:auto;max-height:600px;border:1px solid #2a241b;margin-top:12px}
   table{border-collapse:collapse;width:100%;font-size:11.5px;min-width:460px}
   th,td{padding:8px 11px;border-bottom:1px solid #241f18;text-align:left;vertical-align:top}
@@ -659,6 +769,13 @@
     .console-head{padding:8px 12px 0}
     .log-detail{margin-left:64px}
     .corrupt-stamp{right:8px;top:68px;font-size:12px}
+    .wb-shell{grid-template-columns:1fr}
+    .wb-rail{flex-direction:row;overflow-x:auto;border-right:0;border-bottom:1px solid var(--rule);padding:8px 10px;gap:5px;scrollbar-width:thin;scrollbar-color:#4a4030 transparent}
+    .wb-rail-head,.wb-rail-foot{display:none}
+    .wb-tab{flex:0 0 auto;padding:5px 8px}
+    .wb-ico{width:26px;height:26px;flex:0 0 26px}
+    .wb-txt em{display:none}
+    .wb-item3{grid-template-columns:repeat(3,minmax(0,1fr))}
   }
   @media (prefers-reduced-motion:reduce){
     *{animation-duration:.001ms !important;transition-duration:.001ms !important}
@@ -720,7 +837,7 @@
     </div>
 
     <div class="stats">
-      <div class="stat"><b>67</b>通货条目</div>
+      <div class="stat"><b>94</b>通货条目</div>
       <div class="stat"><b>19</b>种精髓</div>
       <div class="stat"><b>15</b>种深渊骨</div>
       <div class="stat"><b>13</b>种催化剂</div>
@@ -742,7 +859,36 @@
       <p>先选目标与底材（短剑 / 大剑 / 腰带……），可提前设定稀有度，再点击通货。数值、词缀上限与腐化规则都按演示逻辑实时结算。</p>
     </div>
 
-    <div class="panel">
+    <div class="panel wb-shell">
+      <aside class="wb-rail" id="wbRail" aria-label="工作台切换">
+        <div class="wb-rail-head">工作台</div>
+        <button type="button" class="wb-tab active" data-wb="craft" title="通货工艺台：右键通货作用于物品（页面演示入口）">
+          <span class="wb-ico"><img src="icons/chaos.webp" alt=""></span>
+          <span class="wb-txt"><b>通货工艺台</b><em>Crafting</em></span>
+        </button>
+        <button type="button" class="wb-tab" data-wb="reforge" title="重铸台：把熔炉印记揭示为分裂词缀（第一章 · 瓦尔克拉斯征服者）">
+          <span class="wb-ico"><img src="icons/fracturing.webp" alt=""></span>
+          <span class="wb-txt"><b>重铸台</b><em>Reforging</em></span>
+        </button>
+        <button type="button" class="wb-tab" data-wb="forge" title="铸造大师工作台：3 件同类物品合成 1 件（第三章）">
+          <span class="wb-ico"><img src="icons/transmute.webp" alt=""></span>
+          <span class="wb-txt"><b>铸造大师</b><em>3 → 1</em></span>
+        </button>
+        <button type="button" class="wb-tab" data-wb="salvage" title="分解台：拆解带品质 / 带插槽的装备，返还品质通货与镶嵌物">
+          <span class="wb-ico"><img src="icons/scrap.webp" alt=""></span>
+          <span class="wb-txt"><b>分解台</b><em>Salvage</em></span>
+        </button>
+        <button type="button" class="wb-tab" data-wb="souls" title="灵魂之井：揭示未揭露的亵渎词缀，三选一">
+          <span class="wb-ico"><img src="icons/bone.webp" alt=""></span>
+          <span class="wb-txt"><b>灵魂之井</b><em>Well of Souls</em></span>
+        </button>
+        <button type="button" class="wb-tab" data-wb="exchange" title="通货兑换：玩家挂单撮合的通货交易">
+          <span class="wb-ico"><img src="icons/gold.webp" alt=""></span>
+          <span class="wb-txt"><b>通货兑换</b><em>Exchange</em></span>
+        </button>
+        <div class="wb-rail-foot">PoE2 1.0<br>工作台</div>
+      </aside>
+      <div class="wb-main">
       <div class="bench-head">
         <div class="bench-title">
           <h3>演示装备</h3>
@@ -753,6 +899,7 @@
           <button class="ttab" data-target="armour">护甲</button>
           <button class="ttab" data-target="caster">法系武器</button>
           <button class="ttab" data-target="jewel">戒指 / 项链</button>
+          <button class="ttab" data-target="treejewel" title="镶嵌在天赋树珠宝插槽里的珠宝">珠宝</button>
           <button class="ttab" data-target="belt">腰带</button>
           <button class="ttab" data-target="flask">药剂</button>
           <button class="ttab" data-target="gem">技能宝石</button>
@@ -798,14 +945,24 @@
         </div>
 
         <div class="dock">
+          <div class="ops-pane active" data-ops="craft">
           <div class="dock-tabs" id="dockTabs">
             <button class="dtab active" data-tab="orb">基础宝珠</button>
+            <button class="dtab" data-tab="tiered">高级 / 完美</button>
+            <button class="dtab" data-tab="gem">技能宝石</button>
+            <button class="dtab" data-tab="forgemark">熔炉印记</button>
             <button class="dtab" data-tab="quality">品质</button>
             <button class="dtab" data-tab="craft">工艺材料</button>
             <button class="dtab" data-tab="key">终局 / 其他</button>
           </div>
           <div class="dock-grid" id="dockGrid"></div>
           <div class="dock-hint" id="dockHint">悬停查看说明。点击通货即可作用于左侧物品。</div>
+          </div>
+          <div class="ops-pane" data-ops="reforge" id="paneReforge"></div>
+          <div class="ops-pane" data-ops="forge" id="paneForge"></div>
+          <div class="ops-pane" data-ops="salvage" id="paneSalvage"></div>
+          <div class="ops-pane" data-ops="souls" id="paneSouls"></div>
+          <div class="ops-pane" data-ops="exchange" id="paneExchange"></div>
         </div>
       </div>
 
@@ -815,6 +972,7 @@
           <button type="button" class="console-clear" id="clearLog">清空日志</button>
         </div>
         <div class="console" id="console"></div>
+      </div>
       </div>
     </div>
   </section>
@@ -833,6 +991,9 @@
       <div class="filters" id="filters">
         <button class="fbtn active" data-filter="all">全部</button>
         <button class="fbtn" data-filter="orb">基础宝珠</button>
+        <button class="fbtn" data-filter="tiered">高级 / 完美</button>
+        <button class="fbtn" data-filter="gemitem">技能宝石</button>
+        <button class="fbtn" data-filter="forgemark">熔炉印记</button>
         <button class="fbtn" data-filter="quality">品质</button>
         <button class="fbtn" data-filter="essence">精髓</button>
         <button class="fbtn" data-filter="omen">预兆</button>
@@ -883,6 +1044,7 @@
         </div>
         <p>阶门槛：<b>T4 ≥ 1、T3 ≥ 25、T2 ≥ 50、T1 ≥ 75</b>；词缀解锁按池内顺序每往后一条 +14 物等（5 / 19 / 33 / 47 / 61 / 75…）。词缀池按装备类型与前缀 / 后缀分开，物等不足的词缀不会进入随机范围。</p>
         <p>物等<b>只影响新生成的词缀</b>：蜕变、增幅、富豪、崇高、混沌、精髓等 roll 词缀时才会查池子。调低物等不会把已有词缀降级或删掉；隐含词缀、传奇固定词缀、品质与腐化结果都不吃物等，词缀名额也与物等无关。面板上的滑动条可把物等设为 1–100，切换底材、稀有度或重置后仍保留当前设定，撤回会一并还原物等。</p>
+        <p><b>例外：天赋树珠宝不吃物等</b>。红玉 / 蓝玉 / 翡翠 / 宝钻等珠宝的词缀不按物品等级分阶——poe2db 的「Jewel Mods」205 条词缀「等级」列全是 1，绝大多数只有一档（记为 T1，ilvl 1），亵渎词缀 32 条、腐化词缀 11 条同样等级 1，堆物等也解锁不了更高阶。少数「范围珠宝」词缀记了 2 档数值（如增加锤伤害 T2 (1–2)%、T1 (6–16)%），但两档同为 ilvl 1，是范围版 / 普通版的数值差别，不是物等门槛；数据库还会把「T1」当作文件编号里的最低档，别和玩家习惯的「T1 最强」混起来。<b>本页的「珠宝」目标</b>就是这类天赋树珠宝：它的词缀池不走上表的物等模型——全部词缀始终可用、只有一档并恒记为 T1，数值取真实全范围，物等滑动条在该目标下自动隐藏；「戒指 / 项链」属于饰品，仍按上表分阶。</p>
       </div>
 
       <div class="rule-card">
@@ -958,6 +1120,46 @@
       </div>
 
       <div class="rule-card wide">
+        <h3>符文替换规则<small>SOCKETABLES / OVERWRITE</small></h3>
+        <p><b>0.1.1 起可覆盖替换</b>：官方改动原文「Socketables such as Runes can now be overwritten by placing another socketable item into the socket」。0.1.0 时符文 / 灵魂核心一旦装上就取不下来，现在往已满的插槽里再放一颗新的，会直接覆盖旧的那颗。</p>
+        <p><b>旧的会永久消失</b>：替换不等于「卸下」，被覆盖的符文 / 灵魂核心 / 神像不会回到背包，也没有返还手段。想拿回镶嵌物只能用提取宝珠摧毁整件装备来返还；个别「插槽绑定」的特殊镶嵌物仍然焊死不能换。</p>
+        <p>演示说明：本页没有点选插槽的交互，插槽放满后再点任意符文，会固定覆盖<b>第 1 个插槽</b>，并在日志里写出「旧 → 新」明细，可用撤回退回。替换不消耗词缀名额，也不影响品质与稀有度；腐化 / 圣化后的装备不能再改镶嵌物。</p>
+      </div>
+
+      <div class="rule-card wide">
+        <h3>熔炉印记与重铸台<small>FORGEMARKS / REFORGING</small></h3>
+        <p>1.0「瓦尔克拉斯征服者」联盟加入的定向重铸系统，分两步：<b>先用联盟材料把你选中的词缀替换成「熔炉印记」，再把物品放到重铸台重铸</b>，印记会揭示成该物品正常词缀池里随机的<b>分裂词缀</b>并永久锁定。你只能选「哪条词缀被换掉」，不能指定换上来什么。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>适用对象</th><th>熔炉印记</th><th>强效（最低等级 35）</th><th>完美（最低等级 50）</th></tr></thead>
+            <tbody>
+              <tr><td>武器 / 箭袋</td><td>赤红之铁</td><td>血色之铁</td><td>君王之铁</td></tr>
+              <tr><td>护甲 / 腰带</td><td>猩红之皮</td><td>无愈之皮</td><td>不朽之皮</td></tr>
+              <tr><td>项链 / 戒指</td><td>赤红之金</td><td>纯黄之金</td><td>永恒之金</td></tr>
+              <tr><td>珠宝</td><td>原生血石</td><td>—</td><td>—</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px"><b>重铸限制（除了物品等级之外）</b></p>
+        <ul class="rule-list">
+          <li><b>只能用于稀有物品</b>：普通 / 魔法 / 传奇都不能标记，也不能重铸。</li>
+          <li><b>前缀、后缀都能选</b>：普通 / 强效 / 完美熔炉印记都可以替换<b>前缀或后缀</b>，由玩家手动点选。游戏内物品文本写的是「将你选择的一条词缀替换为熔炉印记」，没有后缀限制（poe2wiki 曾误记为只替换后缀，已按 poe2db 客户端文本与 client-verified 数据源更正）。<b>只有鲜血印记（Bloodvial）</b>明确只能替换后缀。</li>
+          <li><b>物等上限</b>：基础三档（赤红之铁 / 猩红之皮 / 赤红之金）只能用于<b>物等 ≤ 64</b> 的物品；原生血石不受此限；强效 / 完美没有物等上限。</li>
+          <li><b>最低词缀等级</b>：强效揭示为最低词缀等级 35 的分裂词缀（poe2wiki 记作 Level 30+），完美为 50。</li>
+          <li><b>已有分裂词缀不能标记</b>：带破溃 / 分裂词缀的物品不能再加印记，也不能再重铸。</li>
+          <li><b>每件物品只能重铸一次</b>：重铸后所有印记一起变成分裂词缀并锁定，之后不能再标记或再次重铸；重铸前要一次标好所有想换的词缀。</li>
+          <li><b>印记数量无上限，但受词缀位限制</b>：最多标 3 条后缀；原生血石可标前缀 + 后缀共 6 条。印记不占用新的词缀位。</li>
+          <li><b>不能选新词缀</b>：换上来的是随机分裂词缀，只能控制「换掉哪条」。</li>
+          <li><b>不能用于腐化 / 圣化物品</b>：腐化、圣化后的物品无法继续工艺。</li>
+          <li><b>重铸后的属性变化</b>：物品会被视为「瓦尔克拉斯征服者」属性物品，名板带特殊图标；该属性取代「亵渎」标记，所以即使已有亵渎词缀，仍可用遗存骨类通货（如遗存颚骨）再加一条亵渎词缀。</li>
+          <li><b>鲜血印记</b>：只替换后缀、每件物品最多 1 条，重铸后转为各 Bloodvial 专属的血锻词缀池（终局 75+ 掉落）。</li>
+          <li><b>升阶熔炉印记</b>：不换词缀，而是把标记的词缀 +1 阶（含精髓词缀），可选前缀或后缀；仅第一章 / 第二章产出，且不能用于物等高于 35 的物品。</li>
+        </ul>
+        <p><b>别和经典 3 换 1 重铸台搞混</b>：同名工作台还有「3 件同类物品合成 1 件新物品」的旧配方，限制是 3 件都已鉴定、同稀有度、同基底、非普通，不能腐化或镜像，传奇必须同名；<b>圣化物品可以参与</b>。输出物品的物等取三件中最低，词缀、插槽、品质全部重 roll 不保留，镶嵌物直接丢失。它和上面的印记重铸是两套不同功能。</p>
+        <p>演示说明：在左侧「通货工艺台」的「熔炉印记」页签点材料后，物品卡会高亮所有可标记的词缀（前缀 / 后缀都行），<b>点哪条就换哪条</b>；标好后切到左侧「重铸台」工作台点「重铸」，一次性揭示为分裂词缀，可用撤回退回。基础材料在演示时会自动把底材压到物等 64 以内；手动把物等调到 65+ 再点基础材料会按真实规则报错。印记词缀不参与混沌石 / 无效石的移除，分裂词缀同样被锁定。</p>
+      </div>
+
+      <div class="rule-card wide">
         <h3>品质通货对应表<small>QUALITY MAPPING</small></h3>
         <div class="table-wrap">
           <table>
@@ -973,17 +1175,49 @@
           </table>
         </div>
         <p style="margin-top:10px"><b>磨刀石 ≠ 奥术蚀刻师：</b>军用武器用磨刀石，法杖 / 长杖 / 权杖用奥术蚀刻师；护甲片只用于护甲。用错对象不会生效。</p>
+        <p style="margin-top:10px"><b>每次提升多少？（已按国服校正）</b>：国服《流放之路：降临》与 poe2wiki 都写明「品质通货提升的品质依物品等级而有差异，物品等级 1 的装备一个通货可提升 5%，物品等级越高提升幅度越低」，并非常见攻略里沿用的 PoE1 稀有度规则（白 5 / 蓝 2 / 黄 1）。<b>宝石匠的棱镜是唯一例外，对技能宝石恒定 +5%</b>；传奇物品固定 +1%。本页用下表的五档做教学近似，实际数值以游戏内为准，把物等滑动条拉到低位就能看到单颗提升变多。</p>
+        <div class="table-wrap" style="margin-top:8px">
+          <table data-nogloss>
+            <thead><tr><th>物品等级</th><th>单颗提升（演示分档）</th><th>打满 20% 约需</th></tr></thead>
+            <tbody>
+              <tr><td>1 – 9</td><td>+5%</td><td>4 颗</td></tr>
+              <tr><td>10 – 19</td><td>+4%</td><td>5 颗</td></tr>
+              <tr><td>20 – 39</td><td>+3%</td><td>7 颗</td></tr>
+              <tr><td>40 – 59</td><td>+2%</td><td>10 颗</td></tr>
+              <tr><td>60 – 100 / 传奇</td><td>+1%</td><td>20 颗</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="rule-card wide">
+        <h3>技能宝石专用通货<small>SKILL GEM / CURRENCY</small></h3>
+        <p>技能宝石不是装备，走的是「<b>等级 / 品质 / 辅助插槽</b>」三条线：等级靠未切割的技能宝石铭刻或升级，品质靠宝石匠的棱镜，辅助插槽靠低等 / 高等 / 完美工匠石。瓦尔宝珠与结晶腐化也能作用于技能宝石，但属于腐化玩法。</p>
+        <div class="table-wrap">
+          <table>
+            <thead><tr><th>通货</th><th>作用对象</th><th>效果</th></tr></thead>
+            <tbody>
+              <tr><td>未切割的技能宝石（等级 N）</td><td>技能宝石</td><td>铭刻一颗新技能宝石，或把已有宝石升到 N 级</td></tr>
+              <tr><td>未切割的辅助宝石 / 精魂宝石</td><td>辅助宝石 / 精魂宝石</td><td>铭刻对应类型的宝石；技能宝石只能由切割获得，不能直接掉落</td></tr>
+              <tr><td>宝石匠的棱镜</td><td>技能宝石</td><td>品质恒定 +5%，上限 20%；辅助宝石不能加品质</td></tr>
+              <tr><td>低等 / 高等 / 完美工匠石</td><td>技能宝石</td><td>辅助宝石插槽设为 3 / 4 / 5 个</td></tr>
+              <tr><td>瓦尔宝珠</td><td>技能宝石</td><td>腐化：提升或降低等级 / 品质 / 插槽数，品质可突破到 23%</td></tr>
+              <tr><td>结晶腐化</td><td>已腐化技能宝石</td><td>随机改造一颗已腐化技能宝石，或将其摧毁</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p style="margin-top:10px"><b>译名提示：</b>poe2db 简中把 Jeweller's Orb 三档记作「低等 / 高等 / 完美工匠石」，本页图鉴沿用了「初级 / 高阶 / 完美珠宝匠石」；给装备「打符文插槽」的 Artificer's Orb 在简中图鉴里叫「巧匠石」，本页叫「工匠石」，两者不是同一颗通货。</p>
       </div>
     </div>
 
     <div class="warnbox">
-      <b>国服版本差异提示：</b>PoE2 已移除改造石、重铸石、链结石、幻色石、祝福石等 PoE1 通货；装备插槽由工匠石开孔，孔内镶嵌符文 / 灵魂核心 / 神像。页面中的数值与词缀为教学演示，实际以国服当前版本游戏内为准。
+      <b>国服版本差异提示：</b>PoE2 已移除改造石、重铸石、链结石、幻色石、祝福石等 PoE1 通货；装备插槽由工匠石开孔，孔内镶嵌符文 / 灵魂核心 / 神像。0.1.1 起镶嵌物可用新的覆盖替换，旧的永久消失且无法取下。品质通货的单次提升量按物品等级递减（宝石匠的棱镜固定 +5%），不是 PoE1 的按稀有度 5 / 2 / 1；本页用分档近似演示。页面中的数值与词缀为教学演示，实际以国服当前版本游戏内为准。
     </div>
 
     <details>
-      <summary>展开：强效 / 完美宝珠与碎片</summary>
+      <summary>展开：高级 / 完美宝珠与碎片</summary>
       <div class="inner">
-        蜕变石、增幅石、富豪石、崇高石、混沌石都有「强效」「完美」版本，效果相同，但会提高最低词缀等级（强效约 35–44，完美约 50–70）。它们不是新效果，而是提高做装下限。
+        蜕变石、增幅石、富豪石、崇高石、混沌石在 0.3「第三敕令」加入「高级」「完美」版本（图鉴「高级 / 完美」分类可逐颗试用），效果与基础版相同，但生成的新词缀有<b>最低词缀等级</b>保底：蜕变 / 增幅为高级 44、完美 70；富豪 / 崇高 / 混沌为高级 35、完美 50。它们不是新效果，而是提高做装下限；底材物等不够时发挥不出保底。
         <div class="chips">
           <span>蜕变石碎片 ×10 → 蜕变石</span>
           <span>点金石碎片 ×10 → 点金石</span>
@@ -1037,104 +1271,120 @@
     belt:     {label:"腰带"},
     flask:    {label:"药剂"},
     gem:      {label:"技能宝石"},
-    waystone: {label:"路径石"}
+    waystone: {label:"路径石"},
+    treejewel:{label:"珠宝"}
   };
   const EQUIP = ["martial","armour","caster"];
-  const ALL_TARGETS = EQUIP.concat(["jewel","belt","flask","gem","waystone"]);
-  const CRAFT_TARGETS = EQUIP.concat(["jewel","belt","waystone"]);
-  const JEWEL_TARGETS = EQUIP.concat(["jewel","belt"]);
+  /* "jewel" = 戒指 / 项链（饰品）；"treejewel" = 镶嵌天赋树插槽的珠宝 */
+  const ALL_TARGETS = EQUIP.concat(["jewel","treejewel","belt","flask","gem","waystone"]);
+  const CRAFT_TARGETS = EQUIP.concat(["jewel","treejewel","belt","waystone"]);
+  /* JEWEL_TARGETS 沿用旧名，指能吃深渊骨 / 精髓等工艺材料的目标集合 */
+  const JEWEL_TARGETS = EQUIP.concat(["jewel","treejewel","belt"]);
+  /* 珠宝词缀不按物等分阶（poe2db「Jewel Mods」等级列全为 1），单独走无阶级模型 */
+  const NO_TIER_TARGETS = ["treejewel"];
+  function isNoTier(target){ return NO_TIER_TARGETS.indexOf(target) !== -1; }
 
   /* 每个分类下可自由选择的底材（图标均为 PoE2DB 游戏素材，已打包在 icons/base_*.webp）
      implicits：不写 min/max 表示固定文字（不参与重 roll） */
   const BASES = {
     martial: [
-      {id:"shortsword", name:"短剑", sub:"单手剑", type:"短剑 · 单手剑 · 军用武器", icon:"base_shortsword", ilvl:82, implicits:[{text:"获得技能：招架"}]},
-      {id:"sanctuary_sword", name:"庇护之剑", sub:"单手剑", type:"庇护之剑 · 单手剑 · 军用武器", icon:"base_sanctuary_sword", ilvl:82, implicits:[{text:"获得技能：招架"}, {text:"被招架减益额外持续 +1 秒"}]},
-      {id:"claymore", name:"双刃砍刀", sub:"双手剑（大剑）· 无传奇", type:"双刃砍刀 · 双手剑 · 军用武器", icon:"base_claymore", ilvl:82, implicits:[{text:"对传奇的敌人造成终结打击"}]},
-      {id:"bastard_sword", name:"步兵巨剑", sub:"双手剑", type:"步兵巨剑 · 双手剑 · 军用武器", icon:"base_bastard_sword", ilvl:82, implicits:[{text:"获得技能：等级 2 极寒旋风斩"}]},
-      {id:"vampiric_longsword", name:"吸血长剑", sub:"双手剑", type:"吸血长剑 · 双手剑 · 军用武器", icon:"base_vampiric_longsword", ilvl:82, implicits:[{text:"物理伤害的 {v}% 转化为生命偷取", cur:8, min:8, max:12}]},
-      {id:"wooden_club", name:"木棒", sub:"单手锤", type:"木棒 · 单手锤 · 军用武器", icon:"base_wooden_club", ilvl:82, implicits:[]},
-      {id:"slim_mace", name:"细柄钉锤", sub:"单手锤", type:"细柄钉锤 · 单手锤 · 军用武器", icon:"base_slim_mace", ilvl:82, implicits:[]},
-      {id:"oak_greathammer", name:"橡木大锤", sub:"双手锤", type:"橡木大锤 · 双手锤 · 军用武器", icon:"base_oak_greathammer", ilvl:82, implicits:[{text:"造成的晕眩积蓄值提高 {v}%", cur:20, min:20, max:40}]},
-      {id:"recurve_bow", name:"反曲弓", sub:"弓", type:"反曲弓 · 弓 · 军用武器", icon:"base_recurve_bow", ilvl:82, implicits:[]},
-      {id:"tense_crossbow", name:"紧弦战弩", sub:"战弩", type:"紧弦战弩 · 战弩 · 军用武器", icon:"base_tense_crossbow", ilvl:82, implicits:[{text:"弩箭速度提高 {v}%", cur:20, min:20, max:30}]},
-      {id:"hardwood_spear", name:"硬木长矛", sub:"长矛", type:"硬木长矛 · 长矛 · 军用武器", icon:"base_hardwood_spear", ilvl:82, implicits:[{text:"获得技能：战矛飞掷"}]},
-      {id:"glass_shank", name:"玻璃利片", sub:"匕首", type:"玻璃利片 · 匕首 · 军用武器", icon:"base_glass_shank", ilvl:82, implicits:[]},
-      {id:"crone_knife", name:"巫妪小刀", sub:"匕首", type:"巫妪小刀 · 匕首 · 军用武器", icon:"base_crone_knife", ilvl:82, implicits:[]},
-      {id:"crude_claw", name:"粗制利爪", sub:"爪 · 无传奇", type:"粗制利爪 · 爪 · 军用武器", icon:"base_crude_claw", ilvl:82, implicits:[]},
-      {id:"splintered_flail", name:"碎裂连枷", sub:"连枷 · 无传奇", type:"碎裂连枷 · 连枷 · 军用武器", icon:"base_splintered_flail", ilvl:82, implicits:[]},
-      {id:"wrapped_quarterstaff", name:"裹布节杖", sub:"长棍（节杖）", type:"裹布节杖 · 长棍 · 军用武器", icon:"base_wrapped_quarterstaff", ilvl:82, implicits:[{text:"你造成的流血强度提高 50%"}]},
-      {id:"long_quarterstaff", name:"长柄节杖", sub:"长棍", type:"长柄节杖 · 长棍 · 军用武器", icon:"base_long_quarterstaff", ilvl:82, implicits:[{text:"此武器的近战打击范围提高 16%"}]}
+      {id:"shortsword", name:"短剑", sub:"单手剑", type:"短剑 · 单手剑 · 军用武器", icon:"base_shortsword", ilvl:82, stats:[["物理伤害","6-9"],["暴击率","5%"],["每秒攻击次数","1.55"],["武器范围","1.3"]], implicits:[{text:"获得技能：招架"}]},
+      {id:"sanctuary_sword", name:"庇护之剑", sub:"单手剑", type:"庇护之剑 · 单手剑 · 军用武器", icon:"base_sanctuary_sword", ilvl:82, stats:[["物理伤害","10-17"],["暴击率","5%"],["每秒攻击次数","1.45"],["武器范围","1.3"]], req:"等级 10 · 力量 11 · 敏捷 15", implicits:[{text:"获得技能：招架"}, {text:"被招架减益额外持续 +1 秒"}]},
+      {id:"claymore", name:"双刃砍刀", sub:"双手剑（大剑）· 无传奇", type:"双刃砍刀 · 双手剑 · 军用武器", icon:"base_claymore", ilvl:82, stats:[["物理伤害","67-91"],["暴击率","5%"],["每秒攻击次数","1.2"],["武器范围","1.6"]], req:"等级 51 · 力量 59 · 敏捷 42", implicits:[{text:"对传奇的敌人造成终结打击"}]},
+      {id:"bastard_sword", name:"步兵巨剑", sub:"双手剑", type:"步兵巨剑 · 双手剑 · 军用武器", icon:"base_bastard_sword", ilvl:82, stats:[["物理伤害","12-22"],["暴击率","5%"],["每秒攻击次数","1.25"],["武器范围","1.6"]], req:"等级 5 · 力量 9 · 敏捷 8", implicits:[{text:"获得技能：等级 2 极寒旋风斩"}]},
+      {id:"vampiric_longsword", name:"吸血长剑", sub:"双手剑", type:"吸血长剑 · 双手剑 · 军用武器", icon:"base_vampiric_longsword", ilvl:82, stats:[["物理伤害","15-25"],["暴击率","5%"],["每秒攻击次数","1.25"],["武器范围","1.6"]], req:"等级 9 · 力量 14 · 敏捷 11", implicits:[{text:"物理伤害的 {v}% 转化为生命偷取", cur:8, min:8, max:12}]},
+      {id:"wooden_club", name:"木棒", sub:"单手锤", type:"木棒 · 单手锤 · 军用武器", icon:"base_wooden_club", ilvl:82, stats:[["物理伤害","6-10"],["暴击率","5%"],["每秒攻击次数","1.45"],["武器范围","1.3"]], implicits:[]},
+      {id:"slim_mace", name:"细柄钉锤", sub:"单手锤", type:"细柄钉锤 · 单手锤 · 军用武器", icon:"base_slim_mace", ilvl:82, stats:[["物理伤害","12-18"],["暴击率","5%"],["每秒攻击次数","1.45"],["武器范围","1.3"]], req:"等级 10 · 力量 21", implicits:[]},
+      {id:"oak_greathammer", name:"橡木大锤", sub:"双手锤", type:"橡木大锤 · 双手锤 · 军用武器", icon:"base_oak_greathammer", ilvl:82, stats:[["物理伤害","14-25"],["暴击率","5%"],["每秒攻击次数","1.05"],["武器范围","1.5"]], req:"等级 4 · 力量 11", implicits:[{text:"造成的晕眩积蓄值提高 {v}%", cur:20, min:20, max:40}]},
+      {id:"recurve_bow", name:"反曲弓", sub:"弓", type:"反曲弓 · 弓 · 军用武器", icon:"base_recurve_bow", ilvl:82, stats:[["物理伤害","15-31"],["暴击率","5%"],["每秒攻击次数","1.1"]], req:"等级 16 · 敏捷 31", implicits:[]},
+      {id:"tense_crossbow", name:"紧弦战弩", sub:"战弩", type:"紧弦战弩 · 战弩 · 军用武器", icon:"base_tense_crossbow", ilvl:82, stats:[["物理伤害","9-16"],["暴击率","5%"],["每秒攻击次数","1.6"],["装填时间","0.85"]], req:"等级 5 · 力量 9 · 敏捷 9", implicits:[{text:"弩箭速度提高 {v}%", cur:20, min:20, max:30}]},
+      {id:"hardwood_spear", name:"硬木长矛", sub:"长矛", type:"硬木长矛 · 长矛 · 军用武器", icon:"base_hardwood_spear", ilvl:82, stats:[["物理伤害","5-9"],["暴击率","5%"],["每秒攻击次数","1.6"],["武器范围","1.5"]], implicits:[{text:"获得技能：战矛飞掷"}]},
+      {id:"glass_shank", name:"玻璃利片", sub:"匕首", type:"玻璃利片 · 匕首 · 军用武器", icon:"base_glass_shank", ilvl:82, stats:[["物理伤害","4-7"],["暴击率","15%"],["每秒攻击次数","1.85"],["武器范围","1.4"]], implicits:[]},
+      {id:"crone_knife", name:"巫妪小刀", sub:"匕首", type:"巫妪小刀 · 匕首 · 军用武器", icon:"base_crone_knife", ilvl:82, stats:[["物理伤害","4.5-9.75"],["冰霜伤害","1.5-3.25"],["暴击率","17%"],["每秒攻击次数","1.8"],["武器范围","1.4"]], req:"等级 5 · 敏捷 9 · 智慧 8", implicits:[]},
+      {id:"crude_claw", name:"粗制利爪", sub:"爪 · 无传奇", type:"粗制利爪 · 爪 · 军用武器", icon:"base_crude_claw", ilvl:82, stats:[["物理伤害","4-10"],["暴击率","5%"],["每秒攻击次数","1.65"],["武器范围","1.1"]], implicits:[]},
+      {id:"splintered_flail", name:"碎裂连枷", sub:"连枷 · 无传奇", type:"碎裂连枷 · 连枷 · 军用武器", icon:"base_splintered_flail", ilvl:82, stats:[["物理伤害","6-9"],["暴击率","10%"],["每秒攻击次数","1.45"],["武器范围","1.3"]], implicits:[]},
+      {id:"wrapped_quarterstaff", name:"裹布节杖", sub:"长棍（节杖）", type:"裹布节杖 · 长棍 · 军用武器", icon:"base_wrapped_quarterstaff", ilvl:82, stats:[["物理伤害","7-12"],["暴击率","10%"],["每秒攻击次数","1.4"],["武器范围","1.4"]], implicits:[{text:"你造成的流血强度提高 50%"}]},
+      {id:"long_quarterstaff", name:"长柄节杖", sub:"长棍", type:"长柄节杖 · 长棍 · 军用武器", icon:"base_long_quarterstaff", ilvl:82, stats:[["物理伤害","8-17"],["暴击率","10%"],["每秒攻击次数","1.35"],["武器范围","1.4"]], req:"等级 4 · 敏捷 9", implicits:[{text:"此武器的近战打击范围提高 16%"}]}
     ],
     armour: [
-      {id:"rusted_cuirass", name:"锈蚀胸甲", sub:"胸甲", type:"锈蚀胸甲 · 胸甲 · 护甲", icon:"base_rusted_cuirass", ilvl:82, implicits:[]},
-      {id:"chain_mail", name:"环锁甲", sub:"胸甲", type:"环锁甲 · 胸甲 · 护甲", icon:"base_chain_mail", ilvl:82, implicits:[]},
-      {id:"rusted_greathelm", name:"锈蚀巨盔", sub:"头盔", type:"锈蚀巨盔 · 头盔 · 护甲", icon:"base_rusted_greathelm", ilvl:82, implicits:[]},
-      {id:"shabby_hood", name:"破旧兜帽", sub:"头盔", type:"破旧兜帽 · 头盔 · 护甲", icon:"base_shabby_hood", ilvl:82, implicits:[]},
-      {id:"riveted_mitts", name:"铆接护手", sub:"手套", type:"铆接护手 · 手套 · 护甲", icon:"base_riveted_mitts", ilvl:82, implicits:[]},
-      {id:"suede_bracers", name:"绒皮护腕", sub:"手套", type:"绒皮护腕 · 手套 · 护甲", icon:"base_suede_bracers", ilvl:82, implicits:[]},
-      {id:"rough_greaves", name:"粗制胫甲", sub:"靴子", type:"粗制胫甲 · 靴子 · 护甲", icon:"base_rough_greaves", ilvl:82, implicits:[{text:"移动速度提高 10%"}]},
-      {id:"laced_boots", name:"花边靴", sub:"靴子", type:"花边靴 · 靴子 · 护甲", icon:"base_laced_boots", ilvl:82, implicits:[{text:"移动速度提高 5%"}]},
-      {id:"effigial_tower_shield", name:"塑像塔盾", sub:"盾牌（塔盾）", type:"塑像塔盾 · 盾牌 · 护甲", icon:"base_effigial_tower_shield", ilvl:82, implicits:[{text:"获得技能：架盾"}]},
-      {id:"leather_buckler", name:"皮制轻盾", sub:"盾牌（轻盾）", type:"皮制轻盾 · 盾牌 · 护甲", icon:"base_leather_buckler", ilvl:82, implicits:[{text:"获得技能：招架"}]}
+      {id:"rusted_cuirass", name:"锈蚀胸甲", sub:"胸甲", type:"锈蚀胸甲 · 胸甲 · 护甲", icon:"base_rusted_cuirass", ilvl:82, stats:[["护甲","45"],["基础移动速度","-0.05"]], implicits:[]},
+      {id:"chain_mail", name:"环锁甲", sub:"胸甲", type:"环锁甲 · 胸甲 · 护甲", icon:"base_chain_mail", ilvl:82, stats:[["护甲","25"],["闪避值","16"],["基础移动速度","-0.04"]], implicits:[]},
+      {id:"rusted_greathelm", name:"锈蚀巨盔", sub:"头盔", type:"锈蚀巨盔 · 头盔 · 护甲", icon:"base_rusted_greathelm", ilvl:82, stats:[["护甲","29"]], implicits:[]},
+      {id:"shabby_hood", name:"破旧兜帽", sub:"头盔", type:"破旧兜帽 · 头盔 · 护甲", icon:"base_shabby_hood", ilvl:82, stats:[["闪避值","19"]], implicits:[]},
+      {id:"riveted_mitts", name:"铆接护手", sub:"手套", type:"铆接护手 · 手套 · 护甲", icon:"base_riveted_mitts", ilvl:82, stats:[["护甲","38"]], req:"等级 11 · 力量 16", implicits:[]},
+      {id:"suede_bracers", name:"绒皮护腕", sub:"手套", type:"绒皮护腕 · 手套 · 护甲", icon:"base_suede_bracers", ilvl:82, stats:[["闪避值","10"]], implicits:[]},
+      {id:"rough_greaves", name:"粗制胫甲", sub:"靴子", type:"粗制胫甲 · 靴子 · 护甲", icon:"base_rough_greaves", ilvl:82, stats:[["护甲","22"]], implicits:[{text:"移动速度提高 10%"}]},
+      {id:"laced_boots", name:"花边靴", sub:"靴子", type:"花边靴 · 靴子 · 护甲", icon:"base_laced_boots", ilvl:82, stats:[["闪避值","47"]], req:"等级 11 · 敏捷 17", implicits:[{text:"移动速度提高 5%"}]},
+      {id:"effigial_tower_shield", name:"塑像塔盾", sub:"盾牌（塔盾）", type:"塑像塔盾 · 盾牌 · 护甲", icon:"base_effigial_tower_shield", ilvl:82, stats:[["格挡几率","26%"],["护甲","76"],["基础移动速度","-0.03"]], req:"等级 21 · 力量 32", implicits:[{text:"获得技能：架盾"}]},
+      {id:"leather_buckler", name:"皮制轻盾", sub:"盾牌（轻盾）", type:"皮制轻盾 · 盾牌 · 护甲", icon:"base_leather_buckler", ilvl:82, stats:[["格挡几率","20%"],["闪避值","10"]], implicits:[{text:"获得技能：招架"}]}
     ],
     caster: [
       {id:"withered_wand", name:"凋零法杖", sub:"法杖", type:"凋零法杖 · 法杖 · 法系武器", icon:"base_withered_wand", ilvl:82, implicits:[{text:"获得技能：混沌箭"}]},
-      {id:"frigid_wand", name:"严寒法杖", sub:"法杖", type:"严寒法杖 · 法杖 · 法系武器", icon:"base_frigid_wand", ilvl:82, implicits:[{text:"获得技能：凛冬碎片"}]},
+      {id:"frigid_wand", name:"严寒法杖", sub:"法杖", type:"严寒法杖 · 法杖 · 法系武器", icon:"base_frigid_wand", ilvl:82, req:"等级 45 · 智慧 80", implicits:[{text:"获得技能：凛冬碎片"}]},
       {id:"ashen_staff", name:"枯灰长杖", sub:"长杖", type:"枯灰长杖 · 长杖 · 法系武器", icon:"base_ashen_staff", ilvl:82, implicits:[{text:"获得技能：火焰弹"}]},
-      {id:"voltaic_staff", name:"雷霆长杖", sub:"长杖", type:"雷霆长杖 · 长杖 · 法系武器", icon:"base_voltaic_staff", ilvl:82, implicits:[{text:"获得技能：闪电"}]},
-      {id:"rattling_sceptre", name:"罪孽权杖", sub:"权杖", type:"罪孽权杖 · 权杖 · 法系武器", icon:"base_rattling_sceptre", ilvl:82, implicits:[{text:"获得技能：魔侍武士"}]},
-      {id:"shrine_sceptre", name:"圣地权杖", sub:"权杖", type:"圣地权杖 · 权杖 · 法系武器", icon:"base_shrine_sceptre", ilvl:82, implicits:[{text:"获得技能：火焰净化"}]}
+      {id:"voltaic_staff", name:"雷霆长杖", sub:"长杖", type:"雷霆长杖 · 长杖 · 法系武器", icon:"base_voltaic_staff", ilvl:82, req:"等级 2", implicits:[{text:"获得技能：闪电"}]},
+      {id:"rattling_sceptre", name:"罪孽权杖", sub:"权杖", type:"罪孽权杖 · 权杖 · 法系武器", icon:"base_rattling_sceptre", ilvl:82, stats:[["投掷时间","0.80 秒"],["引爆类型","邻近"],["精魂","100"]], implicits:[{text:"获得技能：魔侍武士"}]},
+      {id:"shrine_sceptre", name:"圣地权杖", sub:"权杖", type:"圣地权杖 · 权杖 · 法系武器", icon:"base_shrine_sceptre", ilvl:82, stats:[["精魂","100"]], req:"等级 26 · 力量 17 · 智慧 38", implicits:[{text:"获得技能：火焰净化"}]}
     ],
     jewel: [
       {id:"iron_ring", name:"锻铁戒指", sub:"戒指", type:"锻铁戒指 · 戒指 · 饰品", icon:"base_iron_ring", ilvl:80, implicits:[{text:"攻击附加 1 - 4 物理伤害"}]},
       {id:"lazuli_ring", name:"青金戒指", sub:"戒指", type:"青金戒指 · 戒指 · 饰品", icon:"base_lazuli_ring", ilvl:80, implicits:[{text:"+{v} 魔力上限", cur:20, min:20, max:30}]},
-      {id:"ruby_ring", name:"红玉戒指", sub:"戒指", type:"红玉戒指 · 戒指 · 饰品", icon:"base_ruby_ring", ilvl:80, implicits:[{text:"+{v}% 火焰抗性", cur:20, min:20, max:30}]},
-      {id:"sapphire_ring", name:"蓝玉戒指", sub:"戒指", type:"蓝玉戒指 · 戒指 · 饰品", icon:"base_sapphire_ring", ilvl:80, implicits:[{text:"+{v}% 冰霜抗性", cur:20, min:20, max:30}]},
-      {id:"topaz_ring", name:"黄玉戒指", sub:"戒指", type:"黄玉戒指 · 戒指 · 饰品", icon:"base_topaz_ring", ilvl:80, implicits:[{text:"+{v}% 闪电抗性", cur:20, min:20, max:30}]},
-      {id:"amethyst_ring", name:"紫晶戒指", sub:"戒指", type:"紫晶戒指 · 戒指 · 饰品", icon:"base_amethyst_ring", ilvl:80, implicits:[{text:"+{v}% 混沌抗性", cur:7, min:7, max:13}]},
-      {id:"emerald_ring", name:"翡翠戒指", sub:"戒指", type:"翡翠戒指 · 戒指 · 饰品", icon:"base_emerald_ring", ilvl:80, implicits:[{text:"+{v} 命中值", cur:120, min:120, max:160}]},
-      {id:"pearl_ring", name:"珠玉戒指", sub:"戒指", type:"珠玉戒指 · 戒指 · 饰品", icon:"base_pearl_ring", ilvl:80, implicits:[{text:"施法速度提高 {v}%", cur:7, min:7, max:10}]},
-      {id:"prismatic_ring", name:"三相戒指", sub:"戒指", type:"三相戒指 · 戒指 · 饰品", icon:"base_prismatic_ring", ilvl:80, implicits:[{text:"+{v}% 所有元素抗性", cur:7, min:7, max:10}]},
-      {id:"gold_ring", name:"金光戒指", sub:"戒指", type:"金光戒指 · 戒指 · 饰品", icon:"base_gold_ring", ilvl:80, implicits:[{text:"物品稀有度提高 {v}%", cur:6, min:6, max:15}]},
-      {id:"unset_ring", name:"潜能之戒", sub:"戒指", type:"潜能之戒 · 戒指 · 饰品", icon:"base_unset_ring", ilvl:80, implicits:[{text:"获得 1 个额外技能栏位"}]},
+      {id:"ruby_ring", name:"红玉戒指", sub:"戒指", type:"红玉戒指 · 戒指 · 饰品", icon:"base_ruby_ring", ilvl:80, req:"等级 8", implicits:[{text:"+{v}% 火焰抗性", cur:20, min:20, max:30}]},
+      {id:"sapphire_ring", name:"蓝玉戒指", sub:"戒指", type:"蓝玉戒指 · 戒指 · 饰品", icon:"base_sapphire_ring", ilvl:80, req:"等级 12", implicits:[{text:"+{v}% 冰霜抗性", cur:20, min:20, max:30}]},
+      {id:"topaz_ring", name:"黄玉戒指", sub:"戒指", type:"黄玉戒指 · 戒指 · 饰品", icon:"base_topaz_ring", ilvl:80, req:"等级 16", implicits:[{text:"+{v}% 闪电抗性", cur:20, min:20, max:30}]},
+      {id:"amethyst_ring", name:"紫晶戒指", sub:"戒指", type:"紫晶戒指 · 戒指 · 饰品", icon:"base_amethyst_ring", ilvl:80, req:"等级 20", implicits:[{text:"+{v}% 混沌抗性", cur:7, min:7, max:13}]},
+      {id:"emerald_ring", name:"翡翠戒指", sub:"戒指", type:"翡翠戒指 · 戒指 · 饰品", icon:"base_emerald_ring", ilvl:80, req:"等级 26", implicits:[{text:"+{v} 命中值", cur:120, min:120, max:160}]},
+      {id:"pearl_ring", name:"珠玉戒指", sub:"戒指", type:"珠玉戒指 · 戒指 · 饰品", icon:"base_pearl_ring", ilvl:80, req:"等级 32", implicits:[{text:"施法速度提高 {v}%", cur:7, min:7, max:10}]},
+      {id:"prismatic_ring", name:"三相戒指", sub:"戒指", type:"三相戒指 · 戒指 · 饰品", icon:"base_prismatic_ring", ilvl:80, req:"等级 35", implicits:[{text:"+{v}% 所有元素抗性", cur:7, min:7, max:10}]},
+      {id:"gold_ring", name:"金光戒指", sub:"戒指", type:"金光戒指 · 戒指 · 饰品", icon:"base_gold_ring", ilvl:80, req:"等级 40", implicits:[{text:"物品稀有度提高 {v}%", cur:6, min:6, max:15}]},
+      {id:"unset_ring", name:"潜能之戒", sub:"戒指", type:"潜能之戒 · 戒指 · 饰品", icon:"base_unset_ring", ilvl:80, req:"等级 44", implicits:[{text:"获得 1 个额外技能栏位"}]},
       {id:"crimson_amulet", name:"赤红项链", sub:"项链", type:"赤红项链 · 项链 · 饰品", icon:"base_crimson_amulet", ilvl:80, implicits:[{text:"生命每秒再生 {v}", cur:2, min:2, max:4}]},
-      {id:"amber_amulet", name:"琥珀项链", sub:"项链", type:"琥珀项链 · 项链 · 饰品", icon:"base_amber_amulet", ilvl:80, implicits:[{text:"+{v} 力量", cur:10, min:10, max:15}]},
-      {id:"stellar_amulet", name:"星辉项链", sub:"项链", type:"星辉项链 · 项链 · 饰品", icon:"base_stellar_amulet", ilvl:80, implicits:[{text:"+{v} 全属性", cur:5, min:5, max:7}]},
-      {id:"solar_amulet", name:"日曜项链", sub:"项链", type:"日曜项链 · 项链 · 饰品", icon:"base_solar_amulet", ilvl:80, implicits:[{text:"+{v} 精魂", cur:10, min:10, max:15}]},
-      {id:"lunar_amulet", name:"月影项链", sub:"项链", type:"月影项链 · 项链 · 饰品", icon:"base_lunar_amulet", ilvl:80, implicits:[{text:"+{v} 能量护盾上限", cur:20, min:20, max:30}]},
-      {id:"lapis_amulet", name:"海玉项链", sub:"项链", type:"海玉项链 · 项链 · 饰品", icon:"base_lapis_amulet", ilvl:80, implicits:[{text:"+{v} 智慧", cur:10, min:10, max:15}]},
-      {id:"jade_amulet", name:"翠玉项链", sub:"项链", type:"翠玉项链 · 项链 · 饰品", icon:"base_jade_amulet", ilvl:80, implicits:[{text:"+{v} 敏捷", cur:10, min:10, max:15}]},
+      {id:"amber_amulet", name:"琥珀项链", sub:"项链", type:"琥珀项链 · 项链 · 饰品", icon:"base_amber_amulet", ilvl:80, req:"等级 8", implicits:[{text:"+{v} 力量", cur:10, min:10, max:15}]},
+      {id:"stellar_amulet", name:"星辉项链", sub:"项链", type:"星辉项链 · 项链 · 饰品", icon:"base_stellar_amulet", ilvl:80, req:"等级 25", implicits:[{text:"+{v} 全属性", cur:5, min:5, max:7}]},
+      {id:"solar_amulet", name:"日曜项链", sub:"项链", type:"日曜项链 · 项链 · 饰品", icon:"base_solar_amulet", ilvl:80, req:"等级 30", implicits:[{text:"+{v} 精魂", cur:10, min:10, max:15}]},
+      {id:"lunar_amulet", name:"月影项链", sub:"项链", type:"月影项链 · 项链 · 饰品", icon:"base_lunar_amulet", ilvl:80, req:"等级 14", implicits:[{text:"+{v} 能量护盾上限", cur:20, min:20, max:30}]},
+      {id:"lapis_amulet", name:"海玉项链", sub:"项链", type:"海玉项链 · 项链 · 饰品", icon:"base_lapis_amulet", ilvl:80, req:"等级 8", implicits:[{text:"+{v} 智慧", cur:10, min:10, max:15}]},
+      {id:"jade_amulet", name:"翠玉项链", sub:"项链", type:"翠玉项链 · 项链 · 饰品", icon:"base_jade_amulet", ilvl:80, req:"等级 8", implicits:[{text:"+{v} 敏捷", cur:10, min:10, max:15}]},
       {id:"azure_amulet", name:"碧蓝项链", sub:"项链", type:"碧蓝项链 · 项链 · 饰品", icon:"base_azure_amulet", ilvl:80, implicits:[{text:"魔力再生率提高 {v}%", cur:20, min:20, max:30}]}
     ],
     belt: [
-      {id:"utility_belt", name:"万用腰带", sub:"腰带 · 法师之血底材", type:"万用腰带 · 腰带 · 饰品", icon:"base_utility_belt", ilvl:80, implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"20% 的药剂回复量立即生效"}]},
-      {id:"heavy_belt", name:"重革腰带", sub:"腰带 · 猎首底材", type:"重革腰带 · 腰带 · 饰品", icon:"base_heavy_belt", ilvl:80, implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"晕眩阈值提高 {v}%", cur:20, min:20, max:30}]},
+      {id:"utility_belt", name:"万用腰带", sub:"腰带 · 法师之血底材", type:"万用腰带 · 腰带 · 饰品", icon:"base_utility_belt", ilvl:80, req:"等级 54", implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"20% 的药剂回复量立即生效"}]},
+      {id:"heavy_belt", name:"重革腰带", sub:"腰带 · 猎首底材", type:"重革腰带 · 腰带 · 饰品", icon:"base_heavy_belt", ilvl:80, req:"等级 50", implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"晕眩阈值提高 {v}%", cur:20, min:20, max:30}]},
       {id:"rawhide_belt", name:"生皮腰带", sub:"腰带", type:"生皮腰带 · 腰带 · 饰品", icon:"base_rawhide_belt", ilvl:80, implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"药剂的生命回复提高 {v}%", cur:30, min:30, max:40}]},
       {id:"linen_belt", name:"亚麻腰带", sub:"腰带", type:"亚麻腰带 · 腰带 · 饰品", icon:"base_linen_belt", ilvl:80, implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"药剂的魔力回复提高 {v}%", cur:30, min:30, max:40}]},
-      {id:"wide_belt", name:"宽大腰带", sub:"腰带", type:"宽大腰带 · 腰带 · 饰品", icon:"base_wide_belt", ilvl:80, implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"获得的药剂充能提高 {v}%", cur:20, min:20, max:30}]},
-      {id:"long_belt", name:"加长腰带", sub:"腰带", type:"加长腰带 · 腰带 · 饰品", icon:"base_long_belt", ilvl:80, implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"咒符效果的持续时间延长 {v}%", cur:15, min:15, max:20}]},
-      {id:"plate_belt", name:"嵌板腰带", sub:"腰带", type:"嵌板腰带 · 腰带 · 饰品", icon:"base_plate_belt", ilvl:80, implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"+{v} 护甲", cur:140, min:140, max:180}]},
-      {id:"ornate_belt", name:"华丽腰带", sub:"腰带", type:"华丽腰带 · 腰带 · 饰品", icon:"base_ornate_belt", ilvl:80, implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"使用的咒符充能降低 {v}%", cur:10, min:10, max:15}]},
-      {id:"mail_belt", name:"环锁腰带", sub:"腰带", type:"环锁腰带 · 腰带 · 饰品", icon:"base_mail_belt", ilvl:80, implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"使用的药剂充能降低 {v}%", cur:10, min:10, max:15}]},
-      {id:"double_belt", name:"双重腰带", sub:"腰带", type:"双重腰带 · 腰带 · 饰品", icon:"base_double_belt", ilvl:80, implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"获得的咒符充能提高 {v}%", cur:20, min:20, max:30}]},
-      {id:"fine_belt", name:"精致腰带", sub:"腰带", type:"精致腰带 · 腰带 · 饰品", icon:"base_fine_belt", ilvl:80, implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"药剂每秒获得 {v} 次充能", cur:0.25, min:0.25, max:0.33}]}
+      {id:"wide_belt", name:"宽大腰带", sub:"腰带", type:"宽大腰带 · 腰带 · 饰品", icon:"base_wide_belt", ilvl:80, req:"等级 14", implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"获得的药剂充能提高 {v}%", cur:20, min:20, max:30}]},
+      {id:"long_belt", name:"加长腰带", sub:"腰带", type:"加长腰带 · 腰带 · 饰品", icon:"base_long_belt", ilvl:80, req:"等级 20", implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"咒符效果的持续时间延长 {v}%", cur:15, min:15, max:20}]},
+      {id:"plate_belt", name:"嵌板腰带", sub:"腰带", type:"嵌板腰带 · 腰带 · 饰品", icon:"base_plate_belt", ilvl:80, req:"等级 25", implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"+{v} 护甲", cur:140, min:140, max:180}]},
+      {id:"ornate_belt", name:"华丽腰带", sub:"腰带", type:"华丽腰带 · 腰带 · 饰品", icon:"base_ornate_belt", ilvl:80, req:"等级 31", implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"使用的咒符充能降低 {v}%", cur:10, min:10, max:15}]},
+      {id:"mail_belt", name:"环锁腰带", sub:"腰带", type:"环锁腰带 · 腰带 · 饰品", icon:"base_mail_belt", ilvl:80, req:"等级 40", implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"使用的药剂充能降低 {v}%", cur:10, min:10, max:15}]},
+      {id:"double_belt", name:"双重腰带", sub:"腰带", type:"双重腰带 · 腰带 · 饰品", icon:"base_double_belt", ilvl:80, req:"等级 44", implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"获得的咒符充能提高 {v}%", cur:20, min:20, max:30}]},
+      {id:"fine_belt", name:"精致腰带", sub:"腰带", type:"精致腰带 · 腰带 · 饰品", icon:"base_fine_belt", ilvl:80, req:"等级 61", implicits:[{text:"具有 {v} 个咒符位", cur:1, min:1, max:3}, {text:"药剂每秒获得 {v} 次充能", cur:0.25, min:0.25, max:0.33}]}
     ],
     flask: [
-      {id:"ultimate_life_flask", name:"终极生命药剂", sub:"生命药剂", type:"终极生命药剂 · 生命药剂 · 药剂", icon:"base_ultimate_life_flask", ilvl:80, implicits:[]},
-      {id:"gargantuan_life_flask", name:"恢弘生命药剂", sub:"生命药剂", type:"恢弘生命药剂 · 生命药剂 · 药剂", icon:"base_gargantuan_life_flask", ilvl:80, implicits:[]},
-      {id:"ultimate_mana_flask", name:"终极魔力药剂", sub:"魔力药剂", type:"终极魔力药剂 · 魔力药剂 · 药剂", icon:"base_ultimate_mana_flask", ilvl:80, implicits:[]},
-      {id:"gargantuan_mana_flask", name:"恢弘魔力药剂", sub:"魔力药剂", type:"恢弘魔力药剂 · 魔力药剂 · 药剂", icon:"base_gargantuan_mana_flask", ilvl:80, implicits:[]}
+      {id:"ultimate_life_flask", name:"终极生命药剂", sub:"生命药剂", type:"终极生命药剂 · 生命药剂 · 药剂", icon:"base_ultimate_life_flask", ilvl:80, stats:[["回复","3 秒内回复 920 生命"],["充能","75 上限 · 每次消耗 10"]], req:"等级 60", implicits:[]},
+      {id:"gargantuan_life_flask", name:"恢弘生命药剂", sub:"生命药剂", type:"恢弘生命药剂 · 生命药剂 · 药剂", icon:"base_gargantuan_life_flask", ilvl:80, stats:[["回复","5 秒内回复 710 生命"],["充能","75 上限 · 每次消耗 10"]], req:"等级 40", implicits:[]},
+      {id:"ultimate_mana_flask", name:"终极魔力药剂", sub:"魔力药剂", type:"终极魔力药剂 · 魔力药剂 · 药剂", icon:"base_ultimate_mana_flask", ilvl:80, stats:[["回复","3 秒内回复 310 魔力"],["充能","75 上限 · 每次消耗 10"]], req:"等级 60", implicits:[]},
+      {id:"gargantuan_mana_flask", name:"恢弘魔力药剂", sub:"魔力药剂", type:"恢弘魔力药剂 · 魔力药剂 · 药剂", icon:"base_gargantuan_mana_flask", ilvl:80, stats:[["回复","2 秒内回复 185 魔力"],["充能","75 上限 · 每次消耗 10"]], req:"等级 40", implicits:[]}
     ],
     gem: [
       {id:"gem_skill", name:"未切割的技能宝石", sub:"技能宝石", type:"未切割的技能宝石 · 技能宝石", icon:"base_gem_skill", ilvl:null, implicits:[]},
       {id:"gem_support", name:"未切割的辅助宝石", sub:"辅助宝石", type:"未切割的辅助宝石 · 辅助宝石", icon:"base_gem_support", ilvl:null, implicits:[]},
       {id:"gem_spirit", name:"未切割的精魂宝石", sub:"精魂宝石", type:"未切割的精魂宝石 · 精魂宝石", icon:"base_gem_spirit", ilvl:null, implicits:[]}
     ],
+    treejewel: [
+      {id:"jewel_ruby", name:"红玉", sub:"基本珠宝 · 力量", type:"红玉 · 珠宝 · 天赋树珠宝", icon:"base_jewel_ruby", ilvl:null, implicits:[]},
+      {id:"jewel_sapphire", name:"蓝玉", sub:"基本珠宝 · 智慧", type:"蓝玉 · 珠宝 · 天赋树珠宝", icon:"base_jewel_sapphire", ilvl:null, implicits:[]},
+      {id:"jewel_emerald", name:"翡翠", sub:"基本珠宝 · 敏捷", type:"翡翠 · 珠宝 · 天赋树珠宝", icon:"base_jewel_emerald", ilvl:null, implicits:[]},
+      {id:"jewel_diamond", name:"宝钻", sub:"基本珠宝", type:"宝钻 · 珠宝 · 天赋树珠宝", icon:"base_jewel_diamond", ilvl:null, implicits:[]},
+      {id:"jewel_timelost_ruby", name:"失落的红玉", sub:"失落珠宝 · 范围效果", type:"失落的红玉 · 珠宝 · 天赋树珠宝", icon:"base_jewel_timelost_ruby", ilvl:null, implicits:[]},
+      {id:"jewel_timelost_sapphire", name:"失落的蓝玉", sub:"失落珠宝 · 范围效果", type:"失落的蓝玉 · 珠宝 · 天赋树珠宝", icon:"base_jewel_timelost_sapphire", ilvl:null, implicits:[]},
+      {id:"jewel_timelost_emerald", name:"失落的翡翠", sub:"失落珠宝 · 范围效果", type:"失落的翡翠 · 珠宝 · 天赋树珠宝", icon:"base_jewel_timelost_emerald", ilvl:null, implicits:[]},
+      {id:"jewel_timelost_diamond", name:"失落的宝钻", sub:"失落珠宝 · 范围效果", type:"失落的宝钻 · 珠宝 · 天赋树珠宝", icon:"base_jewel_timelost_diamond", ilvl:null, implicits:[]}
+    ],
     waystone: [
-      {id:"waystone15", name:"路径石（15 阶）", sub:"怪物等级 79", type:"路径石 · 终局地图 · 怪物等级 79", icon:"base_waystone15", ilvl:79, implicits:[{text:"物品数量 +{v}%", cur:12, min:5, max:20}]},
-      {id:"waystone14", name:"路径石（14 阶）", sub:"怪物等级 78", type:"路径石 · 终局地图 · 怪物等级 78", icon:"base_waystone14", ilvl:78, implicits:[{text:"物品数量 +{v}%", cur:12, min:5, max:20}]},
-      {id:"waystone13", name:"路径石（13 阶）", sub:"怪物等级 77", type:"路径石 · 终局地图 · 怪物等级 77", icon:"base_waystone13", ilvl:77, implicits:[{text:"物品数量 +{v}%", cur:12, min:5, max:20}]}
+      {id:"waystone15", name:"路径石（15 阶）", sub:"怪物等级 79", type:"路径石 · 终局地图 · 怪物等级 79", icon:"base_waystone15", ilvl:79, stats:[["怪物等级","79"],["物品等级","79"]], implicits:[{text:"物品数量 +{v}%", cur:12, min:5, max:20}]},
+      {id:"waystone14", name:"路径石（14 阶）", sub:"怪物等级 78", type:"路径石 · 终局地图 · 怪物等级 78", icon:"base_waystone14", ilvl:78, stats:[["怪物等级","78"],["物品等级","78"]], implicits:[{text:"物品数量 +{v}%", cur:12, min:5, max:20}]},
+      {id:"waystone13", name:"路径石（13 阶）", sub:"怪物等级 77", type:"路径石 · 终局地图 · 怪物等级 77", icon:"base_waystone13", ilvl:77, stats:[["怪物等级","77"],["物品等级","77"]], implicits:[{text:"物品数量 +{v}%", cur:12, min:5, max:20}]}
     ]
   };
   function getBase(target, baseId){
@@ -1148,6 +1398,7 @@
     armour:  ["龙鳞之护","磐石之壁","夜行之衣","铁誓之铠","月蚀之袍"],
     caster:  ["秘术之杖","星辉之杖","虚空之触","元素之怒"],
     jewel:   ["月光之环","星语之链","猎风之戒"],
+    treejewel: ["赤焰之核","深渊之眼","星陨之晶","苍穹之髓","怒涛之核"],
     belt:    ["巨兽之束","风暴之带","铁血之带","暗影之束"],
     flask:   ["不竭之泉","生命之潮","魔力之涌"],
     waystone: []
@@ -1263,6 +1514,35 @@
         {t:"区域额外出现 {v} 群怪物", min:1, max:3}
       ]
     },
+    /* 天赋树珠宝：poe2db「Jewel Mods /205」等级列全为 1，词缀不按物等分阶、只有一档；
+       下列为真实词缀文本与数值范围，本页恒记为 T1（见 makeMod 的无阶级分支）。 */
+    treejewel: {
+      prefix: [
+        {t:"增加 {v}% 攻击伤害", min:8, max:12},
+        {t:"增加 {v}% 元素伤害", min:8, max:12},
+        {t:"增加 {v}% 火焰伤害", min:8, max:12},
+        {t:"增加 {v}% 全域物理伤害", min:8, max:12},
+        {t:"增加 {v}% 近战伤害", min:8, max:12},
+        {t:"增加 {v}% 护甲", min:8, max:12},
+        {t:"增加 {v}% 效果区域", min:4, max:6},
+        {t:"+{v} 最大怒火", min:1, max:2},
+        {t:"增加 {v}% 图腾生命", min:12, max:18},
+        {t:"增加 {v}% 战吼伤害", min:12, max:18},
+        {t:"变形时伤害提高 {v}%", min:5, max:15}
+      ],
+      suffix: [
+        {t:"增加 {v}% 暴击伤害加成", min:12, max:18},
+        {t:"增加 {v}% 护甲破损持续时间", min:12, max:18},
+        {t:"生命再生率提高 {v}%", min:6, max:9},
+        {t:"增加 {v}% 技能效果持续时间", min:6, max:9},
+        {t:"增加 {v}% 晕眩积蓄值", min:12, max:18},
+        {t:"增加 {v}% 生命偷取量", min:8, max:12},
+        {t:"增加 {v}% 魔力再生率", min:8, max:12},
+        {t:"+{v}% 最大火焰抗性", min:1, max:1},
+        {t:"技能魔力消耗的 {v}% 转化为生命消耗", min:4, max:6},
+        {t:"增加 {v}% 战吼冷却回复速度", min:8, max:12}
+      ]
+    },
     gem: {prefix:[], suffix:[]}
   };
 
@@ -1284,11 +1564,12 @@
   function poolFor(target, ilvl){
     const pools = MOD_POOLS[target] || {};
     const lv = ilvl == null ? 100 : ilvl;
+    const noTier = isNoTier(target);   // 珠宝词缀不看物等，全池始终可用
     const out = {prefix:[], suffix:[], total:0, unlocked:0};
     ["prefix","suffix"].forEach(function(type){
       const all = pools[type] || [];
-      out[type] = all.map(function(def, idx){ return {def:def, idx:idx, req:modReq(idx)}; })
-                     .filter(function(x){ return lv >= x.req; });
+      out[type] = all.map(function(def, idx){ return {def:def, idx:idx, req:noTier ? 1 : modReq(idx)}; })
+                     .filter(function(x){ return noTier || lv >= x.req; });
       out.total += all.length;
     });
     out.unlocked = out.prefix.length + out.suffix.length;
@@ -1296,6 +1577,7 @@
   }
   /* 下一档会解锁什么（词缀或 T 阶），用于滑动条旁提示 */
   function nextUnlock(target, ilvl){
+    if(isNoTier(target)) return null;   // 珠宝没有「下一档」，词缀与阶级都不随物等解锁
     const pools = MOD_POOLS[target] || {};
     const cand = [];
     ["prefix","suffix"].forEach(function(type){
@@ -1435,9 +1717,9 @@
     });
   }
 
-  const MOD_ACTIONS = ["transmute","aug","alch","regal","exalt","chaos","annul","divine","bone","fracturing"];
+  const MOD_ACTIONS = ["transmute","aug","alch","regal","exalt","chaos","annul","divine","bone","fracturing","emotion"];
   function touchesMods(id){
-    return MOD_ACTIONS.indexOf(id) !== -1 || id.indexOf("essence_") === 0;
+    return MOD_ACTIONS.indexOf(id) !== -1 || id.indexOf("essence_") === 0 || id.indexOf("forgemark_") === 0 || id === "reforge";
   }
 
   let MOD_ID = 0;
@@ -1449,6 +1731,9 @@
     omen:null,
     foreseen:null,
     clone:null,
+    pick:null,   /* 手动选词缀状态：{actionId, kind:"forgemark"} */
+    wb:"craft",  /* 当前工作台：craft / reforge / forge / salvage / souls / exchange */
+    soulOptions:null, soulTarget:null,   /* 灵魂之井揭示出的三个候选 */
     filter:"all",
     history:[],
     query:"",
@@ -1477,6 +1762,9 @@
     state.timers.forEach(function(id){ clearTimeout(id); clearInterval(id); });
     state.timers = [];
     state.runSeq++;
+    state.pick = null;
+    state.soulOptions = null;
+    state.soulTarget = null;
   }
 
   function ok(msg, changes){ return {ok:true, msg:msg, changes:changes||null}; }
@@ -1491,7 +1779,7 @@
       rarity: isGem ? "gem" : "normal",
       name: base.name,
       base: base.type,
-      ilvl: ilvl == null ? base.ilvl : ilvl,
+      ilvl: isNoTier(target) ? null : (ilvl == null ? base.ilvl : ilvl),
       implicits: (base.implicits || []).map(function(im){
         return {text:im.text, cur:im.cur, min:im.min, max:im.max};
       }),
@@ -1562,20 +1850,40 @@
     return null;
   }
 
-  function makeMod(target,type,maxTier,ilvl){
+  /* 高级 / 完美通货的「最低词缀等级」：35 / 44 / 50 / 70。
+     本页把词缀的解锁门槛 modReq(idx) 当作词缀等级，据此过滤词缀池并抬高阶级下限。 */
+  function levelCap(minLevel){
+    if(!minLevel) return 4;
+    if(minLevel >= 70) return 1;
+    if(minLevel >= 50) return 2;
+    return 3;
+  }
+  function makeMod(target,type,maxTier,ilvl,minLevel){
     /* 只从「当前物等已解锁」的词缀里挑，阶级也受物等限制 */
     const lv = ilvl == null ? 100 : ilvl;
-    const pool = poolFor(target, lv)[type];
+    let pool = poolFor(target, lv)[type];
     if(!pool || !pool.length) return null;
+    if(minLevel && !isNoTier(target)){
+      const hi = pool.filter(function(x){ return x.req >= minLevel; });
+      /* 底材物等不够时没有达标词缀，退回普通池，避免高级通货直接失效 */
+      if(hi.length) pool = hi;
+    }
     const base = pick(pool).def;
-    const cap = Math.min(4, maxTier || 4);   // 该通货允许到的最差阶
+    const noTier = isNoTier(target);
+    const cap = Math.min(4, maxTier || 4, noTier ? 4 : levelCap(minLevel));   // 该通货允许到的最差阶
     const best = bestTier(lv);               // 物等允许到的最好阶
-    const tier = best > cap ? best : rnd(best, cap);
-    /* 数值按 T 阶分段：T1 落在最高 1/4 区间，T4 落在最低 1/4 */
+    /* 珠宝词缀只有一档（等级 1），恒记 T1，数值走真实全范围 */
+    const tier = noTier ? 1 : (best > cap ? best : rnd(best, cap));
     const span = base.max - base.min;
-    const lo = base.min + span * (4 - tier) / 4;
-    const hi = base.min + span * (5 - tier) / 4;
-    const value = Math.round(lo + Math.random() * (hi - lo));
+    let value;
+    if(noTier){
+      value = Math.round(base.min + Math.random() * span);
+    } else {
+      /* 数值按 T 阶分段：T1 落在最高 1/4 区间，T4 落在最低 1/4 */
+      const lo = base.min + span * (4 - tier) / 4;
+      const hi = base.min + span * (5 - tier) / 4;
+      value = Math.round(lo + Math.random() * (hi - lo));
+    }
     return {
       id: ++MOD_ID,
       type: type,
@@ -1588,33 +1896,36 @@
     };
   }
 
-  function addMod(item,type,maxTier){
+  function addMod(item,type,maxTier,minLevel){
     const t = type || pickType(item);
     if(!t || !canAdd(item,t)) return null;
+    const lv = minLevel || state.__minLevel;
     if(state.foreseen && state.foreseen.mod && canAdd(item,state.foreseen.mod.type)){
       const m = Object.assign({}, state.foreseen.mod, {id:++MOD_ID});
       state.foreseen = null;
       item.mods.push(m);
       return m;
     }
-    const m = makeModForItem(item,t,maxTier);
+    const m = makeModForItem(item,t,maxTier,lv);
     if(!m) return null;
     item.mods.push(m);
     return m;
   }
 
-  function makeModForItem(item,type,maxTier){
+  function makeModForItem(item,type,maxTier,minLevel){
     const used = item.mods.map(function(m){ return m.tmpl; }).filter(Boolean);
     for(let i=0;i<8;i++){
-      const m = makeMod(item.target,type,maxTier,item.ilvl);
+      const m = makeMod(item.target,type,maxTier,item.ilvl,minLevel);
       if(m && used.indexOf(m.tmpl) === -1) return m;
     }
-    return makeMod(item.target,type,maxTier,item.ilvl);
+    return makeMod(item.target,type,maxTier,item.ilvl,minLevel);
   }
 
   function removable(item, filter){
     return item.mods.map(function(m,i){ return {m:m,i:i}; }).filter(function(x){
       if(x.m.fractured) return false;
+      if(x.m.forgemark) return false;   /* 熔炉印记锁定在词缀位上，等重铸台揭示 */
+      if(x.m.unrevealed) return false;  /* 未揭露的亵渎词缀只能去灵魂之井揭示 */
       if(filter && !filter(x.m)) return false;
       return true;
     });
@@ -1656,24 +1967,51 @@
     return changed;
   }
 
+  /* 品质提升量按「物品等级」递减，而不是一律 +5%（国服与 poe2wiki 一致）：
+     物等越低单颗给得越多，物等越高给得越少；传奇物品固定 +1%。
+     宝石匠的棱镜是唯一例外，对技能宝石恒定 +5%。
+     游戏内没有公开精确公式，本页用 5/4/3/2/1 五档近似演示，方便新人理解
+     「为什么同样是磨刀石，点低级白装和点高级黄装消耗差很多」。 */
+  function qualityGain(it){
+    if(it.target === "gem") return 5;
+    if(it.rarity === "unique") return 1;
+    const lv = it.ilvl == null ? 100 : it.ilvl;
+    if(lv >= 60) return 1;
+    if(lv >= 40) return 2;
+    if(lv >= 20) return 3;
+    if(lv >= 10) return 4;
+    return 5;
+  }
+  function qualityWhy(it, gain){
+    if(it.target === "gem") return "技能宝石固定 +5%";
+    if(it.rarity === "unique") return "传奇固定 +1%";
+    return "物等 " + it.ilvl + " → 每次 +" + gain + "%";
+  }
   function applyQuality(item, amount, name){
+    const gain = amount == null ? qualityGain(item) : amount;
     if(item.quality >= 20) return fail(name + "：品质已达上限 20%");
-    item.quality = Math.min(20, item.quality + amount);
-    return ok("品质提升至 +" + item.quality + "%", {quality:true});
+    item.quality = Math.min(20, item.quality + gain);
+    return ok("品质提升至 +" + item.quality + "%（本次 +" + gain + "%，" + qualityWhy(item, gain) + "）", {quality:true});
   }
 
   function socketRune(item, rune){
     if(EQUIP.indexOf(item.target) === -1) return fail("符文只能嵌入武器或护甲的符文插槽");
     if(item.sockets === 0) return fail("没有符文插槽，请先用工匠石开孔");
-    if(item.runes.length >= item.sockets) return fail("符文插槽已满");
-    item.runes.push(rune);
-    return ok("嵌入「" + rune.name + "」：" + rune.effect, {socket:true});
+    if(item.runes.length < item.sockets){
+      item.runes.push(rune);
+      return ok("嵌入「" + rune.name + "」：" + rune.effect, {socket:true});
+    }
+    /* 0.1.1 起：插槽放满后仍可放新的覆盖旧的，旧镶嵌物永久消失、无法取下返还。
+       演示里没有点选插槽的交互，固定覆盖第 1 个插槽。 */
+    const old = item.runes[0];
+    item.runes[0] = rune;
+    return ok("替换插槽 1：「" + old.name + "」→「" + rune.name + "」" + rune.effect + "；旧的已永久消失", {socket:true});
   }
 
   /* ====================== 通货行为 ====================== */
   const ACTIONS = {
     transmute: {
-      name:"蜕变石", icon:"drop", tone:"blue", targets:EQUIP.concat(["jewel","belt","flask","waystone"]),
+      name:"蜕变石", icon:"drop", tone:"blue", targets:EQUIP.concat(["jewel","treejewel","belt","flask","waystone"]),
       desc:"普通 → 魔法，附加 1 条随机词缀",
       run: function(it){
         if(it.rarity !== "normal") return fail("只能用于普通（白色）物品");
@@ -1684,7 +2022,7 @@
       }
     },
     aug: {
-      name:"增幅石", icon:"plus", tone:"blue", targets:EQUIP.concat(["jewel","belt","flask","waystone"]),
+      name:"增幅石", icon:"plus", tone:"blue", targets:EQUIP.concat(["jewel","treejewel","belt","flask","waystone"]),
       desc:"魔法物品 +1 条随机词缀",
       run: function(it){
         if(it.rarity !== "magic") return fail("只能用于魔法（蓝色）物品");
@@ -1765,7 +2103,7 @@
       }
     },
     annul: {
-      name:"无效石", icon:"minus", tone:"slate", targets:EQUIP.concat(["jewel","belt","flask","waystone"]),
+      name:"无效石", icon:"minus", tone:"slate", targets:EQUIP.concat(["jewel","treejewel","belt","flask","waystone"]),
       desc:"移除 1 条随机词缀",
       run: function(it){
         let pool = removable(it);
@@ -1794,7 +2132,7 @@
       }
     },
     divine: {
-      name:"神圣石", icon:"star", tone:"ivory", targets:EQUIP.concat(["jewel","belt","flask","waystone"]),
+      name:"神圣石", icon:"star", tone:"ivory", targets:EQUIP.concat(["jewel","treejewel","belt","flask","waystone"]),
       desc:"重 roll 所有词缀数值",
       run: function(it){
         if(state.omen === "sanctify"){
@@ -1825,17 +2163,17 @@
       }
     },
     vaal: {
-      name:"瓦尔宝珠", icon:"skull", tone:"crimson", targets:EQUIP.concat(["jewel","belt","flask","gem","waystone"]),
+      name:"瓦尔宝珠", icon:"skull", tone:"crimson", targets:EQUIP.concat(["jewel","treejewel","belt","flask","gem","waystone"]),
       desc:"腐化物品并随机改造",
       special:"vaal"
     },
     chance: {
-      name:"机会石", icon:"dice", tone:"green", targets:EQUIP.concat(["jewel","belt","flask","waystone"]),
+      name:"机会石", icon:"dice", tone:"green", targets:EQUIP.concat(["jewel","treejewel","belt","flask","waystone"]),
       desc:"普通 → 传奇，或摧毁（重革腰带→猎首，万用腰带→法师之血）",
       special:"chance"
     },
     mirror: {
-      name:"卡兰德的魔镜", icon:"mirror", tone:"violet", targets:EQUIP.concat(["jewel","belt","flask","waystone"]),
+      name:"卡兰德的魔镜", icon:"mirror", tone:"violet", targets:EQUIP.concat(["jewel","treejewel","belt","flask","waystone"]),
       desc:"复制物品，生成镜像复制品",
       run: function(it){
         if(state.clone) return fail("已经复制过该物品");
@@ -1894,7 +2232,7 @@
       }
     },
     hinekora: {
-      name:"希内科拉之锁", icon:"eye", tone:"violet", targets:EQUIP.concat(["jewel","belt","flask","waystone"]),
+      name:"希内科拉之锁", icon:"eye", tone:"violet", targets:EQUIP.concat(["jewel","treejewel","belt","flask","waystone"]),
       desc:"预知下一次通货的词缀结果",
       run: function(it){
         let t = pickType(it);
@@ -1926,35 +2264,35 @@
       desc:"提升军用武器品质（上限 20%）",
       run: function(it){
         if(it.target !== "martial") return fail("磨刀石只能用于军用武器");
-        return applyQuality(it,5,"磨刀石");
+        return applyQuality(it,null,"磨刀石");
       }
     },
     scrap: {
       name:"护甲片", icon:"shield", tone:"slate", targets:["armour"],
       desc:"提升护甲品质（上限 20%）",
       run: function(it){
-        return applyQuality(it,5,"护甲片");
+        return applyQuality(it,null,"护甲片");
       }
     },
     etcher: {
       name:"奥术蚀刻师", icon:"wand", tone:"azure", targets:["caster"],
       desc:"提升法杖 / 长杖 / 权杖品质",
       run: function(it){
-        return applyQuality(it,5,"奥术蚀刻师");
+        return applyQuality(it,null,"奥术蚀刻师");
       }
     },
     bauble: {
       name:"玻璃弹珠", icon:"flask", tone:"green", targets:["flask"],
       desc:"提升药剂品质（上限 20%）",
       run: function(it){
-        return applyQuality(it,5,"玻璃弹珠");
+        return applyQuality(it,null,"玻璃弹珠");
       }
     },
     prism: {
       name:"宝石匠的棱镜", icon:"gem", tone:"teal", targets:["gem"],
       desc:"提升技能宝石品质（上限 20%）",
       run: function(it){
-        return applyQuality(it,5,"宝石匠的棱镜");
+        return applyQuality(it,null,"宝石匠的棱镜");
       }
     },
     catalyst: {
@@ -1962,7 +2300,7 @@
       desc:"提升戒指 / 项链品质，强化指定词缀",
       run: function(it){
         if(it.target !== "jewel") return fail("只能用于戒指或项链");
-        return applyQuality(it,5,"催化剂");
+        return applyQuality(it,null,"催化剂");
       }
     },
 
@@ -1997,25 +2335,42 @@
     },
     bone: {
       name:"深渊骨", icon:"bone", tone:"ivory", targets:JEWEL_TARGETS,
-      desc:"为稀有物品添加 1 条亵渎词缀",
+      desc:"为稀有物品添加 1 条未揭露的亵渎词缀，再到灵魂之井三选一揭示",
       run: function(it){
         if(it.rarity !== "rare") return fail("只能用于稀有物品");
-        if(it.mods.some(function(m){ return m.desecrated; })) return fail("该物品已有亵渎词缀");
+        if(it.mods.some(function(m){ return m.desecrated; })) return fail("该物品已有亵渎词缀（每件物品只能亵渎一次）");
         if(it.mods.length >= 6) return fail("词缀已满，先移除 1 条再加亵渎");
-        const m = makeModForItem(it,pickType(it)||"prefix",3);
+        const type = pickType(it) || "prefix";
+        const m = makeModForItem(it, type, 3);
         if(!m) return fail("没有可添加的亵渎词缀位置");
         m.desecrated = true;
-        m.text = "亵渎：" + m.text;
+        m.unrevealed = true;
+        m.text = "未揭露的亵渎词缀 · 前往灵魂之井揭示";
         m.tier = 1;
         it.mods.push(m);
-        return ok("添加亵渎词缀「" + m.text + "」", {add:[m], desecrate:true});
+        return ok("添加未揭露的亵渎词缀（占用 1 个" + (type === "prefix" ? "前缀" : "后缀") + "槽位），到「灵魂之井」揭示三选一", {add:[m], desecrate:true});
       }
     },
     emotion: {
-      name:"液化情感", icon:"drop", tone:"magenta", targets:["jewel"],
-      desc:"为项链涂油，注入一个核心天赋（需选中项链底材）",
+      name:"液化情感", icon:"drop", tone:"magenta", targets:["jewel","treejewel"],
+      desc:"项链涂油注入核心天赋；对稀有珠宝则移除 1 条词缀并添加 1 条必出工艺词缀",
       run: function(it){
-        if(it.target !== "jewel") return fail("液化情感只能用于项链或珠宝");
+        /* 珠宝用法：右键点稀有珠宝，移除 1 条随机词缀 + 添加 1 条必定出现的工艺词缀 */
+        if(it.target === "treejewel"){
+          if(it.rarity !== "rare") return fail("珠宝用法只作用于稀有珠宝——请先把珠宝点成稀有");
+          if(!it.mods.length) return fail("珠宝上没有可移除的词缀");
+          const idx = rnd(0, it.mods.length - 1);
+          const old = it.mods.splice(idx, 1)[0];
+          const m = {
+            id: ++MOD_ID, type: old.type, tier: 1, value: 1, min: 1, max: 1,
+            tmpl: "工艺：范围内的核心天赋同时提供 +{v}% 火焰抗性",
+            text: "工艺：范围内的核心天赋同时提供 +1% 火焰抗性",
+            crafted: true
+          };
+          it.mods.push(m);
+          return ok("液化情感用于稀有珠宝：移除「" + old.text + "」，添加必出工艺词缀「" + m.text + "」", {add:[m], removed:[old]});
+        }
+        if(it.target !== "jewel") return fail("液化情感只能用于「戒指 / 项链」或「珠宝」目标");
         if(it.baseId !== "stellar_amulet") return fail("涂油只能用于项链——请把底材切换为「星辉项链」");
         if(it.anointed) return fail("该饰品已经涂油");
         it.anointed = "灭世者（示例核心天赋）";
@@ -2193,8 +2548,133 @@
     };
   });
 
+  /* 高级 / 完美宝珠（0.3「第三敕令」加入）：效果与基础版完全相同，
+     但生成的词缀有「最低词缀等级」保底，等于提高做装下限，不是新效果。
+     数据来自 poe2db.cn「可堆叠通货 / 通货仓库页」。
+     蜕变 / 增幅：高级 44、完美 70；富豪 / 崇高 / 混沌：高级 35、完美 50。 */
+  const TIERED_ORBS = [
+    {id:"transmute_greater", base:"transmute", name:"高级蜕变石", min:44},
+    {id:"transmute_perfect", base:"transmute", name:"完美蜕变石", min:70},
+    {id:"aug_greater",       base:"aug",       name:"高级增幅石", min:44},
+    {id:"aug_perfect",       base:"aug",       name:"完美增幅石", min:70},
+    {id:"regal_greater",     base:"regal",     name:"高级富豪石", min:35},
+    {id:"regal_perfect",     base:"regal",     name:"完美富豪石", min:50},
+    {id:"exalt_greater",     base:"exalt",     name:"高级崇高石", min:35},
+    {id:"exalt_perfect",     base:"exalt",     name:"完美崇高石", min:50},
+    {id:"chaos_greater",     base:"chaos",     name:"高级混沌石", min:35},
+    {id:"chaos_perfect",     base:"chaos",     name:"完美混沌石", min:50}
+  ];
+  TIERED_ORBS.forEach(function(o){
+    const b = ACTIONS[o.base];
+    ACTIONS[o.id] = {
+      name:o.name, icon:b.icon, tone:b.tone, targets:b.targets,
+      desc:b.desc + "；最低词缀等级 " + o.min,
+      run: function(it){
+        state.__minLevel = o.min;
+        try { return b.run(it); }
+        finally { state.__minLevel = null; }
+      }
+    };
+    MOD_ACTIONS.push(o.id);
+  });
+
+  /* 熔炉印记（1.0「瓦尔克拉斯征服者」联盟 / 重铸台材料，poe2db.cn/Forgemarks）
+     第一步：用对应材料把一条词缀替换成「熔炉印记」；
+     第二步：在重铸台重铸，印记转化为该物品词缀池里随机的「分裂词缀」（永久锁定）。
+     强效 / 完美印记分别保证最低词缀等级 35 / 50。 */
+  const FORGEMARK_ITEMS = [
+    /* 前缀 / 后缀都能选：游戏内物品文本只写「in place of a modifier of your choice」，没有后缀限制
+       （poe2wiki 曾误记为 only replaces suffixes，已按 poe2db 客户端文本与 client-verified 数据源更正）；
+       只有 Bloodvial / 鲜血印记明确只能替换后缀。
+       maxIlvl：普通铁 / 皮 / 金只能用于物等 ≤ 64 的物品，原生血石不受此限；强效 / 完美无物等上限。 */
+    {id:"crimson_iron",        name:"赤红之铁",   en:"Crimson Iron",        icon:"forgemark_CrimsonIron",        grade:0,  targets:["martial"],      group:"武器 / 箭袋", maxIlvl:64},
+    {id:"sanguine_iron",       name:"血色之铁",   en:"Sanguine Iron",       icon:"forgemark_RefinedCrimsonIron", grade:35, targets:["martial"],      group:"武器 / 箭袋"},
+    {id:"sovereign_iron",      name:"君王之铁",   en:"Sovereign Iron",      icon:"forgemark_PerfectCrimsonIron", grade:50, targets:["martial"],      group:"武器 / 箭袋"},
+    {id:"scarlet_hide",        name:"猩红之皮",   en:"Scarlet Hide",        icon:"forgemark_ScarletHide",        grade:0,  targets:["armour","belt"], group:"护甲 / 腰带", maxIlvl:64},
+    {id:"incurable_hide",      name:"无愈之皮",   en:"Incurable Hide",      icon:"forgemark_RefinedScarletHide", grade:35, targets:["armour","belt"], group:"护甲 / 腰带"},
+    {id:"undying_hide",        name:"不朽之皮",   en:"Undying Hide",        icon:"forgemark_PerfectScarletHide", grade:50, targets:["armour","belt"], group:"护甲 / 腰带"},
+    {id:"vermilion_gold",      name:"赤红之金",   en:"Vermilion Gold",      icon:"forgemark_VermilionGold",      grade:0,  targets:["jewel"],        group:"项链 / 戒指", maxIlvl:64},
+    {id:"auric_gold",          name:"纯黄之金",   en:"Auric Gold",          icon:"forgemark_RefinedVermilionGold",grade:35, targets:["jewel"],        group:"项链 / 戒指"},
+    {id:"eternal_gold",        name:"永恒之金",   en:"Eternal Gold",        icon:"forgemark_PerfectVermilionGold",grade:50, targets:["jewel"],        group:"项链 / 戒指"},
+    {id:"raw_bloodstone",      name:"原生血石",   en:"Raw Bloodstone",      icon:"forgemark_RawBloodstone",      grade:0,  targets:["treejewel"],    group:"珠宝"}
+  ];
+  function forgeLabel(grade){ return grade === 50 ? "完美熔炉印记" : (grade === 35 ? "强效熔炉印记" : "熔炉印记"); }
+  /* 检查某件物品能不能被这种材料标记，并返回可标记的词缀池（带原 mods 下标 i） */
+  function forgePickPool(it, fm){
+    if(it.rarity !== "rare") return {ok:false, msg:"熔炉印记材料只能用于稀有物品"};
+    if(it.mods.some(function(m){ return m.fractured; })) return {ok:false, msg:"已有分裂词缀的物品无法再添加熔炉印记（每件物品只能重铸一次）"};
+    if(fm.maxIlvl && it.ilvl != null && it.ilvl > fm.maxIlvl){
+      return {ok:false, msg:fm.name + " 只能用于物品等级不高于 " + fm.maxIlvl + " 的物品（当前物等 " + it.ilvl + "）；高物等请换强效 / 完美版本"};
+    }
+    const pool = removable(it);
+    if(!pool.length) return {ok:false, msg:"没有可替换为熔炉印记的词缀（分裂 / 印记词缀不可替换）"};
+    return {ok:true, pool:pool};
+  }
+  /* index 为玩家手动点选的那条词缀下标；不传时才退回随机（供演示准备脚本使用） */
+  function applyForgemark(it, fm, index){
+    const chk = forgePickPool(it, fm);
+    if(!chk.ok) return fail(chk.msg);
+    let c;
+    if(index != null){
+      c = chk.pool.filter(function(x){ return x.i === index; })[0];
+      if(!c) return fail("这条词缀不能标记（分裂 / 印记词缀不可替换）");
+    } else {
+      c = pick(chk.pool);
+    }
+    const label = forgeLabel(fm.grade);
+    const m = {id:++MOD_ID, type:c.m.type, tier:c.m.tier, value:null,
+      text:"【" + label + "】待重铸", forgemark:true, markMin:fm.grade};
+    it.mods[c.i] = m;
+    return ok("把「" + c.m.text + "」替换为" + label + "（在重铸台揭示后变为分裂词缀）", {add:[m]});
+  }
+  FORGEMARK_ITEMS.forEach(function(fm){
+    ACTIONS["forgemark_" + fm.id] = {
+      name:fm.name, icon:"fracture", tone:"gold", targets:fm.targets,
+      desc:"在" + fm.group + "上，把选择的一条词缀替换为" + forgeLabel(fm.grade),
+      fm: fm, pickMod: true,
+      run: function(it, index){ return applyForgemark(it, fm, index); }
+    };
+    MOD_ACTIONS.push("forgemark_" + fm.id);
+  });
+  ACTIONS["reforge"] = {
+    name:"重铸台", icon:"fracture", tone:"ivory", targets:CRAFT_TARGETS,
+    desc:"揭示物品上的熔炉印记，把它们转化为分裂词缀（永久锁定）；每件物品只能重铸一次",
+    run: function(it){
+      if(it.mods.some(function(m){ return m.fractured; }))
+        return fail("这件物品已经重铸过：每件物品只能在重铸台重铸一次（分裂词缀无法再次重铸）");
+      const marks = it.mods.filter(function(m){ return m.forgemark; });
+      if(!marks.length) return fail("物品上没有熔炉印记，先用对应的铁 / 皮 / 金 / 血石材料标记要替换的词缀");
+      const added = [];
+      for(let i=0;i<it.mods.length;i++){
+        const m = it.mods[i];
+        if(!m.forgemark) continue;
+        const nm = makeModForItem(it, m.type, 4, m.markMin);
+        if(nm){ nm.fractured = true; it.mods[i] = nm; added.push(nm); }
+      }
+      if(!added.length) return fail("没有可生成的新词缀");
+      return ok("重铸完成：" + added.length + " 个熔炉印记揭示为分裂词缀（永久锁定，之后无法再标记或重铸）", {add:added});
+    }
+  };
+  MOD_ACTIONS.push("reforge");
+
+  /* 未切割宝石属于「基础物品」，同时也能当作给技能宝石用的通货 */
+  ACTIONS["uncut_skill"] = {
+    name:"未切割的技能宝石", icon:"gem", tone:"teal", targets:["gem"],
+    desc:"铭刻一颗技能宝石，或把已有技能宝石升级到对应阶级",
+    run: function(it){
+      if(it.target !== "gem") return fail("只能用于技能宝石");
+      if(it.gemLevel >= 20) return fail("技能宝石已达 20 级上限");
+      const before = it.gemLevel;
+      it.gemLevel = Math.min(20, it.gemLevel + 2);
+      return ok("铭刻 / 升级：技能宝石等级 " + before + " → " + it.gemLevel + "（对应阶级的未切割宝石）", {});
+    }
+  };
+
   const DOCK_ITEMS = {
     orb: ["transmute","aug","alch","regal","exalt","chaos","annul","divine","vaal","chance","mirror","artificer","jeweller_lesser","jeweller_greater","jeweller_perfect","fracturing","hinekora","extraction"],
+    tiered: ["transmute_greater","transmute_perfect","aug_greater","aug_perfect","regal_greater","regal_perfect","exalt_greater","exalt_perfect","chaos_greater","chaos_perfect"],
+    gem: ["uncut_skill","prism","jeweller_lesser","jeweller_greater","jeweller_perfect","vaal","crystallised"],
+    forgemark: ["forgemark_crimson_iron","forgemark_sanguine_iron","forgemark_sovereign_iron","forgemark_scarlet_hide","forgemark_incurable_hide","forgemark_undying_hide","forgemark_vermilion_gold","forgemark_auric_gold","forgemark_eternal_gold","forgemark_raw_bloodstone","reforge"],
     quality: ["whetstone","scrap","etcher","bauble","prism","catalyst"],
     craft: ["essence_0","essence_1","essence_2","essence_3","essence_4","essence_5","rune_0","rune_1","rune_2","soulcore","bone","emotion",
             "omen_sin","omen_dex","omen_greater","omen_whittle","omen_erasure_sin","omen_erasure_dex","omen_light","omen_sanctify","omen_amelio"],
@@ -2208,6 +2688,17 @@
     artificer:"artificer", jeweller_lesser:"jeweller_lesser", jeweller_greater:"jeweller_greater",
     jeweller_perfect:"jeweller_perfect", fracturing:"fracturing", hinekora:"hinekora",
     extraction:"extraction", whetstone:"whetstone", scrap:"scrap", etcher:"etcher",
+    transmute_greater:"transmute", transmute_perfect:"transmute",
+    aug_greater:"aug", aug_perfect:"aug", regal_greater:"regal", regal_perfect:"regal",
+    exalt_greater:"exalt", exalt_perfect:"exalt", chaos_greater:"chaos", chaos_perfect:"chaos",
+    uncut_skill:"base_gem_skill", uncut_support:"base_gem_support", uncut_spirit:"base_gem_spirit",
+    skill_gem:"base_gem_skill", support_gem:"base_gem_support", spirit_gem:"base_gem_spirit",
+    reforge:"fracturing",
+    forgemark_crimson_iron:"forgemark_CrimsonIron", forgemark_sanguine_iron:"forgemark_RefinedCrimsonIron",
+    forgemark_sovereign_iron:"forgemark_PerfectCrimsonIron", forgemark_scarlet_hide:"forgemark_ScarletHide",
+    forgemark_incurable_hide:"forgemark_RefinedScarletHide", forgemark_undying_hide:"forgemark_PerfectScarletHide",
+    forgemark_vermilion_gold:"forgemark_VermilionGold", forgemark_auric_gold:"forgemark_RefinedVermilionGold",
+    forgemark_eternal_gold:"forgemark_PerfectVermilionGold", forgemark_raw_bloodstone:"forgemark_RawBloodstone",
     bauble:"bauble", prism:"prism", catalyst:"catalyst",
     essence_0:"essence_body", essence_1:"essence_fire", essence_2:"essence_cold",
     essence_3:"essence_lightning", essence_4:"essence_chaos", essence_5:"essence_infinite",
@@ -2280,9 +2771,59 @@
     if(meta) meta.textContent = "TARGET / " + state.target.toUpperCase() + (curBase ? " · " + curBase.toUpperCase() : "");
     /* 物等滑动条随物品状态同步：撤回 / 重置 / 切底材都会走这里 */
     const ilvlRow = $("#ilvlRow"), range = $("#ilvlRange");
-    const showIlvl = !!(it && it.ilvl != null && state.target !== "gem");
+    const showIlvl = !!(it && it.ilvl != null && state.target !== "gem" && !isNoTier(state.target));
     if(ilvlRow) ilvlRow.style.display = showIlvl ? "" : "none";
     if(showIlvl && range){ range.value = it.ilvl; updateIlvlPreview(it.ilvl); }
+  }
+
+  /* ====================== 基底属性 ======================
+     底材的固有能力（武器物理伤害 / 暴击 / 攻速、护甲护甲 / 闪避 / 护盾、权杖精魂、药剂回复）。
+     数据来自 poe2db.cn 各底材页面的 Stats 区块。
+     品质会放大其中一部分（武器物理伤害、护甲 / 闪避 / 护盾、精魂、药剂回复），
+     暴击率、攻速、范围、投掷时间、充能次数不吃品质。 */
+  const Q_SCALED = ["物理伤害", "护甲", "闪避值", "能量护盾", "精魂", "回复"];
+  function fmtQ(n){
+    const r = Math.round(n * 10) / 10;
+    return (r % 1 === 0) ? String(r) : r.toFixed(1);
+  }
+  function scaleStatText(label, val, q){
+    if(!q || Q_SCALED.indexOf(label) === -1) return null;
+    const f = 1 + q / 100;
+    if(label === "回复"){
+      return val.replace(/(\d+)(\s*(?:生命|魔力))/, function(_, n, unit){
+        return Math.round(parseInt(n, 10) * f) + unit;
+      });
+    }
+    const m = String(val).match(/^(\d+(?:\.\d+)?)(?:-(\d+(?:\.\d+)?))?$/);
+    if(!m) return null;
+    const a = fmtQ(parseFloat(m[1]) * f);
+    if(m[2]) return a + "-" + fmtQ(parseFloat(m[2]) * f);
+    return fmtQ(parseFloat(m[1]) * f);
+  }
+  function renderBaseStats(it, bdef, changes){
+    const stats = bdef.stats || [];
+    const req = bdef.req || "";
+    const gearLike = ["martial", "armour", "caster", "jewel", "belt"].indexOf(it.target) !== -1;
+    if(!stats.length && !req && !gearLike) return "";
+    let html = "";
+    if(stats.length){
+      html += '<div class="item-stats' + (changes.quality ? " qanim" : "") + '">';
+      stats.forEach(function(s){
+        const label = s[0], val = s[1];
+        const scaled = scaleStatText(label, val, it.quality);
+        html += '<div class="stat-row"><span class="stat-k">' + gloss(label) + '</span><span class="stat-v">' + gloss(val);
+        if(scaled && scaled !== val){
+          const short = label === "回复" ? scaled.replace(/^.*?(\d+)\s*(生命|魔力)$/, "$1 $2") : scaled;
+          html += '<em class="stat-q">→ ' + short + '</em>';
+        }
+        html += '</span></div>';
+      });
+      html += '</div>';
+    } else if(!req){
+      html += '<div class="item-req item-req-none">基底属性：无固有数值 · 仅附带技能 / 隐含词缀</div>';
+    }
+    if(req) html += '<div class="item-req"><b>需求</b> ' + req + '</div>';
+    return html;
   }
 
   function renderItem(changes){
@@ -2313,8 +2854,11 @@
       '</div>';
     html += '<div class="item-name">' + it.name + '</div>';
     html += '<div class="item-base">' + gloss(it.base) + '</div>';
+    html += renderBaseStats(it, bdef, changes);
     if(it.rarity === "gem"){
       html += '<div class="item-line">' + gloss('等级 ' + it.gemLevel + ' · 辅助插槽 ' + it.gemSockets) + '</div>';
+    } else if(isNoTier(it.target)){
+      html += '<div class="item-line">' + gloss((RARITY_LABEL[it.rarity] || "") + ' · 词缀不按物品等级分阶') + '</div>';
     } else {
       html += '<div class="item-line">' + gloss((RARITY_LABEL[it.rarity] || "") + ' · 物品等级 ' + it.ilvl) + '</div>';
     }
@@ -2326,21 +2870,35 @@
       html += '<div class="implicit-row ' + (changes.implicit ? "reroll" : "") + '">' + gloss(im.text.replace("{v}", im.cur)) + '</div>';
     });
 
+    /* 熔炉印记选词缀状态：高亮可标记的词缀行，点击后由事件委托交给 useAction */
+    const pickAct = (state.pick && state.pick.kind === "forgemark") ? ACTIONS[state.pick.actionId] : null;
+    const pickSet = {};
+    if(pickAct){
+      const pchk = forgePickPool(it, pickAct.fm);
+      if(pchk.ok) pchk.pool.forEach(function(x){ pickSet[x.i] = true; });
+    }
     html += '<div class="mods">';
-    it.mods.forEach(function(m){
+    if(pickAct) html += '<div class="pick-hint">点击要替换的词缀（高亮行）放置' + forgeLabel(pickAct.fm.grade) + '</div>';
+    it.mods.forEach(function(m, mi){
       const cls = ["mod-row", m.type];
       if(m.fractured) cls.push("fractured");
       if(m.desecrated) cls.push("desecrated");
       if(m.essence) cls.push("essence");
+      if(m.forgemark) cls.push("forgemark");
+      if(m.unrevealed) cls.push("unrevealed");
+      if(pickSet[mi]) cls.push("pickable");
       if(changes.add && changes.add.indexOf(m) !== -1) cls.push("new");
       if(changes.reroll && changes.reroll.indexOf(m) !== -1) cls.push("reroll");
-      html += '<div class="' + cls.join(" ") + '">';
-      if(m.tier){ html += '<span class="tier term" data-term="T阶">T' + m.tier + '</span>'; }
+      html += '<div class="' + cls.join(" ") + '"' + (pickSet[mi] ? ' data-mod="' + mi + '"' : '') + '>';
+      if(m.unrevealed){ html += '<span class="tier" title="未揭露">?</span>'; }
+      else if(m.tier){ html += '<span class="tier term" data-term="T阶">T' + m.tier + '</span>'; }
       else { html += '<span class="tier uni" title="传奇词缀">◆</span>'; }
       html += '<span class="mod-text">' + gloss(m.text) + '</span>';
       if(m.fractured) html += '<span class="badge"><span class="term" data-term="破溃">破溃</span></span>';
-      if(m.desecrated) html += '<span class="badge des"><span class="term" data-term="亵渎">亵渎</span></span>';
+      if(m.desecrated && !m.unrevealed) html += '<span class="badge des"><span class="term" data-term="亵渎">亵渎</span></span>';
+      if(m.unrevealed) html += '<span class="badge des" style="border-color:rgba(143,216,160,.55);color:#8fd8a0">未揭露</span>';
       if(m.essence) html += '<span class="badge" style="border-color:rgba(232,201,138,.5);color:#e8c98a"><span class="term" data-term="精髓">精髓</span></span>';
+      if(m.forgemark) html += '<span class="badge fm"><span class="term" data-term="熔炉印记">印记</span></span>';
       html += '</div>';
     });
     if(changes.removed){
@@ -2374,6 +2932,7 @@
       html += '<div class="destroyed">物品已摧毁</div>';
     }
     card.innerHTML = html;
+    renderWorkbench();
   }
 
   function renderMeta(){
@@ -2421,6 +2980,325 @@
     $("#dockHint").innerHTML = dockHintDefault();
   }
 
+
+  /* ====================== 工作台（左侧 rail 切换） ======================
+     重铸台 / 铸造大师（3 换 1）/ 分解台 / 灵魂之井 / 通货兑换。
+     共享同一件演示物品：在通货工艺台做好印记或亵渎词缀，切到对应工作台继续。 */
+  const WB_LABELS = {craft:"通货工艺台", reforge:"重铸台", forge:"铸造大师工作台", salvage:"分解台", souls:"灵魂之井", exchange:"通货兑换"};
+
+  function setWorkbench(id){
+    if(!WB_LABELS[id] || state.wb === id) return;
+    state.wb = id;
+    if(id !== "souls"){ state.soulOptions = null; state.soulTarget = null; }
+    renderWorkbench();
+  }
+
+  function renderWorkbench(){
+    document.querySelectorAll("#wbRail .wb-tab").forEach(function(b){
+      b.classList.toggle("active", b.dataset.wb === state.wb);
+    });
+    document.querySelectorAll(".ops-pane").forEach(function(p){
+      p.classList.toggle("active", p.dataset.ops === state.wb);
+    });
+    if(state.wb === "reforge") renderReforgePane();
+    else if(state.wb === "forge") renderForgePane();
+    else if(state.wb === "salvage") renderSalvagePane();
+    else if(state.wb === "souls") renderSoulsPane();
+    else if(state.wb === "exchange") renderExchangePane();
+  }
+
+  function slotSummary(it){
+    if(!it) return '<div class="wb-slot-empty">没有物品</div>';
+    return '<div class="wb-slot-name">' + it.name + '<span class="rar">' + (RARITY_LABEL[it.rarity] || "") + '</span></div>' +
+      '<div class="wb-slot-meta">' + it.base + ' · 物等 ' + (it.ilvl == null ? "—" : it.ilvl) +
+      ' · 词缀 ' + it.mods.length + '/6' + (it.corrupted ? ' · 已腐化' : '') + (it.sanctified ? ' · 已圣化' : '') + '</div>';
+  }
+
+  /* ---------- 重铸台 ---------- */
+  function renderReforgePane(){
+    const el = $("#paneReforge");
+    if(!el) return;
+    const it = state.item;
+    const marks = it ? it.mods.filter(function(m){ return m.forgemark; }) : [];
+    const hasFrac = !!(it && it.mods.some(function(m){ return m.fractured; }));
+    let html = '<div class="wb-head"><h3>重铸台<small>REFORGING BENCH</small></h3><p>第一章 · 完成「Forged in Blood」后解锁。把熔炉印记揭示为随机分裂词缀并永久锁定，每件物品只能重铸一次。</p></div>';
+    html += '<div class="wb-slot"><div class="wb-slot-label">待重铸物品</div>' + slotSummary(it) + '</div>';
+    if(it && marks.length){
+      html += '<div class="wb-slot-label" style="margin:2px 0 6px">熔炉印记 · ' + marks.length + ' 条</div><div class="wb-imprints">';
+      marks.forEach(function(m){
+        html += '<div class="wb-imprint"><span class="dot"></span>' + m.text.replace(/[【】]/g, "") + '</div>';
+      });
+      html += '</div>';
+    } else if(it && !hasFrac){
+      html += '<div class="wb-state">物品上还没有熔炉印记。先到左侧「通货工艺台」的「熔炉印记」页签，用赤红之铁 / 猩红之皮 / 赤红之金 / 原生血石标记要替换的词缀。</div>';
+    }
+    if(hasFrac) html += '<div class="wb-state ok">这件物品已经重铸过：分裂词缀已锁定，每件物品只能重铸一次。</div>';
+    const can = marks.length && !hasFrac && it && !it.corrupted && !it.sanctified;
+    html += '<button type="button" class="wb-bigbtn" id="wbReforgeBtn"' + (can ? '' : ' disabled') + '>重 铸</button>';
+    html += '<p class="wb-note">重铸结果：每个熔炉印记 → 该物品正常词缀池里随机的<b>分裂词缀</b>（永久锁定）。你只能决定换掉哪条，不能指定换上来什么。重铸后物品获得「瓦尔克拉斯征服者」属性，仍可用遗存骨类通货加亵渎词缀。</p>';
+    el.innerHTML = html;
+  }
+
+  /* ---------- 铸造大师工作台（3 换 1） ---------- */
+  function forgeEligible(it){
+    if(!it) return {ok:false, msg:"没有物品"};
+    if(it.destroyed) return {ok:false, msg:"物品已销毁"};
+    if(it.target === "gem") return {ok:false, msg:"技能宝石不参与 3 换 1（宝石靠未切割宝石铭刻 / 升级）"};
+    if(it.rarity === "normal" && it.target !== "waystone") return {ok:false, msg:"普通（白色）装备不能参与 3 换 1；先点成魔法或稀有"};
+    if(it.corrupted) return {ok:false, msg:"腐化物品不能参与 3 换 1"};
+    return {ok:true};
+  }
+  function miniItem(it, label, cls){
+    const b = getBase(it.target, it.baseId);
+    const uIcon = (it.rarity === "unique" && UNIQUE_BY_BASE[it.baseId]) ? UNIQUE_BY_BASE[it.baseId].icon : null;
+    return '<div class="wb-mini ' + (cls || "") + '">' +
+      '<div class="mi"><img src="icons/' + (uIcon || b.icon) + '.webp" alt=""></div>' +
+      '<div class="n">' + it.name + '</div>' +
+      '<div class="m">' + (RARITY_LABEL[it.rarity] || "") + ' · 物等 ' + (it.ilvl == null ? "—" : it.ilvl) + '</div>' +
+      '<span class="mk">' + label + '</span></div>';
+  }
+  function miniGhost(it, label){
+    const b = getBase(it.target, it.baseId);
+    return '<div class="wb-mini ghost">' +
+      '<div class="mi"><img src="icons/' + b.icon + '.webp" alt=""></div>' +
+      '<div class="n">同类「' + b.name + '」</div>' +
+      '<div class="m">' + (RARITY_LABEL[it.rarity] || "") + ' · 物等 ' + (it.ilvl == null ? "—" : it.ilvl) + '</div>' +
+      '<span class="mk">' + label + '</span></div>';
+  }
+  function renderForgePane(){
+    const el = $("#paneForge");
+    if(!el) return;
+    const it = state.item;
+    const chk = forgeEligible(it);
+    let html = '<div class="wb-head"><h3>铸造大师工作台<small>FORGEMASTER\'S BENCH · 3 → 1</small></h3><p>第三章解锁。把 3 件同基底、同稀有度的物品合成 1 件新物品；词缀 / 插槽 / 品质全部重 roll，镶嵌物丢失。</p></div>';
+    html += '<div class="wb-slot-label" style="margin:2px 0 6px">放入的 3 件物品</div><div class="wb-item3">';
+    if(it && !it.destroyed){
+      html += miniItem(it, "当前物品", "");
+      html += miniGhost(it, "同类 #2");
+      html += miniGhost(it, "同类 #3");
+    } else {
+      html += '<div class="wb-empty" style="grid-column:1/-1">没有物品</div>';
+    }
+    html += '</div>';
+    if(chk.ok){
+      const isStone = it.target === "waystone";
+      html += '<div class="wb-state">满足条件：3 件同基底' + (it.rarity === "unique" ? "、同名传奇" : "") + '、同为「' + (RARITY_LABEL[it.rarity] || "") + '」、物等 ' + (it.ilvl == null ? "—" : it.ilvl) + '。' +
+        (isStone ? '路径石 3 合 1 会升 1 阶（15 阶封顶）。' : '合成后输出 1 件新物品，词缀 / 插槽 / 品质重 roll。') + '</div>';
+    } else {
+      html += '<div class="wb-state warn">' + chk.msg + '</div>';
+    }
+    html += '<button type="button" class="wb-bigbtn" id="wbForgeBtn"' + (chk.ok ? '' : ' disabled') + '>重 铸</button>';
+    html += '<p class="wb-note">限制：3 件都已鉴定、同稀有度、同基底、非普通（路径石除外）；不能腐化或镜像，传奇必须同名；<b>圣化物品可以参与</b>。输出物等取三件最低，词缀 / 插槽 / 品质重 roll 不保留，镶嵌物丢失。</p>';
+    el.innerHTML = html;
+  }
+  function doThreeToOne(){
+    const it = state.item;
+    const chk = forgeEligible(it);
+    if(!chk.ok){ log("铸造大师：" + chk.msg, "warn"); shake(); return; }
+    const snapBefore = pushHistory("铸造大师 · 3 换 1");
+    const oldName = it.name;
+    let out;
+    if(it.target === "waystone"){
+      /* 路径石 3 合 1：同阶 3 个 → 高一阶，15 阶封顶 */
+      const order = ["waystone13","waystone14","waystone15"];
+      const idx = order.indexOf(it.baseId);
+      const nextBase = idx >= 0 && idx < order.length - 1 ? order[idx + 1] : it.baseId;
+      out = createItem("waystone", nextBase, "normal", it.ilvl);
+    } else {
+      out = createItem(it.target, it.baseId, "normal", it.ilvl);
+      if(it.rarity === "magic" || it.rarity === "rare" || it.rarity === "unique"){
+        applyRarity(out, it.rarity);
+      }
+    }
+    state.item = out;
+    state.omen = null;
+    state.foreseen = null;
+    state.clone = null;
+    state.pick = null;
+    state.soulOptions = null;
+    state.soulTarget = null;
+    updateUndoBtn();
+    log("铸造大师：3 件「" + oldName + "」合成为 1 件新物品「" + out.name + "」（词缀 / 插槽 / 品质已重 roll）", "ok", diffState(snapBefore, currentSnap()));
+    renderAll();
+  }
+
+  /* ---------- 分解台 ---------- */
+  function salvagePlan(it){
+    const plan = [];
+    if(!it || it.destroyed) return plan;
+    if(it.quality > 0){
+      const n = Math.max(1, Math.floor(it.quality / 5));
+      let cur = null;
+      if(it.target === "martial") cur = {name:"磨刀石", icon:"whetstone"};
+      else if(it.target === "armour") cur = {name:"护甲片", icon:"scrap"};
+      else if(it.target === "caster") cur = {name:"奥术蚀刻师", icon:"etcher"};
+      else if(it.target === "flask") cur = {name:"玻璃弹珠", icon:"bauble"};
+      else if(it.target === "gem") cur = {name:"宝石匠的棱镜", icon:"prism"};
+      else if(it.target === "jewel") cur = {name:"催化剂", icon:"catalyst"};
+      if(cur) plan.push({name:cur.name, n:n, why:"品质 +" + it.quality + "%"});
+    }
+    if(it.target === "gem"){
+      if(it.gemSockets > 2) plan.push({name:"工匠石碎片", n:it.gemSockets - 2, why:"辅助插槽 ×" + (it.gemSockets - 2)});
+    } else if(it.sockets > 0){
+      plan.push({name:"工匠石碎片", n:it.sockets, why:"插槽 ×" + it.sockets});
+    }
+    return plan;
+  }
+  function renderSalvagePane(){
+    const el = $("#paneSalvage");
+    if(!el) return;
+    const it = state.item;
+    const plan = salvagePlan(it);
+    let html = '<div class="wb-head"><h3>分解台<small>SALVAGE BENCH</small></h3><p>第一章 · 奥格姆村解锁。拆解带品质或带插槽的装备与技能宝石，返还对应的品质通货与工匠石碎片。</p></div>';
+    html += '<div class="wb-slot"><div class="wb-slot-label">待分解物品</div>';
+    if(!it || it.destroyed) html += '<div class="wb-slot-empty">物品已销毁或不存在，点右上角「重置物品」重新开始。</div>';
+    else {
+      html += slotSummary(it) + '<div class="wb-slot-meta">品质 +' + it.quality + '% · 插槽 ' + (it.sockets || 0) +
+        (it.target === "gem" ? ' · 辅助插槽 ' + it.gemSockets : '') + '</div>';
+    }
+    html += '</div>';
+    if(it && !it.destroyed){
+      if(plan.length){
+        html += '<div class="wb-slot-label" style="margin:2px 0 6px">分解返还预览</div>';
+        plan.forEach(function(p){
+          html += '<div class="wb-kv"><span>' + p.name + ' <small style="color:#6f6655">· ' + p.why + '</small></span><b>×' + p.n + '</b></div>';
+        });
+      } else {
+        html += '<div class="wb-state">这件物品没有可分解的内容。分解台只收带<b>品质</b>或带<b>插槽</b>的装备 / 技能宝石；可以先用磨刀石、护甲片或工匠石处理一下。</div>';
+      }
+    }
+    html += '<button type="button" class="wb-bigbtn red" id="wbSalvageBtn"' + (it && !it.destroyed && plan.length ? '' : ' disabled') + '>分 解</button>';
+    html += '<p class="wb-note">返还规则：带品质的装备按品质折算对应品质通货（演示按每 5% 品质 ×1）；带插槽的装备返还<b>工匠石碎片</b>（每插槽 ×1）。<b>镶嵌物不返还</b>——想拿回符文 / 灵魂核心要用提取宝珠。物品本身会被消耗。</p>';
+    el.innerHTML = html;
+  }
+  function doSalvage(){
+    const it = state.item;
+    if(!it || it.destroyed){ log("分解台：没有可分解的物品", "warn"); return; }
+    const plan = salvagePlan(it);
+    if(!plan.length){ log("分解台：这件物品没有可分解的品质或插槽（只回收带品质 / 带插槽的装备与技能宝石）", "warn"); shake(); return; }
+    const snapBefore = pushHistory("分解台");
+    const names = plan.map(function(p){ return p.name + " ×" + p.n; }).join("、");
+    it.destroyed = true;
+    log("分解台：已分解「" + it.name + "」，返还：" + names, "ok", diffState(snapBefore, currentSnap()));
+    renderAll();
+  }
+
+  /* ---------- 灵魂之井 ---------- */
+  function soulOptionsFor(it, m){
+    const type = m.type;
+    const out = [];
+    const used = {};
+    for(let i=0;i<60 && out.length<3;i++){
+      const c = makeMod(it.target, type, 3, it.ilvl);
+      if(!c) break;
+      if(used[c.tmpl]) continue;
+      used[c.tmpl] = true;
+      out.push(c);
+    }
+    /* 低物等时词缀池很小，允许同模板不同数值补足三个选项 */
+    let guard = 0;
+    while(out.length < 3 && guard++ < 30){
+      const c = makeMod(it.target, type, 3, it.ilvl);
+      if(!c) break;
+      out.push(c);
+    }
+    return out;
+  }
+  function revealSouls(){
+    const it = state.item;
+    if(!it) return;
+    const idx = it.mods.findIndex(function(m){ return m.unrevealed; });
+    if(idx === -1){ log("灵魂之井：物品上没有未揭露的亵渎词缀", "warn"); return; }
+    const opts = soulOptionsFor(it, it.mods[idx]);
+    if(!opts.length){ log("灵魂之井：当前词缀池没有可揭示的词缀", "warn"); return; }
+    state.soulOptions = opts;
+    state.soulTarget = idx;
+    renderWorkbench();
+    log("灵魂之井：揭示出 3 个候选词缀，请选择一个永久保留。", "info");
+  }
+  function pickSoulOption(n){
+    const it = state.item;
+    if(!it || !state.soulOptions || !state.soulOptions[n] || state.soulTarget == null) return;
+    const idx = state.soulTarget;
+    const m = it.mods[idx];
+    if(!m || !m.unrevealed) return;
+    const c = state.soulOptions[n];
+    const snapBefore = pushHistory("灵魂之井 · 揭示亵渎词缀");
+    const nm = Object.assign({}, m, c, {id: m.id});
+    nm.desecrated = true;
+    nm.unrevealed = false;
+    nm.text = "亵渎：" + c.text;
+    it.mods[idx] = nm;
+    state.soulOptions = null;
+    state.soulTarget = null;
+    state.foreseen = null;
+    updateUndoBtn();
+    log("灵魂之井：选择「" + nm.text + "」作为亵渎词缀（永久保留，无法破溃）", "ok", diffState(snapBefore, currentSnap()));
+    renderItem({add:[nm]});
+    renderWorkbench();
+  }
+  function renderSoulsPane(){
+    const el = $("#paneSouls");
+    if(!el) return;
+    const it = state.item;
+    let html = '<div class="wb-head"><h3>灵魂之井<small>WELL OF SOULS</small></h3><p>第二章 · 无光通道尽头。放入带未揭露亵渎词缀的物品，从揭示出的三个词缀里选一个保留。</p></div>';
+    if(!it || it.destroyed){
+      html += '<div class="wb-empty">没有可放入的物品，点右上角「重置物品」重新开始。</div>';
+      el.innerHTML = html; return;
+    }
+    const unrev = it.mods.filter(function(m){ return m.unrevealed; });
+    const desList = it.mods.filter(function(m){ return m.desecrated && !m.unrevealed; });
+    html += '<div class="wb-slot"><div class="wb-slot-label">放入物品</div>' + slotSummary(it) + '</div>';
+    if(unrev.length && state.soulOptions && state.soulTarget != null){
+      html += '<div class="wb-state ok">灵魂之井给出了三个词缀——选择其中一个永久保留：</div><div class="wb-opts">';
+      state.soulOptions.forEach(function(c, i){
+        html += '<button type="button" class="wb-opt" data-soul-opt="' + i + '">' +
+          '<span class="tier">T' + c.tier + '</span>' +
+          '<span class="txt">' + gloss(c.text) + '</span>' +
+          '<span class="pick">选择</span></button>';
+      });
+      html += '</div>';
+    } else if(unrev.length){
+      html += '<div class="wb-state">物品上有 <b>' + unrev.length + ' 条未揭露的亵渎词缀</b>。点击下方按钮让灵魂之井揭示三个选项。</div>';
+      html += '<button type="button" class="wb-bigbtn green" id="wbRevealBtn">揭 示</button>';
+    } else if(desList.length){
+      html += '<div class="wb-state ok">亵渎词缀已揭示：' + desList.map(function(m){ return m.text; }).join("；") + '</div>';
+      html += '<button type="button" class="wb-bigbtn" disabled>已 揭 示</button>';
+    } else {
+      const canBone = it.rarity === "rare" && it.mods.length < 6 && JEWEL_TARGETS.indexOf(it.target) !== -1;
+      html += '<div class="wb-state">这件物品还没有未揭露的亵渎词缀。' + (canBone ? '先放入一颗深渊骨：' : '需要稀有装备 / 饰品 / 腰带 / 珠宝，且词缀未满才能亵渎：') + '</div>';
+      html += '<button type="button" class="wb-bigbtn green" id="wbBoneBtn"' + (canBone ? '' : ' disabled') + '>放入深渊骨</button>';
+    }
+    html += '<p class="wb-note">规则：深渊骨给稀有物品添加 1 条未揭露的亵渎词缀（占 1 个前缀或后缀槽位），到灵魂之井揭示后从<b>三个随机词缀里选 1 个</b>保留。亵渎不锁定物品，之后仍可用通货修改（也能被移除）；<b>每件物品只能亵渎一次</b>，且亵渎词缀不能被破溃。<br>演示说明：终局专属的 Lich 词缀池与深渊预兆（回响 / 左右旋死灵 / 黑血 / 领主 / 至高）未展开，揭示按普通词缀池随机。</p>';
+    el.innerHTML = html;
+  }
+
+  /* ---------- 通货兑换 ---------- */
+  function renderExchangePane(){
+    const el = $("#paneExchange");
+    if(!el || el.dataset.done) return;
+    el.dataset.done = "1";
+    const rows = [
+      ["知识卷轴", 1], ["增幅石", 20], ["蜕变石", 50], ["高级增幅石", 60],
+      ["富豪石", 120], ["崇高石", 120], ["高级蜕变石", 150], ["混沌石", 160], ["瓦尔宝珠", 160],
+      ["完美增幅石", 180], ["点金石", 200], ["低等工匠石", 200],
+      ["护甲片", 250], ["高级富豪石", 360], ["高级崇高石", 360],
+      ["完美蜕变石", 450], ["磨刀石", 500], ["奥术师的铭刻", 500], ["高级混沌石", 500],
+      ["高等工匠石", 600], ["玻璃弹珠", 750], ["神圣石", 800],
+      ["机会石", 1000], ["剥离石", 1000], ["巧匠石", 1000], ["破溃宝珠", 1000], ["宝石匠的棱镜", 1000], ["完美工匠石", 1000], ["完美富豪石", 1000], ["完美崇高石", 1000],
+      ["完美混沌石", 1500], ["卡兰德的魔镜", 25000]
+    ];
+    let html = '<div class="wb-head"><h3>通货兑换<small>CURRENCY EXCHANGE</small></h3><p>玩家挂单撮合的通货交易：按市场比率把一种通货换成另一种，不用面对面交易。价格随供需浮动，下表是 poe2db 通货兑换页的参考金币价。</p></div>';
+    html += '<div class="wb-slot-label" style="margin:2px 0 6px">常见通货 · 金币参考价</div>';
+    html += '<div style="max-height:300px;overflow-y:auto;border:1px solid #2b251c;background:rgba(13,11,8,.6);padding:4px 10px"><table class="wb-table"><thead><tr><th>通货</th><th>参考价（金币）</th></tr></thead><tbody>';
+    rows.forEach(function(r){
+      html += '<tr><td>' + r[0] + '</td><td>' + r[1].toLocaleString() + '</td></tr>';
+    });
+    html += '</tbody></table></div>';
+    html += '<div class="wb-rules"><b>兑换规则：</b>通货兑换所不是固定商店，而是玩家之间挂单撮合：你挂出 A 通货求 B，系统按当前最优报价成交。<b>碎片合成：</b>10 个宝珠碎片 → 1 颗对应宝珠（蜕变石 / 点金石 / 机会石 / 富豪石 / 巧匠石碎片）。<b>3 合 1：</b>3 个同阶同类型精髓 / 符文 / 灵魂核心 / 催化剂可在铸造大师工作台合成 1 个更高阶或随机同类。</div>';
+    el.innerHTML = html;
+  }
+
   function renderAll(){
     renderTargets();
     renderItem({});
@@ -2428,6 +3306,7 @@
     renderBenchConfig();
     renderDock();
     renderClone();
+    renderWorkbench();
   }
 
   /* ---------- 操作日志：主行 + 明细（旧值 → 新值） ---------- */
@@ -2536,8 +3415,16 @@
       if(!bById[m.id]) lines.push({k:"add", html:"新增 " + modLabel(m)});
     });
     const bR = b.runes || [], aR = a.runes || [];
-    if(aR.length > bR.length) lines.push({k:"rune", html:"镶嵌 " + aR.slice(bR.length).map(function(r){ return r.name + "（" + r.effect + "）"; }).join("、")});
-    if(aR.length < bR.length) lines.push({k:"rune", html:"返还 " + bR.slice(aR.length).map(function(r){ return r.name; }).join("、")});
+    for(let i=0;i<Math.max(bR.length,aR.length);i++){
+      const o = bR[i], n = aR[i];
+      if(o && n && o.name !== n.name){
+        lines.push({k:"rune", html:"插槽 " + (i+1) + "：" + o.name + " → " + n.name + "（" + n.effect + "）· 旧的已永久消失"});
+      } else if(!o && n){
+        lines.push({k:"rune", html:"镶嵌 " + n.name + "（" + n.effect + "）"});
+      } else if(o && !n){
+        lines.push({k:"rune", html:"返还 " + o.name});
+      }
+    }
     if(!b.corrupted && a.corrupted) lines.push({k:"state", html:"状态：未腐化 → 已腐化（不可逆）"});
     if(!b.sanctified && a.sanctified) lines.push({k:"state", html:"状态：未圣化 → 已圣化（数值已放大并锁定）"});
     if(!b.anointed && a.anointed) lines.push({k:"anoint", html:"涂油：获得「" + a.anointed + "」"});
@@ -2764,7 +3651,7 @@
     log("物品已重置为普通状态。", "info");
   }
 
-  function useAction(id){
+  function useAction(id, modIndex){
     if(state.busy) return;
     const a = ACTIONS[id];
     if(!a) return;
@@ -2777,13 +3664,20 @@
     if(it.sanctified){ log("物品已被圣化，无法继续工艺。", "warn"); return; }
     if(it.rarity === "unique"){
       const blocked = ["transmute","aug","alch","regal","exalt","chaos","annul","chance","fracturing","bone"];
-      if(blocked.indexOf(id) !== -1 || id.indexOf("essence_") === 0){
+      const tiered = id.indexOf("_greater") !== -1 || id.indexOf("_perfect") !== -1;
+      if(blocked.indexOf(id) !== -1 || tiered || id.indexOf("essence_") === 0 || id.indexOf("forgemark_") === 0 || id === "reforge"){
         log("传奇物品的词缀固定，无法使用该通货修改。", "warn");
         shake();
         return;
       }
     }
     if(it.corrupted && !a.allowCorrupted){ log("物品已被腐化，无法再使用通货修改。", "err"); shake(); return; }
+
+    /* 点了别的通货 / 动作时，先取消「等待选词缀」状态 */
+    if(state.pick && !a.pickMod && modIndex == null){
+      state.pick = null;
+      renderItem({});
+    }
 
     if(a.special === "chance"){ runChance(); return; }
     if(a.special === "vaal"){ runVaal(); return; }
@@ -2798,13 +3692,32 @@
       return;
     }
 
+    /* 熔炉印记由玩家手动选词缀：第一次点通货进入选词缀状态，再点物品卡上的词缀行执行 */
+    if(a.pickMod){
+      if(modIndex == null){
+        if(state.pick && state.pick.actionId === id){
+          state.pick = null;
+          log(a.name + "：已取消选择词缀", "info");
+          renderItem({});
+          return;
+        }
+        const chk = forgePickPool(it, a.fm);
+        if(!chk.ok){ log(a.name + "：" + chk.msg, "warn"); shake(); return; }
+        state.pick = {actionId:id, kind:"forgemark"};
+        log(a.name + "：请点击物品卡上要替换的词缀（再点一次通货可取消）", "info");
+        renderItem({});
+        return;
+      }
+    }
+
     const snapBefore = {label: a.name, item: cloneData(state.item), omen: state.omen, foreseen: cloneData(state.foreseen), clone: cloneData(state.clone)};
-    const res = a.run(it);
+    const res = a.run(it, modIndex);
     if(!res || !res.ok){
       log(a.name + "：" + (res ? res.msg : "无法使用"), "warn");
       shake();
       return;
     }
+    state.pick = null;
     // 只有真正改动词缀的操作才会让「预知」失效；预兆、品质、开孔、涂油等不会影响预知
     if(state.foreseen && id !== "hinekora" && touchesMods(id)) state.foreseen = null;
     if(it.rarity === "magic") it.name = magicName(it);
@@ -2816,6 +3729,7 @@
     renderMeta();
     renderBenchConfig();
     renderDock();
+    renderWorkbench();
     if(state.clone) renderClone();
   }
 
@@ -2881,21 +3795,21 @@
      desc:"为军用武器、法杖、长杖或护甲添加 1 个符文插槽。",
      fx:[["无插槽","normal"],["符文插槽 ×1","plus"]],
      variants:"插槽用于镶嵌符文 / 灵魂核心 / 神像",
-     use:"开孔后再插符文；符文提供稳定的固定加成。"},
+     use:"开孔后再插符文；符文提供稳定的固定加成。0.1.1 起插槽放满也能用新的覆盖替换，旧的会消失。"},
     {id:"jeweller_lesser",cat:"orb",icon:"gem",tone:"teal",name:"初级珠宝匠石",en:"Lesser Jeweller's Orb",action:"jeweller_lesser",
      desc:"把技能宝石的辅助宝石插槽设为 3 个。",
      fx:[["2 辅助插槽","normal"],["3 辅助插槽","magic"]],
-     variants:"高阶为 4 个，完美为 5 个",
+     variants:"poe2db 简中记作「低等工匠石」；高阶 4 个、完美 5 个",
      use:"插槽越多，可连接的辅助宝石越多。"},
     {id:"jeweller_greater",cat:"orb",icon:"gem",tone:"teal",name:"高阶珠宝匠石",en:"Greater Jeweller's Orb",action:"jeweller_greater",
      desc:"把技能宝石的辅助宝石插槽设为 4 个。",
      fx:[["3 辅助插槽","magic"],["4 辅助插槽","magic"]],
-     variants:"只能用于辅助插槽少于 4 个的技能宝石",
+     variants:"poe2db 简中记作「高等工匠石」；只能用于辅助插槽少于 4 个的技能宝石",
      use:"中期扩充辅助宝石位，显著提升技能上限。"},
     {id:"jeweller_perfect",cat:"orb",icon:"gem",tone:"teal",name:"完美珠宝匠石",en:"Perfect Jeweller's Orb",action:"jeweller_perfect",
      desc:"把技能宝石的辅助宝石插槽设为 5 个。",
      fx:[["4 辅助插槽","magic"],["5 辅助插槽","rare"]],
-     variants:"只能用于辅助插槽少于 5 个的技能宝石",
+     variants:"poe2db 简中记作「完美工匠石」；只能用于辅助插槽少于 5 个的技能宝石",
      use:"毕业技能宝石的终极插槽扩充。"},
     {id:"fracturing",cat:"orb",icon:"fracture",tone:"azure",name:"破溃宝珠",en:"Fracturing Orb",action:"fracturing",
      desc:"在至少有 4 条词缀的稀有物品上，随机锁定 1 条词缀为破溃。",
@@ -2913,35 +3827,176 @@
      variants:"装备本身会被销毁",
      use:"想保留符文 / 核心时拆装备；不要对成品使用。"},
 
+    /* --- 熔炉印记（1.0「瓦尔克拉斯征服者」重铸材料，poe2db.cn/Forgemarks） --- */
+    {id:"forgemark_crimson_iron",cat:"forgemark",icon:"fracture",tone:"gold",name:"赤红之铁",en:"Crimson Iron",action:"forgemark_crimson_iron",demoTarget:"martial",
+     desc:"在武器或箭袋上，把选择的一条词缀替换为熔炉印记。只能用于物等 ≤ 64 的稀有物品，且不能用于已有分裂词缀的物品。",
+     fx:[["黄装 4 词缀","rare"],["1 条 → 熔炉印记","plus"]],
+     variants:"基础材料约 30 级开始掉落，只能用于物品等级不高于 64 的物品 · 堆叠 1 / 20",
+     use:"重铸第一步：标掉不要的词缀，去重铸台揭示成随机分裂词缀并永久锁定。基础材料。"},
+    {id:"forgemark_sanguine_iron",cat:"forgemark",icon:"fracture",tone:"bronze",name:"血色之铁",en:"Sanguine Iron",action:"forgemark_sanguine_iron",demoTarget:"martial",
+     desc:"在武器或箭袋上，把选择的一条词缀替换为强效熔炉印记。重铸后变为最低词缀等级 35 的分裂词缀。",
+     fx:[["黄装 4 词缀","rare"],["1 条 → 强效熔炉印记","plus"]],
+     variants:"强效印记揭示后的分裂词缀最低词缀等级 35（poe2wiki 记作 Level 30+），约 65 级区域开始掉落 · 堆叠 1 / 20",
+     use:"重铸第一步：标掉不要的词缀，去重铸台揭示成随机分裂词缀并永久锁定。强效材料。"},
+    {id:"forgemark_sovereign_iron",cat:"forgemark",icon:"fracture",tone:"ivory",name:"君王之铁",en:"Sovereign Iron",action:"forgemark_sovereign_iron",demoTarget:"martial",
+     desc:"在武器或箭袋上，把选择的一条词缀替换为完美熔炉印记。重铸后变为最低词缀等级 50 的分裂词缀。",
+     fx:[["黄装 4 词缀","rare"],["1 条 → 完美熔炉印记","plus"]],
+     variants:"完美印记揭示后的分裂词缀最低词缀等级 50，约 75 级区域开始掉落 · 堆叠 1 / 20",
+     use:"重铸第一步：标掉不要的词缀，去重铸台揭示成随机分裂词缀并永久锁定。完美材料。"},
+    {id:"forgemark_scarlet_hide",cat:"forgemark",icon:"fracture",tone:"gold",name:"猩红之皮",en:"Scarlet Hide",action:"forgemark_scarlet_hide",demoTarget:"armour",
+     desc:"在护甲或腰带上，把选择的一条词缀替换为熔炉印记。只能用于物等 ≤ 64 的稀有物品，且不能用于已有分裂词缀的物品。",
+     fx:[["黄装 4 词缀","rare"],["1 条 → 熔炉印记","plus"]],
+     variants:"基础材料约 30 级开始掉落，只能用于物品等级不高于 64 的物品 · 堆叠 1 / 20",
+     use:"重铸第一步：标掉不要的词缀，去重铸台揭示成随机分裂词缀并永久锁定。基础材料。"},
+    {id:"forgemark_incurable_hide",cat:"forgemark",icon:"fracture",tone:"bronze",name:"无愈之皮",en:"Incurable Hide",action:"forgemark_incurable_hide",demoTarget:"armour",
+     desc:"在护甲或腰带上，把选择的一条词缀替换为强效熔炉印记。重铸后变为最低词缀等级 35 的分裂词缀。",
+     fx:[["黄装 4 词缀","rare"],["1 条 → 强效熔炉印记","plus"]],
+     variants:"强效印记揭示后的分裂词缀最低词缀等级 35（poe2wiki 记作 Level 30+），约 65 级区域开始掉落 · 堆叠 1 / 20",
+     use:"重铸第一步：标掉不要的词缀，去重铸台揭示成随机分裂词缀并永久锁定。强效材料。"},
+    {id:"forgemark_undying_hide",cat:"forgemark",icon:"fracture",tone:"ivory",name:"不朽之皮",en:"Undying Hide",action:"forgemark_undying_hide",demoTarget:"armour",
+     desc:"在护甲或腰带上，把选择的一条词缀替换为完美熔炉印记。重铸后变为最低词缀等级 50 的分裂词缀。",
+     fx:[["黄装 4 词缀","rare"],["1 条 → 完美熔炉印记","plus"]],
+     variants:"完美印记揭示后的分裂词缀最低词缀等级 50，约 75 级区域开始掉落 · 堆叠 1 / 20",
+     use:"重铸第一步：标掉不要的词缀，去重铸台揭示成随机分裂词缀并永久锁定。完美材料。"},
+    {id:"forgemark_vermilion_gold",cat:"forgemark",icon:"fracture",tone:"gold",name:"赤红之金",en:"Vermilion Gold",action:"forgemark_vermilion_gold",demoTarget:"jewel",
+     desc:"在项链或戒指上，把选择的一条词缀替换为熔炉印记。只能用于物等 ≤ 64 的稀有物品，且不能用于已有分裂词缀的物品。",
+     fx:[["黄装 4 词缀","rare"],["1 条 → 熔炉印记","plus"]],
+     variants:"基础材料约 30 级开始掉落，只能用于物品等级不高于 64 的物品 · 堆叠 1 / 20",
+     use:"重铸第一步：标掉不要的词缀，去重铸台揭示成随机分裂词缀并永久锁定。基础材料。"},
+    {id:"forgemark_auric_gold",cat:"forgemark",icon:"fracture",tone:"bronze",name:"纯黄之金",en:"Auric Gold",action:"forgemark_auric_gold",demoTarget:"jewel",
+     desc:"在项链或戒指上，把选择的一条词缀替换为强效熔炉印记。重铸后变为最低词缀等级 35 的分裂词缀。",
+     fx:[["黄装 4 词缀","rare"],["1 条 → 强效熔炉印记","plus"]],
+     variants:"强效印记揭示后的分裂词缀最低词缀等级 35（poe2wiki 记作 Level 30+），约 65 级区域开始掉落 · 堆叠 1 / 20",
+     use:"重铸第一步：标掉不要的词缀，去重铸台揭示成随机分裂词缀并永久锁定。强效材料。"},
+    {id:"forgemark_eternal_gold",cat:"forgemark",icon:"fracture",tone:"ivory",name:"永恒之金",en:"Eternal Gold",action:"forgemark_eternal_gold",demoTarget:"jewel",
+     desc:"在项链或戒指上，把选择的一条词缀替换为完美熔炉印记。重铸后变为最低词缀等级 50 的分裂词缀。",
+     fx:[["黄装 4 词缀","rare"],["1 条 → 完美熔炉印记","plus"]],
+     variants:"完美印记揭示后的分裂词缀最低词缀等级 50，约 75 级区域开始掉落 · 堆叠 1 / 20",
+     use:"重铸第一步：标掉不要的词缀，去重铸台揭示成随机分裂词缀并永久锁定。完美材料。"},
+    {id:"forgemark_raw_bloodstone",cat:"forgemark",icon:"fracture",tone:"gold",name:"原生血石",en:"Raw Bloodstone",action:"forgemark_raw_bloodstone",demoTarget:"treejewel",
+     desc:"在珠宝上，把选择的一条词缀替换为熔炉印记。不受物等 ≤ 64 限制，也不能用于已有分裂词缀的物品。",
+     fx:[["黄装 4 词缀","rare"],["1 条 → 熔炉印记","plus"]],
+     variants:"原生血石不受物等 ≤ 64 限制，是珠宝唯一可用的印记材料 · 堆叠 1 / 20",
+     use:"重铸第一步：标掉不要的词缀，去重铸台揭示成随机分裂词缀并永久锁定。基础材料。"},
+    {id:"reforge",cat:"forgemark",icon:"fracture",tone:"ivory",name:"重铸台",en:"Reforging Bench",action:"reforge",demoTarget:"martial",
+     desc:"揭示物品上的熔炉印记，把每个印记转化为该物品正常词缀池里随机的分裂词缀；分裂词缀永久锁定，之后不能再标记或重铸。",
+     fx:[["熔炉印记","plus"],["分裂词缀 · 锁定","fractured"]],
+     variants:"每件物品只能重铸一次；重铸前要把所有想换掉的后缀都标好；新词缀随机、不可指定",
+     use:"1.0 联盟「瓦尔克拉斯征服者」的定向重铸玩法，与 3 换 1 的旧重铸台不是同一功能。"},
+
+    /* --- 技能宝石类基础物品（poe2db.cn「未切割的技能宝石」） --- */
+    {id:"uncut_skill",cat:"gemitem",icon:"gem",tone:"teal",name:"未切割的技能宝石",en:"Uncut Skill Gem",action:"uncut_skill",demoTarget:"gem",
+     desc:"技能宝石不能直接掉落，只能靠未切割宝石铭刻获得；高阶级的未切割宝石也能把已有技能宝石升级到对应等级。共 20 个阶级，1 / 3 / 5 / 7 / 9 / 11 / 13 阶会解锁新技能。",
+     fx:[["技能宝石 12 级","normal"],["铭刻 / 升级等级","plus"]],
+     variants:"掉落等级随阶级递增：1 阶 1 级、10 阶 37 级、20 阶 62 级；通货兑换价随阶级走",
+     use:"它是「基础物品」而非传统通货，但确实是给技能宝石用的：确定 BD 后优先给主力技能升级。"},
+    {id:"uncut_support",cat:"gemitem",icon:"gem",tone:"azure",name:"未切割的辅助宝石",en:"Uncut Support Gem",
+     desc:"铭刻一颗辅助宝石，只有 5 个阶级（1 / 2 / 3 / 4 / 5）；辅助宝石本身没有等级与品质差异。",
+     fx:[["未切割","normal"],["辅助宝石","magic"]],
+     variants:"同名辅助宝石全身只能用一颗；可勾选「显示建议宝石」筛选能串联当前技能的辅助",
+     use:"切割想要的辅助宝石来连接主力技能，是技能链路的核心材料。"},
+    {id:"uncut_spirit",cat:"gemitem",icon:"gem",tone:"violet",name:"未切割的精魂宝石",en:"Uncut Spirit Gem",
+     desc:"铭刻一颗精魂宝石（保留 / 光环类技能），最低 4 阶；4 / 8 / 14 阶可解放更多保留技能。",
+     fx:[["未切割","normal"],["精魂宝石","violet"]],
+     variants:"击败「迷雾之王」可获得 30 精魂上限与第一个未切割精魂宝石",
+     use:"精魂宝石吃精魂上限，装备与升华给的插槽数由角色等级决定。"},
+    {id:"skill_gem",cat:"gemitem",icon:"gem",tone:"teal",name:"技能宝石",en:"Skill Gem",
+     desc:"角色的主动技能载体，拥有等级、品质与辅助宝石插槽三条属性线；品质效果因技能而异。",
+     fx:[["等级 / 品质 / 插槽","normal"],["三条线分别提升","plus"]],
+     variants:"品质上限 20%，腐化可突破到 23%；辅助宝石不能拥有品质",
+     use:"宝石匠的棱镜、工匠石、瓦尔宝珠、结晶腐化都是专门 / 主要作用于它的通货。"},
+    {id:"support_gem",cat:"gemitem",icon:"gem",tone:"azure",name:"辅助宝石",en:"Support Gem",
+     desc:"串在技能宝石的辅助插槽里改变技能表现；自身没有等级和品质，同名全身限一颗。",
+     fx:[["辅助插槽","normal"],["串联生效","plus"]],
+     variants:"插槽数由低等 / 高等 / 完美工匠石扩到 3 / 4 / 5",
+     use:"先扩插槽再串辅助；辅助宝石不吃棱镜，别把品质通货浪费在它身上。"},
+    {id:"spirit_gem",cat:"gemitem",icon:"gem",tone:"violet",name:"精魂宝石",en:"Spirit Gem",
+     desc:"提供保留类技能（光环、触发类等），消耗精魂上限而非普通技能位。",
+     fx:[["精魂上限","normal"],["保留技能","violet"]],
+     variants:"与「OO 时施放」类技能配合时，要先串上要施放的法术",
+     use:"精魂上限不够时优先换装备 / 升华，而不是硬塞更多精魂宝石。"},
+
+    /* --- 高级 / 完美宝珠（0.3 第三敕令加入，poe2db.cn「可堆叠通货」） --- */
+    {id:"transmute_greater",cat:"tiered",icon:"drop",tone:"blue",name:"高级蜕变石",en:"Greater Orb of Transmutation",action:"transmute_greater",demoTarget:"martial",
+     desc:"把普通物品升级为魔法物品并附加 1 条随机词缀，且该词缀的最低词缀等级为 44。",
+     fx:[["白装","normal"],["蓝装 · 最低等级 44","magic"]],
+     variants:"完美蜕变石最低词缀等级 70 · 堆叠 1 / 40 · 掉落等级 46",
+     use:"高物等底材刷蓝装时用，保底词缀等级更高；效果本身与蜕变石完全相同。"},
+    {id:"transmute_perfect",cat:"tiered",icon:"drop",tone:"azure",name:"完美蜕变石",en:"Perfect Orb of Transmutation",action:"transmute_perfect",demoTarget:"martial",
+     desc:"把普通物品升级为魔法物品并附加 1 条随机词缀，且该词缀的最低词缀等级为 70。",
+     fx:[["白装","normal"],["蓝装 · 最低等级 70","magic"]],
+     variants:"终局最高档；通货兑换价 450 金币（蜕变石 50）",
+     use:"给高物等底材做顶级蓝装起点，词缀下限最高的一档。"},
+    {id:"aug_greater",cat:"tiered",icon:"plus",tone:"blue",name:"高级增幅石",en:"Greater Orb of Augmentation",action:"aug_greater",demoTarget:"martial",
+     desc:"为魔法物品追加 1 条随机词缀，最低词缀等级 44；魔法物品最多 2 条词缀。",
+     fx:[["蓝装 1 词缀","magic"],["蓝装 2 词缀 · 最低 44","magic"]],
+     variants:"完美增幅石最低词缀等级 70 · 堆叠 1 / 30",
+     use:"配合高级 / 完美蜕变石做双高等级魔法词缀，再用富豪石升稀有。"},
+    {id:"aug_perfect",cat:"tiered",icon:"plus",tone:"azure",name:"完美增幅石",en:"Perfect Orb of Augmentation",action:"aug_perfect",demoTarget:"martial",
+     desc:"为魔法物品追加 1 条随机词缀，最低词缀等级 70。",
+     fx:[["蓝装 1 词缀","magic"],["蓝装 2 词缀 · 最低 70","magic"]],
+     variants:"通货兑换价 180 金币（增幅石 20）",
+     use:"魔法物品第二条词缀的顶级保底，终局做装常用。"},
+    {id:"regal_greater",cat:"tiered",icon:"crown",tone:"gold",name:"高级富豪石",en:"Greater Regal Orb",action:"regal_greater",demoTarget:"martial",
+     desc:"把魔法物品升级为稀有物品并新增 1 条词缀，新增词缀的最低词缀等级为 35。",
+     fx:[["蓝装 2 词缀","magic"],["黄装 3 词缀 · 最低 35","rare"]],
+     variants:"完美富豪石最低词缀等级 50 · 堆叠 1 / 20",
+     use:"刷出理想双词缀蓝装后升黄装，保住下限再继续投入。"},
+    {id:"regal_perfect",cat:"tiered",icon:"crown",tone:"ivory",name:"完美富豪石",en:"Perfect Regal Orb",action:"regal_perfect",demoTarget:"martial",
+     desc:"把魔法物品升级为稀有物品并新增 1 条词缀，最低词缀等级 50。",
+     fx:[["蓝装 2 词缀","magic"],["黄装 3 词缀 · 最低 50","rare"]],
+     variants:"通货兑换价 1000 金币（富豪石 120）",
+     use:"富豪石的终局档，升级时顺手把第三条词缀的下限抬到最高。"},
+    {id:"exalt_greater",cat:"tiered",icon:"crown",tone:"gold",name:"高级崇高石",en:"Greater Exalted Orb",action:"exalt_greater",demoTarget:"martial",
+     desc:"为稀有物品新增 1 条随机词缀，最低词缀等级 35。",
+     fx:[["黄装 4 词缀","rare"],["黄装 5 词缀 · 最低 35","plus"]],
+     variants:"完美崇高石最低词缀等级 50 · 堆叠 1 / 20",
+     use:"崇高石的保底版；配合崇高预兆还能指定前缀 / 后缀 / 加 2 条。"},
+    {id:"exalt_perfect",cat:"tiered",icon:"crown",tone:"ivory",name:"完美崇高石",en:"Perfect Exalted Orb",action:"exalt_perfect",demoTarget:"martial",
+     desc:"为稀有物品新增 1 条随机词缀，最低词缀等级 50。",
+     fx:[["黄装 4 词缀","rare"],["黄装 5 词缀 · 最低 50","plus"]],
+     variants:"通货兑换价 1000 金币（崇高石 120）",
+     use:"毕业装补最后一条词缀时用，尽量别浪费在低物等底材上。"},
+    {id:"chaos_greater",cat:"tiered",icon:"chaos",tone:"crimson",name:"高级混沌石",en:"Greater Chaos Orb",action:"chaos_greater",demoTarget:"martial",
+     desc:"移除 1 条随机词缀并新增 1 条随机词缀，新词缀的最低词缀等级为 35。",
+     fx:[["黄装 4 词缀","rare"],["换 1 条 · 最低 35","rare"]],
+     variants:"完美混沌石最低词缀等级 50 · 堆叠 1 / 20",
+     use:"洗词缀时比普通混沌石更不容易出低级词缀，适合高物等底材。"},
+    {id:"chaos_perfect",cat:"tiered",icon:"chaos",tone:"violet",name:"完美混沌石",en:"Perfect Chaos Orb",action:"chaos_perfect",demoTarget:"martial",
+     desc:"移除 1 条随机词缀并新增 1 条随机词缀，新词缀的最低词缀等级为 50。",
+     fx:[["黄装 4 词缀","rare"],["换 1 条 · 最低 50","rare"]],
+     variants:"通货兑换价 1500 金币（混沌石 160）",
+     use:"终局洗词缀的顶配，配合削切 / 抹除预兆定向剔除低级词缀。"},
+
     /* --- 品质 --- */
     {id:"whetstone",cat:"quality",icon:"blade",tone:"slate",name:"磨刀石",en:"Blacksmith's Whetstone",action:"whetstone",demoTarget:"martial",
-     desc:"提升军用武器品质，上限 20%；每点品质提高 1% 物理伤害。不能用于法杖 / 长杖 / 权杖。",
-     fx:[["品质 +0%","normal"],["品质 +5%","quality"]],
-     variants:"品质上限 20%",
+     desc:"提升军用武器品质，上限 20%；每点品质提高 1% 物理伤害。单次提升量由物品等级决定，物等越高给得越少。不能用于法杖 / 长杖 / 权杖。",
+     fx:[["品质 +0%","normal"],["品质 +1~5%","quality"]],
+     variants:"品质上限 20% · 物等 1→+5%，物等 60+→+1%；传奇固定 +1%（国服按物等递减，不是一律 +5%）",
      use:"武器品质是稳定的物理伤害提升，前期就能用。"},
     {id:"scrap",cat:"quality",icon:"shield",tone:"slate",name:"护甲片",en:"Armourer's Scrap",action:"scrap",demoTarget:"armour",
-     desc:"提升护甲品质，上限 20%；提高护甲、闪避与能量护盾。不能用于武器。",
-     fx:[["品质 +0%","normal"],["品质 +5%","quality"]],
-     variants:"品质上限 20%",
+     desc:"提升护甲品质，上限 20%；提高护甲、闪避与能量护盾。单次提升量按物品等级递减。不能用于武器。",
+     fx:[["品质 +0%","normal"],["品质 +1~5%","quality"]],
+     variants:"品质上限 20% · 物等越低单颗提升越多；传奇固定 +1%",
      use:"防御装优先点品质，收益稳定。"},
     {id:"etcher",cat:"quality",icon:"wand",tone:"azure",name:"奥术蚀刻师",en:"Arcanist's Etcher",action:"etcher",demoTarget:"caster",
-     desc:"提升法杖、长杖或权杖品质，上限 20%。不能用于军用武器。",
-     fx:[["品质 +0%","normal"],["品质 +5%","quality"]],
-     variants:"仅限法杖 / 长杖 / 权杖",
+     desc:"提升法杖、长杖或权杖品质，上限 20%。单次提升量按物品等级递减；不能用于军用武器。",
+     fx:[["品质 +0%","normal"],["品质 +1~5%","quality"]],
+     variants:"仅限法杖 / 长杖 / 权杖 · 权杖每 1% 品质提供 1% 更多精神；传奇固定 +1%",
      use:"法系武器的品质通货，别用在近战武器上。"},
     {id:"bauble",cat:"quality",icon:"flask",tone:"green",name:"玻璃弹珠",en:"Glassblower's Bauble",action:"bauble",demoTarget:"flask",
-     desc:"提升药剂品质，上限 20%；提高生命 / 魔力回复。",
-     fx:[["品质 +0%","normal"],["品质 +5%","quality"]],
-     variants:"品质上限 20%",
+     desc:"提升药剂品质，上限 20%；每 1% 提高 1% 生命 / 魔力回复。单次提升量按物品等级递减。",
+     fx:[["品质 +0%","normal"],["品质 +1~5%","quality"]],
+     variants:"品质上限 20% · 护符同样吃玻璃弹珠，效果是延长持续时间",
      use:"药剂品质直接影响续航，开荒很实用。"},
     {id:"prism",cat:"quality",icon:"gem",tone:"teal",name:"宝石匠的棱镜",en:"Gemcutter's Prism",action:"prism",demoTarget:"gem",
-     desc:"提升技能宝石品质，上限 20%；强化宝石的品质效果。",
+     desc:"提升技能宝石品质，上限 20%；每颗恒定 +5%，是品质通货里唯一不按物品等级递减的例外。",
      fx:[["品质 +0%","normal"],["品质 +5%","quality"]],
-     variants:"品质上限 20%",
+     variants:"品质上限 20% · 固定 +5%／颗；辅助宝石不能加品质，腐化可突破到 23%",
      use:"确定 BD 后优先点主力技能宝石品质。"},
     {id:"catalyst",cat:"quality",icon:"crystal",tone:"magenta",name:"催化剂",en:"Catalyst",action:"catalyst",demoTarget:"jewel",
      desc:"提升戒指 / 项链品质，上限 20%；按催化剂类型强化对应词缀。",
-     fx:[["饰品品质 +0%","normal"],["饰品品质 +5%","quality"]],
+     fx:[["饰品品质 +0%","normal"],["饰品品质 +1~5%","quality"]],
      variants:"血肉 · 神经 · 甲壳 · 自适应 · 索弗 · 图尔 · 艾许 · 乌尔-奈托 · 查尤拉 · 掠夺者 · 嘶鸣 · 蛛行 · 凋亡；另有精炼版本",
      use:"先看饰品词缀类型，再选对应催化剂，别用错。"},
 
@@ -3009,7 +4064,7 @@
      desc:"插入符文插槽，提供固定加成。基础符文包括铁、冰川、风暴、身体、心灵、重生、灵感、石、视觉、坚韧、熟练、决心等；还有高阶、传奇首领、远古与神话符文。",
      fx:[["空插槽","normal"],["符文加成","plus"]],
      variants:"铁 · 冰川 · 风暴 · 身体 · 心灵 · 重生 · 灵感 · 石 · 视觉 · 坚韧 · 熟练 · 决心 · 高阶 · 传奇首领（萨夸瓦尔 / 费努姆斯 / 法鲁尔 / 克雷希安）· 远古 / 神话",
-     use:"先用工匠石开孔，再按 BD 缺口选择符文。"},
+     use:"先用工匠石开孔，再按 BD 缺口选择符文；0.1.1 起插槽满了可直接放新的覆盖旧的，旧的永久消失、取不下来。"},
     {id:"soulcore",cat:"rune",icon:"spark",tone:"violet",name:"灵魂核心",en:"Soul Core",action:"soulcore",demoTarget:"martial",
      desc:"插入符文插槽的强力增幅，通常由首领掉落；提供抗性、属性或特殊效果。核心失稳器可改造，但有摧毁风险。",
      fx:[["空插槽","normal"],["核心增幅","plus"]],
@@ -3023,17 +4078,17 @@
 
     /* --- 情感 --- */
     {id:"emotion",cat:"emotion",icon:"drop",tone:"magenta",name:"液化情感",en:"Liquid Emotion",action:"emotion",demoTarget:"jewel",demoBase:"stellar_amulet",
-     desc:"稀释 / 浓缩 / 强效三档液化情感，共 13 种情绪；在指定 NPC 处为项链涂油（注入一个核心天赋）；对稀有珠宝则是移除 1 条随机词缀并添加 1 条必定出现的工艺词缀。",
+     desc:"稀释 / 浓缩 / 强效三档液化情感，共 13 种情绪；在指定 NPC 处为项链涂油（注入一个核心天赋）。游戏里也可右键点一件稀有珠宝，移除 1 条随机词缀并添加 1 条必定出现的工艺词缀；本页「戒指 / 项链」目标是饰品、用于涂油；「珠宝」目标可演示后一种用法（需先把珠宝点成稀有）。",
      fx:[["未涂油项链","normal"],["获得核心天赋","plus"]],
      variants:"愤怒 · 内疚 · 贪婪 · 偏执 · 嫉妒 · 厌恶 · 绝望 · 恐惧 · 痛苦 · 孤独 · 忧郁 · 凶猛 · 蔑视",
-     use:"按目标核心天赋组合情感，别单瓶乱用。"},
+     use:"按目标核心天赋组合情感，别单瓶乱用；本页试用请选「星辉项链」。"},
 
     /* --- 深渊骨 --- */
     {id:"bone",cat:"bone",icon:"bone",tone:"ivory",name:"深渊骨",en:"Abyssal Bone",action:"bone",demoTarget:"martial",
-     desc:"15 种深渊骨（啃噬 / 遗存 / 远古 × 颚骨 / 肋骨 / 锁骨 / 头骨 / 椎骨），用于亵渎工艺，为稀有物品添加 1 条亵渎词缀。",
-     fx:[["黄装 5 词缀","rare"],["+ 亵渎词缀","unique"]],
-     variants:"啃噬 / 遗存 / 远古 × 颚骨 · 肋骨 · 锁骨 · 头骨 · 椎骨",
-     use:"想赌强力亵渎词缀时使用；同一物品只能有 1 条。"},
+     desc:"15 种深渊骨（啃噬 / 遗存 / 远古 × 颚骨 / 肋骨 / 锁骨 / 头骨 / 椎骨），给稀有物品添加 1 条未揭露的亵渎词缀，再到灵魂之井从三个选项里选 1 个揭示。",
+     fx:[["黄装 5 词缀","rare"],["+ 未揭露亵渎词缀","unique"]],
+     variants:"啃噬（物等 ≤ 64）/ 遗存（任意物等）/ 远古（保底词缀等级约 40）× 颚骨 · 肋骨 · 锁骨 · 头骨 · 椎骨",
+     use:"想赌强力亵渎词缀时使用；每件物品只能亵渎一次，揭示在灵魂之井。"},
 
     /* --- 腐化神庙 --- */
     {id:"architects",cat:"temple",icon:"socket",tone:"crimson",name:"建筑师宝珠",en:"Architect's Orb",
@@ -3180,7 +4235,7 @@
   ];
 
   const CAT_LABELS = {
-    orb:"基础宝珠", quality:"品质", essence:"精髓", omen:"预兆", rune:"符文核心",
+    orb:"基础宝珠", tiered:"高级 / 完美", gemitem:"技能宝石", forgemark:"熔炉印记", quality:"品质", essence:"精髓", omen:"预兆", rune:"符文核心",
     emotion:"液化情感", bone:"深渊骨", temple:"腐化神庙", league:"赛季材料", key:"终局碎片", misc:"其他"
   };
 
@@ -3191,17 +4246,25 @@
     "词缀": {en:"Modifier / Affix", rel:["前缀","后缀","T阶"], body:"装备上的一行属性文字，决定这件装备强不强。词缀分为<b>前缀</b>与<b>后缀</b>两类，各有条数上限（魔法 1+1，稀有 3+3）；数值高低由词缀的 <b>T 阶</b>决定。"},
     "前缀": {en:"Prefix", rel:["后缀","词缀"], body:"词缀的两大类之一，多为“增加 / 附加”类效果（伤害、生命、护甲、法术伤害等）。稀有装备最多 3 条前缀，魔法装备最多 1 条。"},
     "后缀": {en:"Suffix", rel:["前缀","词缀"], body:"词缀的另一大类，多为“+数值 / 速度 / 抗性 / 属性”类效果（攻击速度、施法速度、抗性、力量等）。稀有装备最多 3 条后缀，魔法装备最多 1 条。"},
-    "底材": {en:"Base Type", rel:["物品等级","隐含词缀"], body:"装备的“坯子”，决定它属于哪类武器 / 护甲、能出哪些词缀、自带什么隐含词缀。做装第一步永远是选对底材。"},
+    "底材": {en:"Base Type", rel:["物品等级","隐含词缀","基底属性"], body:"装备的“坯子”，决定它属于哪类武器 / 护甲、能出哪些词缀、自带什么隐含词缀。做装第一步永远是选对底材。"},
+    "基底属性": {en:"Base Stats", long:true, rel:["底材","品质","物品等级"], body:"底材自带的固定数值，和随机词缀无关：武器有<b>物理伤害、暴击率、每秒攻击次数、武器范围</b>（战弩还有装填时间），护甲有<b>护甲 / 闪避值 / 能量护盾、格挡几率、基础移动速度</b>，权杖有<b>精魂</b>，药剂有<b>回复量与充能</b>。<br><br><b>品质会放大其中一部分</b>：武器物理伤害、护甲 / 闪避 / 护盾、权杖精魂、药剂回复量都吃品质；暴击率、攻速、范围、投掷时间、充能次数不吃品质。本页在品质 &gt; 0 时会把放大后的数值用绿色标在原始值后面。<br><br>戒指 / 项链 / 腰带没有数值型基底属性，只有<b>需求等级</b>和<b>隐含词缀</b>；法杖 / 长杖的基底属性是附带技能与施法表现，也没有物理伤害数值；珠宝只有「放置到天赋树插槽」这一条基底说明。基础底材的数据来自 poe2db.cn 各底材页面。"},
     "物品等级": {en:"Item Level (ilvl)", long:true, rel:["底材","T阶","词缀池","隐含词缀"], body:
       "掉落时由<b>掉落区域的怪物等级</b>决定的隐藏属性（本页写在装备名下方），不是角色等级，也不是装备的需求等级。<br><br>" +
       "它只管一件事：<b>能 roll 出哪些词缀、这些词缀能到多高的 T 阶</b>。游戏里每条词缀的每个 T 阶都有自己的物等门槛，用通货新生成词缀时只会从 <b>ilvl ≥ 门槛</b> 的组合里随机；物等不够，再点多少混沌石也出不了 T1。<br><br>" +
       "本页用简化模型还原这一点：<b>T4 ≥ 1、T3 ≥ 25、T2 ≥ 50、T1 ≥ 75</b>；词缀池里每往后一条词缀，解锁物等 +14（5 / 19 / 33 / 47 / 61 / 75…）。拖上面的滑动条，就能看到「可用词缀 X/Y 条 · 最高 T?」实时变化。<br><br>" +
-      "注意它<b>只影响新生成的词缀</b>：调低物等不会把已有词缀降级或删掉；<b>隐含词缀、传奇固定词缀、品质、腐化结果</b>都不吃物等，词缀名额（魔法 1+1 / 稀有 3+3）也和物等无关。所以追顶级数值得先挑高物等底材再投入通货，顺序反了就白点。"},
-    "词缀池": {en:"Modifier Pool", rel:["物品等级","词缀","前缀","后缀"], body:"某类装备能随机到的所有词缀的集合，按<b>装备类型</b>与<b>前缀 / 后缀</b>分开。每次用通货 roll 词缀时，先从池子里挑词缀种类，再按物等决定它的 T 阶与数值区间；物等不足的词缀根本不进池子，这也是高物等底材更值钱的原因。"},
-    "品质": {en:"Quality", rel:["催化剂","军用武器"], body:"装备的 0%–20% 加成（部分通货可突破到 30%）。武器品质提高物理伤害，护甲品质提高防御，药剂 / 宝石品质强化其效果；每类装备只能用对应的品质通货提升。"},
+      "注意它<b>只影响新生成的词缀</b>：调低物等不会把已有词缀降级或删掉；<b>隐含词缀、传奇固定词缀、品质、腐化结果</b>都不吃物等，词缀名额（魔法 1+1 / 稀有 3+3）也和物等无关。所以追顶级数值得先挑高物等底材再投入通货，顺序反了就白点。<br><br><b>例外</b>：镶嵌天赋树的珠宝词缀不走这套门槛，等级列全是 1、只有一档，本页「珠宝」目标因此隐藏滑动条并恒记 T1。"},
+    "词缀池": {en:"Modifier Pool", rel:["物品等级","词缀","前缀","后缀"], body:"某类装备能随机到的所有词缀的集合，按<b>装备类型</b>与<b>前缀 / 后缀</b>分开。每次用通货 roll 词缀时，先从池子里挑词缀种类，再按物等决定它的 T 阶与数值区间；物等不足的词缀根本不进池子，这也是高物等底材更值钱的原因。天赋树珠宝是例外：词缀不按物等分阶，只有一档。"},
+    "品质": {en:"Quality", long:true, rel:["催化剂","军用武器","物品等级"], body:"装备的 0%–20% 加成（部分通货可突破到 30%）。武器品质提高物理伤害，护甲品质提高防御，药剂 / 宝石品质强化其效果；每类装备只能用对应的品质通货提升。<br><br><b>单颗提升量按物品等级递减</b>：国服与 poe2wiki 都写明「物品等级 1 的装备，一个通货可提升 5% 品质；物品等级越高，提升幅度越低」，<b>不是</b> PoE1 那套按稀有度给的 5 / 2 / 1。所以低级白装几颗就能打满 20%，高物等底材要点很多颗；传奇物品固定 +1%。唯一例外是<b>宝石匠的棱镜</b>，对技能宝石恒定 +5%／颗。<br><br>本页用 5 / 4 / 3 / 2 / 1 五档近似演示（物等 1、10、20、40、60 分界），日志里会写出本次提升量和依据；游戏内没有公开精确公式，具体数值以国服客户端为准。把物等滑动条拉低，就能看到同一颗磨刀石给的品质变多。"},
+    "技能宝石": {en:"Skill Gem", long:true, rel:["品质","辅助插槽","未切割的技能宝石"], body:"PoE2 里角色的主动技能不是从地上捡的，而是用<b>未切割的技能宝石</b>铭刻出来的，共 20 个阶级。它有三条独立的成长线：<b>等级</b>（未切割宝石升级）、<b>品质</b>（宝石匠的棱镜，恒定 +5%／颗）、<b>辅助插槽</b>（低等 / 高等 / 完美工匠石设为 3 / 4 / 5 个）。<br><br>品质效果随技能而变，通常改善伤害、范围或异常状态；<b>辅助宝石不能加品质</b>。瓦尔宝珠腐化技能宝石可能提升或降低等级 / 品质 / 插槽数，品质还能突破 20% 上限到 23%；结晶腐化则专门改造已腐化的技能宝石。<br><br>注意与「珠宝」区分：镶嵌在天赋树插槽里的红玉 / 蓝玉等是珠宝（Jewel），不吃品质通货；技能宝石（Skill Gem）走的是上面这套独立规则。"},
+    "未切割的技能宝石": {en:"Uncut Skill Gem", rel:["技能宝石","辅助插槽"], body:"一类<b>基础物品</b>，右键铭刻一颗技能宝石，或把已有技能宝石升级到它对应的阶级。技能宝石没有其他获取途径，所以收集未切割宝石是提升技能等级的唯一方式。另有未切割的辅助宝石（5 阶）与未切割的精魂宝石（最低 4 阶）两条支线。"},
+    "辅助插槽": {en:"Support Gem Socket", rel:["技能宝石"], body:"技能宝石上用来串联辅助宝石的插槽，初始 2 个，由低等 / 高等 / 完美工匠石分别设为 3 / 4 / 5 个。它和装备上镶嵌符文的「增幅器插槽」是两套完全不同的系统：前者由工匠石（Jeweller's Orb）扩张，后者由巧匠石（Artificer's Orb，本页称工匠石）开孔。"},
+    "熔炉印记": {en:"Forgemark", long:true, rel:["重铸台","分裂词缀","鲜血印记"], body:"1.0「瓦尔克拉斯征服者」联盟的<b>未完成词缀</b>：用赤红之铁 / 猩红之皮 / 赤红之金 / 原生血石等材料，把稀有物品上<b>你手动点选的一条词缀</b>替换成印记；再放进<b>重铸台</b>重铸，印记就会变成该物品正常词缀池里随机的<b>分裂词缀</b>（永久锁定，之后任何通货都改不动）。你只能决定换掉哪条，不能指定换上来什么。<br><br><b>限制</b>：只能用于稀有物品；普通 / 强效 / 完美印记都可以替换<b>前缀或后缀</b>，由你手动点选（游戏内文本只写「你选择的一条词缀」，没有后缀限制）；基础三档只能用于<b>物等 ≤ 64</b> 的物品（原生血石不受限）；已经有分裂词缀的物品不能再加印记；<b>每件物品只能重铸一次</b>，所以要在重铸前一次标好所有想换的后缀。强效印记保证分裂词缀最低词缀等级 35（poe2wiki 记作 Level 30+），完美为 50。<br><br>重铸后的物品属于「瓦尔克拉斯征服者」属性，名板有特殊图标；该属性取代「亵渎」标记，所以仍可用遗存骨类通货再加一条亵渎词缀。<br><br>两种特殊印记：<b>鲜血印记</b>只替换后缀、每件最多 1 条，重铸时转为专属血锻词缀池；<b>升阶熔炉印记</b>不 roll 新词缀，而是把标记词缀升 1 阶（含精髓词缀），可选前缀或后缀，只在第一 / 二章产出且不能用于物等 &gt; 35 的物品。"},
+    "重铸台": {en:"Reforging Bench", rel:["熔炉印记","分裂词缀"], body:"完成第一章任务「Forged in Blood」后解锁的工作台，用于揭示熔炉印记：每个印记变成一条随机分裂词缀并锁定，每件物品只能重铸一次。<br><br>同名工作台还有经典的 <b>3 换 1</b> 配方（3 件同类物品合成 1 件新物品）：要求 3 件都已鉴定、同稀有度、同基底、非普通，不能腐化或镜像，传奇必须同名；圣化物品可以参与。输出物等取三件最低，词缀 / 插槽 / 品质全部重 roll 不保留，镶嵌物丢失。别和第三章的「铸造大师工作台」以及旧版重铸台译名搞混。"},
+    "分裂词缀": {en:"Fractured Modifier", rel:["熔炉印记","破溃"], body:"被永久锁定在物品上的词缀，之后混沌石、无效石、精髓等都无法改动或移除。熔炉印记重铸后的产物就是分裂词缀；本页与「破溃宝珠」共用「破溃」标记显示。"},
+    "鲜血印记": {en:"Bloodmark", rel:["熔炉印记"], body:"运作方式与熔炉印记相同，但物品重铸时会转化为专属的「血锻词缀」，而不是普通词缀池里的随机词缀。每件物品最多只能有 1 条鲜血印记词缀。"},
     "军用武器": {en:"Martial Weapon", rel:["法系武器","品质"], body:"剑、斧、锤、匕首、爪、矛、连枷、长棍、弓、弩等以武力输出的武器，用<b>磨刀石</b>提升品质。法杖 / 长杖 / 权杖不属于军用武器，它们归为法系武器。"},
     "法系武器": {en:"Caster Weapon", rel:["军用武器","品质"], body:"法杖、长杖、权杖三类。它们吃法术伤害 / 施法速度类词缀，用<b>奥术蚀刻师</b>提升品质，不能用磨刀石。"},
-    "符文插槽": {en:"Rune Socket", rel:["插槽","符文"], body:"装备上用来镶嵌符文 / 灵魂核心 / 神像的孔位，用<b>工匠石</b>开出。插槽本身不加属性，镶进去的东西才加。"},
+    "符文插槽": {en:"Rune Socket", rel:["插槽","符文","灵魂核心"], body:"装备上用来镶嵌符文 / 灵魂核心 / 神像的孔位，用<b>工匠石</b>开出。插槽本身不加属性，镶进去的东西才加。0.1.1 起孔内镶嵌物可以被新的覆盖替换，旧的直接消失、取不下来。"},
     "插槽": {en:"Socket", rel:["符文插槽","辅助宝石"], body:"装备上的“符文插槽”用来镶符文 / 灵魂核心 / 神像；技能宝石上的“辅助插槽”用来连接辅助宝石。开孔分别用工匠石与珠宝匠石。"},
     "辅助宝石": {en:"Support Gem", rel:["插槽"], body:"镶在技能宝石的辅助插槽里，用来强化主动技能（加伤害、改形态、加效果）。插槽越多，能连接的辅助宝石越多。"},
     "隐含词缀": {en:"Implicit Modifier", rel:["底材","词缀"], body:"单独写在装备名称下方、和普通词缀隔开的那一行（如“增加 8% 攻击速度”）。它由底材类型固定带来，<b>不占</b>前缀 / 后缀名额，也不会被混沌石、无效石洗掉。"},
@@ -3222,14 +4285,19 @@
     "圣化": {en:"Sanctify", rel:["预兆","工艺","腐化"], body:"用圣化预兆 + 神圣石触发的状态：所有数值乘以 78%–122%，之后装备被锁定，不能再使用任何通货。"},
     "腐化": {en:"Corrupted", rel:["工艺","圣化"], body:"瓦尔宝珠的结果，物品卡上会出现红色“腐化”印记。腐化会随机改造装备（加词缀 / 重 roll / 换词缀 / 加插槽 / 无事发生），之后无法再用通货修改，<b>不可逆</b>。"},
     "破溃": {en:"Fractured", rel:["词缀","预兆"], body:"被<b>破溃宝珠</b>锁定的词缀，会带“破溃”标记。被锁定的词缀不会被混沌石 / 无效石移除或替换，可以围绕它继续做装。"},
-    "亵渎": {en:"Desecrated", rel:["预兆","词缀"], body:"<b>深渊骨</b>添加的特殊词缀，带“亵渎”标记。同一件装备只能有 1 条亵渎词缀，不能被破溃锁定；可用光明预兆配合无效石精准移除。"},
+    "亵渎": {en:"Desecrated", long:true, rel:["预兆","词缀","灵魂之井"], body:"<b>深渊骨</b>添加的特殊词缀。深渊骨先给稀有物品加一条<b>未揭露</b>的亵渎词缀（占 1 个前缀或后缀槽位），带到第二章的<b>灵魂之井</b>后揭示出三个随机词缀，选 1 个永久保留。同一件装备只能亵渎一次；亵渎不锁定物品，之后仍可用通货修改，也能被移除（光明预兆 + 无效石可精准移除）；亵渎词缀不能被破溃锁定。"},
+    "灵魂之井": {en:"Well of Souls", rel:["亵渎","深渊骨"], body:"第二章无光通道尽头的深渊祭坛。把带未揭露亵渎词缀的物品放进去，会给出三个候选词缀让你选一个保留；终局可配合深渊预兆（回响 / 左右旋死灵 / 黑血 / 领主 / 至高）重掷或指定前缀 / 后缀 / Lich 家族。"},
     "精髓": {en:"Essence", rel:["词缀","稀有"], body:"一类“保底词缀”通货：把魔法装备升为稀有，并保证出现 1 条指定词缀（如身体精髓保证最大生命）。同一物品只能有 1 条精髓词缀。"},
     "预兆": {en:"Omen", rel:["剥离","圣化"], body:"不直接改装备，而是改变“下一次”对应通货结果的消耗品（如左旋剥离预兆让下一次无效石只移除前缀）。预兆只对对应通货生效，用错通货不会消耗它。"},
     "催化剂": {en:"Catalyst", rel:["品质"], body:"用在戒指 / 项链上的品质通货：提升品质的同时，按类型强化某一类词缀（生命、抗性、属性等）。用之前先看饰品走的是哪类词缀。"},
-    "涂油": {en:"Anoint", body:"给项链注入一个核心天赋（需要特定液化情感组合，在指定 NPC 处操作）。液化情感对稀有珠宝则是移除 1 条词缀并添加工艺词缀。"},
-    "符文": {en:"Rune", rel:["符文插槽","灵魂核心"], body:"镶进符文插槽的固定加成道具（如铁符文 +20% 护甲）。先用工匠石开孔，再按 BD 缺口选符文。"},
-    "灵魂核心": {en:"Soul Core", rel:["符文插槽","符文"], body:"与符文共用插槽的强力增幅，多由首领掉落，常用来补抗性或属性。"},
-    "神像": {en:"Idol", rel:["符文插槽"], body:"与符文 / 灵魂核心共用插槽的特殊增幅物，提供独特效果。"},
+    "天赋树珠宝": {en:"Jewel (Passive Tree)", long:true, rel:["物品等级","词缀池","涂油"], body:
+      "镶嵌到<b>天赋树珠宝插槽</b>里的独立装备类别：红玉 / 蓝玉 / 翡翠 / 宝钻四种基本珠宝，以及失落的红玉等范围珠宝；它不是戒指、项链这类饰品。基本珠宝只提供自身词缀，失落珠宝还带范围效果，会影响半径内的天赋。<br><br>" +
+      "与普通装备最大的不同：<b>珠宝词缀不按物品等级分阶</b>。poe2db 的「Jewel Mods /205」等级列全是 1，绝大多数词缀只有一档，堆物等也换不出更高阶；本页「珠宝」目标的词缀恒记 T1、数值取真实范围，物等滑动条在该目标下隐藏。<br><br>" +
+      "液化情感对稀有珠宝另有特殊用法：移除 1 条随机词缀并添加 1 条必定出现的工艺词缀；深渊骨、献祭宝珠等也有面向珠宝的工艺。"},
+    "涂油": {en:"Anoint", rel:["催化剂"], body:"给项链注入一个核心天赋（需要特定液化情感组合，在指定 NPC 处操作）。本页「戒指 / 项链」目标演示的就是涂油：把底材切成「星辉项链」，再用液化情感注入核心天赋——<b>这个目标指饰品，不是天赋树珠宝</b>。游戏里液化情感另有一套珠宝用法：右键点一件稀有珠宝，会移除 1 条随机词缀并添加 1 条必出的工艺词缀；本页「珠宝」目标可演示这一条——先把珠宝点成稀有，再用液化情感即可。"},
+    "符文": {en:"Rune", rel:["符文插槽","灵魂核心","神像"], long:true, body:"镶进符文插槽的固定加成道具（如铁符文 +20% 护甲）。先用工匠石开孔，再按 BD 缺口选符文。<b>0.1.1 起可以替换</b>：插槽放满后再放一颗新的，会直接覆盖旧的那颗——<b>旧的永久消失、无法卸下返还</b>，灵魂核心、神像等可镶嵌物同理。想拿回镶嵌物，只能用提取宝珠摧毁整件装备来返还；腐化 / 圣化后的装备也不能再改镶嵌物。本页演示里没有点选插槽的交互，固定覆盖第 1 个插槽。"},
+    "灵魂核心": {en:"Soul Core", rel:["符文插槽","符文"], body:"与符文共用插槽的强力增幅，多由首领掉落，常用来补抗性或属性。同样可以被新的覆盖替换，旧的永久消失。"},
+    "神像": {en:"Idol", rel:["符文插槽","符文"], body:"与符文 / 灵魂核心共用插槽的特殊增幅物，提供独特效果。同样遵循可覆盖替换、旧的消失的规则。"},
     "终局": {en:"Endgame", rel:["路径石"], body:"通关主线后的后期内容：刷路径石地图、打终局 Boss、玩各种赛季机制。"},
     "路径石": {en:"Waystone", rel:["终局"], body:"终局地图的门票，放进地图装置开启对应阶级的区域（部分资料译作「引路石」）。阶级越高怪物越强、奖励越好；白色路径石可以用点金石、混沌石等改成魔法或稀有。"},
     "物品稀有度": {en:"Item Rarity", rel:["稀有度"], body:"提高怪物掉落装备的稀有度（更容易掉黄装 / 传奇）。路径石上的“物品稀有度增加”就是给整张图加这个属性。"},
@@ -3369,6 +4437,23 @@
   function prepareDemo(id){
     const it = state.item;
     if(!it) return;
+    /* 高级 / 完美宝珠与基础版准备同样的起始状态 */
+    if(/_((greater)|(perfect))$/.test(id)){ prepareDemo(id.replace(/_((greater)|(perfect))$/, "")); return; }
+    if(id.indexOf("forgemark_") === 0){
+      makeRare(it, 4);
+      ensureBothTypes(it);
+      const fm = ACTIONS[id] && ACTIONS[id].fm;
+      /* 基础材料限物等 ≤ 64：演示时自动把底材压到合规物等，免得一上来就报错 */
+      if(fm && fm.maxIlvl && it.ilvl != null) it.ilvl = Math.min(it.ilvl, fm.maxIlvl);
+      return;
+    }
+    if(id === "reforge"){
+      makeRare(it, 4);
+      ensureBothTypes(it);
+      if(it.ilvl != null) it.ilvl = Math.min(it.ilvl, 64);
+      applyForgemark(it, FORGEMARK_ITEMS[0]);
+      return;
+    }
     if(["transmute","alch","chance"].indexOf(id) !== -1) return;
     if(id === "aug"){ itemToMagic(it); addMod(it,"prefix"); it.name = magicName(it); return; }
     if(id === "regal"){ itemToMagic(it); addMod(it,"prefix"); addMod(it,"suffix"); it.name = magicName(it); return; }
@@ -3814,6 +4899,26 @@
 
   /* ====================== 事件绑定 ====================== */
   function bind(){
+    /* 左侧工作台切换 */
+    const wbRail = $("#wbRail");
+    if(wbRail) wbRail.addEventListener("click", function(e){
+      const btn = e.target.closest(".wb-tab");
+      if(!btn) return;
+      setWorkbench(btn.dataset.wb);
+    });
+    /* 工作台面板内的按钮与三选一 */
+    const dockEl = $(".dock");
+    if(dockEl) dockEl.addEventListener("click", function(e){
+      const t = e.target;
+      if(t.closest("#wbReforgeBtn")){ useAction("reforge"); return; }
+      if(t.closest("#wbForgeBtn")){ doThreeToOne(); return; }
+      if(t.closest("#wbSalvageBtn")){ doSalvage(); return; }
+      if(t.closest("#wbBoneBtn")){ useAction("bone"); return; }
+      if(t.closest("#wbRevealBtn")){ revealSouls(); return; }
+      const opt = t.closest("[data-soul-opt]");
+      if(opt){ pickSoulOption(parseInt(opt.dataset.soulOpt, 10)); return; }
+    });
+
     $("#targetTabs").addEventListener("click", function(e){
       const btn = e.target.closest(".ttab");
       if(!btn) return;
@@ -3871,6 +4976,16 @@
       if(!btn) return;
       if(btn.dataset.rarity === state.item.rarity) return;
       setRarity(btn.dataset.rarity);
+    });
+
+    /* 熔炉印记：点击高亮的词缀行，把该词缀替换为印记 */
+    $("#itemCard").addEventListener("click", function(e){
+      if(!state.pick || state.pick.kind !== "forgemark") return;
+      const row = e.target.closest(".mod-row.pickable");
+      if(!row) return;
+      const idx = parseInt(row.dataset.mod, 10);
+      if(isNaN(idx)) return;
+      useAction(state.pick.actionId, idx);
     });
 
     $("#dockTabs").addEventListener("click", function(e){
@@ -3931,6 +5046,8 @@
     log("提示：页面中带虚线的词可悬停查看解释；按 / 或 Ctrl+K 可快速检索通货与术语。", "info");
     log("提示：每一步操作都能撤回——点右上角「撤回」或按 Ctrl+Z，瓦尔 / 机会石点坏了可以退回重来。", "info");
     log("提示：物品等级决定能出哪些词缀、能到几阶，用「物品等级」滑动条调整；悬停标签可看详细说明。", "info");
+    log("提示：符文插槽放满了也能换——再点一颗新符文会覆盖旧的，旧的永久消失且取不回来，撤回可以退回这一步。", "info");
+    log("提示：演示栏新增「珠宝」目标，指镶嵌天赋树的红玉 / 蓝玉 / 翡翠 / 宝钻；珠宝词缀不按物等分阶、恒为 T1，稀有珠宝还能用液化情感换工艺词缀。", "info");
   }
 
   init();
