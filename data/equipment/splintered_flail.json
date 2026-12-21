@@ -1,0 +1,19 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "splintered_flail",
+    "target": "martial",
+    "name": "碎裂连枷",
+    "sub": "连枷 · 无传奇",
+    "type": "碎裂连枷 · 连枷 · 军用武器",
+    "icon": "base_splintered_flail",
+    "ilvl": 82,
+    "order": 14,
+    "stats": [["物理伤害", "6-9"], ["暴击率", "10%"], ["每秒攻击次数", "1.45"], ["武器范围", "1.3"]],
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "ultimate_life_flask",
+    "target": "flask",
+    "name": "终极生命药剂",
+    "sub": "生命药剂",
+    "type": "终极生命药剂 · 生命药剂 · 药剂",
+    "icon": "base_ultimate_life_flask",
+    "ilvl": 80,
+    "order": 0,
+    "stats": [["回复", "3 秒内回复 920 生命"], ["充能", "75 上限 · 每次消耗 10"]],
+    "req": "等级 60",
+    "implicits": []
+  },
+  "unique": {
+    "name": "欧罗什的决心",
+    "en": "Olroths Resolve",
+    "icon": "uniq_ultimate_life_flask",
+    "mods": [{"tmpl": "每次使用消耗的充能次数提高 {v}%", "min": 100, "max": 150}, {"tmpl": "效果结束时，失去当前 50% 的符文结界，并获得等同于其 200% 的防卫，持续 10 秒"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

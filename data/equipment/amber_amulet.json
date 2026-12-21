@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "amber_amulet",
+    "target": "jewel",
+    "name": "琥珀项链",
+    "sub": "项链",
+    "type": "琥珀项链 · 项链 · 饰品",
+    "icon": "base_amber_amulet",
+    "ilvl": 80,
+    "order": 12,
+    "req": "等级 8",
+    "implicits": [{"text": "+{v} 力量", "cur": 10, "min": 10, "max": 15}]
+  },
+  "unique": {
+    "name": "索伏之血",
+    "en": "Xophs Blood",
+    "icon": "uniq_amber_amulet",
+    "mods": [{"tmpl": "生命上限提高 {v}%", "min": 10, "max": 20}, {"tmpl": "火焰抗性 +{v}%", "min": 50, "max": 100}, {"tmpl": "受到的非火焰伤害的 {v}% 视为火焰伤害", "min": 10, "max": 20}, {"tmpl": "在场范围内的敌人的火焰抗性 -25%"}, {"tmpl": "火之化身"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

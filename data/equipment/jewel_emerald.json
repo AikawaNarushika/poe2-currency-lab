@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "jewel_emerald",
+    "target": "treejewel",
+    "name": "翡翠",
+    "sub": "基本珠宝 · 敏捷",
+    "type": "翡翠 · 珠宝 · 天赋树珠宝",
+    "icon": "base_jewel_emerald",
+    "ilvl": null,
+    "order": 2,
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

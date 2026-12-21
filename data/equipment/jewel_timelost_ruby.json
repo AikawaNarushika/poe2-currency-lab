@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "jewel_timelost_ruby",
+    "target": "treejewel",
+    "name": "失落的红玉",
+    "sub": "失落珠宝 · 范围效果",
+    "type": "失落的红玉 · 珠宝 · 天赋树珠宝",
+    "icon": "base_jewel_timelost_ruby",
+    "ilvl": null,
+    "order": 4,
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

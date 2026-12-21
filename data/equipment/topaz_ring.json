@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "topaz_ring",
+    "target": "jewel",
+    "name": "黄玉戒指",
+    "sub": "戒指",
+    "type": "黄玉戒指 · 戒指 · 饰品",
+    "icon": "base_topaz_ring",
+    "ilvl": 80,
+    "order": 4,
+    "req": "等级 16",
+    "implicits": [{"text": "+{v}% 闪电抗性", "cur": 20, "min": 20, "max": 30}]
+  },
+  "unique": {
+    "name": "意志呼唤",
+    "en": "Call of the Brotherhood",
+    "icon": "uniq_topaz_ring",
+    "mods": [{"tmpl": "100% 的闪电伤害转化为冰霜伤害"}, {"tmpl": "+{v} 智慧", "min": 10, "max": 20}, {"tmpl": "魔力再生率提高 {v}%", "min": 25, "max": 35}, {"tmpl": "冻结积蓄值提高 {v}%", "min": 20, "max": 30}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

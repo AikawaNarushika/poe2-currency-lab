@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "ornate_belt",
+    "target": "belt",
+    "name": "华丽腰带",
+    "sub": "腰带",
+    "type": "华丽腰带 · 腰带 · 饰品",
+    "icon": "base_ornate_belt",
+    "ilvl": 80,
+    "order": 7,
+    "req": "等级 31",
+    "implicits": [{"text": "具有 {v} 个咒符位", "cur": 1, "min": 1, "max": 3}, {"text": "使用的咒符充能降低 {v}%", "cur": 10, "min": 10, "max": 15}]
+  },
+  "unique": {
+    "name": "瑞斯拉萨的线圈",
+    "en": "Ryslathas Coil",
+    "icon": "uniq_ornate_belt",
+    "mods": [{"tmpl": "+{v} 生命上限", "min": 80, "max": 100}, {"tmpl": "药剂生命回复速度提高 {v}%", "min": 30, "max": 50}, {"tmpl": "物理攻击伤害上限总增 {v}%", "min": 30, "max": 40}, {"tmpl": "物理攻击伤害下限总降 30%"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

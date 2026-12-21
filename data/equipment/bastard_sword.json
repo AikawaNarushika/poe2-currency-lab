@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "bastard_sword",
+    "target": "martial",
+    "name": "步兵巨剑",
+    "sub": "双手剑",
+    "type": "步兵巨剑 · 双手剑 · 军用武器",
+    "icon": "base_bastard_sword",
+    "ilvl": 82,
+    "order": 3,
+    "stats": [["物理伤害", "12-22"], ["暴击率", "5%"], ["每秒攻击次数", "1.25"], ["武器范围", "1.6"]],
+    "req": "等级 5 · 力量 9 · 敏捷 8",
+    "implicits": [{"text": "获得技能：等级 2 极寒旋风斩"}]
+  },
+  "unique": {
+    "name": "寒光剑",
+    "en": "Shiversting",
+    "icon": "uniq_bastard_sword",
+    "mods": [{"tmpl": "物理伤害提高 {v}%", "min": 60, "max": 90}, {"tmpl": "附加 15–20 至 30–40 冰霜伤害"}, {"tmpl": "物理伤害的 {v}% 转化为魔力偷取", "min": 8, "max": 10}, {"tmpl": "冻结积蓄值提高 50%"}, {"tmpl": "无法被冻结"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

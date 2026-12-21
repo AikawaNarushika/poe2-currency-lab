@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "rough_greaves",
+    "target": "armour",
+    "name": "粗制胫甲",
+    "sub": "靴子",
+    "type": "粗制胫甲 · 靴子 · 护甲",
+    "icon": "base_rough_greaves",
+    "ilvl": 82,
+    "order": 6,
+    "stats": [["护甲", "22"]],
+    "implicits": [{"text": "移动速度提高 10%"}]
+  },
+  "unique": {
+    "name": "军团的进击",
+    "en": "Legionstride",
+    "icon": "uniq_rough_greaves",
+    "mods": [{"tmpl": "+{v} 护甲", "min": 50, "max": 70}, {"tmpl": "+{v} 晕眩阈值", "min": 50, "max": 70}, {"tmpl": "格挡几率 +10%"}, {"tmpl": "承受投射物攻击造成的物理伤害 -10"}, {"tmpl": "奔跑时格挡几率提高 100%"}, {"tmpl": "奔跑时移动速度提高 20%"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

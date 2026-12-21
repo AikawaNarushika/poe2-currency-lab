@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "fine_belt",
+    "target": "belt",
+    "name": "精致腰带",
+    "sub": "腰带",
+    "type": "精致腰带 · 腰带 · 饰品",
+    "icon": "base_fine_belt",
+    "ilvl": 80,
+    "order": 10,
+    "req": "等级 61",
+    "implicits": [{"text": "具有 {v} 个咒符位", "cur": 1, "min": 1, "max": 3}, {"text": "药剂每秒获得 {v} 次充能", "cur": 0.25, "min": 0.25, "max": 0.33}]
+  },
+  "unique": {
+    "name": "薛朗的背包",
+    "en": "Shavronnes Satchel",
+    "icon": "uniq_fine_belt",
+    "mods": [{"tmpl": "药剂生命回复速度降低 {v}%", "min": 20, "max": 30}, {"tmpl": "+{v} 智慧", "min": 20, "max": 30}, {"tmpl": "获得的药剂充能提高 {v}%", "min": 20, "max": 30}, {"tmpl": "药剂的生命回复效果也作用于能量护盾"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

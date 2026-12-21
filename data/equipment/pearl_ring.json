@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "pearl_ring",
+    "target": "jewel",
+    "name": "珠玉戒指",
+    "sub": "戒指",
+    "type": "珠玉戒指 · 戒指 · 饰品",
+    "icon": "base_pearl_ring",
+    "ilvl": 80,
+    "order": 7,
+    "req": "等级 32",
+    "implicits": [{"text": "施法速度提高 {v}%", "cur": 7, "min": 7, "max": 10}]
+  },
+  "unique": {
+    "name": "蛇穴",
+    "en": "Snakepit",
+    "icon": "uniq_pearl_ring",
+    "mods": [{"tmpl": "法术伤害提高 {v}%", "min": 20, "max": 30}, {"tmpl": "施法速度提高 {v}%", "min": 10, "max": 15}, {"tmpl": "左戒指栏位：法术的投射物无法连锁"}, {"tmpl": "左戒指栏位：法术的投射物分叉"}, {"tmpl": "右戒指栏位：法术的投射物会额外连锁 1 次"}, {"tmpl": "右戒指栏位：法术的投射物无法分叉"}, {"tmpl": "法术的投射物无法穿透"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

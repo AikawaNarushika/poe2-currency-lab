@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "rusted_greathelm",
+    "target": "armour",
+    "name": "锈蚀巨盔",
+    "sub": "头盔",
+    "type": "锈蚀巨盔 · 头盔 · 护甲",
+    "icon": "base_rusted_greathelm",
+    "ilvl": 82,
+    "order": 2,
+    "stats": [["护甲", "29"]],
+    "implicits": []
+  },
+  "unique": {
+    "name": "凯琳飞翼",
+    "en": "Wings of Caelyn",
+    "icon": "uniq_rusted_greathelm",
+    "mods": [{"tmpl": "+20 护甲"}, {"tmpl": "物品稀有度提高 {v}%", "min": 5, "max": 15}, {"tmpl": "+{v} 敏捷", "min": 20, "max": 30}, {"tmpl": "近战击中时获得 1 怒火"}, {"tmpl": "每一点怒火还会使晕眩阈值提高 1%"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

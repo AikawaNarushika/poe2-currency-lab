@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "iron_ring",
+    "target": "jewel",
+    "name": "锻铁戒指",
+    "sub": "戒指",
+    "type": "锻铁戒指 · 戒指 · 饰品",
+    "icon": "base_iron_ring",
+    "ilvl": 80,
+    "order": 0,
+    "implicits": [{"text": "攻击附加 1 - 4 物理伤害"}]
+  },
+  "unique": {
+    "name": "幽暗之语",
+    "en": "Blackheart",
+    "icon": "uniq_iron_ring",
+    "mods": [{"tmpl": "生命每秒再生 {v}", "min": 3, "max": 6}, {"tmpl": "攻击附加 4–6 至 8–10 基础混沌伤害"}, {"tmpl": "+{v}% 的护甲同样作用于混沌伤害", "min": 10, "max": 20}, {"tmpl": "击中有 25% 的几率威吓敌人 4 秒"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "suede_bracers",
+    "target": "armour",
+    "name": "绒皮护腕",
+    "sub": "手套",
+    "type": "绒皮护腕 · 手套 · 护甲",
+    "icon": "base_suede_bracers",
+    "ilvl": 82,
+    "order": 5,
+    "stats": [["闪避值", "10"]],
+    "implicits": []
+  },
+  "unique": {
+    "name": "北境凶爪",
+    "en": "Northpaw",
+    "icon": "uniq_suede_bracers",
+    "mods": [{"tmpl": "+{v} 点闪避值", "min": 15, "max": 25}, {"tmpl": "攻击附加 3–5 至 8–10 物理伤害"}, {"tmpl": "暴击伤害加成提高 {v}%", "min": 10, "max": 15}, {"tmpl": "基础战斗武器攻击时的暴击率为 7%"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

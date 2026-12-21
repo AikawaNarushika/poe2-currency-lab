@@ -1,0 +1,18 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "jewel_ruby",
+    "target": "treejewel",
+    "name": "红玉",
+    "sub": "基本珠宝 · 力量",
+    "type": "红玉 · 珠宝 · 天赋树珠宝",
+    "icon": "base_jewel_ruby",
+    "ilvl": null,
+    "order": 0,
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

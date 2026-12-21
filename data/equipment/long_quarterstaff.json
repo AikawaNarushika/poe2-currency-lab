@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "long_quarterstaff",
+    "target": "martial",
+    "name": "长柄节杖",
+    "sub": "长棍",
+    "type": "长柄节杖 · 长棍 · 军用武器",
+    "icon": "base_long_quarterstaff",
+    "ilvl": 82,
+    "order": 16,
+    "stats": [["物理伤害", "8-17"], ["暴击率", "10%"], ["每秒攻击次数", "1.35"], ["武器范围", "1.4"]],
+    "req": "等级 4 · 敏捷 9",
+    "implicits": [{"text": "此武器的近战打击范围提高 16%"}]
+  },
+  "unique": {
+    "name": "囚神杵",
+    "en": "Pillar of the Caged God",
+    "icon": "uniq_long_quarterstaff",
+    "mods": [{"tmpl": "每 10 智慧使攻击效果范围提高 1%"}, {"tmpl": "每 10 敏捷使攻击速度提高 1%"}, {"tmpl": "每 10 力量使武器伤害提高 10%"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

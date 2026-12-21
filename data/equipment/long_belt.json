@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "long_belt",
+    "target": "belt",
+    "name": "加长腰带",
+    "sub": "腰带",
+    "type": "加长腰带 · 腰带 · 饰品",
+    "icon": "base_long_belt",
+    "ilvl": 80,
+    "order": 5,
+    "req": "等级 20",
+    "implicits": [{"text": "具有 {v} 个咒符位", "cur": 1, "min": 1, "max": 3}, {"text": "咒符效果的持续时间延长 {v}%", "cur": 15, "min": 15, "max": 20}]
+  },
+  "unique": {
+    "name": "灵魂羁绊",
+    "en": "Soul Tether",
+    "icon": "uniq_long_belt",
+    "mods": [{"tmpl": "+{v} 能量护盾上限", "min": 40, "max": 60}, {"tmpl": "+{v} 智慧", "min": 20, "max": 30}, {"tmpl": "每秒失去 5% 能量护盾"}, {"tmpl": "偷取的溢出生命回复效果作用于能量护盾"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

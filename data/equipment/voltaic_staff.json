@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "voltaic_staff",
+    "target": "caster",
+    "name": "雷霆长杖",
+    "sub": "长杖",
+    "type": "雷霆长杖 · 长杖 · 法系武器",
+    "icon": "base_voltaic_staff",
+    "ilvl": 82,
+    "order": 3,
+    "req": "等级 2",
+    "implicits": [{"text": "获得技能：闪电"}]
+  },
+  "unique": {
+    "name": "地缚杖",
+    "en": "Earthbound",
+    "icon": "uniq_voltaic_staff",
+    "mods": [{"tmpl": "法术伤害总增 {v}%", "min": 51, "max": 62}, {"tmpl": "感电几率提高 {v}%", "min": 20, "max": 40}, {"tmpl": "施法速度提高 {v}%", "min": 10, "max": 20}, {"tmpl": "魔力再生率提高 {v}%", "min": 20, "max": 30}, {"tmpl": "暴击时触发雷光霹雳技能"}, {"tmpl": "击败感电的敌人时触发电球技能"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "jade_amulet",
+    "target": "jewel",
+    "name": "翠玉项链",
+    "sub": "项链",
+    "type": "翠玉项链 · 项链 · 饰品",
+    "icon": "base_jade_amulet",
+    "ilvl": 80,
+    "order": 17,
+    "req": "等级 8",
+    "implicits": [{"text": "+{v} 敏捷", "cur": 10, "min": 10, "max": 15}]
+  },
+  "unique": {
+    "name": "暴风之语",
+    "en": "Choir of the Storm",
+    "icon": "uniq_jade_amulet",
+    "mods": [{"tmpl": "闪电抗性 +{v}%", "min": 50, "max": 100}, {"tmpl": "暴击忽略敌方怪物的闪电抗性"}, {"tmpl": "暴击时触发雷光霹雳技能"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

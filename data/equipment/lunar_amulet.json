@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "lunar_amulet",
+    "target": "jewel",
+    "name": "月影项链",
+    "sub": "项链",
+    "type": "月影项链 · 项链 · 饰品",
+    "icon": "base_lunar_amulet",
+    "ilvl": 80,
+    "order": 15,
+    "req": "等级 14",
+    "implicits": [{"text": "+{v} 能量护盾上限", "cur": 20, "min": 20, "max": 30}]
+  },
+  "unique": {
+    "name": "月夜长啸",
+    "en": "Nighthowl",
+    "icon": "uniq_lunar_amulet",
+    "mods": [{"tmpl": "攻击附加 8–13 至 19–25 基础冰霜伤害"}, {"tmpl": "+{v} 生命上限", "min": 40, "max": 60}, {"tmpl": "冰霜抗性 +{v}%", "min": 30, "max": 42}, {"tmpl": "冻结目标的击中必定施加流血"}, {"tmpl": "每点怒火同样使冻结积蓄值提高 2%"}, {"tmpl": "奔跑时移动速度提高 10%"}, {"tmpl": "狂野"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

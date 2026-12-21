@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "effigial_tower_shield",
+    "target": "armour",
+    "name": "塑像塔盾",
+    "sub": "盾牌（塔盾）",
+    "type": "塑像塔盾 · 盾牌 · 护甲",
+    "icon": "base_effigial_tower_shield",
+    "ilvl": 82,
+    "order": 8,
+    "stats": [["格挡几率", "26%"], ["护甲", "76"], ["基础移动速度", "-0.03"]],
+    "req": "等级 21 · 力量 32",
+    "implicits": [{"text": "获得技能：架盾"}]
+  },
+  "unique": {
+    "name": "悲泣之壁",
+    "en": "The Wailing Wall",
+    "icon": "uniq_effigial_tower_shield",
+    "mods": [{"tmpl": "移动速度降低 10%"}, {"tmpl": "护甲提高 {v}%", "min": 100, "max": 150}, {"tmpl": "+{v} 晕眩阈值", "min": 100, "max": 150}, {"tmpl": "无法使用盾牌技能"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

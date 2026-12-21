@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "chain_mail",
+    "target": "armour",
+    "name": "环锁甲",
+    "sub": "胸甲",
+    "type": "环锁甲 · 胸甲 · 护甲",
+    "icon": "base_chain_mail",
+    "ilvl": 82,
+    "order": 1,
+    "stats": [["护甲", "25"], ["闪避值", "16"], ["基础移动速度", "-0.04"]],
+    "implicits": []
+  },
+  "unique": {
+    "name": "赤红外套",
+    "en": "Coat of Red",
+    "icon": "uniq_chain_mail",
+    "mods": [{"tmpl": "护甲与闪避提高 {v}%", "min": 80, "max": 100}, {"tmpl": "+{v} 生命上限", "min": 80, "max": 100}, {"tmpl": "+{v} 晕眩阈值", "min": 75, "max": 150}, {"tmpl": "被击中时有 25% 的几率受到流血"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

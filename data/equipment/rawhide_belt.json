@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "rawhide_belt",
+    "target": "belt",
+    "name": "生皮腰带",
+    "sub": "腰带",
+    "type": "生皮腰带 · 腰带 · 饰品",
+    "icon": "base_rawhide_belt",
+    "ilvl": 80,
+    "order": 2,
+    "implicits": [{"text": "具有 {v} 个咒符位", "cur": 1, "min": 1, "max": 3}, {"text": "药剂的生命回复提高 {v}%", "cur": 30, "min": 30, "max": 40}]
+  },
+  "unique": {
+    "name": "不朽系命",
+    "en": "Umbilicus Immortalis",
+    "icon": "uniq_rawhide_belt",
+    "mods": [{"tmpl": "+{v} 智慧", "min": 20, "max": 30}, {"tmpl": "召唤生物的生命上限提高 {v}%", "min": 20, "max": 30}, {"tmpl": "你的生命药剂同样作用于你的召唤生物"}, {"tmpl": "生命药剂每秒获得 0.5 次充能"}, {"tmpl": "亡灵召唤生物无法被击败"}, {"tmpl": "亡灵召唤生物每损失 5% 生命上限，造成的伤害总降 5%"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

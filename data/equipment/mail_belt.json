@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "mail_belt",
+    "target": "belt",
+    "name": "环锁腰带",
+    "sub": "腰带",
+    "type": "环锁腰带 · 腰带 · 饰品",
+    "icon": "base_mail_belt",
+    "ilvl": 80,
+    "order": 8,
+    "req": "等级 40",
+    "implicits": [{"text": "具有 {v} 个咒符位", "cur": 1, "min": 1, "max": 3}, {"text": "使用的药剂充能降低 {v}%", "cur": 10, "min": 10, "max": 15}]
+  },
+  "unique": {
+    "name": "懦夫之遗",
+    "en": "Cowards Legacy",
+    "icon": "uniq_mail_belt",
+    "mods": [{"tmpl": "移动速度提高 5%"}, {"tmpl": "{v} 力量", "min": -20, "max": -10}, {"tmpl": "+{v} 敏捷", "min": 20, "max": 30}, {"tmpl": "药剂的生命和魔力回复提高 {v}%", "min": 30, "max": 40}, {"tmpl": "你遭到了绝望诅咒"}, {"tmpl": "你视作低血"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

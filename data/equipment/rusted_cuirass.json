@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "rusted_cuirass",
+    "target": "armour",
+    "name": "锈蚀胸甲",
+    "sub": "胸甲",
+    "type": "锈蚀胸甲 · 胸甲 · 护甲",
+    "icon": "base_rusted_cuirass",
+    "ilvl": 82,
+    "order": 0,
+    "stats": [["护甲", "45"], ["基础移动速度", "-0.05"]],
+    "implicits": []
+  },
+  "unique": {
+    "name": "刺棘宝甲",
+    "en": "Bramblejack",
+    "icon": "uniq_rusted_cuirass",
+    "mods": [{"tmpl": "+{v} 生命上限", "min": 60, "max": 100}, {"tmpl": "+{v} 晕眩阈值", "min": 60, "max": 100}, {"tmpl": "无法闪避敌人攻击"}, {"tmpl": "受到近战物理伤害的 250% 会反射给攻击者"}, {"tmpl": "被包围每秒再生 5% 生命"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

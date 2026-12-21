@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "prismatic_ring",
+    "target": "jewel",
+    "name": "三相戒指",
+    "sub": "戒指",
+    "type": "三相戒指 · 戒指 · 饰品",
+    "icon": "base_prismatic_ring",
+    "ilvl": 80,
+    "order": 8,
+    "req": "等级 35",
+    "implicits": [{"text": "+{v}% 所有元素抗性", "cur": 7, "min": 7, "max": 10}]
+  },
+  "unique": {
+    "name": "元素之章",
+    "en": "The Taming",
+    "icon": "uniq_prismatic_ring",
+    "mods": [{"tmpl": "所有元素抗性 +{v}%", "min": 10, "max": 20}, {"tmpl": "敌人每受到一种元素异常状态影响，伤害提高 {v}%", "min": 10, "max": 20}, {"tmpl": "可被元素地面效果加持的风系技能有:25–50% 的几率视作被点燃地面加持，有 25–50% 的几率视作被感电地面加持，有 25–50% 的几率视作被冰缓地面加持"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

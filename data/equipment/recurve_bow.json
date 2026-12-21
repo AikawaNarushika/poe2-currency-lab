@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "recurve_bow",
+    "target": "martial",
+    "name": "反曲弓",
+    "sub": "弓",
+    "type": "反曲弓 · 弓 · 军用武器",
+    "icon": "base_recurve_bow",
+    "ilvl": 82,
+    "order": 8,
+    "stats": [["物理伤害", "15-31"], ["暴击率", "5%"], ["每秒攻击次数", "1.1"]],
+    "req": "等级 16 · 敏捷 31",
+    "implicits": []
+  },
+  "unique": {
+    "name": "裂心之弦",
+    "en": "Splinterheart",
+    "icon": "uniq_recurve_bow",
+    "mods": [{"tmpl": "物理伤害提高 {v}%", "min": 120, "max": 160}, {"tmpl": "+{v} 命中值", "min": 50, "max": 70}, {"tmpl": "投射物速度提高 {v}%", "min": 20, "max": 30}, {"tmpl": "投射物的分裂目标 +2"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

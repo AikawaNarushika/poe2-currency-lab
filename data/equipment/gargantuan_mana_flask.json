@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "gargantuan_mana_flask",
+    "target": "flask",
+    "name": "恢弘魔力药剂",
+    "sub": "魔力药剂",
+    "type": "恢弘魔力药剂 · 魔力药剂 · 药剂",
+    "icon": "base_gargantuan_mana_flask",
+    "ilvl": 80,
+    "order": 3,
+    "stats": [["回复", "2 秒内回复 185 魔力"], ["充能", "75 上限 · 每次消耗 10"]],
+    "req": "等级 40",
+    "implicits": []
+  },
+  "unique": {
+    "name": "拉维安加之灵",
+    "en": "Laviangas Spirits",
+    "icon": "uniq_gargantuan_mana_flask",
+    "mods": [{"tmpl": "此药剂无法使用，但效果持续生效"}, {"tmpl": "回复量降低 {v}%", "min": 70, "max": 80}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

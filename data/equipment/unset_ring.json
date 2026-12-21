@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "unset_ring",
+    "target": "jewel",
+    "name": "潜能之戒",
+    "sub": "戒指",
+    "type": "潜能之戒 · 戒指 · 饰品",
+    "icon": "base_unset_ring",
+    "ilvl": 80,
+    "order": 10,
+    "req": "等级 44",
+    "implicits": [{"text": "获得 1 个额外技能栏位"}]
+  },
+  "unique": {
+    "name": "腐朽迸发",
+    "en": "Bursting Decay",
+    "icon": "uniq_unset_ring",
+    "mods": [{"tmpl": "物品稀有度提高 {v}%", "min": 15, "max": 25}, {"tmpl": "混沌抗性 +{v}%", "min": 17, "max": 23}, {"tmpl": "每秒失去生命上限的 5%"}, {"tmpl": "攻击附加物理伤害，相当于生命上限的 3%"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

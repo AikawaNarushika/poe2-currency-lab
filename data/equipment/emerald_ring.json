@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "emerald_ring",
+    "target": "jewel",
+    "name": "翡翠戒指",
+    "sub": "戒指",
+    "type": "翡翠戒指 · 戒指 · 饰品",
+    "icon": "base_emerald_ring",
+    "ilvl": 80,
+    "order": 6,
+    "req": "等级 26",
+    "implicits": [{"text": "+{v} 命中值", "cur": 120, "min": 120, "max": 160}]
+  },
+  "unique": {
+    "name": "窃罪",
+    "en": "Thiefs Torment",
+    "icon": "uniq_emerald_ring",
+    "mods": [{"tmpl": "物品稀有度提高 {v}%", "min": 30, "max": 40}, {"tmpl": "所有元素抗性 +{v}%", "min": 10, "max": 15}, {"tmpl": "攻击每击中一名敌人获得25点生命"}, {"tmpl": "不能使用其他戒指"}, {"tmpl": "攻击每击中一名敌人获得15点魔力"}, {"tmpl": "受到诅咒的持续时间缩短 50%"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

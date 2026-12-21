@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "shrine_sceptre",
+    "target": "caster",
+    "name": "圣地权杖",
+    "sub": "权杖",
+    "type": "圣地权杖 · 权杖 · 法系武器",
+    "icon": "base_shrine_sceptre",
+    "ilvl": 82,
+    "order": 5,
+    "stats": [["精魂", "100"]],
+    "req": "等级 26 · 力量 17 · 智慧 38",
+    "implicits": [{"text": "获得技能：火焰净化"}]
+  },
+  "unique": {
+    "name": "神圣之火",
+    "en": "Sacred Flame",
+    "icon": "uniq_shrine_sceptre",
+    "mods": [{"tmpl": "该装备精魂降低 50%"}, {"tmpl": "获得等同于{v}%伤害的额外火焰伤害", "min": 40, "max": 60}, {"tmpl": "在场的友军每秒再生生命上限 {v}% 的生命", "min": 2, "max": 3}, {"tmpl": "在场的友军获得等同于{v}%伤害的额外火焰伤害", "min": 20, "max": 30}, {"tmpl": "在场的敌人根据最低的抗性抵抗元素伤害"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}

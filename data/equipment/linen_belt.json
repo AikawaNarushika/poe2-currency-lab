@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "linen_belt",
+    "target": "belt",
+    "name": "亚麻腰带",
+    "sub": "腰带",
+    "type": "亚麻腰带 · 腰带 · 饰品",
+    "icon": "base_linen_belt",
+    "ilvl": 80,
+    "order": 3,
+    "implicits": [{"text": "具有 {v} 个咒符位", "cur": 1, "min": 1, "max": 3}, {"text": "药剂的魔力回复提高 {v}%", "cur": 30, "min": 30, "max": 40}]
+  },
+  "unique": {
+    "name": "午夜穗带",
+    "en": "Midnight Braid",
+    "icon": "uniq_linen_belt",
+    "mods": [{"tmpl": "+{v} 魔力上限", "min": 30, "max": 50}, {"tmpl": "所有元素抗性 +{v}%", "min": 10, "max": 15}, {"tmpl": "将所受伤害的50%吸纳为魔力"}, {"tmpl": "使用魔力药剂时获得秘术增强"}]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/",
+    "note": "由 v1.1.0 页面数据导出"
+  }
+}
