@@ -83,8 +83,6 @@ python -m http.server 8000
 │   ├── preview.png                 # 页面预览图
 │   └── CONTRIBUTING.md             # 贡献指南：提交一件装备的完整步骤
 ├── .github/                        # PR 模板与 CI 校验
-├── poe2-currency-lab.backup.html   # 早期版本备份，可忽略
-├── video-helper.js                 # 录制时用于读取窗口尺寸的辅助脚本
 ├── CHANGELOG.md                    # 版本记录与发行说明
 ├── LICENSE                         # 木兰宽松许可证，第2版
 └── README.md
