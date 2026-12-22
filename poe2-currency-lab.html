@@ -1282,7 +1282,7 @@
         <p><b>0.1.1 起可覆盖替换</b>：官方改动原文「Socketables such as Runes can now be overwritten by placing another socketable item into the socket」。0.1.0 时符文 / 灵魂核心一旦装上就取不下来，现在往已满的插槽里再放一颗新的，会直接覆盖旧的那颗。</p>
         <p><b>旧的会永久消失</b>：替换不等于「卸下」，被覆盖的符文 / 灵魂核心 / 神像不会回到背包，也没有返还手段。想拿回镶嵌物只能用提取宝珠摧毁整件装备来返还；个别「插槽绑定」的特殊镶嵌物仍然焊死不能换。</p>
         <p>演示说明：本页没有点选插槽的交互，插槽放满后再点任意符文，会固定覆盖<b>第 1 个插槽</b>，并在日志里写出「旧 → 新」明细，可用撤回退回。替换不消耗词缀名额，也不影响品质与稀有度；腐化 / 圣化后的装备不能再改镶嵌物。</p>
-        <p><b>巧匠石开孔上限</b>：<b>胸甲最多 2 个符文插槽</b>（需要 2 颗巧匠石），其他武器与护甲最多 1 个。物品卡会显示当前孔数与「还可再开几个」的提示。</p>
+        <p><b>巧匠石开孔上限</b>：<b>胸甲与双手武器最多 2 个符文插槽</b>（需要 2 颗巧匠石），其他武器与护甲（单手武器 / 盾牌 / 头盔 / 手套 / 靴子 / 法器）最多 1 个。0.3 起在高层地图中，原本最多 2 孔的装备有极低几率直接掉落自带 3 孔、原本最多 1 孔的装备有极低几率掉落自带 2 孔；<b>瓦尔宝珠腐化</b>还可以无视上限再 +1 孔——因此<b>理论最大孔数</b>为：胸甲 / 双手武器 <b>4 孔</b>（3 + 瓦尔 1），其他可开孔部位 <b>3 孔</b>（2 + 瓦尔 1）。物品卡会显示当前孔数与「还可再开几个」的提示；自定义编辑里可以直接把孔数设为 0–理论最大孔数。</p>
         <p><b>符文品阶</b>：钢铁、沙漠、冰川、风暴、身躯、心灵、重生、启迪、磐石、幻象十大门类各有<b>次级（Lesser，无等级需求）/ 普通（15 级）/ 高级（30 级）/ 完美（50 级）</b>四档，数值逐档提高；此外还有健壮 / 行家 / 坚毅（全装备属性）、淬炼 / 结界 / 充能（防御）、高级领袖 / 奉纳 / 迅捷 / 尊贵（高级特殊）与仅限特定装备部位的传奇首领符文（每件装备最多 1 个）。同一颗符文嵌在军用武器、法杖或长杖、护甲上的效果不同，会实时结算进基底属性。</p>
       </div>
 
@@ -1386,7 +1386,7 @@
     </div>
 
     <div class="warnbox">
-      <b>国服版本差异提示：</b>PoE2 已移除改造石、重铸石、链结石、幻色石、祝福石等 PoE1 通货；装备插槽由巧匠石开孔（胸甲最多 2 个，其他装备 1 个），孔内镶嵌符文 / 灵魂核心 / 神像。0.1.1 起镶嵌物可用新的覆盖替换，旧的永久消失且无法取下。品质通货的单次提升量按物品等级递减（宝石匠的棱镜固定 +5%），不是 PoE1 的按稀有度 5 / 2 / 1；本页用分档近似演示。页面中的数值与词缀为教学演示，实际以国服当前版本游戏内为准。
+      <b>国服版本差异提示：</b>PoE2 已移除改造石、重铸石、链结石、幻色石、祝福石等 PoE1 通货；装备插槽由巧匠石开孔（胸甲与双手武器最多 2 个，其他装备 1 个；瓦尔宝珠腐化还能无视上限再 +1 孔，胸甲 / 双手武器理论最大 4 孔、其他可开孔部位 3 孔），孔内镶嵌符文 / 灵魂核心 / 神像。0.1.1 起镶嵌物可用新的覆盖替换，旧的永久消失且无法取下。品质通货的单次提升量按物品等级递减（宝石匠的棱镜固定 +5%），不是 PoE1 的按稀有度 5 / 2 / 1；本页用分档近似演示。页面中的数值与词缀为教学演示，实际以国服当前版本游戏内为准。
     </div>
 
     <details>
@@ -2867,13 +2867,25 @@
     return {rows:rows, extras:extras, hasModOrRune:hasModOrRune};
   }
 
-  /* 装备能通过巧匠石开到的最多插槽数：胸甲 2 个，其他武器 / 护甲 1 个 */
+  /* 装备能通过巧匠石开到的最多插槽数：胸甲 / 双手武器 2 个，其他武器 / 护甲 1 个。
+     另：0.3 起高层地图中极低概率直接掉落多 1 孔的装备（胸甲 / 双手武器 3 孔、其他 2 孔）；
+     瓦尔宝珠腐化可再无视上限 +1 孔。因此理论最大孔数为「巧匠石上限 + 2」：
+     胸甲 / 双手武器 4 孔，单手武器 / 盾牌 / 头盔 / 手套 / 靴子 / 法器 3 孔。 */
   function isBodyArmour(it){
     return !!it && it.target === "armour" && (getBase(it.target, it.baseId).sub || "") === "胸甲";
   }
+  function isTwoHandedWeapon(it){
+    if(!it || it.target === "armour") return false;
+    const sub = String(getBase(it.target, it.baseId).sub || "");
+    return /^(双手|长棍|长矛|长杖|弓|战弩)/.test(sub);
+  }
   function maxArtificerSockets(it){
     if(!it || EQUIP.indexOf(it.target) === -1) return 0;
-    return isBodyArmour(it) ? 2 : 1;
+    return (isBodyArmour(it) || isTwoHandedWeapon(it)) ? 2 : 1;
+  }
+  function maxItemSockets(it){
+    const base = maxArtificerSockets(it);
+    return base ? base + 2 : 0;
   }
   function makeStoredRune(rune, item){
     const eff = runeEffectOn(rune, item);
@@ -3101,15 +3113,15 @@
     },
     artificer: {
       name:"巧匠石", icon:"socket", tone:"bronze", targets:EQUIP,
-      desc:"为装备添加 1 个符文插槽（胸甲最多 2 个，其他装备 1 个）",
+      desc:"为装备添加 1 个符文插槽（胸甲 / 双手武器最多 2 个，其他装备 1 个）",
       run: function(it){
         const max = maxArtificerSockets(it);
         if(max === 0) return fail("巧匠石只能用于武器或护甲");
         if(it.sockets >= max){
-          return fail(isBodyArmour(it) ? "胸甲最多只能开 2 个符文插槽（当前已有 " + it.sockets + " 个）" : "该装备只能开 1 个符文插槽（当前已有 " + it.sockets + " 个）；胸甲才能开第 2 个孔");
+          return fail((max === 2 ? "胸甲与双手武器最多只能用巧匠石开 2 个符文插槽" : "该装备只能开 1 个符文插槽") + "（当前已有 " + it.sockets + " 个；再往上只能靠高层地图稀有掉落或瓦尔宝珠腐化）");
         }
         it.sockets += 1;
-        const tip = (isBodyArmour(it) && it.sockets === 1) ? "（胸甲还可以再用 1 颗开第 2 个孔）" : "";
+        const tip = (max === 2 && it.sockets === 1) ? "（还可以再用 1 颗开第 2 个孔）" : "";
         return ok("添加了 1 个符文插槽" + tip + "（当前 " + it.sockets + "/" + max + "）", {socket:true});
       }
     },
@@ -4027,7 +4039,7 @@
       const maxSock = maxArtificerSockets(it);
       html += '<div class="sockets">';
       if(it.sockets === 0){
-        html += '<span class="none">' + gloss("无符文插槽 · 使用巧匠石开孔" + (maxSock > 1 ? "（胸甲最多 2 个）" : "")) + '</span>';
+        html += '<span class="none">' + gloss("无符文插槽 · 使用巧匠石开孔" + (maxSock > 1 ? "（胸甲 / 双手武器最多 2 个）" : "")) + '</span>';
       } else {
         for(let i=0;i<it.sockets;i++){
           const r = it.runes[i];
@@ -4038,6 +4050,8 @@
         }
         if(it.sockets < maxSock){
           html += '<span class="socket-more">还可再用巧匠石开 ' + (maxSock - it.sockets) + ' 个孔</span>';
+        } else if(it.sockets > maxSock){
+          html += '<span class="socket-more">已超出巧匠石上限（' + maxSock + '）· 靠高层掉落 / 瓦尔宝珠 / 自定义编辑达成</span>';
         }
       }
       html += '</div>';
@@ -4576,7 +4590,7 @@
     const nPre = it.mods.filter(function(m){ return m.type === "prefix"; }).length;
     const nSuf = it.mods.filter(function(m){ return m.type === "suffix"; }).length;
 
-    let html = '<div class="wb-head"><h3>自定义编辑<small>CUSTOM EDIT</small></h3><p>在<b>当前装备与物品等级允许的范围</b>内改写词缀与基底属性：词缀只能从当前底材对应真实词缀池里、物等已解锁的词缀与阶级中选择，数值限制在该阶级区间；多变量复合词缀会按变量个数提供多个数值输入。基底属性以底材原值为基准，下限 50%、上限随物等提高（原值 × (1 + 物等/100)）。</p></div>';
+    let html = '<div class="wb-head"><h3>自定义编辑<small>CUSTOM EDIT</small></h3><p>在<b>当前装备与物品等级允许的范围</b>内改写词缀、符文插槽与基底属性：词缀只能从当前底材对应真实词缀池里、物等已解锁的词缀与阶级中选择，数值限制在该阶级区间；插槽数量可在 0–理论最大孔数之间自定义；基底属性以底材原值为基准，下限 50%、上限随物等提高（原值 × (1 + 物等/100)）。</p></div>';
 
     /* ---- 词缀列表 ---- */
     html += '<div class="ce-sec"><div class="ce-sec-title"><span>词缀 · 前缀 ' + nPre + '/' + cap + ' · 后缀 ' + nSuf + '/' + cap + '</span><span>物等 ' + (it.ilvl == null ? "—" : it.ilvl) + ' · 最高 T' + (pool.bestTier != null ? pool.bestTier : "—") + '</span></div>';
@@ -4641,6 +4655,20 @@
       }
     }
     html += '</div>';
+
+    /* ---- 符文插槽（0 – 理论最大孔数） ---- */
+    const sockMax = maxItemSockets(it);
+    if(sockMax > 0){
+      const sockBase = maxArtificerSockets(it);
+      const sockBig = sockBase === 2;
+      html += '<div class="ce-sec"><div class="ce-sec-title"><span>符文插槽</span><span>理论最大 ' + sockMax + ' 孔</span></div>';
+      html += '<div class="ce-basetable"><div class="ce-baserow"><span class="ce-k">插槽数量</span><div class="ce-num">' +
+        '<input type="range" class="ce-range" id="ceSockRange" min="0" max="' + sockMax + '" step="1" value="' + it.sockets + '" aria-label="符文插槽数量">' +
+        '<input type="number" class="ce-input" id="ceSockNum" min="0" max="' + sockMax + '" step="1" value="' + it.sockets + '" aria-label="符文插槽数量">' +
+        '</div><span class="ce-hint">0–' + sockMax + ' 孔</span></div></div>';
+      html += '<div class="ce-hint">当前 <b>' + it.sockets + '</b> 孔 · 巧匠石正常上限 ' + sockBase + ' 孔（' + (sockBig ? '胸甲 / 双手武器' : '单手武器 / 护甲') + '）＋ 高层地图极低概率掉落自带 1 孔 ＋ 瓦尔宝珠腐化 1 孔 ＝ 理论最大 ' + sockMax + ' 孔。减少孔数时，超出孔位的符文会被一并移除。</div>';
+      html += '<div class="ce-actions"><button type="button" class="ce-btn primary" id="ceSockApply">应用插槽修改</button></div></div>';
+    }
 
     /* ---- 基底属性 ---- */
     html += '<div class="ce-sec"><div class="ce-sec-title"><span>基底属性</span><span>可调范围随物等提高</span></div>';
@@ -4865,6 +4893,32 @@
     it.req = defReq;
     log("自定义编辑：基底属性与需求已恢复为底材默认值", "ok", diffState(snapBefore, currentSnap()));
     renderItem({});
+    renderWorkbench();
+  }
+  /* 自定义插槽数量：0 – 理论最大孔数（胸甲 / 双手武器 4，其余可开孔部位 3）；减少时移除超出孔位的符文 */
+  function applyCustomSockets(raw){
+    const it = state.item;
+    if(!it) return;
+    const max = maxItemSockets(it);
+    if(!max){ log("自定义编辑：该部位没有符文插槽", "warn"); return; }
+    let n = Math.round(Number(raw));
+    if(isNaN(n)) n = it.sockets;
+    n = Math.max(0, Math.min(max, n));
+    if(n === it.sockets){
+      const numEl = $("#ceSockNum");
+      if(numEl) numEl.value = String(it.sockets);
+      log("自定义编辑：插槽数量没有改动（当前 " + it.sockets + " / " + max + " 孔）", "info");
+      return;
+    }
+    const snapBefore = pushHistory("自定义 · 修改插槽");
+    const removed = it.runes.length > n ? it.runes.slice(n) : [];
+    it.sockets = n;
+    if(removed.length) it.runes = it.runes.slice(0, n);
+    log("自定义编辑：符文插槽设为 " + n + " / " + max + " 孔" +
+      (removed.length ? "，移除了 " + removed.length + " 个超出孔位的符文（" + removed.map(function(r){ return r.name; }).join("、") + "）" : ""),
+      "ok", diffState(snapBefore, currentSnap()));
+    renderItem({});
+    renderMeta();
     renderWorkbench();
   }
 
@@ -5118,9 +5172,10 @@
           return "品质提升至 +" + it.quality + "%";
         },
         function(){
-          if(EQUIP.indexOf(it.target) === -1 || it.sockets >= 2) return "没有发生明显变化，但物品已被腐化";
-          it.sockets = Math.min(2, it.sockets + 1);
-          return "腐化出额外符文插槽（" + it.sockets + "）";
+          const cap = maxItemSockets(it);
+          if(!cap || it.sockets >= cap) return "没有发生明显变化，但物品已被腐化";
+          it.sockets += 1;
+          return "腐化出额外符文插槽（" + it.sockets + "/" + cap + "）";
         },
         function(){
           return "没有发生明显变化，但物品已被腐化";
@@ -5398,10 +5453,10 @@
      variants:"不能复制已镜像的物品",
      use:"复制毕业神装；镜子装是游戏中最昂贵的物品之一。"},
     {id:"artificer",cat:"orb",icon:"socket",tone:"bronze",name:"巧匠石",en:"Artificer's Orb",action:"artificer",
-     desc:"为军用武器、法系武器或护甲添加 1 个符文插槽。胸甲可以再用第 2 颗开第 2 个孔（最多 2 个），其他装备最多 1 个。",
+     desc:"为军用武器、法系武器或护甲添加 1 个符文插槽。胸甲与双手武器最多可用 2 颗开 2 个孔，其他装备最多 1 个；瓦尔宝珠腐化还能无视上限再 +1 孔。",
      fx:[["无插槽","normal"],["符文插槽 +1","plus"]],
-     variants:"胸甲最多 2 个符文插槽（需 2 颗巧匠石）· 其他武器 / 护甲最多 1 个 · 插槽用于镶嵌符文 / 灵魂核心 / 神像",
-     use:"开孔后再插符文；符文提供稳定的固定加成。0.1.1 起插槽放满也能用新的覆盖替换，旧的会消失。"},
+     variants:"胸甲 / 双手武器最多 2 个符文插槽（需 2 颗巧匠石）· 其他武器 / 护甲最多 1 个 · 瓦尔宝珠腐化可再无视上限 +1 孔 · 插槽用于镶嵌符文 / 灵魂核心 / 神像",
+     use:"开孔后再插符文；符文提供稳定的固定加成。0.1.1 起插槽放满也能用新的覆盖替换，旧的会消失。理论最大孔数：胸甲 / 双手武器 4（高层地图稀有掉落 3 孔 + 瓦尔 1），其他 3（2 + 瓦尔 1）。"},
     {id:"jeweller_lesser",cat:"orb",icon:"gem",tone:"teal",name:"初级珠宝匠石",en:"Lesser Jeweller's Orb",action:"jeweller_lesser",
      desc:"把技能宝石的辅助宝石插槽设为 3 个。",
      fx:[["2 辅助插槽","normal"],["3 辅助插槽","magic"]],
@@ -5670,7 +5725,7 @@
      desc:"插入符文插槽，按装备类型提供固定加成。钢铁、沙漠、冰川、风暴、身躯、心灵、重生、启迪、磐石、幻象十大系列各有次级 / 普通 / 高级 / 完美四档；另有健壮 / 行家 / 坚毅（属性）、淬炼 / 结界 / 充能（防御）、高级领袖 / 奉纳 / 迅捷 / 尊贵（高阶特殊）与传奇首领符文。同一颗符文嵌在军用武器、法杖或长杖、护甲上的效果各不相同。",
      fx:[["空插槽","normal"],["符文加成","plus"]],
      variants:"次级 / 普通 / 高级 / 完美四档 · 钢铁 · 沙漠 · 冰川 · 风暴 · 身躯 · 心灵 · 重生 · 启迪 · 磐石 · 幻象 · 健壮 · 行家 · 坚毅 · 淬炼 · 结界 · 充能 · 高级领袖 · 高级奉纳 · 高级迅捷 · 高级尊贵 · 传奇首领（阿桑德拉 / 萨奇沃 / 费努姆斯 / 法瑞尔 / 克林斯昂 / 塞丝克 / 巨狼）",
-     use:"先用巧匠石开孔（胸甲最多 2 孔），再按 BD 缺口选择符文；0.1.1 起插槽满了可直接放新的覆盖旧的，旧的永久消失、取不下来。工艺台「符文」页签可按品阶与系列筛选。"},
+     use:"先用巧匠石开孔（胸甲 / 双手武器最多 2 孔、其他 1 孔；瓦尔宝珠腐化可无视上限再 +1 孔），再按 BD 缺口选择符文；0.1.1 起插槽满了可直接放新的覆盖旧的，旧的永久消失、取不下来。工艺台「符文」页签可按品阶与系列筛选。"},
     {id:"soulcore",cat:"rune",icon:"spark",tone:"violet",name:"灵魂核心",en:"Soul Core",action:"soulcore",demoTarget:"martial",
      desc:"插入符文插槽的强力增幅，通常由首领掉落；提供抗性、属性或特殊效果。核心失稳器可改造，但有摧毁风险。",
      fx:[["空插槽","normal"],["核心增幅","plus"]],
@@ -5871,8 +5926,8 @@
     "鲜血印记": {en:"Bloodmark", rel:["熔炉印记"], body:"运作方式与熔炉印记相同，但物品重铸时会转化为专属的「血锻词缀」，而不是普通词缀池里的随机词缀。每件物品最多只能有 1 条鲜血印记词缀。"},
     "军用武器": {en:"Martial Weapon", rel:["法系武器","品质"], body:"剑、斧、锤、匕首、爪、矛、连枷、长棍、弓、弩等以武力输出的武器，用<b>磨刀石</b>提升品质。法杖 / 长杖 / 权杖不属于军用武器，它们归为法系武器。"},
     "法系武器": {en:"Caster Weapon", rel:["军用武器","品质"], body:"法杖、长杖、权杖三类。它们吃法术伤害 / 施法速度类词缀，用<b>奥术蚀刻师</b>提升品质，不能用磨刀石。"},
-    "符文插槽": {en:"Rune Socket", rel:["插槽","符文","灵魂核心"], body:"装备上用来镶嵌符文 / 灵魂核心 / 神像的孔位，用<b>巧匠石</b>开出：<b>胸甲最多 2 个</b>（需 2 颗巧匠石），其他武器 / 护甲最多 1 个。插槽本身不加属性，镶进去的东西才加。0.1.1 起孔内镶嵌物可以被新的覆盖替换，旧的直接消失、取不下来。"},
-    "插槽": {en:"Socket", rel:["符文插槽","辅助宝石"], body:"装备上的“符文插槽”用来镶符文 / 灵魂核心 / 神像（巧匠石开孔，胸甲最多 2 个）；技能宝石上的“辅助插槽”用来连接辅助宝石（由低等 / 高等 / 完美工匠石扩到 3 / 4 / 5 个）。"},
+    "符文插槽": {en:"Rune Socket", rel:["插槽","符文","灵魂核心"], body:"装备上用来镶嵌符文 / 灵魂核心 / 神像的孔位，用<b>巧匠石</b>开出：<b>胸甲与双手武器最多 2 个</b>（需 2 颗巧匠石），其他武器 / 护甲最多 1 个。0.3 起高层地图可极低概率直接掉落多 1 孔的装备；<b>瓦尔宝珠</b>腐化还可以无视上限再 +1 孔，所以理论最大孔数是胸甲 / 双手武器 <b>4 孔</b>、其他可开孔部位 <b>3 孔</b>。插槽本身不加属性，镶进去的东西才加。0.1.1 起孔内镶嵌物可以被新的覆盖替换，旧的直接消失、取不下来。"},
+    "插槽": {en:"Socket", rel:["符文插槽","辅助宝石"], body:"装备上的“符文插槽”用来镶符文 / 灵魂核心 / 神像（巧匠石开孔：胸甲 / 双手武器最多 2 个、其他 1 个；瓦尔宝珠腐化无视上限 +1，理论最大 4 / 3 孔）；技能宝石上的“辅助插槽”用来连接辅助宝石（由低等 / 高等 / 完美工匠石扩到 3 / 4 / 5 个）。"},
     "辅助宝石": {en:"Support Gem", rel:["插槽"], body:"镶在技能宝石的辅助插槽里，用来强化主动技能（加伤害、改形态、加效果）。插槽越多，能连接的辅助宝石越多。"},
     "隐含词缀": {en:"Implicit Modifier", rel:["底材","词缀"], body:"单独写在装备名称下方、和普通词缀隔开的那一行（如“增加 8% 攻击速度”）。它由底材类型固定带来，<b>不占</b>前缀 / 后缀名额，也不会被混沌石、无效石洗掉。"},
     "稀有度": {en:"Rarity", rel:["普通","魔法","稀有","传奇"], body:"普通（白）→ 魔法（蓝）→ 稀有（黄）→ 传奇（棕）。稀有度越高，词缀名额越多：魔法 1 前 1 后，稀有 3 前 3 后。<br><br><b>名字规则：</b>稀有装备名由两段名字词组成（如「灾祸 夜幕」），下面一行才是基底名（如「邪恶束衣」）；第一段来自通用词表、第二段随装备类型变化，用混沌石等重 roll 词缀后名字也会重新生成。"},
@@ -5902,7 +5957,7 @@
       "与普通装备最大的不同：<b>珠宝词缀不按物品等级分阶</b>。poe2db 的「Jewel Mods /205」等级列全是 1，绝大多数词缀只有一档，堆物等也换不出更高阶；本页「珠宝」目标的词缀恒记 T1、数值取真实范围，物等滑动条在该目标下隐藏。<br><br>" +
       "液化情感对稀有珠宝另有特殊用法：移除 1 条随机词缀并添加 1 条必定出现的工艺词缀；深渊骨、献祭宝珠等也有面向珠宝的工艺。"},
     "涂油": {en:"Anoint", rel:["催化剂"], body:"给项链注入一个核心天赋（需要特定液化情感组合，在指定 NPC 处操作）。本页「戒指 / 项链」目标演示的就是涂油：把底材切成「星辉项链」，再用液化情感注入核心天赋——<b>这个目标指饰品，不是天赋树珠宝</b>。游戏里液化情感另有一套珠宝用法：右键点一件稀有珠宝，会移除 1 条随机词缀并添加 1 条必出的工艺词缀；本页「珠宝」目标可演示这一条——先把珠宝点成稀有，再用液化情感即可。"},
-    "符文": {en:"Rune", rel:["符文插槽","灵魂核心","神像"], long:true, body:"镶进符文插槽的固定加成道具。钢铁、沙漠、冰川、风暴、身躯、心灵、重生、启迪、磐石、幻象十大门类各有<b>次级 / 普通 / 高级 / 完美</b>四档，另有属性、防御、高级特殊与传奇首领符文；同一颗符文嵌在军用武器、法杖或长杖、护甲上的效果不同，会实时结算进基底属性。先用<b>巧匠石</b>开孔（胸甲最多 2 孔），再按 BD 缺口选符文。<b>0.1.1 起可以替换</b>：插槽放满后再放一颗新的，会直接覆盖旧的那颗——<b>旧的永久消失、无法卸下返还</b>，灵魂核心、神像等可镶嵌物同理。想拿回镶嵌物，只能用提取宝珠摧毁整件装备来返还；腐化 / 圣化后的装备也不能再改镶嵌物。本页演示里没有点选插槽的交互，固定覆盖第 1 个插槽。"},
+    "符文": {en:"Rune", rel:["符文插槽","灵魂核心","神像"], long:true, body:"镶进符文插槽的固定加成道具。钢铁、沙漠、冰川、风暴、身躯、心灵、重生、启迪、磐石、幻象十大门类各有<b>次级 / 普通 / 高级 / 完美</b>四档，另有属性、防御、高级特殊与传奇首领符文；同一颗符文嵌在军用武器、法杖或长杖、护甲上的效果不同，会实时结算进基底属性。先用<b>巧匠石</b>开孔（胸甲 / 双手武器最多 2 孔、其他 1 孔；瓦尔宝珠腐化无视上限再 +1 孔），再按 BD 缺口选符文。<b>0.1.1 起可以替换</b>：插槽放满后再放一颗新的，会直接覆盖旧的那颗——<b>旧的永久消失、无法卸下返还</b>，灵魂核心、神像等可镶嵌物同理。想拿回镶嵌物，只能用提取宝珠摧毁整件装备来返还；腐化 / 圣化后的装备也不能再改镶嵌物。本页演示里没有点选插槽的交互，固定覆盖第 1 个插槽。"},
     "灵魂核心": {en:"Soul Core", rel:["符文插槽","符文"], body:"与符文共用插槽的强力增幅，多由首领掉落，常用来补抗性或属性。同样可以被新的覆盖替换，旧的永久消失。"},
     "神像": {en:"Idol", rel:["符文插槽","符文"], body:"与符文 / 灵魂核心共用插槽的特殊增幅物，提供独特效果。同样遵循可覆盖替换、旧的消失的规则。"},
     "终局": {en:"Endgame", rel:["路径石"], body:"通关主线后的后期内容：刷路径石地图、打终局 Boss、玩各种赛季机制。"},
@@ -6536,6 +6591,11 @@
       if(ceAdd){ startAddMod(ceAdd.dataset.ceAdd); return; }
       if(t.closest("#ceApply")){ applyModEdit(); return; }
       if(t.closest("#ceCancel")){ state.editMod = null; renderCustomPane(); return; }
+      if(t.closest("#ceSockApply")){
+        const numEl = $("#ceSockNum");
+        applyCustomSockets(numEl ? parseFloat(numEl.value) : null);
+        return;
+      }
       if(t.closest("#ceBaseApply")){ applyCustomBase(); return; }
       if(t.closest("#ceBaseReset")){ resetCustomBase(); return; }
     });
@@ -6565,6 +6625,11 @@
     });
     if(dockEl) dockEl.addEventListener("input", function(e){
       const el = e.target;
+      if(el.id === "ceSockRange" || el.id === "ceSockNum"){
+        const other = document.getElementById(el.id === "ceSockRange" ? "ceSockNum" : "ceSockRange");
+        if(other) other.value = el.value;
+        return;
+      }
       if(!state.editMod) return;
       const vm = /^ceVal(Num)?(\d+)$/.exec(el.id);
       if(vm){
