@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "abyssal_signet",
+    "target": "jewel",
+    "name": "深渊印戒",
+    "sub": "戒指",
+    "type": "深渊印戒 · 戒指 · 饰品",
+    "icon": "base_ironring",
+    "ilvl": 80,
+    "order": 104,
+    "modPool": "Rings",
+    "req": "等级 40",
+    "implicits": [
+      {
+        "text": "击中时施加深渊损耗"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Rings",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "库勒马克之握",
+      "en": "Grip of Kulemak",
+      "icon": "uniq_tokenofpassage01",
+      "mods": [
+        {
+          "tmpl": "在场范围降低 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "照亮范围降低 {v}%",
+          "min": 20,
+          "max": 30
+        }
+      ],
+      "implicits": [
+        {
+          "text": "击中时施加深渊损耗"
+        }
+      ]
+    }
+  ]
+}

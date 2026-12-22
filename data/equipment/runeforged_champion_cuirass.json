@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_champion_cuirass",
+    "target": "armour",
+    "name": "符文冠军胸甲",
+    "sub": "胸甲",
+    "type": "符文冠军胸甲 · 胸甲 · 护甲",
+    "icon": "base_bodystr12",
+    "ilvl": 82,
+    "order": 289,
+    "modPool": "Body_Armours_str",
+    "stats": [
+      [
+        "护甲",
+        "402"
+      ],
+      [
+        "基础移动速度",
+        "-0.05"
+      ],
+      [
+        "符文结界",
+        "117"
+      ]
+    ],
+    "req": "等级 58 · 力量 92",
+    "implicits": [
+      {
+        "text": "将此物品护甲的 {v}% 赋予在场的友军",
+        "cur": 10,
+        "min": 10,
+        "max": 15
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

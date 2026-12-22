@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "vampiric_blade",
+    "target": "martial",
+    "name": "喋血之刃",
+    "sub": "单手剑",
+    "type": "喋血之刃 · 单手剑 · 军用武器",
+    "icon": "base_1hsword03",
+    "ilvl": 82,
+    "order": 122,
+    "modPool": "One_Hand_Swords",
+    "stats": [
+      [
+        "物理伤害",
+        "11-20"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.5"
+      ],
+      [
+        "武器范围",
+        "1.3"
+      ]
+    ],
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2.site/",
+    "contributor": "poe2db-harvest",
+    "note": "poe2.site 补充底材（旧版 / 额外底材）"
+  }
+}

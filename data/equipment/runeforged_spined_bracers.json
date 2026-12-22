@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_spined_bracers",
+    "target": "armour",
+    "name": "符文精纺护腕",
+    "sub": "手套",
+    "type": "符文精纺护腕 · 手套 · 护甲",
+    "icon": "base_glovesdex05",
+    "ilvl": 82,
+    "order": 744,
+    "modPool": "Gloves_dex",
+    "stats": [
+      [
+        "闪避值",
+        "79"
+      ],
+      [
+        "符文结界",
+        "22"
+      ]
+    ],
+    "req": "等级 33 · 敏捷 42",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "plated_mace",
+    "target": "martial",
+    "name": "板锤",
+    "sub": "单手锤",
+    "type": "板锤 · 单手锤 · 军用武器",
+    "icon": "base_1hmace06",
+    "ilvl": 82,
+    "order": 141,
+    "modPool": "One_Hand_Maces",
+    "stats": [
+      [
+        "物理伤害",
+        "17-36"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.35"
+      ],
+      [
+        "武器范围",
+        "1.3"
+      ]
+    ],
+    "req": "等级 26 · 力量 48",
+    "implicits": [
+      {
+        "text": "强化猛击有 {v}% 的溢出几率造成一次余震",
+        "cur": 20,
+        "min": 20,
+        "max": 25
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/One_Hand_Maces",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

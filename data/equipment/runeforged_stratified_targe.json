@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_stratified_targe",
+    "target": "armour",
+    "name": "符文分层圆盾",
+    "sub": "盾牌（圆盾）",
+    "type": "符文分层圆盾 · 盾牌（圆盾） · 护甲",
+    "icon": "base_shield07",
+    "ilvl": 82,
+    "order": 1164,
+    "modPool": "Shields_str_dex",
+    "stats": [
+      [
+        "格挡几率",
+        "25%"
+      ],
+      [
+        "护甲",
+        "82"
+      ],
+      [
+        "闪避值",
+        "74"
+      ],
+      [
+        "基础移动速度",
+        "-0.015"
+      ],
+      [
+        "符文结界",
+        "38"
+      ]
+    ],
+    "req": "等级 46 · 力量 37 · 敏捷 37",
+    "implicits": [
+      {
+        "text": "获得技能：招架"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Targes",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

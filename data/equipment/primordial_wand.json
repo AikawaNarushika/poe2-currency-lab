@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "primordial_wand",
+    "target": "caster",
+    "name": "始源法杖",
+    "sub": "法杖",
+    "type": "始源法杖 · 法杖 · 法系武器",
+    "icon": "base_wand12",
+    "ilvl": 82,
+    "order": 110,
+    "modPool": "Wands",
+    "req": "等级 57 · 智慧 101",
+    "implicits": [
+      {
+        "text": "获得技能：死亡凋零"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Wands",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

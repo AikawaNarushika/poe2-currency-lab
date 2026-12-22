@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "broadhead_quiver",
+    "target": "martial",
+    "name": "宽矢箭袋",
+    "sub": "箭袋",
+    "type": "宽矢箭袋 · 箭袋 · 军用武器",
+    "icon": "base_quiverbroadhead",
+    "ilvl": 82,
+    "order": 398,
+    "modPool": "Quivers",
+    "implicits": [
+      {
+        "text": "攻击附加 1 - 3 物理伤害"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Quivers",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "冰灵之吼",
+      "en": "Asphyxias Wrath",
+      "icon": "uniq_asphyxiaswrath",
+      "mods": [
+        {
+          "tmpl": "攻击附加 3–4 至 5–8 基础冰霜伤害"
+        },
+        {
+          "tmpl": "攻击获得等同于{v}%伤害的额外冰霜伤害",
+          "min": 5,
+          "max": 10
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 5,
+          "max": 10
+        },
+        {
+          "tmpl": "冰霜抗性 +{v}%",
+          "min": 5,
+          "max": 10
+        },
+        {
+          "tmpl": "被你的击中冰缓的敌人受到的伤害提高，取决于冰缓强度"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "攻击附加 1 - 3 物理伤害"
+        }
+      ]
+    }
+  ]
+}

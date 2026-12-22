@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "plate_gauntlets",
+    "target": "armour",
+    "name": "铁板护手",
+    "sub": "手套",
+    "type": "铁板护手 · 手套 · 护甲",
+    "icon": "base_glovesstrdex04",
+    "ilvl": 82,
+    "order": 788,
+    "modPool": "Gloves_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "64"
+      ],
+      [
+        "闪避值",
+        "58"
+      ]
+    ],
+    "req": "等级 45 · 力量 32 · 敏捷 32",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "瓦拉库的离奇",
+      "en": "Valakos Vice",
+      "icon": "uniq_valakosvice",
+      "mods": [
+        {
+          "tmpl": "护甲与闪避提高 {v}%",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "tmpl": "火焰伤害的 100% 转化为闪电伤害"
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 5,
+          "max": 10
+        },
+        {
+          "tmpl": "+{v} 力量",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "+{v} 敏捷",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "闪电抗性 +{v}%",
+          "min": 30,
+          "max": 50
+        }
+      ]
+    }
+  ]
+}

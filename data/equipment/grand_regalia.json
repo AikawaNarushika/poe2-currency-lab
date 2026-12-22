@@ -1,0 +1,53 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "grand_regalia",
+    "target": "armour",
+    "name": "恢弘盛装",
+    "sub": "胸甲",
+    "type": "恢弘盛装 · 胸甲 · 护甲",
+    "icon": "base_bodystr01",
+    "ilvl": 82,
+    "order": 333,
+    "modPool": "Body_Armours_str_dex_int",
+    "stats": [
+      [
+        "护甲",
+        "182"
+      ],
+      [
+        "闪避值",
+        "165"
+      ],
+      [
+        "能量护盾",
+        "50"
+      ],
+      [
+        "基础移动速度",
+        "-0.04"
+      ]
+    ],
+    "req": "等级 65 · 力量 41 · 敏捷 41 · 智慧 41",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "无生之辱",
+      "en": "Morior Invictus",
+      "icon": "uniq_moriorinvictusm",
+      "mods": [
+        {
+          "tmpl": "护甲、闪避和能量护盾提高 {v}%",
+          "min": 300,
+          "max": 400
+        }
+      ]
+    }
+  ]
+}

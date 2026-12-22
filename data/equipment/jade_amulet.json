@@ -11,16 +11,104 @@
     "order": 17,
     "modPool": "Amulets",
     "req": "等级 8",
-    "implicits": [{"text": "+{v} 敏捷", "cur": 10, "min": 10, "max": 15}]
+    "implicits": [
+      {
+        "text": "+{v} 敏捷",
+        "cur": 10,
+        "min": 10,
+        "max": 15
+      }
+    ]
   },
   "unique": {
     "name": "暴风之语",
     "en": "Choir of the Storm",
     "icon": "uniq_jade_amulet",
-    "mods": [{"tmpl": "闪电抗性 +{v}%", "min": 50, "max": 100}, {"tmpl": "暴击忽略敌方怪物的闪电抗性"}, {"tmpl": "暴击时触发雷光霹雳技能"}]
+    "mods": [
+      {
+        "tmpl": "闪电抗性 +{v}%",
+        "min": 50,
+        "max": 100
+      },
+      {
+        "tmpl": "暴击忽略敌方怪物的闪电抗性"
+      },
+      {
+        "tmpl": "暴击时触发雷光霹雳技能"
+      }
+    ]
   },
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "稳步法印",
+      "en": "Surefooted Sigil",
+      "icon": "uniq_surefootedsigil",
+      "mods": [
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 40,
+          "max": 60
+        },
+        {
+          "tmpl": "+{v} 敏捷",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "闪避翻滚距离 +1 米"
+        },
+        {
+          "tmpl": "若你近期使用过闪避翻滚，闪避值提高 50%"
+        },
+        {
+          "tmpl": "会跳跃的技能在落地时提供敏捷"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v} 敏捷",
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "name": "命运之抗争",
+      "en": "Defiance of Destiny",
+      "icon": "uniq_defianceofdestiny",
+      "mods": [
+        {
+          "tmpl": "生命上限提高 {v}%",
+          "min": 6,
+          "max": 10
+        },
+        {
+          "tmpl": "+{v} 力量",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "魔力再生率提高 {v}%",
+          "min": 25,
+          "max": 40
+        },
+        {
+          "tmpl": "被敌人击中前回复已损失生命的 {v}%",
+          "min": 20,
+          "max": 30
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v} 敏捷",
+          "min": 10,
+          "max": 15
+        }
+      ]
+    }
+  ]
 }

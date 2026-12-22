@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "broad_spear",
+    "target": "martial",
+    "name": "宽首长矛",
+    "sub": "长矛",
+    "type": "宽首长矛 · 长矛 · 军用武器",
+    "icon": "base_1hspear08",
+    "ilvl": 82,
+    "order": 216,
+    "modPool": "Spears",
+    "stats": [
+      [
+        "物理伤害",
+        "32-48"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.4"
+      ],
+      [
+        "武器范围",
+        "1.5"
+      ]
+    ],
+    "req": "等级 40 · 力量 26 · 敏捷 55",
+    "implicits": [
+      {
+        "text": "获得技能：战矛飞掷"
+      },
+      {
+        "text": "此武器的近战打击范围提高 25%"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Spears",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

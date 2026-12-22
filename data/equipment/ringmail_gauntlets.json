@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "ringmail_gauntlets",
+    "target": "armour",
+    "name": "环锁手甲",
+    "sub": "手套",
+    "type": "环锁手甲 · 手套 · 护甲",
+    "icon": "base_glovesstrdex01",
+    "ilvl": 82,
+    "order": 717,
+    "modPool": "Gloves_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "14"
+      ],
+      [
+        "闪避值",
+        "11"
+      ]
+    ],
+    "req": "等级 6 · 力量 6 · 敏捷 6",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "金石手甲",
+      "en": "Jarngreipr",
+      "icon": "uniq_jarngreipr",
+      "mods": [
+        {
+          "tmpl": "护甲与闪避提高 50%"
+        },
+        {
+          "tmpl": "攻击附加 2–3 至 5–6 物理伤害"
+        },
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 4,
+          "max": 8
+        },
+        {
+          "tmpl": "力量可以满足近战武器和近战技能的其他属性需求"
+        }
+      ]
+    }
+  ]
+}

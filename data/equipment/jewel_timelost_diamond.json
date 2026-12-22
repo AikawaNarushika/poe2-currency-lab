@@ -15,5 +15,17 @@
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "抗衡黑暗",
+      "en": "Against the Darkness",
+      "icon": "uniq_sanctumjewel",
+      "mods": [
+        {
+          "tmpl": "[2 Random Jewel Modifiers]"
+        }
+      ]
+    }
+  ]
 }

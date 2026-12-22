@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_iron_greaves",
+    "target": "armour",
+    "name": "符文铁锻胫甲",
+    "sub": "靴子",
+    "type": "符文铁锻胫甲 · 靴子 · 护甲",
+    "icon": "base_bootsstr02",
+    "ilvl": 82,
+    "order": 916,
+    "modPool": "Boots_str",
+    "stats": [
+      [
+        "护甲",
+        "57"
+      ],
+      [
+        "符文结界",
+        "21"
+      ]
+    ],
+    "req": "等级 11 · 力量 17",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

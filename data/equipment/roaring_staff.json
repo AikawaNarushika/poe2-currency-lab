@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "roaring_staff",
+    "target": "caster",
+    "name": "咆哮长杖",
+    "sub": "长杖",
+    "type": "咆哮长杖 · 长杖 · 法系武器",
+    "icon": "base_staff10",
+    "ilvl": 82,
+    "order": 123,
+    "modPool": "Staves",
+    "req": "等级 49 · 智慧 87",
+    "implicits": [
+      {
+        "text": "获得技能：释出"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Staves",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "囚啸之杖",
+      "en": "Screamcatcher",
+      "icon": "uniq_screamcatcher",
+      "mods": [
+        {
+          "tmpl": "法术伤害总增 {v}%",
+          "min": 83,
+          "max": 97
+        },
+        {
+          "tmpl": "+30 智慧"
+        },
+        {
+          "tmpl": "所有物理法术技能等级 +3"
+        },
+        {
+          "tmpl": "你造成的减益的减速强度提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "无法造成元素伤害"
+        },
+        {
+          "tmpl": "被你定身的敌人获得平静"
+        },
+        {
+          "tmpl": "定身积蓄值提高 50%"
+        },
+        {
+          "tmpl": "你定身目标时，触发永恒尖啸"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：释出"
+        },
+        {
+          "text": "获得技能：等级 12 无尽尖啸"
+        }
+      ]
+    }
+  ]
+}

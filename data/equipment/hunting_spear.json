@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "hunting_spear",
+    "target": "martial",
+    "name": "狩猎长矛",
+    "sub": "长矛",
+    "type": "狩猎长矛 · 长矛 · 军用武器",
+    "icon": "base_1hspear03",
+    "ilvl": 82,
+    "order": 209,
+    "modPool": "Spears",
+    "stats": [
+      [
+        "物理伤害",
+        "10-17"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.55"
+      ],
+      [
+        "武器范围",
+        "1.5"
+      ]
+    ],
+    "req": "等级 10 · 力量 9 · 敏捷 17",
+    "implicits": [
+      {
+        "text": "获得技能：战矛飞掷"
+      },
+      {
+        "text": "击中时有 {v}% 的几率造成瘫痪",
+        "cur": 15,
+        "min": 15,
+        "max": 25
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Spears",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "缚链之针",
+      "en": "Chainsting",
+      "icon": "uniq_chainsting",
+      "mods": [
+        {
+          "tmpl": "附加 13–17 至 22–28 物理伤害"
+        },
+        {
+          "tmpl": "+{v} 命中值",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "攻击速度提高 10%"
+        },
+        {
+          "tmpl": "此武器击中造成的所有伤害作用于定身积蓄"
+        },
+        {
+          "tmpl": "此武器的投射物速度提高 {v}%",
+          "min": 20,
+          "max": 30
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：战矛飞掷"
+        },
+        {
+          "text": "击中时有 {v}% 的几率造成瘫痪",
+          "min": 15,
+          "max": 25
+        }
+      ]
+    }
+  ]
+}

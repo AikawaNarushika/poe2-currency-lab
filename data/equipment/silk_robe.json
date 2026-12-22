@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "silk_robe",
+    "target": "armour",
+    "name": "丝质之袍",
+    "sub": "胸甲",
+    "type": "丝质之袍 · 胸甲 · 护甲",
+    "icon": "base_bodyint05",
+    "ilvl": 82,
+    "order": 133,
+    "modPool": "Body_Armours_int",
+    "stats": [
+      [
+        "能量护盾",
+        "64"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ]
+    ],
+    "req": "等级 22 · 智慧 37",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "烈炎之袍",
+      "en": "Cloak of Flame",
+      "icon": "uniq_cloakofflame",
+      "mods": [
+        {
+          "tmpl": "+{v} 能量护盾上限",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "火焰抗性 +{v}%",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "你被点燃的持续时间缩短 {v}%",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "承受的物理伤害有 50% 视为火焰伤害"
+        },
+        {
+          "tmpl": "25 - 35 火焰荆棘伤害"
+        }
+      ]
+    },
+    {
+      "name": "时空之肌",
+      "en": "Temporalis",
+      "icon": "uniq_pilgrimsimage",
+      "mods": [
+        {
+          "tmpl": "+{v} 能量护盾上限",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "所有元素抗性 +{v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "将所受伤害的{v}%吸纳为生命",
+          "min": 5,
+          "max": 30
+        },
+        {
+          "tmpl": "将所受伤害的{v}%吸纳为魔力",
+          "min": 5,
+          "max": 30
+        },
+        {
+          "tmpl": "技能的冷却时间 {v}",
+          "min": -2,
+          "max": -1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runemastered_tribal_mask",
+    "target": "armour",
+    "name": "符文师匠部族之面",
+    "sub": "头盔",
+    "type": "符文师匠部族之面 · 头盔 · 护甲",
+    "icon": "base_helmetdexint05",
+    "ilvl": 82,
+    "order": 580,
+    "modPool": "Helmets_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "105"
+      ],
+      [
+        "能量护盾",
+        "33"
+      ],
+      [
+        "符文结界",
+        "47"
+      ]
+    ],
+    "req": "等级 52 · 敏捷 41 · 智慧 41",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

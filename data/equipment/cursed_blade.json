@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "cursed_blade",
+    "target": "martial",
+    "name": "诅咒之刃",
+    "sub": "双手剑",
+    "type": "诅咒之刃 · 双手剑 · 军用武器",
+    "icon": "base_2hsword15",
+    "ilvl": 82,
+    "order": 413,
+    "modPool": "Two_Hand_Swords",
+    "stats": [
+      [
+        "物理伤害",
+        "62-104"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.25"
+      ],
+      [
+        "武器范围",
+        "1.6"
+      ]
+    ],
+    "req": "等级 65 · 力量 79 · 敏捷 57",
+    "implicits": [
+      {
+        "text": "被招架减益状态强度提高 {v}%",
+        "cur": 10,
+        "min": 10,
+        "max": 20
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Two_Hand_Swords",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "诚之刃",
+      "en": "Makoto",
+      "icon": "uniq_makoto",
+      "mods": [
+        {
+          "tmpl": "物理伤害提高 {v}%",
+          "min": 300,
+          "max": 350
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 13,
+          "max": 23
+        },
+        {
+          "tmpl": "未处于低血时，每层熵能耗散每秒受到 100 点混沌伤害"
+        },
+        {
+          "tmpl": "若你近期未以完美时机使用技能，每 1 秒获得 1 层熵能耗散"
+        },
+        {
+          "tmpl": "你以完美时机使用技能时，失去全部熵能耗散"
+        },
+        {
+          "tmpl": "剑技能将 73% 的物理伤害转化为混沌伤害"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 15 完美引弓"
+        },
+        {
+          "text": "被招架减益状态强度提高 {v}%",
+          "min": 10,
+          "max": 20
+        }
+      ]
+    }
+  ]
+}

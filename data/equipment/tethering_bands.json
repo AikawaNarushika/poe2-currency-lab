@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "tethering_bands",
+    "target": "armour",
+    "name": "锁魂束带",
+    "sub": "手套",
+    "type": "锁魂束带 · 手套 · 护甲",
+    "icon": "base_glovesintstr04",
+    "ilvl": 82,
+    "order": 863,
+    "modPool": "Gloves_str_int",
+    "stats": [
+      [
+        "护甲",
+        "98"
+      ],
+      [
+        "能量护盾",
+        "27"
+      ]
+    ],
+    "req": "等级 65 · 力量 55 · 智慧 55",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_str_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "主宰之握",
+      "en": "The Masters Reach",
+      "icon": "uniq_darkreach",
+      "mods": [
+        {
+          "tmpl": "护甲与能量护盾提高 {v}%",
+          "min": 200,
+          "max": 300
+        },
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 75,
+          "max": 125
+        },
+        {
+          "tmpl": "+{v} 智慧",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "对稀有和传奇敌人揭示弱点"
+        },
+        {
+          "tmpl": "击中带有弱点暴露的敌人时，吞噬一个灵魂"
+        },
+        {
+          "tmpl": "将所受来自带有弱点暴露敌人 {v}% 的伤害吸纳为生命",
+          "min": 80,
+          "max": 100
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 15 深渊心爆"
+        }
+      ]
+    }
+  ]
+}

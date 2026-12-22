@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "trarthan_cannon",
+    "target": "martial",
+    "name": "特拉珊火炮",
+    "sub": "战弩",
+    "type": "特拉珊火炮 · 战弩 · 军用武器",
+    "icon": "base_handcannon",
+    "ilvl": 82,
+    "order": 375,
+    "modPool": "Crossbows",
+    "stats": [
+      [
+        "物理伤害",
+        "53-123"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.4"
+      ]
+    ],
+    "req": "等级 65 · 力量 104 · 敏捷 52",
+    "implicits": [
+      {
+        "text": "无法装填或发射弹药"
+      },
+      {
+        "text": "榴弹技能的冷却回复速度提高 {v}%",
+        "cur": 25,
+        "min": 25,
+        "max": 35
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Crossbows",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "救赎",
+      "en": "Redemption",
+      "icon": "uniq_theredemption",
+      "mods": [
+        {
+          "tmpl": "物理伤害提高 {v}%",
+          "min": 300,
+          "max": 400
+        },
+        {
+          "tmpl": "使用该武器击中没有暴击伤害加成"
+        },
+        {
+          "tmpl": "冷却回复速度降低 {v}%",
+          "min": 20,
+          "max": 40
+        },
+        {
+          "tmpl": "每使用 {v} 次榴弹技能，获得 1 层爆破韵律 达到 10 层时，移除所有爆破韵律并获得持续 10 秒的爆破热忱",
+          "min": 1,
+          "max": 2
+        }
+      ],
+      "implicits": [
+        {
+          "text": "无法装填或发射弹药"
+        },
+        {
+          "text": "榴弹技能的冷却回复速度提高 {v}%",
+          "min": 25,
+          "max": 35
+        }
+      ]
+    }
+  ]
+}

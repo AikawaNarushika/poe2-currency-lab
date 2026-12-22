@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "arsonists_trap",
+    "target": "martial",
+    "name": "纵火陷阱",
+    "sub": "陷阱",
+    "type": "纵火陷阱 · 陷阱 · 军用武器",
+    "icon": "base_trap05",
+    "ilvl": 82,
+    "order": 273,
+    "modPool": "Daggers",
+    "stats": [
+      [
+        "物理伤害",
+        "38.35-63.7"
+      ],
+      [
+        "火焰伤害",
+        "20.65-34.3"
+      ],
+      [
+        "暴击率",
+        "10%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.65"
+      ]
+    ],
+    "req": "等级 75 · 敏捷 85 · 智慧 85",
+    "implicits": [
+      {
+        "text": "获得技能：破片陷阱"
+      },
+      {
+        "text": "你施加的点燃会扩散至在 1.5 米范围内停留 0.5 秒的其他敌人身上"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Traps",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

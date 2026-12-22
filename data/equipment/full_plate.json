@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "full_plate",
+    "target": "armour",
+    "name": "连身铠甲",
+    "sub": "胸甲",
+    "type": "连身铠甲 · 胸甲 · 护甲",
+    "icon": "base_bodystr07",
+    "ilvl": 82,
+    "order": 159,
+    "modPool": "Body_Armours_str",
+    "stats": [
+      [
+        "护甲",
+        "270"
+      ],
+      [
+        "基础移动速度",
+        "-0.05"
+      ]
+    ],
+    "req": "等级 33 · 力量 54",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "刺骨狂风",
+      "en": "The Biting Gale",
+      "icon": "uniq_kingsguard",
+      "mods": [
+        {
+          "tmpl": "护甲提高 {v}%",
+          "min": 70,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 60,
+          "max": 80
+        },
+        {
+          "tmpl": "所有元素抗性 +{v}%",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "拥有耐力球时偏转所受的全部击中"
+        },
+        {
+          "tmpl": "偏转阻挡的伤害-10%"
+        },
+        {
+          "tmpl": "受到偏转击中伤害时失去 1 个耐力球"
+        }
+      ]
+    }
+  ]
+}

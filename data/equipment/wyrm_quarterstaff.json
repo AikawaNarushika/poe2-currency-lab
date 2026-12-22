@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "wyrm_quarterstaff",
+    "target": "martial",
+    "name": "腾龙节杖",
+    "sub": "长棍",
+    "type": "腾龙节杖 · 长棍 · 军用武器",
+    "icon": "base_warstaff01",
+    "ilvl": 82,
+    "order": 525,
+    "modPool": "Quarterstaves",
+    "stats": [
+      [
+        "物理伤害",
+        "57-94"
+      ],
+      [
+        "暴击率",
+        "10%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.4"
+      ],
+      [
+        "武器范围",
+        "1.4"
+      ]
+    ],
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2.site/",
+    "contributor": "poe2db-harvest",
+    "note": "poe2.site 补充底材（旧版 / 额外底材）"
+  }
+}

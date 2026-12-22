@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "ancestral_mail",
+    "target": "armour",
+    "name": "先祖锁甲",
+    "sub": "胸甲",
+    "type": "先祖锁甲 · 胸甲 · 护甲",
+    "icon": "base_bodystrdex08",
+    "ilvl": 82,
+    "order": 228,
+    "modPool": "Body_Armours_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "214"
+      ],
+      [
+        "闪避值",
+        "194"
+      ],
+      [
+        "基础移动速度",
+        "-0.04"
+      ]
+    ],
+    "req": "等级 50 · 力量 44 · 敏捷 44",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "雷语",
+      "en": "Lightning Coil",
+      "icon": "uniq_lightningcoil",
+      "mods": [
+        {
+          "tmpl": "护甲与闪避提高 {v}%",
+          "min": 80,
+          "max": 120
+        },
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 80,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 敏捷",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "闪电抗性 {v}%",
+          "min": -40,
+          "max": -30
+        },
+        {
+          "tmpl": "受到击中物理伤害的 {v}% 转化为闪电伤害",
+          "min": 30,
+          "max": 50
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 12 瓦拉克怒冲"
+        }
+      ]
+    }
+  ]
+}

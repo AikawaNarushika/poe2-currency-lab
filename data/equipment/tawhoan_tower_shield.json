@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "tawhoan_tower_shield",
+    "target": "armour",
+    "name": "塔赫亚塔盾",
+    "sub": "盾牌（塔盾）",
+    "type": "塔赫亚塔盾 · 盾牌（塔盾） · 护甲",
+    "icon": "base_tower10",
+    "ilvl": 82,
+    "order": 1145,
+    "modPool": "Shields_str",
+    "stats": [
+      [
+        "格挡几率",
+        "26%"
+      ],
+      [
+        "护甲",
+        "264"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ]
+    ],
+    "req": "等级 80 · 力量 115",
+    "implicits": [
+      {
+        "text": "获得技能：架盾"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Tower_Shields",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

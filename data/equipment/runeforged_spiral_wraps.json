@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_spiral_wraps",
+    "target": "armour",
+    "name": "符文螺旋裹手",
+    "sub": "手套",
+    "type": "符文螺旋裹手 · 手套 · 护甲",
+    "icon": "base_glovesdexint03",
+    "ilvl": 82,
+    "order": 746,
+    "modPool": "Gloves_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "43"
+      ],
+      [
+        "能量护盾",
+        "15"
+      ],
+      [
+        "符文结界",
+        "24"
+      ]
+    ],
+    "req": "等级 33 · 敏捷 24 · 智慧 24",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

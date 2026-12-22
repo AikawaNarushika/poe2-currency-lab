@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "oiled_jacket",
+    "target": "armour",
+    "name": "油蜡外衣",
+    "sub": "胸甲",
+    "type": "油蜡外衣 · 胸甲 · 护甲",
+    "icon": "base_bodydexint02",
+    "ilvl": 82,
+    "order": 221,
+    "modPool": "Body_Armours_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "187"
+      ],
+      [
+        "能量护盾",
+        "60"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ]
+    ],
+    "req": "等级 48 · 敏捷 43 · 智慧 43",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "mailed_crown",
+    "target": "armour",
+    "name": "锁甲王冠",
+    "sub": "头盔",
+    "type": "锁甲王冠 · 头盔 · 护甲",
+    "icon": "base_helmetintstr01",
+    "ilvl": 82,
+    "order": 561,
+    "modPool": "Helmets_str_int",
+    "stats": [
+      [
+        "护甲",
+        "128"
+      ],
+      [
+        "能量护盾",
+        "37"
+      ]
+    ],
+    "req": "等级 45 · 力量 36 · 智慧 36",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

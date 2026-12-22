@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runemastered_gauze_wraps",
+    "target": "armour",
+    "name": "符文师匠薄纱裹手",
+    "sub": "手套",
+    "type": "符文师匠薄纱裹手 · 手套 · 护甲",
+    "icon": "base_glovesdexint01",
+    "ilvl": 82,
+    "order": 2012,
+    "modPool": "Gloves_dex_int",
+    "stats": [
+      [
+        "符文结界",
+        "90"
+      ]
+    ],
+    "req": "等级 38 · 敏捷 27 · 智慧 27",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史护甲聚合页补全的底材（细分分类页未收录）"
+  }
+}

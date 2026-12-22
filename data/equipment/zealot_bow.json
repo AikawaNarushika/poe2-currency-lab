@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "zealot_bow",
+    "target": "martial",
+    "name": "狂热弓",
+    "sub": "弓",
+    "type": "狂热弓 · 弓 · 军用武器",
+    "icon": "base_bow08",
+    "ilvl": 82,
+    "order": 321,
+    "modPool": "Bows",
+    "stats": [
+      [
+        "物理伤害",
+        "31-47"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.2"
+      ]
+    ],
+    "req": "等级 39 · 敏捷 70",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Bows",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "白银之舌",
+      "en": "Slivertongue",
+      "icon": "uniq_slivertongue",
+      "mods": [
+        {
+          "tmpl": "附加 40–48 至 65–72 物理伤害"
+        },
+        {
+          "tmpl": "暴击几率 +{v}%",
+          "min": 4,
+          "max": 6
+        },
+        {
+          "tmpl": "物理伤害的 {v}% 转化为生命偷取",
+          "min": 5,
+          "max": 8
+        },
+        {
+          "tmpl": "物理伤害的 {v}% 转化为魔力偷取",
+          "min": 4,
+          "max": 7
+        },
+        {
+          "tmpl": "箭矢分叉"
+        },
+        {
+          "tmpl": "箭矢在分叉后穿透所有目标"
+        }
+      ]
+    }
+  ]
+}

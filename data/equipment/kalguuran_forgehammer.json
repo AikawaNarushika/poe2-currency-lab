@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "kalguuran_forgehammer",
+    "target": "martial",
+    "name": "卡古兰锻造锤",
+    "sub": "单手锤",
+    "type": "卡古兰锻造锤 · 单手锤 · 军用武器",
+    "icon": "base_1hmace01",
+    "ilvl": 82,
+    "order": 150,
+    "modPool": "One_Hand_Maces",
+    "stats": [
+      [
+        "物理伤害",
+        "33-55"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.45"
+      ],
+      [
+        "武器范围",
+        "1.3"
+      ]
+    ],
+    "req": "等级 47",
+    "implicits": [
+      {
+        "text": "有 3 个插槽"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/One_Hand_Maces",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "瑟尔的坚毅",
+      "en": "Serles Grit",
+      "icon": "uniq_serlesmasterwork",
+      "mods": [
+        {
+          "tmpl": "品质上限为 40%"
+        },
+        {
+          "tmpl": "附加 23–30 至 35–55 物理伤害"
+        },
+        {
+          "tmpl": "+{v} 力量",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "强化攻击的技能有 {v}% 的几率不计算该次攻击",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "每有一个符文护板，附加 40–50 至 80–100 物理荆棘伤害"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 12 符文淬炼"
+        },
+        {
+          "text": "有 3 个插槽"
+        }
+      ]
+    }
+  ]
+}

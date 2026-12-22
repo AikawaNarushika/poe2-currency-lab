@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "domed_helm",
+    "target": "armour",
+    "name": "圆顶头盔",
+    "sub": "头盔",
+    "type": "圆顶头盔 · 头盔 · 护甲",
+    "icon": "base_helmetstrdex01",
+    "ilvl": 82,
+    "order": 545,
+    "modPool": "Helmets_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "128"
+      ],
+      [
+        "闪避值",
+        "115"
+      ]
+    ],
+    "req": "等级 45 · 力量 36 · 敏捷 36",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

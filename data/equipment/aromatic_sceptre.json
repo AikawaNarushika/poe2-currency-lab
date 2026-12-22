@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "aromatic_sceptre",
+    "target": "caster",
+    "name": "芳香权杖",
+    "sub": "权杖",
+    "type": "芳香权杖 · 权杖 · 法系武器",
+    "icon": "base_sceptre11",
+    "ilvl": 82,
+    "order": 141,
+    "modPool": "Sceptres",
+    "stats": [
+      [
+        "精魂",
+        "100"
+      ]
+    ],
+    "req": "等级 54 · 智慧 96",
+    "implicits": [
+      {
+        "text": "获得技能：魔侍武士"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Sceptres",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

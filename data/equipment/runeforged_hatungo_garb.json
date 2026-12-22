@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_hatungo_garb",
+    "target": "armour",
+    "name": "符文哈图纳格斯束衣",
+    "sub": "胸甲",
+    "type": "符文哈图纳格斯束衣 · 胸甲 · 护甲",
+    "icon": "base_bodydexint05",
+    "ilvl": 82,
+    "order": 300,
+    "modPool": "Body_Armours_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "181"
+      ],
+      [
+        "能量护盾",
+        "56"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ],
+      [
+        "符文结界",
+        "158"
+      ]
+    ],
+    "req": "等级 59 · 敏捷 52 · 智慧 52",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

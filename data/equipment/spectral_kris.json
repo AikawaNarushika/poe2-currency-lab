@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "spectral_kris",
+    "target": "martial",
+    "name": "灵体短剑",
+    "sub": "匕首",
+    "type": "灵体短剑 · 匕首 · 军用武器",
+    "icon": "base_dagger10",
+    "ilvl": 82,
+    "order": 188,
+    "modPool": "Daggers",
+    "stats": [
+      [
+        "物理伤害",
+        "18-55"
+      ],
+      [
+        "暴击率",
+        "15%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.75"
+      ],
+      [
+        "武器范围",
+        "1.4"
+      ]
+    ],
+    "req": "等级 76 · 敏捷 96 · 智慧 76",
+    "implicits": [
+      {
+        "text": "黑暗上限 +{v}",
+        "cur": 5,
+        "min": 5,
+        "max": 7
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Daggers",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

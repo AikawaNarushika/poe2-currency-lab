@@ -10,16 +10,82 @@
     "ilvl": 80,
     "order": 11,
     "modPool": "Amulets",
-    "implicits": [{"text": "生命每秒再生 {v}", "cur": 2, "min": 2, "max": 4}]
+    "implicits": [
+      {
+        "text": "生命每秒再生 {v}",
+        "cur": 2,
+        "min": 2,
+        "max": 4
+      }
+    ]
   },
   "unique": {
     "name": "燃印",
     "en": "Igniferis",
     "icon": "uniq_crimson_amulet",
-    "mods": [{"tmpl": "火焰抗性 +{v}%", "min": 10, "max": 20}, {"tmpl": "魔力再生率提高 {v}%", "min": 20, "max": 30}, {"tmpl": "照亮范围提高 25%"}, {"tmpl": "生命回复无效"}, {"tmpl": "每隔 4 秒，恢复中每有 0.2 点每秒生命回复，为你回复 4 点生命"}]
+    "mods": [
+      {
+        "tmpl": "火焰抗性 +{v}%",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "tmpl": "魔力再生率提高 {v}%",
+        "min": 20,
+        "max": 30
+      },
+      {
+        "tmpl": "照亮范围提高 25%"
+      },
+      {
+        "tmpl": "生命回复无效"
+      },
+      {
+        "tmpl": "每隔 4 秒，恢复中每有 0.2 点每秒生命回复，为你回复 4 点生命"
+      }
+    ]
   },
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "乌尔顿的雕像",
+      "en": "Idol of Uldurn",
+      "icon": "uniq_idolofuldurn",
+      "mods": [
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 60,
+          "max": 80
+        },
+        {
+          "tmpl": "+{v} 敏捷",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "在场范围降低 {v}%",
+          "min": 20,
+          "max": 40
+        },
+        {
+          "tmpl": "精魂提高 {v}%",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "技能的上限 +1"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "生命每秒再生 {v}",
+          "min": 2,
+          "max": 4
+        }
+      ]
+    }
+  ]
 }

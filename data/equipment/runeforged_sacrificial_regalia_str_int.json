@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_sacrificial_regalia_str_int",
+    "target": "armour",
+    "name": "符文献祭盛装",
+    "sub": "胸甲",
+    "type": "符文献祭盛装 · 胸甲 · 护甲",
+    "icon": "base_bodystrdexint02",
+    "ilvl": 82,
+    "order": 359,
+    "modPool": "Body_Armours_str_int",
+    "stats": [
+      [
+        "护甲",
+        "273"
+      ],
+      [
+        "能量护盾",
+        "76"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ],
+      [
+        "符文结界",
+        "129"
+      ]
+    ],
+    "req": "等级 65 · 力量 80 · 智慧 80",
+    "implicits": [
+      {
+        "text": "所有被腐化技能宝石等级提高 +1"
+      },
+      {
+        "text": "每已装备一件腐化物品，混沌伤害提高 {v}%",
+        "cur": 2,
+        "min": 2,
+        "max": 4
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

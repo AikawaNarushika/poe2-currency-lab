@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "linen_wraps",
+    "target": "armour",
+    "name": "亚麻裹手",
+    "sub": "手套",
+    "type": "亚麻裹手 · 手套 · 护甲",
+    "icon": "base_glovesdexint02",
+    "ilvl": 82,
+    "order": 724,
+    "modPool": "Gloves_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "23"
+      ],
+      [
+        "能量护盾",
+        "10"
+      ]
+    ],
+    "req": "等级 16 · 敏捷 13 · 智慧 13",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

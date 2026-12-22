@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "goliath_greathelm",
+    "target": "armour",
+    "name": "歌利亚巨盔",
+    "sub": "头盔",
+    "type": "歌利亚巨盔 · 头盔 · 护甲",
+    "icon": "base_helmetstr10",
+    "ilvl": 82,
+    "order": 619,
+    "modPool": "Helmets_str",
+    "stats": [
+      [
+        "护甲",
+        "293"
+      ]
+    ],
+    "req": "等级 58 · 力量 82",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "深渊之唤",
+      "en": "Abyssus",
+      "icon": "uniq_abyssus",
+      "mods": [
+        {
+          "tmpl": "护甲提高 {v}%",
+          "min": 200,
+          "max": 300
+        },
+        {
+          "tmpl": "暴击率提高 {v}%",
+          "min": 30,
+          "max": 40
+        },
+        {
+          "tmpl": "+{v} 全属性",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "每点怒火还会为近战攻击附加 1 到 3 点物理伤害"
+        },
+        {
+          "tmpl": "每点怒火还会使受到的物理伤害提高 1%"
+        },
+        {
+          "tmpl": "每击败一个敌人，每点怒火还会使你获得 1 点生命"
+        },
+        {
+          "tmpl": "更明显打击效果"
+        }
+      ]
+    }
+  ]
+}

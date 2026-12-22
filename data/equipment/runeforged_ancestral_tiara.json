@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_ancestral_tiara",
+    "target": "armour",
+    "name": "符文先祖冠冕",
+    "sub": "头盔",
+    "type": "符文先祖冠冕 · 头盔 · 护甲",
+    "icon": "base_helmetint08",
+    "ilvl": 82,
+    "order": 700,
+    "modPool": "Helmets_int",
+    "stats": [
+      [
+        "能量护盾",
+        "47"
+      ],
+      [
+        "符文结界",
+        "240"
+      ]
+    ],
+    "req": "等级 80 · 智慧 115",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

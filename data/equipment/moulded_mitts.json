@@ -1,0 +1,90 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "moulded_mitts",
+    "target": "armour",
+    "name": "铸锻护手",
+    "sub": "手套",
+    "type": "铸锻护手 · 手套 · 护甲",
+    "icon": "base_glovesstr05",
+    "ilvl": 82,
+    "order": 753,
+    "modPool": "Gloves_str",
+    "stats": [
+      [
+        "护甲",
+        "89"
+      ]
+    ],
+    "req": "等级 33 · 力量 42",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "阿兹里的捷思",
+      "en": "Atziris Acuity",
+      "icon": "uniq_atzirisacuity",
+      "mods": [
+        {
+          "tmpl": "护甲提高 {v}%",
+          "min": 150,
+          "max": 200
+        },
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "物理攻击伤害的 10% 转化为生命偷取"
+        },
+        {
+          "tmpl": "击中时，你造成物理伤害的 10% 会造成失血"
+        },
+        {
+          "tmpl": "瓦尔冥约"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 9 皇后之捷"
+        }
+      ]
+    },
+    {
+      "name": "仇恨熔炉",
+      "en": "Hateforge",
+      "icon": "uniq_hateforge",
+      "mods": [
+        {
+          "tmpl": "护甲提高 {v}%",
+          "min": 300,
+          "max": 400
+        },
+        {
+          "tmpl": "击中时获得 {v} 点怒火",
+          "min": 3,
+          "max": 6
+        },
+        {
+          "tmpl": "处于怒火上限状态时，获得一个随机能量球，每 {v} 秒只能获得一次",
+          "min": 3,
+          "max": 6
+        },
+        {
+          "tmpl": "达到怒火上限时失去所有怒火"
+        },
+        {
+          "tmpl": "{v} 怒火上限",
+          "min": -10,
+          "max": 10
+        }
+      ]
+    }
+  ]
+}

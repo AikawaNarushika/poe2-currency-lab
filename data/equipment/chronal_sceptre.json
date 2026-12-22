@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "chronal_sceptre",
+    "target": "caster",
+    "name": "时序权杖",
+    "sub": "权杖",
+    "type": "时序权杖 · 权杖 · 法系武器",
+    "icon": "base_sceptre12",
+    "ilvl": 82,
+    "order": 142,
+    "modPool": "Sceptres",
+    "stats": [
+      [
+        "精魂",
+        "100"
+      ]
+    ],
+    "req": "等级 58 · 智慧 102",
+    "implicits": [
+      {
+        "text": "获得技能：刹那"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Sceptres",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "时之沙",
+      "en": "The Sands of Time",
+      "icon": "uniq_thesandsoftime",
+      "mods": [
+        {
+          "tmpl": "该装备精魂降低 70%"
+        },
+        {
+          "tmpl": "近期每施放一个不同的非瞬发法术，施法速度提高 {v}%",
+          "min": 4,
+          "max": 6
+        },
+        {
+          "tmpl": "每有 10 点已保留的精魂，魔力再生速度提高 {v}%",
+          "min": 3,
+          "max": 4
+        },
+        {
+          "tmpl": "每有 10 点未保留的精魂，法术伤害提高 10%"
+        },
+        {
+          "tmpl": "施放法术时，触发时空凝滞"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：刹那"
+        },
+        {
+          "text": "获得技能：等级 14 时空凝滞"
+        }
+      ]
+    }
+  ]
+}

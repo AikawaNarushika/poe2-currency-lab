@@ -1,0 +1,104 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "penetrating_quiver",
+    "target": "martial",
+    "name": "穿射箭袋",
+    "sub": "箭袋",
+    "type": "穿射箭袋 · 箭袋 · 军用武器",
+    "icon": "base_quiverpenetrating",
+    "ilvl": 82,
+    "order": 395,
+    "modPool": "Quivers",
+    "req": "等级 54",
+    "implicits": [
+      {
+        "text": "穿透目标的溢出几率 +100%"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Quivers",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "穿心",
+      "en": "Drillneck",
+      "icon": "uniq_drillneck",
+      "mods": [
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 60,
+          "max": 90
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 8,
+          "max": 12
+        },
+        {
+          "tmpl": "获得相当于闪避值 {v}% 的偏转值",
+          "min": 24,
+          "max": 32
+        },
+        {
+          "tmpl": "攻击投射物会在穿透至少 {v} 次后归返",
+          "min": 2,
+          "max": 4
+        },
+        {
+          "tmpl": "投射物每穿透一次，造成的击中伤害提高 {v}%",
+          "min": 42,
+          "max": 64
+        },
+        {
+          "tmpl": "投射物每穿透一次，暴击几率提高 {v}%",
+          "min": 42,
+          "max": 64
+        }
+      ],
+      "implicits": [
+        {
+          "text": "穿透目标的溢出几率 +100%"
+        }
+      ]
+    },
+    {
+      "name": "棘刺冰雹",
+      "en": "Spinehail",
+      "icon": "uniq_spinehail",
+      "mods": [
+        {
+          "tmpl": "召唤生物的复活速度加快 {v}%",
+          "min": 60,
+          "max": 80
+        },
+        {
+          "tmpl": "召唤生物技能的保留效能提高 {v}%",
+          "min": 40,
+          "max": 60
+        },
+        {
+          "tmpl": "弓类攻击献祭一个随机的可复活召唤生物，并额外发射 {v} 支箭矢",
+          "min": 2,
+          "max": 3
+        },
+        {
+          "tmpl": "献祭召唤生物的弓类攻击会定身敌人"
+        },
+        {
+          "tmpl": "献祭召唤生物的弓类攻击获得等同于 {v}% 伤害的额外物理伤害",
+          "min": 30,
+          "max": 40
+        }
+      ],
+      "implicits": [
+        {
+          "text": "穿透目标的溢出几率 +100%"
+        }
+      ]
+    }
+  ]
+}

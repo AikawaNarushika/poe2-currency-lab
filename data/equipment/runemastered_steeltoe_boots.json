@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runemastered_steeltoe_boots",
+    "target": "armour",
+    "name": "符文师匠钢趾靴",
+    "sub": "靴子",
+    "type": "符文师匠钢趾靴 · 靴子 · 护甲",
+    "icon": "base_bootsdex04",
+    "ilvl": 82,
+    "order": 1088,
+    "modPool": "Boots_dex",
+    "stats": [
+      [
+        "闪避值",
+        "113"
+      ],
+      [
+        "符文结界",
+        "28"
+      ]
+    ],
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2.site/",
+    "contributor": "poe2db-harvest",
+    "note": "poe2.site 补充底材（旧版 / 额外底材）"
+  }
+}

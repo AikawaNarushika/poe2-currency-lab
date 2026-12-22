@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "iron_buckler",
+    "target": "armour",
+    "name": "锻铁轻盾",
+    "sub": "盾牌（轻盾）",
+    "type": "锻铁轻盾 · 盾牌（轻盾） · 护甲",
+    "icon": "base_buckler04",
+    "ilvl": 82,
+    "order": 1244,
+    "modPool": "Bucklers",
+    "stats": [
+      [
+        "格挡几率",
+        "20%"
+      ],
+      [
+        "闪避值",
+        "42"
+      ]
+    ],
+    "req": "等级 16 · 敏捷 25",
+    "implicits": [
+      {
+        "text": "获得技能：招架"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Bucklers",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "血垒障壁",
+      "en": "Bloodbarrier",
+      "icon": "uniq_bloodbarrier",
+      "mods": [
+        {
+          "tmpl": "格挡几率提高 {v}%",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "混沌抗性 +{v}%",
+          "min": 13,
+          "max": 17
+        },
+        {
+          "tmpl": "生命每秒再生 {v}",
+          "min": 5,
+          "max": 10
+        },
+        {
+          "tmpl": "格挡时施加等同于你生命上限 200% 的腐化之血"
+        },
+        {
+          "tmpl": "施加被招架时，造成等同于目标腐化之血 5% 的物理伤害"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：招架"
+        }
+      ]
+    }
+  ]
+}

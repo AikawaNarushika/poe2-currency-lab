@@ -15,5 +15,123 @@
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "妄想症",
+      "en": "Megalomaniac",
+      "icon": "uniq_deliriumjewel",
+      "mods": [
+        {
+          "tmpl": "配置 Passive Skill"
+        },
+        {
+          "tmpl": "配置 Passive Skill"
+        },
+        {
+          "tmpl": "配置 Passive Skill"
+        }
+      ]
+    },
+    {
+      "name": "无根之源",
+      "en": "From Nothing",
+      "icon": "uniq_ritualjewel",
+      "mods": [
+        {
+          "tmpl": "Passive Skill范围内的天赋可以在 未连结至天赋树的情况下配置"
+        }
+      ]
+    },
+    {
+      "name": "可控变形",
+      "en": "Controlled Metamorphosis",
+      "icon": "uniq_breachjewel",
+      "mods": [
+        {
+          "tmpl": "只影响中大环形范围内的天赋"
+        },
+        {
+          "tmpl": "未连结至天赋树的技能，仍然可以在范围内配置"
+        },
+        {
+          "tmpl": "所有元素抗性 {v}%",
+          "min": -20,
+          "max": -5
+        }
+      ]
+    },
+    {
+      "name": "信念的棱镜",
+      "en": "Prism of Belief",
+      "icon": "uniq_sacredflamejewel",
+      "mods": [
+        {
+          "tmpl": "所有技能等级 +{v}",
+          "min": 1,
+          "max": 3
+        }
+      ]
+    },
+    {
+      "name": "浮华",
+      "en": "The Adorned",
+      "icon": "uniq_trialmasterjewel",
+      "mods": [
+        {
+          "tmpl": "含有被腐化的魔法珠宝的 珠宝插槽天赋效果提高 {v}%",
+          "min": 13,
+          "max": 127
+        }
+      ]
+    },
+    {
+      "name": "泉井之心",
+      "en": "Heart of the Well",
+      "icon": "uniq_apostatesheart",
+      "mods": [
+        {
+          "tmpl": "[Custom Desecrated prefix]"
+        },
+        {
+          "tmpl": "[Custom Desecrated prefix]"
+        },
+        {
+          "tmpl": "[Custom Desecrated suffix]"
+        },
+        {
+          "tmpl": "[Custom Desecrated suffix]"
+        }
+      ]
+    },
+    {
+      "name": "血肉玄炉",
+      "en": "Flesh Crucible",
+      "icon": "uniq_vivisection",
+      "mods": [
+        {
+          "tmpl": "Random 1 Keystone Passive Skill [1,38]"
+        },
+        {
+          "tmpl": "(20-10)% less [random stat]"
+        }
+      ]
+    },
+    {
+      "name": "苍白王谕",
+      "en": "Pale Sovereigns Demand",
+      "icon": "uniq_conquerorsdemand",
+      "mods": [
+        {
+          "tmpl": "Grants a random Lesser Affinity"
+        },
+        {
+          "tmpl": "Grants a random Moderate Affinity"
+        },
+        {
+          "tmpl": "Grants (0-1) random Greater Affinity"
+        }
+      ]
+    }
+  ]
 }

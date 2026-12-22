@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "utility_wraps",
+    "target": "armour",
+    "name": "万用裹手",
+    "sub": "手套",
+    "type": "万用裹手 · 手套 · 护甲",
+    "icon": "base_glovesdexint06",
+    "ilvl": 82,
+    "order": 837,
+    "modPool": "Gloves_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "77"
+      ],
+      [
+        "能量护盾",
+        "24"
+      ]
+    ],
+    "req": "等级 61 · 敏捷 42 · 智慧 42",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "雷拳",
+      "en": "Thunderfist",
+      "icon": "uniq_thunderfist",
+      "mods": [
+        {
+          "tmpl": "闪避与能量护盾提高 {v}%",
+          "min": 1,
+          "max": 111
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 1,
+          "max": 11
+        },
+        {
+          "tmpl": "闪电抗性 +{v}%",
+          "min": 1,
+          "max": 33
+        },
+        {
+          "tmpl": "徒手近战击中时附加 1 到 {v} 点闪电伤害",
+          "min": 77,
+          "max": 111
+        },
+        {
+          "tmpl": "徒手近战攻击暴击率 +{v}%",
+          "min": 0.1,
+          "max": 1.1
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 14 霹雳掌"
+        }
+      ]
+    }
+  ]
+}

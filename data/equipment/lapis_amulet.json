@@ -11,16 +11,133 @@
     "order": 16,
     "modPool": "Amulets",
     "req": "等级 8",
-    "implicits": [{"text": "+{v} 智慧", "cur": 10, "min": 10, "max": 15}]
+    "implicits": [
+      {
+        "text": "+{v} 智慧",
+        "cur": 10,
+        "min": 10,
+        "max": 15
+      }
+    ]
   },
   "unique": {
     "name": "群魔殿",
     "en": "The Pandemonius",
     "icon": "uniq_lapis_amulet",
-    "mods": [{"tmpl": "冰霜抗性 +{v}%", "min": 50, "max": 100}, {"tmpl": "击中将冻结的敌方怪物的元素抗性值视作反转"}, {"tmpl": "击中冰缓的敌人时使其致盲"}]
+    "mods": [
+      {
+        "tmpl": "冰霜抗性 +{v}%",
+        "min": 50,
+        "max": 100
+      },
+      {
+        "tmpl": "击中将冻结的敌方怪物的元素抗性值视作反转"
+      },
+      {
+        "tmpl": "击中冰缓的敌人时使其致盲"
+      }
+    ]
   },
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "猞利子护符",
+      "en": "Ligurium Talisman",
+      "icon": "uniq_liguriumtalisman",
+      "mods": [
+        {
+          "tmpl": "+{v} 能量护盾上限",
+          "min": 30,
+          "max": 40
+        },
+        {
+          "tmpl": "+{v} 精魂",
+          "min": 30,
+          "max": 35
+        },
+        {
+          "tmpl": "+{v} 智慧",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "不再获得生命回复，将其回复效果作用于能量护盾"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 9 自我牺牲"
+        },
+        {
+          "text": "+{v} 智慧",
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "name": "拉兹瓦的灵石",
+      "en": "Stone of Lazhwar",
+      "icon": "uniq_stoneoflazhwar",
+      "mods": [
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "tmpl": "施法速度提高 {v}%",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "魔力消耗效能提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "每 10% 魔力上限使格挡几率 +5%"
+        },
+        {
+          "tmpl": "格挡时失去魔力上限的 10%"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v} 智慧",
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "name": "邪血圣餐",
+      "en": "Vile Communion",
+      "icon": "uniq_vilecommunion",
+      "mods": [
+        {
+          "tmpl": "所有混沌法术技能等级 +1"
+        },
+        {
+          "tmpl": "魔力药剂每秒获得 0.5 次充能"
+        },
+        {
+          "tmpl": "你施放法术时，将剩余充能超过 50% 的魔力药剂的充能设为 50% 以此方式每移除一点药剂充能，该法术造成的混沌持续伤害总增 2%"
+        },
+        {
+          "tmpl": "每 8 秒消耗所有暴击球，每消耗一个暴击球，魔力药剂获得 20 点药剂充能"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v} 智慧",
+          "min": 10,
+          "max": 15
+        }
+      ]
+    }
+  ]
 }

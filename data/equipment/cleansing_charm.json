@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "cleansing_charm",
+    "target": "flask",
+    "name": "净化咒符",
+    "sub": "咒符",
+    "type": "净化咒符 · 咒符 · 药剂",
+    "icon": "base_amethystcharm",
+    "ilvl": 80,
+    "order": 125,
+    "modPool": "flask",
+    "stats": [
+      [
+        "持续",
+        "3 秒"
+      ],
+      [
+        "充能",
+        "40 上限 · 每次消耗 20"
+      ]
+    ],
+    "req": "等级 40",
+    "implicits": [
+      {
+        "text": "被诅咒时自动使用"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Charms",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

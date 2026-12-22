@@ -10,16 +10,106 @@
     "ilvl": 80,
     "order": 1,
     "modPool": "Rings",
-    "implicits": [{"text": "+{v} 魔力上限", "cur": 20, "min": 20, "max": 30}]
+    "implicits": [
+      {
+        "text": "+{v} 魔力上限",
+        "cur": 20,
+        "min": 20,
+        "max": 30
+      }
+    ]
   },
   "unique": {
     "name": "德瑞的魔具",
     "en": "Doedres Damning",
     "icon": "uniq_lazuli_ring",
-    "mods": [{"tmpl": "所有元素抗性 +{v}%", "min": 5, "max": 15}, {"tmpl": "每击败一名敌人获得 {v} 点魔力", "min": 1, "max": 10}, {"tmpl": "你能施加一个额外诅咒"}]
+    "mods": [
+      {
+        "tmpl": "所有元素抗性 +{v}%",
+        "min": 5,
+        "max": 15
+      },
+      {
+        "tmpl": "每击败一名敌人获得 {v} 点魔力",
+        "min": 1,
+        "max": 10
+      },
+      {
+        "tmpl": "你能施加一个额外诅咒"
+      }
+    ]
   },
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "微光虫",
+      "en": "Glowswarm",
+      "icon": "uniq_glowswarm",
+      "mods": [
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 40,
+          "max": 60
+        },
+        {
+          "tmpl": "药剂魔力回复速度提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "魔力药剂每秒获得 {v} 次充能",
+          "min": 0.3,
+          "max": 0.5
+        },
+        {
+          "tmpl": "使用魔力药剂时，获得等同于药剂回复量 100% 的防卫，持续 4 秒"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v} 魔力上限",
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "name": "灾变的种子",
+      "en": "Seed of Cataclysm",
+      "icon": "uniq_seedofcataclysm",
+      "mods": [
+        {
+          "tmpl": "法术暴击率提高 {v}%",
+          "min": 25,
+          "max": 40
+        },
+        {
+          "tmpl": "你近期每使用法术造成暴击击中，使暴击法术伤害加成降低 5%"
+        },
+        {
+          "tmpl": "混沌抗性 +{v}%",
+          "min": 13,
+          "max": 17
+        },
+        {
+          "tmpl": "技能魔力消耗提高 10%"
+        },
+        {
+          "tmpl": "法术伤害有 {v}% 的几率使暴击击中伤害幸运",
+          "min": 15,
+          "max": 30
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v} 魔力上限",
+          "min": 20,
+          "max": 30
+        }
+      ]
+    }
+  ]
 }

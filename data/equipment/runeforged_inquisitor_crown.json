@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_inquisitor_crown",
+    "target": "armour",
+    "name": "符文判官王冠",
+    "sub": "头盔",
+    "type": "符文判官王冠 · 头盔 · 护甲",
+    "icon": "base_helmetintstr05",
+    "ilvl": 82,
+    "order": 627,
+    "modPool": "Helmets_str_int",
+    "stats": [
+      [
+        "护甲",
+        "157"
+      ],
+      [
+        "能量护盾",
+        "44"
+      ],
+      [
+        "符文结界",
+        "52"
+      ]
+    ],
+    "req": "等级 59 · 力量 46 · 智慧 46",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

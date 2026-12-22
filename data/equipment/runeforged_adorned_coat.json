@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_adorned_coat",
+    "target": "armour",
+    "name": "符文华丽外套",
+    "sub": "胸甲",
+    "type": "符文华丽外套 · 胸甲 · 护甲",
+    "icon": "base_bodydex15",
+    "ilvl": 82,
+    "order": 410,
+    "modPool": "Body_Armours_dex",
+    "stats": [
+      [
+        "闪避值",
+        "203"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ],
+      [
+        "符文结界",
+        "344"
+      ]
+    ],
+    "req": "等级 73 · 敏捷 121",
+    "implicits": [
+      {
+        "text": "免疫流血"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

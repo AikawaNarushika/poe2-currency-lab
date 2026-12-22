@@ -1,0 +1,32 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "featherweight_boots",
+    "target": "armour",
+    "name": "轻羽长靴",
+    "sub": "靴子",
+    "type": "轻羽长靴 · 靴子 · 护甲",
+    "icon": "base_bootsdex08",
+    "ilvl": 82,
+    "order": 2022,
+    "modPool": "Boots_dex",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史护甲聚合页补全的底材（细分分类页未收录）"
+  },
+  "uniques": [
+    {
+      "name": "神行靴",
+      "en": "Seven-League Step",
+      "icon": "uniq_sevenleaguestep",
+      "mods": [
+        {
+          "tmpl": "移动速度提高 40%"
+        }
+      ]
+    }
+  ]
+}

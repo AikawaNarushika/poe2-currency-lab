@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "dueling_wand",
+    "target": "caster",
+    "name": "决斗法杖",
+    "sub": "法杖",
+    "type": "决斗法杖 · 法杖 · 法系武器",
+    "icon": "base_wand13",
+    "ilvl": 82,
+    "order": 111,
+    "modPool": "Wands",
+    "req": "等级 61 · 智慧 108",
+    "implicits": [
+      {
+        "text": "获得技能：法术节魔"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Wands",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

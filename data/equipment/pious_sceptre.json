@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "pious_sceptre",
+    "target": "caster",
+    "name": "虔信权杖",
+    "sub": "权杖",
+    "type": "虔信权杖 · 权杖 · 法系武器",
+    "icon": "base_sceptre01",
+    "ilvl": 82,
+    "order": 143,
+    "modPool": "Sceptres",
+    "req": "等级 58",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2.site/",
+    "contributor": "poe2db-harvest",
+    "note": "poe2.site 补充底材（旧版 / 额外底材）"
+  }
+}

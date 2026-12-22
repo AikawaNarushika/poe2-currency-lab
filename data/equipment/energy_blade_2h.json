@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "energy_blade_2h",
+    "target": "martial",
+    "name": "能量之刃",
+    "sub": "双手剑",
+    "type": "能量之刃 · 双手剑 · 军用武器",
+    "icon": "base_twohandswordstormblade",
+    "ilvl": 82,
+    "order": 431,
+    "modPool": "Two_Hand_Swords",
+    "stats": [
+      [
+        "暴击率",
+        "7%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.6"
+      ],
+      [
+        "武器范围",
+        "1.6"
+      ]
+    ],
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Two_Hand_Swords",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

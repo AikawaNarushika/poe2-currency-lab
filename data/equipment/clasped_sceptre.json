@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "clasped_sceptre",
+    "target": "caster",
+    "name": "握扣权杖",
+    "sub": "权杖",
+    "type": "握扣权杖 · 权杖 · 法系武器",
+    "icon": "base_sceptre08",
+    "ilvl": 82,
+    "order": 138,
+    "modPool": "Sceptres",
+    "stats": [
+      [
+        "精魂",
+        "100"
+      ]
+    ],
+    "req": "等级 36 · 智慧 65",
+    "implicits": [
+      {
+        "text": "获得技能：冰雪之心"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Sceptres",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "死神之手",
+      "en": "Deaths Hand",
+      "icon": "uniq_deathshand",
+      "mods": [
+        {
+          "tmpl": "该装备精魂提高 {v}%",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "召唤生物的生命上限降低 {v}%",
+          "min": 15,
+          "max": 30
+        },
+        {
+          "tmpl": "你的召唤生物复活时，获得不洁之力，持续 10 秒"
+        },
+        {
+          "tmpl": "你的召唤生物复活时，会获得不洁之力，持续 10 秒"
+        },
+        {
+          "tmpl": "召唤生物造成的所有伤害都会作用于冻结积蓄值"
+        },
+        {
+          "tmpl": "召唤生物的复活速度加快 {v}%",
+          "min": 15,
+          "max": 25
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：冰雪之心"
+        }
+      ]
+    }
+  ]
+}

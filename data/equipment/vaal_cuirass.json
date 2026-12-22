@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "vaal_cuirass",
+    "target": "armour",
+    "name": "瓦尔胸甲",
+    "sub": "胸甲",
+    "type": "瓦尔胸甲 · 胸甲 · 护甲",
+    "icon": "base_bodystr08",
+    "ilvl": 82,
+    "order": 166,
+    "modPool": "Body_Armours_str",
+    "stats": [
+      [
+        "护甲",
+        "298"
+      ],
+      [
+        "基础移动速度",
+        "-0.05"
+      ]
+    ],
+    "req": "等级 37 · 力量 60",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "贪婪之拥",
+      "en": "Greeds Embrace",
+      "icon": "uniq_greedsembrace",
+      "mods": [
+        {
+          "tmpl": "力量需求提高 50%"
+        },
+        {
+          "tmpl": "移动速度降低 20%"
+        },
+        {
+          "tmpl": "护甲提高 {v}%",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "物品稀有度提高 {v}%",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "火焰抗性 +{v}%",
+          "min": 20,
+          "max": 30
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runemastered_heavy_belt",
+    "target": "belt",
+    "name": "符文师匠重革腰带",
+    "sub": "腰带",
+    "type": "符文师匠重革腰带 · 腰带 · 饰品",
+    "icon": "base_belt09",
+    "ilvl": 80,
+    "order": 106,
+    "modPool": "Belts",
+    "req": "等级 65",
+    "implicits": [
+      {
+        "text": "具有 {v} 个咒符位",
+        "cur": 1,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "text": "晕眩阈值提高 {v}%",
+        "cur": 20,
+        "min": 20,
+        "max": 30
+      },
+      {
+        "text": "药剂的 {v}% 生命回复效果也作用于符文结界",
+        "cur": 15,
+        "min": 15,
+        "max": 25
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Belts",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

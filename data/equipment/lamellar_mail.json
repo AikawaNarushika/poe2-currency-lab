@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "lamellar_mail",
+    "target": "armour",
+    "name": "层叠锁甲",
+    "sub": "胸甲",
+    "type": "层叠锁甲 · 胸甲 · 护甲",
+    "icon": "base_bodystrdex09",
+    "ilvl": 82,
+    "order": 247,
+    "modPool": "Body_Armours_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "230"
+      ],
+      [
+        "闪避值",
+        "208"
+      ],
+      [
+        "基础移动速度",
+        "-0.04"
+      ]
+    ],
+    "req": "等级 54 · 力量 48 · 敏捷 48",
+    "implicits": [
+      {
+        "text": "冷却回复速度提高 {v}%",
+        "cur": 15,
+        "min": 15,
+        "max": 20
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "溃灭之阵",
+      "en": "The Fallen Formation",
+      "icon": "uniq_fallenformation",
+      "mods": [
+        {
+          "tmpl": "护甲与闪避提高 {v}%",
+          "min": 90,
+          "max": 125
+        },
+        {
+          "tmpl": "+60 精魂"
+        },
+        {
+          "tmpl": "+{v} 力量和敏捷",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "生命每秒再生 {v}",
+          "min": 8,
+          "max": 12
+        },
+        {
+          "tmpl": "在场的友军每秒回复等同于你生命上限 {v}% 的生命",
+          "min": 2,
+          "max": 4
+        },
+        {
+          "tmpl": "在场的友军每秒回复等同于你魔力上限 {v}% 的魔力",
+          "min": 2,
+          "max": 4
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 13 不灭传承"
+        },
+        {
+          "text": "冷却回复速度提高 {v}%",
+          "min": 15,
+          "max": 20
+        }
+      ]
+    }
+  ]
+}

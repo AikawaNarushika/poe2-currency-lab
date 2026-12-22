@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "feathered_sandals",
+    "target": "armour",
+    "name": "羽饰鞋履",
+    "sub": "靴子",
+    "type": "羽饰鞋履 · 靴子 · 护甲",
+    "icon": "base_bootsint05",
+    "ilvl": 82,
+    "order": 947,
+    "modPool": "Boots_int",
+    "stats": [
+      [
+        "能量护盾",
+        "41"
+      ]
+    ],
+    "req": "等级 33 · 智慧 45",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "恶风足迹",
+      "en": "Windscream",
+      "icon": "uniq_windscream",
+      "mods": [
+        {
+          "tmpl": "移动速度提高 {v}%",
+          "min": 15,
+          "max": 20
+        },
+        {
+          "tmpl": "能量护盾提高 {v}%",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 智慧",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "诅咒技能的施法速度提高 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "诅咒没有激活延迟"
+        },
+        {
+          "tmpl": "灭世之语"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "jagged_spear",
+    "target": "martial",
+    "name": "锯齿战矛",
+    "sub": "长矛",
+    "type": "锯齿战矛 · 长矛 · 军用武器",
+    "icon": "base_1hspear07",
+    "ilvl": 82,
+    "order": 231,
+    "modPool": "Spears",
+    "stats": [
+      [
+        "物理伤害",
+        "33-61"
+      ],
+      [
+        "暴击率",
+        "6%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.5"
+      ],
+      [
+        "武器范围",
+        "1.5"
+      ]
+    ],
+    "req": "等级 59 · 力量 33 · 敏捷 81",
+    "implicits": [
+      {
+        "text": "获得技能：战矛飞掷"
+      },
+      {
+        "text": "你造成的流血伤害生效速度加快 {v}%",
+        "cur": 10,
+        "min": 10,
+        "max": 20
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Spears",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

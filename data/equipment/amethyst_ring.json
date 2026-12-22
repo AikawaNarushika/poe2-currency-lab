@@ -11,16 +11,138 @@
     "order": 5,
     "modPool": "Rings",
     "req": "等级 20",
-    "implicits": [{"text": "+{v}% 混沌抗性", "cur": 7, "min": 7, "max": 13}]
+    "implicits": [
+      {
+        "text": "+{v}% 混沌抗性",
+        "cur": 7,
+        "min": 7,
+        "max": 13
+      }
+    ]
   },
   "unique": {
     "name": "原初之罪",
     "en": "Original Sin",
     "icon": "uniq_amethyst_ring",
-    "mods": [{"tmpl": "元素伤害的 100% 转化为混沌伤害"}, {"tmpl": "混沌抗性 +{v}%", "min": 17, "max": 23}, {"tmpl": "你在场范围内敌人的混沌抗性为 0"}]
+    "mods": [
+      {
+        "tmpl": "元素伤害的 100% 转化为混沌伤害"
+      },
+      {
+        "tmpl": "混沌抗性 +{v}%",
+        "min": 17,
+        "max": 23
+      },
+      {
+        "tmpl": "你在场范围内敌人的混沌抗性为 0"
+      }
+    ]
   },
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "明恩的慧心",
+      "en": "Mings Heart",
+      "icon": "uniq_mingsheart",
+      "mods": [
+        {
+          "tmpl": "获得等同于{v}%伤害的额外混沌伤害",
+          "min": 30,
+          "max": 40
+        },
+        {
+          "tmpl": "生命上限降低 20%"
+        },
+        {
+          "tmpl": "全局护甲，闪避与能量护盾降低 30%"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "混沌抗性 +{v}%",
+          "min": 7,
+          "max": 13
+        }
+      ]
+    },
+    {
+      "name": "黑焰",
+      "en": "Blackflame",
+      "icon": "uniq_blackflamechaos",
+      "mods": [
+        {
+          "tmpl": "魔力再生率提高 {v}%",
+          "min": 15,
+          "max": 30
+        },
+        {
+          "tmpl": "你施加的点燃造成混沌伤害而非火焰伤害"
+        },
+        {
+          "tmpl": "点燃强度提高 {v}%",
+          "min": 80,
+          "max": 100
+        },
+        {
+          "tmpl": "敌人被点燃的持续时间缩短 {v}%",
+          "min": 60,
+          "max": 75
+        },
+        {
+          "tmpl": "你施加的死亡凋零也会提高承受的火焰击中伤害"
+        },
+        {
+          "tmpl": "被你点燃的敌人身上的死亡凋零不会消减"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "混沌抗性 +{v}%",
+          "min": 7,
+          "max": 13
+        }
+      ]
+    },
+    {
+      "name": "破幕者",
+      "en": "Veilpiercer",
+      "icon": "uniq_veilpiercer",
+      "mods": [
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 智慧",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "你的诅咒可以影响无咒的敌人"
+        },
+        {
+          "tmpl": "被诅咒的敌人被击败时，你施加的诅咒传播给 3 米内的敌人"
+        },
+        {
+          "tmpl": "若你在场范围内有一个被诅咒的敌人，则每秒获得 1 个暗言"
+        },
+        {
+          "tmpl": "对你在场范围内的目标造成的击中伤害提高 {v}%",
+          "min": 20,
+          "max": 40
+        }
+      ],
+      "implicits": [
+        {
+          "text": "混沌抗性 +{v}%",
+          "min": 7,
+          "max": 13
+        }
+      ]
+    }
+  ]
 }

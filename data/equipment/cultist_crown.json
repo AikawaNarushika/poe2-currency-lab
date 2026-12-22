@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "cultist_crown",
+    "target": "armour",
+    "name": "密教头冠",
+    "sub": "头盔",
+    "type": "密教头冠 · 头盔 · 护甲",
+    "icon": "base_helmetintstr03",
+    "ilvl": 82,
+    "order": 480,
+    "modPool": "Helmets_str_int",
+    "stats": [
+      [
+        "护甲",
+        "54"
+      ],
+      [
+        "能量护盾",
+        "19"
+      ]
+    ],
+    "req": "等级 16 · 力量 15 · 智慧 15",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "殒皇之冠",
+      "en": "Crown of the Pale King",
+      "icon": "uniq_crownofthepaleking",
+      "mods": [
+        {
+          "tmpl": "护甲与能量护盾提高 {v}%",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 40,
+          "max": 80
+        },
+        {
+          "tmpl": "物品稀有度提高 10%"
+        },
+        {
+          "tmpl": "10–15 至 20–25 物理荆棘伤害"
+        },
+        {
+          "tmpl": "荆棘可以反击所有击中"
+        }
+      ]
+    }
+  ]
+}

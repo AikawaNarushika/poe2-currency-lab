@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runemastered_embossed_boots",
+    "target": "armour",
+    "name": "符文师匠浮雕靴",
+    "sub": "靴子",
+    "type": "符文师匠浮雕靴 · 靴子 · 护甲",
+    "icon": "base_bootsdex03",
+    "ilvl": 82,
+    "order": 951,
+    "modPool": "Boots_dex",
+    "stats": [
+      [
+        "闪避值",
+        "94"
+      ],
+      [
+        "符文结界",
+        "41"
+      ]
+    ],
+    "req": "等级 38 · 敏捷 51",
+    "implicits": [
+      {
+        "text": "移动速度提高 5%"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

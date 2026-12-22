@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runemastered_armoured_vest",
+    "target": "armour",
+    "name": "符文师匠铠装背心",
+    "sub": "胸甲",
+    "type": "符文师匠铠装背心 · 胸甲 · 护甲",
+    "icon": "base_bodydex01",
+    "ilvl": 82,
+    "order": 436,
+    "modPool": "Body_Armours_dex",
+    "stats": [
+      [
+        "闪避值",
+        "361"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ],
+      [
+        "符文结界",
+        "129"
+      ]
+    ],
+    "req": "等级 80",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2.site/",
+    "contributor": "poe2db-harvest",
+    "note": "poe2.site 补充底材（旧版 / 额外底材）"
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "visceral_quiver",
+    "target": "martial",
+    "name": "贯心箭袋",
+    "sub": "箭袋",
+    "type": "贯心箭袋 · 箭袋 · 军用武器",
+    "icon": "base_quivervisceral",
+    "ilvl": 82,
+    "order": 397,
+    "modPool": "Quivers",
+    "req": "等级 61",
+    "implicits": [
+      {
+        "text": "攻击暴击率提高 {v}%",
+        "cur": 20,
+        "min": 20,
+        "max": 30
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Quivers",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "望而不及",
+      "en": "Beyond Reach",
+      "icon": "uniq_breachquiver",
+      "mods": [
+        {
+          "tmpl": "攻击获得等同于{v}%物理伤害的额外混沌伤害",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "攻击速度降低 {v}%",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "击中造成的混沌伤害也会作用于冻结积蓄"
+        },
+        {
+          "tmpl": "击中混沌伤害同时作用于触电积蓄"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "攻击暴击率提高 {v}%",
+          "min": 20,
+          "max": 30
+        }
+      ]
+    }
+  ]
+}

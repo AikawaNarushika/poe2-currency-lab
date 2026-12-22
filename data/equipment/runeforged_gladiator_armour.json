@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_gladiator_armour",
+    "target": "armour",
+    "name": "符文角斗士护甲",
+    "sub": "胸甲",
+    "type": "符文角斗士护甲 · 胸甲 · 护甲",
+    "icon": "base_bodystrdex10",
+    "ilvl": 82,
+    "order": 293,
+    "modPool": "Body_Armours_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "221"
+      ],
+      [
+        "闪避值",
+        "201"
+      ],
+      [
+        "基础移动速度",
+        "-0.04"
+      ],
+      [
+        "符文结界",
+        "129"
+      ]
+    ],
+    "req": "等级 58 · 力量 51 · 敏捷 51",
+    "implicits": [
+      {
+        "text": "被敌人击中时产生 1 点荣耀"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

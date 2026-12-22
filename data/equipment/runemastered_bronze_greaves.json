@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runemastered_bronze_greaves",
+    "target": "armour",
+    "name": "符文师匠青铜胫甲",
+    "sub": "靴子",
+    "type": "符文师匠青铜胫甲 · 靴子 · 护甲",
+    "icon": "base_bootsstr03",
+    "ilvl": 82,
+    "order": 961,
+    "modPool": "Boots_str",
+    "stats": [
+      [
+        "护甲",
+        "135"
+      ],
+      [
+        "符文结界",
+        "20"
+      ]
+    ],
+    "req": "等级 38 · 力量 51",
+    "implicits": [
+      {
+        "text": "移动速度提高 5%"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "wooden_buckler",
+    "target": "armour",
+    "name": "木制轻盾",
+    "sub": "盾牌（轻盾）",
+    "type": "木制轻盾 · 盾牌（轻盾） · 护甲",
+    "icon": "base_buckler02",
+    "ilvl": 82,
+    "order": 1239,
+    "modPool": "Bucklers",
+    "stats": [
+      [
+        "格挡几率",
+        "20%"
+      ],
+      [
+        "闪避值",
+        "18"
+      ]
+    ],
+    "req": "等级 5 · 敏捷 10",
+    "implicits": [
+      {
+        "text": "获得技能：招架"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Bucklers",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "夜曲",
+      "en": "Nocturne",
+      "icon": "uniq_nocturne",
+      "mods": [
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 60,
+          "max": 80
+        },
+        {
+          "tmpl": "所有元素抗性 +{v}%",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "命中值提高 20%"
+        },
+        {
+          "tmpl": "被招架的敌人受到的法术伤害总增，而非攻击伤害"
+        },
+        {
+          "tmpl": "被招架减益状态的持续时间延长 100%"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：招架"
+        }
+      ]
+    }
+  ]
+}

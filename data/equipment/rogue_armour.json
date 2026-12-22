@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "rogue_armour",
+    "target": "armour",
+    "name": "盗贼护甲",
+    "sub": "胸甲",
+    "type": "盗贼护甲 · 胸甲 · 护甲",
+    "icon": "base_bodystrdex02",
+    "ilvl": 82,
+    "order": 109,
+    "modPool": "Body_Armours_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "63"
+      ],
+      [
+        "闪避值",
+        "53"
+      ],
+      [
+        "基础移动速度",
+        "-0.04"
+      ]
+    ],
+    "req": "等级 11 · 力量 13 · 敏捷 13",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "荒坟寄主",
+      "en": "The Barrow Dweller",
+      "icon": "uniq_thebarrowdweller",
+      "mods": [
+        {
+          "tmpl": "护甲与闪避提高 {v}%",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "火焰抗性 {v}%",
+          "min": -20,
+          "max": -10
+        },
+        {
+          "tmpl": "冰霜抗性 +50%"
+        },
+        {
+          "tmpl": "低血时，敌人击中你的伤害会特别不幸"
+        },
+        {
+          "tmpl": "50% 几率避免被击中击败"
+        }
+      ]
+    }
+  ]
+}

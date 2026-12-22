@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "howling_talisman",
+    "target": "martial",
+    "name": "怒嚎魔符",
+    "sub": "魔符",
+    "type": "怒嚎魔符 · 魔符 · 军用武器",
+    "icon": "base_primaltalisman",
+    "ilvl": 82,
+    "order": 297,
+    "modPool": "Talismans",
+    "stats": [
+      [
+        "物理伤害",
+        "55-83"
+      ],
+      [
+        "暴击率",
+        "9%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.25"
+      ],
+      [
+        "武器范围",
+        "1.2"
+      ]
+    ],
+    "req": "等级 55 · 力量 63 · 智慧 45",
+    "implicits": [
+      {
+        "text": "格挡几率 +{v}%",
+        "cur": 14,
+        "min": 14,
+        "max": 18
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Talismans",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

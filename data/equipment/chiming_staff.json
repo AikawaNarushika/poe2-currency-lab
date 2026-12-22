@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "chiming_staff",
+    "target": "caster",
+    "name": "鸣谐长杖",
+    "sub": "长杖",
+    "type": "鸣谐长杖 · 长杖 · 法系武器",
+    "icon": "base_staff06",
+    "ilvl": 82,
+    "order": 119,
+    "modPool": "Staves",
+    "req": "等级 25 · 智慧 46",
+    "implicits": [
+      {
+        "text": "获得技能：威能法印"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Staves",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "破碎传承者",
+      "en": "Sire of Shards",
+      "icon": "uniq_sireofshards",
+      "mods": [
+        {
+          "tmpl": "法术伤害总增 {v}%",
+          "min": 50,
+          "max": 60
+        },
+        {
+          "tmpl": "施法速度提高 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "所有元素抗性 +{v}%",
+          "min": 5,
+          "max": 10
+        },
+        {
+          "tmpl": "照亮范围提高 20%"
+        },
+        {
+          "tmpl": "法术发射 4 个额外投射物 法术以环形发射投射物"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：威能法印"
+        }
+      ]
+    },
+    {
+      "name": "暗影的重负",
+      "en": "The Burden of Shadows",
+      "icon": "uniq_burdenofshadows",
+      "mods": [
+        {
+          "tmpl": "每消耗 3 点生命，技能获得等同于 1% 伤害的混沌伤害"
+        },
+        {
+          "tmpl": "施法速度提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "技能的魔力消耗转化为生命消耗"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：威能法印"
+        }
+      ]
+    }
+  ]
+}

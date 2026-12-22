@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_jingling_crest_shield",
+    "target": "armour",
+    "name": "符文铃鸣纹章盾",
+    "sub": "盾牌（纹章盾）",
+    "type": "符文铃鸣纹章盾 · 盾牌（纹章盾） · 护甲",
+    "icon": "base_crest04",
+    "ilvl": 82,
+    "order": 1198,
+    "modPool": "Shields_str_int",
+    "stats": [
+      [
+        "格挡几率",
+        "25%"
+      ],
+      [
+        "护甲",
+        "53"
+      ],
+      [
+        "能量护盾",
+        "17"
+      ],
+      [
+        "基础移动速度",
+        "-0.015"
+      ],
+      [
+        "符文结界",
+        "31"
+      ]
+    ],
+    "req": "等级 28 · 力量 23 · 智慧 23",
+    "implicits": [
+      {
+        "text": "获得技能：架盾"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Crest_Shields",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

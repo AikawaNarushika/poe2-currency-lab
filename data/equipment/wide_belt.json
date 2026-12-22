@@ -11,16 +11,139 @@
     "order": 4,
     "modPool": "Belts",
     "req": "等级 14",
-    "implicits": [{"text": "具有 {v} 个咒符位", "cur": 1, "min": 1, "max": 3}, {"text": "获得的药剂充能提高 {v}%", "cur": 20, "min": 20, "max": 30}]
+    "implicits": [
+      {
+        "text": "具有 {v} 个咒符位",
+        "cur": 1,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "text": "获得的药剂充能提高 {v}%",
+        "cur": 20,
+        "min": 20,
+        "max": 30
+      }
+    ]
   },
   "unique": {
     "name": "狂獠饰带",
     "en": "The Gnashing Sash",
     "icon": "uniq_wide_belt",
-    "mods": [{"tmpl": "药剂生命回复速度提高 {v}%", "min": 15, "max": 35}, {"tmpl": "混沌抗性 +{v}%", "min": 17, "max": 23}, {"tmpl": "每秒失去生命上限的 5%"}, {"tmpl": "药剂的生命回复可以溢出生命上限"}]
+    "mods": [
+      {
+        "tmpl": "药剂生命回复速度提高 {v}%",
+        "min": 15,
+        "max": 35
+      },
+      {
+        "tmpl": "混沌抗性 +{v}%",
+        "min": 17,
+        "max": 23
+      },
+      {
+        "tmpl": "每秒失去生命上限的 5%"
+      },
+      {
+        "tmpl": "药剂的生命回复可以溢出生命上限"
+      }
+    ]
   },
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "天赋扣带",
+      "en": "Birthright Buckle",
+      "icon": "uniq_birthrightbuckle",
+      "mods": [
+        {
+          "tmpl": "+{v} 护甲",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "使用的药剂充能降低 {v}%",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "获得的药剂充能提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "低血时使用生命药剂立即回复"
+        },
+        {
+          "tmpl": "低魔时使用魔力药剂立即回复"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "具有 {v} 个咒符位",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "text": "获得的药剂充能提高 {v}%",
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "name": "伯纳巴斯",
+      "en": "Byrnabas",
+      "icon": "uniq_byrnabas",
+      "mods": [
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 40,
+          "max": 60
+        },
+        {
+          "tmpl": "冰霜抗性 +{v}%",
+          "min": 30,
+          "max": 40
+        },
+        {
+          "tmpl": "闪电抗性 +{v}%",
+          "min": 30,
+          "max": 40
+        },
+        {
+          "tmpl": "生命每秒再生 {v}",
+          "min": 7,
+          "max": 12
+        },
+        {
+          "tmpl": "无法被冰缓"
+        },
+        {
+          "tmpl": "无法被感电"
+        },
+        {
+          "tmpl": "风暴技能的上限 +1"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 5 风暴歌者"
+        },
+        {
+          "text": "具有 {v} 个咒符位",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "text": "获得的药剂充能提高 {v}%",
+          "min": 20,
+          "max": 30
+        }
+      ]
+    }
+  ]
 }

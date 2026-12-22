@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "ruby_charm",
+    "target": "flask",
+    "name": "红玉咒符",
+    "sub": "咒符",
+    "type": "红玉咒符 · 咒符 · 药剂",
+    "icon": "base_rubycharm",
+    "ilvl": 80,
+    "order": 115,
+    "modPool": "flask",
+    "stats": [
+      [
+        "持续",
+        "4 秒"
+      ],
+      [
+        "充能",
+        "40 上限 · 每次消耗 20"
+      ]
+    ],
+    "req": "等级 5",
+    "implicits": [
+      {
+        "text": "当你受到击中火焰伤害时使用"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Charms",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "努葛玛呼的亲选",
+      "en": "Ngamahus Chosen",
+      "icon": "uniq_rubyuniquecharm",
+      "mods": [
+        {
+          "tmpl": "充能上限提高 {v}%",
+          "min": 30,
+          "max": 40
+        },
+        {
+          "tmpl": "使用时获得达到上限的怒火"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "当你受到击中火焰伤害时使用"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "armoured_cap",
+    "target": "armour",
+    "name": "覆甲帽",
+    "sub": "头盔",
+    "type": "覆甲帽 · 头盔 · 护甲",
+    "icon": "base_helmetdex01",
+    "ilvl": 82,
+    "order": 712,
+    "modPool": "Helmets_dex",
+    "stats": [
+      [
+        "闪避值",
+        "296"
+      ]
+    ],
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2.site/",
+    "contributor": "poe2db-harvest",
+    "note": "poe2.site 补充底材（旧版 / 额外底材）"
+  }
+}

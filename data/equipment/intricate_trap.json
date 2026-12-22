@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "intricate_trap",
+    "target": "martial",
+    "name": "巧妙陷阱",
+    "sub": "陷阱",
+    "type": "巧妙陷阱 · 陷阱 · 军用武器",
+    "icon": "base_trapremote05",
+    "ilvl": 82,
+    "order": 279,
+    "modPool": "Daggers",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2.site/",
+    "contributor": "poe2db-harvest",
+    "note": "poe2.site 补充底材（旧版 / 额外底材）"
+  }
+}

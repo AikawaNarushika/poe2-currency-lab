@@ -1,0 +1,85 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "helix_spear",
+    "target": "martial",
+    "name": "螺旋长矛",
+    "sub": "长矛",
+    "type": "螺旋长矛 · 长矛 · 军用武器",
+    "icon": "base_1hspear13",
+    "ilvl": 82,
+    "order": 232,
+    "modPool": "Spears",
+    "stats": [
+      [
+        "物理伤害",
+        "38-71"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.45"
+      ],
+      [
+        "武器范围",
+        "1.5"
+      ]
+    ],
+    "req": "等级 61 · 力量 34 · 敏捷 84",
+    "implicits": [
+      {
+        "text": "获得技能：战矛飞掷"
+      },
+      {
+        "text": "击中造成的物理伤害为幸运"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Spears",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "怨怒塔矛",
+      "en": "Spire of Ire",
+      "icon": "uniq_spireofire",
+      "mods": [
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 15,
+          "max": 20
+        },
+        {
+          "tmpl": "物理伤害的 {v}% 转化为生命偷取",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "该装备附加 167–201 至 267–333 基础混沌伤害"
+        },
+        {
+          "tmpl": "当你消耗一个能量球时，触发混沌涌动以获得 2 次混沌涌动"
+        },
+        {
+          "tmpl": "生命偷取回复量改为由你的混沌伤害决定，而非物理伤害"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：战矛飞掷"
+        },
+        {
+          "text": "获得技能：等级 14 混沌涌动"
+        },
+        {
+          "text": "击中造成的物理伤害为幸运"
+        }
+      ]
+    }
+  ]
+}

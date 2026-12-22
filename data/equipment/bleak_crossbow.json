@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "bleak_crossbow",
+    "target": "martial",
+    "name": "刺骨战弩",
+    "sub": "战弩",
+    "type": "刺骨战弩 · 战弩 · 军用武器",
+    "icon": "base_2hcrossbow08",
+    "ilvl": 82,
+    "order": 373,
+    "modPool": "Crossbows",
+    "stats": [
+      [
+        "物理伤害",
+        "24-95"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.55"
+      ],
+      [
+        "装填时间",
+        "1"
+      ]
+    ],
+    "req": "等级 62 · 力量 60 · 敏捷 60",
+    "implicits": [
+      {
+        "text": "额外装填一支弩箭"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Crossbows",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

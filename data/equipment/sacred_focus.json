@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "sacred_focus",
+    "target": "caster",
+    "name": "圣洁法器",
+    "sub": "法器",
+    "type": "圣洁法器 · 法器 · 法系武器",
+    "icon": "base_focus08",
+    "ilvl": 82,
+    "order": 192,
+    "modPool": "Foci",
+    "stats": [
+      [
+        "能量护盾",
+        "81"
+      ]
+    ],
+    "req": "等级 75 · 智慧 107",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Foci",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "献祭之心",
+      "en": "Rathpith Globe",
+      "icon": "uniq_rathpithglobe",
+      "mods": [
+        {
+          "tmpl": "能量护盾提高 {v}%",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "非吟唱法术额外消耗 6% 的生命上限"
+        },
+        {
+          "tmpl": "每 100 点生命上限使非吟唱技能的法术暴击率提高 3%"
+        },
+        {
+          "tmpl": "每 100 点生命上限使非吟唱技能的法术伤害提高 6%"
+        }
+      ]
+    }
+  ]
+}

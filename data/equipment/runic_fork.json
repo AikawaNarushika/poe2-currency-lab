@@ -1,0 +1,41 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runic_fork",
+    "target": "caster",
+    "name": "符文之叉",
+    "sub": "法杖",
+    "type": "符文之叉 · 法杖 · 法系武器",
+    "icon": "base_wand01",
+    "ilvl": 82,
+    "order": 113,
+    "modPool": "Wands",
+    "req": "等级 65 · 智慧 114",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Wands",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "符文猎手的呼唤",
+      "en": "Runeseekers Call",
+      "icon": "uniq_runicdiviner",
+      "mods": [
+        {
+          "tmpl": "该物品仅能镶嵌符文"
+        },
+        {
+          "tmpl": "镶嵌的符文效果提高 100%"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 15 群星召唤"
+        }
+      ]
+    }
+  ]
+}

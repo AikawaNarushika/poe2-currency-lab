@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_elegant_greathelm",
+    "target": "armour",
+    "name": "符文雅致巨盔",
+    "sub": "头盔",
+    "type": "符文雅致巨盔 · 头盔 · 护甲",
+    "icon": "base_helmetstr04",
+    "ilvl": 82,
+    "order": 601,
+    "modPool": "Helmets_str",
+    "stats": [
+      [
+        "护甲",
+        "252"
+      ],
+      [
+        "符文结界",
+        "60"
+      ]
+    ],
+    "req": "等级 54 · 力量 77",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

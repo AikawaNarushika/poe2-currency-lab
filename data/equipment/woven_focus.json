@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "woven_focus",
+    "target": "caster",
+    "name": "织造法器",
+    "sub": "法器",
+    "type": "织造法器 · 法器 · 法系武器",
+    "icon": "base_focus02",
+    "ilvl": 82,
+    "order": 146,
+    "modPool": "Foci",
+    "stats": [
+      [
+        "能量护盾",
+        "15"
+      ]
+    ],
+    "req": "等级 6 · 智慧 11",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Foci",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "明光丝缕",
+      "en": "Threaded Light",
+      "icon": "uniq_threadedlight",
+      "mods": [
+        {
+          "tmpl": "能量护盾提高 {v}%",
+          "min": 50,
+          "max": 70
+        },
+        {
+          "tmpl": "魔力再生率提高 {v}%",
+          "min": 30,
+          "max": 40
+        },
+        {
+          "tmpl": "照亮范围提高 20%"
+        },
+        {
+          "tmpl": "每 10 点精魂使法术伤害提高 {v}%",
+          "min": 8,
+          "max": 12
+        }
+      ]
+    }
+  ]
+}

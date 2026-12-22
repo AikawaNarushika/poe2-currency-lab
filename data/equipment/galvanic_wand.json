@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "galvanic_wand",
+    "target": "caster",
+    "name": "电流法杖",
+    "sub": "法杖",
+    "type": "电流法杖 · 法杖 · 法系武器",
+    "icon": "base_wand06",
+    "ilvl": 82,
+    "order": 104,
+    "modPool": "Wands",
+    "req": "等级 25 · 智慧 46",
+    "implicits": [
+      {
+        "text": "获得技能：电流场"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Wands",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "不死之握",
+      "en": "Grasp of Undeath",
+      "icon": "uniq_rodofenervation",
+      "mods": [
+        {
+          "tmpl": "所有法术技能等级 +2"
+        },
+        {
+          "tmpl": "施法速度提高 15%"
+        },
+        {
+          "tmpl": "召唤生物的生命上限降低 50%"
+        },
+        {
+          "tmpl": "你施放的法术会从附近的召唤生物身上 移除 100% 的生命上限，使法术造成的伤害总增 {v}%",
+          "min": 40,
+          "max": 60
+        },
+        {
+          "tmpl": "若以此方式击败召唤生物，触发复苏躯壳"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：魔力吸取"
+        },
+        {
+          "text": "获得技能：等级 7 躯壳复苏"
+        }
+      ]
+    }
+  ]
+}

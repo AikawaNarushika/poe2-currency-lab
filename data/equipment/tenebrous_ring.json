@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "tenebrous_ring",
+    "target": "jewel",
+    "name": "暗黑戒指",
+    "sub": "戒指",
+    "type": "暗黑戒指 · 戒指 · 饰品",
+    "icon": "base_lakering4",
+    "ilvl": 80,
+    "order": 113,
+    "modPool": "Rings",
+    "implicits": [
+      {
+        "text": "允许的前缀 -2允许的后缀 +2"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Rings",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

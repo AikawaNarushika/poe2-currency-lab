@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "atmohuas_soul_core_of_retreat",
+    "target": "caster",
+    "name": "阿特莫瓦的退却灵核",
+    "sub": "法器",
+    "type": "阿特莫瓦的退却灵核 · 法器 · 法系武器",
+    "icon": "base_newsoulcoreenergyshield",
+    "ilvl": 82,
+    "order": 169,
+    "modPool": "Foci",
+    "req": "等级 50",
+    "implicits": [
+      {
+        "text": "护甲: 装备法器的能量护盾提高 40%"
+      },
+      {
+        "text": "法器: 装备身体护甲的能量护盾提高 30%"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Foci",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

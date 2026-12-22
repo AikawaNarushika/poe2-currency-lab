@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "regalia_longsword",
+    "target": "martial",
+    "name": "王权长剑",
+    "sub": "双手剑",
+    "type": "王权长剑 · 双手剑 · 军用武器",
+    "icon": "base_2hsword14",
+    "ilvl": 82,
+    "order": 410,
+    "modPool": "Two_Hand_Swords",
+    "stats": [
+      [
+        "物理伤害",
+        "63-104"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.25"
+      ],
+      [
+        "武器范围",
+        "1.6"
+      ]
+    ],
+    "req": "等级 58 · 力量 68 · 敏捷 48",
+    "implicits": [
+      {
+        "text": "造成最后一击时进行净化"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Two_Hand_Swords",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

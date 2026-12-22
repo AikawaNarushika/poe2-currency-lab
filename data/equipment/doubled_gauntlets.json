@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "doubled_gauntlets",
+    "target": "armour",
+    "name": "合钢手甲",
+    "sub": "手套",
+    "type": "合钢手甲 · 手套 · 护甲",
+    "icon": "base_glovesstrdex03",
+    "ilvl": 82,
+    "order": 742,
+    "modPool": "Gloves_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "49"
+      ],
+      [
+        "闪避值",
+        "43"
+      ]
+    ],
+    "req": "等级 33 · 力量 24 · 敏捷 24",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "死神的袭击",
+      "en": "Deathblow",
+      "icon": "uniq_deathblow",
+      "mods": [
+        {
+          "tmpl": "护甲与闪避提高 {v}%",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 5,
+          "max": 10
+        },
+        {
+          "tmpl": "每击败一名敌人获得 {v} 点生命",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "每击败一名敌人获得 {v} 点魔力",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "击败的稀有或传奇敌人每有一点威力值，获得 1 点死神之触"
+        },
+        {
+          "tmpl": "终结"
+        }
+      ]
+    }
+  ]
+}

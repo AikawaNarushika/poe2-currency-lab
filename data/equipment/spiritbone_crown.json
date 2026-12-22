@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "spiritbone_crown",
+    "target": "armour",
+    "name": "灵骨王冠",
+    "sub": "头盔",
+    "type": "灵骨王冠 · 头盔 · 护甲",
+    "icon": "base_helmetintstr06",
+    "ilvl": 82,
+    "order": 552,
+    "modPool": "Helmets_str_int",
+    "stats": [
+      [
+        "护甲",
+        "128"
+      ],
+      [
+        "能量护盾",
+        "37"
+      ]
+    ],
+    "req": "等级 45 · 力量 36 · 智慧 36",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "弧光守护者",
+      "en": "Keeper of the Arc",
+      "icon": "uniq_keeperofthearc",
+      "mods": [
+        {
+          "tmpl": "护甲与能量护盾提高 {v}%",
+          "min": 240,
+          "max": 340
+        },
+        {
+          "tmpl": "生命每秒再生 {v}",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "魔力再生率提高 {v}%",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "符文涌流"
+        }
+      ]
+    }
+  ]
+}

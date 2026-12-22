@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "golden_charm",
+    "target": "flask",
+    "name": "黄金咒符",
+    "sub": "咒符",
+    "type": "黄金咒符 · 咒符 · 药剂",
+    "icon": "base_goldencharm",
+    "ilvl": 80,
+    "order": 127,
+    "modPool": "flask",
+    "stats": [
+      [
+        "持续",
+        "1 秒"
+      ],
+      [
+        "充能",
+        "80 上限 · 每次消耗 80"
+      ]
+    ],
+    "req": "等级 50",
+    "implicits": [
+      {
+        "text": "当你击败稀有或传奇敌人时使用"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Charms",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "仪式通道",
+      "en": "Rite of Passage",
+      "icon": "uniq_goldenuniquecharm",
+      "mods": [
+        {
+          "tmpl": "Possessed by Spirit Of The [Azmeri Spirit] for (10–20) seconds on use"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "当你击败稀有或传奇敌人时使用"
+        }
+      ]
+    }
+  ]
+}

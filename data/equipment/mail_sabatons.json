@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "mail_sabatons",
+    "target": "armour",
+    "name": "锁链战靴",
+    "sub": "靴子",
+    "type": "锁链战靴 · 靴子 · 护甲",
+    "icon": "base_bootsstrdex01",
+    "ilvl": 82,
+    "order": 913,
+    "modPool": "Boots_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "22"
+      ],
+      [
+        "闪避值",
+        "17"
+      ]
+    ],
+    "req": "等级 6 · 力量 7 · 敏捷 7",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "豪侠骑士",
+      "en": "The Knight-errant",
+      "icon": "uniq_knighterrant",
+      "mods": [
+        {
+          "tmpl": "移动速度提高 10%"
+        },
+        {
+          "tmpl": "护甲与闪避提高 {v}%",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "每移动一米，获得 1 点胆魄"
+        },
+        {
+          "tmpl": "每 5 秒交替一次： 护甲提高 100% 闪避值提高 100%"
+        },
+        {
+          "tmpl": "+{v} 晕眩和异常状态阈值",
+          "min": 30,
+          "max": 50
+        }
+      ]
+    }
+  ]
+}

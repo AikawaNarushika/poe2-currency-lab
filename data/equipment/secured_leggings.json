@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "secured_leggings",
+    "target": "armour",
+    "name": "牢靠绑腿",
+    "sub": "靴子",
+    "type": "牢靠绑腿 · 靴子 · 护甲",
+    "icon": "base_bootsintstr02",
+    "ilvl": 82,
+    "order": 921,
+    "modPool": "Boots_str_int",
+    "stats": [
+      [
+        "护甲",
+        "41"
+      ],
+      [
+        "能量护盾",
+        "15"
+      ]
+    ],
+    "req": "等级 16 · 力量 14 · 智慧 14",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_str_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "覆灭之兆",
+      "en": "Wake of Destruction",
+      "icon": "uniq_wakeofdestruction",
+      "mods": [
+        {
+          "tmpl": "移动速度提高 10%"
+        },
+        {
+          "tmpl": "护甲与能量护盾提高 {v}%",
+          "min": 30,
+          "max": 60
+        },
+        {
+          "tmpl": "攻击附加 1 - {v} 基础闪电伤害",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "移动时留下感电地面，持续 8 秒"
+        }
+      ]
+    }
+  ]
+}

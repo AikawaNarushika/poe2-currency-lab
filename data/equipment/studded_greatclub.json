@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "studded_greatclub",
+    "target": "martial",
+    "name": "镶钉巨棍",
+    "sub": "双手锤",
+    "type": "镶钉巨棍 · 双手锤 · 军用武器",
+    "icon": "base_2hmace04",
+    "ilvl": 82,
+    "order": 452,
+    "modPool": "Two_Hand_Maces",
+    "stats": [
+      [
+        "物理伤害",
+        "28-42"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.15"
+      ],
+      [
+        "武器范围",
+        "1.5"
+      ]
+    ],
+    "req": "等级 16 · 力量 31",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Two_Hand_Maces",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "脑乱者",
+      "en": "Brain Rattler",
+      "icon": "uniq_brainrattler",
+      "mods": [
+        {
+          "tmpl": "附加 1 - {v} 闪电伤害",
+          "min": 110,
+          "max": 115
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "该武器的所有伤害造成触电积蓄"
+        }
+      ]
+    }
+  ]
+}

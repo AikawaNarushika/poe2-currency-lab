@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "extravagant_crossbow",
+    "target": "martial",
+    "name": "奢华战弩",
+    "sub": "战弩",
+    "type": "奢华战弩 · 战弩 · 军用武器",
+    "icon": "base_2hcrossbow13",
+    "ilvl": 82,
+    "order": 385,
+    "modPool": "Crossbows",
+    "stats": [
+      [
+        "物理伤害",
+        "37-111"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.4"
+      ],
+      [
+        "装填时间",
+        "0.95"
+      ]
+    ],
+    "req": "等级 79 · 力量 79 · 敏捷 89 · 智慧 41",
+    "implicits": [
+      {
+        "text": "融合技能有 {v}% 的几率使投射物数量翻倍",
+        "cur": 15,
+        "min": 15,
+        "max": 20
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Crossbows",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

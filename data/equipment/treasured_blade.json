@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "treasured_blade",
+    "target": "martial",
+    "name": "珍奇之刃",
+    "sub": "单手剑",
+    "type": "珍奇之刃 · 单手剑 · 军用武器",
+    "icon": "base_1hsword08",
+    "ilvl": 82,
+    "order": 105,
+    "modPool": "One_Hand_Swords",
+    "stats": [
+      [
+        "物理伤害",
+        "29-39"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.45"
+      ],
+      [
+        "武器范围",
+        "1.3"
+      ]
+    ],
+    "req": "等级 37 · 力量 32 · 敏捷 44",
+    "implicits": [
+      {
+        "text": "获得技能：招架"
+      },
+      {
+        "text": "物品稀有度提高 {v}%",
+        "cur": 15,
+        "min": 15,
+        "max": 20
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/One_Hand_Swords",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "grand_manchettes",
+    "target": "armour",
+    "name": "恢弘袖口",
+    "sub": "手套",
+    "type": "恢弘袖口 · 手套 · 护甲",
+    "icon": "base_glovesstr01",
+    "ilvl": 82,
+    "order": 2013,
+    "modPool": "Gloves_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "60"
+      ],
+      [
+        "闪避值",
+        "54"
+      ],
+      [
+        "能量护盾",
+        "17"
+      ]
+    ],
+    "req": "等级 65 · 力量 32 · 敏捷 32 · 智慧 32",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史护甲聚合页补全的底材（细分分类页未收录）"
+  },
+  "uniques": [
+    {
+      "name": "公理不存",
+      "en": "Sine Aequo",
+      "icon": "uniq_sineaequo",
+      "mods": [
+        {
+          "tmpl": "技能速度提高 {v}%",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "护甲、闪避和能量护盾提高 {v}%",
+          "min": 150,
+          "max": 200
+        },
+        {
+          "tmpl": "积蓄至 50% 时使敌人不可移动，而非 100%"
+        },
+        {
+          "tmpl": "对不可移动敌人的伤害提高 {v}%",
+          "min": 30,
+          "max": 50
+        }
+      ]
+    }
+  ]
+}

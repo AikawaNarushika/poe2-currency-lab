@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "grounding_charm",
+    "target": "flask",
+    "name": "根基咒符",
+    "sub": "咒符",
+    "type": "根基咒符 · 咒符 · 药剂",
+    "icon": "base_groundingcharm",
+    "ilvl": 80,
+    "order": 123,
+    "modPool": "flask",
+    "stats": [
+      [
+        "持续",
+        "3 秒"
+      ],
+      [
+        "充能",
+        "40 上限 · 每次消耗 30"
+      ]
+    ],
+    "req": "等级 32",
+    "implicits": [
+      {
+        "text": "陷入感电时自动使用"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Charms",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "黑猫",
+      "en": "The Black Cat",
+      "icon": "uniq_groundinguniquecharm",
+      "mods": [
+        {
+          "tmpl": "持续时间延长 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "效果期间，敌人对你的击中闪电伤害不幸"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "陷入感电时自动使用"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "plated_raiment",
+    "target": "armour",
+    "name": "嵌板之衣",
+    "sub": "胸甲",
+    "type": "嵌板之衣 · 胸甲 · 护甲",
+    "icon": "base_bodyint12",
+    "ilvl": 82,
+    "order": 446,
+    "modPool": "Body_Armours_int",
+    "stats": [
+      [
+        "能量护盾",
+        "126"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ]
+    ],
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2.site/",
+    "contributor": "poe2db-harvest",
+    "note": "poe2.site 补充底材（旧版 / 额外底材）"
+  }
+}

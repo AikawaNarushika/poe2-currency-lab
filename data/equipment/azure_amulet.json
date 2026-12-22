@@ -10,16 +10,86 @@
     "ilvl": 80,
     "order": 18,
     "modPool": "Amulets",
-    "implicits": [{"text": "魔力再生率提高 {v}%", "cur": 20, "min": 20, "max": 30}]
+    "implicits": [
+      {
+        "text": "魔力再生率提高 {v}%",
+        "cur": 20,
+        "min": 20,
+        "max": 30
+      }
+    ]
   },
   "unique": {
     "name": "永恒凝望",
     "en": "The Everlasting Gaze",
     "icon": "uniq_azure_amulet",
-    "mods": [{"tmpl": "+{v} 魔力上限", "min": 40, "max": 60}, {"tmpl": "生命每秒再生 {v}", "min": 4, "max": 6}, {"tmpl": "魔力再生率提高 {v}%", "min": 40, "max": 60}, {"tmpl": "获得等同魔力上限 {v}% 的额外能量护盾", "min": 4, "max": 6}, {"tmpl": "狂热誓言"}]
+    "mods": [
+      {
+        "tmpl": "+{v} 魔力上限",
+        "min": 40,
+        "max": 60
+      },
+      {
+        "tmpl": "生命每秒再生 {v}",
+        "min": 4,
+        "max": 6
+      },
+      {
+        "tmpl": "魔力再生率提高 {v}%",
+        "min": 40,
+        "max": 60
+      },
+      {
+        "tmpl": "获得等同魔力上限 {v}% 的额外能量护盾",
+        "min": 4,
+        "max": 6
+      },
+      {
+        "tmpl": "狂热誓言"
+      }
+    ]
   },
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "恩吉尔的和谐",
+      "en": "Ungils Harmony",
+      "icon": "uniq_ungilsharmony",
+      "mods": [
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "暴击率提高 {v}%",
+          "min": 100,
+          "max": 200
+        },
+        {
+          "tmpl": "+{v} 晕眩阈值",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "你没有暴击伤害加成"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "魔力再生率提高 {v}%",
+          "min": 20,
+          "max": 30
+        }
+      ]
+    }
+  ]
 }

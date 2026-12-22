@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "ring",
+    "target": "jewel",
+    "name": "戒指",
+    "sub": "戒指",
+    "type": "戒指 · 戒指 · 饰品",
+    "icon": "base_mirrorring",
+    "ilvl": 80,
+    "order": 112,
+    "modPool": "Rings",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Rings",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "卡兰德之触",
+      "en": "Kalandras Touch",
+      "icon": "uniq_mirrorring",
+      "mods": [
+        {
+          "tmpl": "映射另一枚戒指"
+        }
+      ]
+    },
+    {
+      "name": "萨芙琳的决心",
+      "en": "Safrins Resolve",
+      "icon": "uniq_emberheartseal",
+      "mods": [
+        {
+          "tmpl": "你只能在该物品中镶嵌红玉珠宝"
+        },
+        {
+          "tmpl": "物品稀有度提高 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "+{v} 全属性",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "每件有火焰抗性词缀的装备物品，使冰霜与闪电抗性 +{v}%",
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "name": "埃斯特拉的道路",
+      "en": "Eshteras Path",
+      "icon": "uniq_rimeveilseal",
+      "mods": [
+        {
+          "tmpl": "你只能在该物品中镶嵌蓝玉珠宝"
+        },
+        {
+          "tmpl": "物品稀有度提高 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "+{v} 全属性",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "每件有闪电抗性词缀的装备物品，使火焰与冰霜抗性 +{v}%",
+          "min": 5,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "name": "寨达的长寿",
+      "en": "Zaidas Longevity",
+      "icon": "uniq_stormforgedseal",
+      "mods": [
+        {
+          "tmpl": "你只能在该物品中镶嵌翡翠珠宝"
+        },
+        {
+          "tmpl": "物品稀有度提高 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "+{v} 全属性",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "每件有冰霜抗性词缀的装备物品，使火焰与闪电抗性 +{v}%",
+          "min": 5,
+          "max": 10
+        }
+      ]
+    }
+  ]
+}

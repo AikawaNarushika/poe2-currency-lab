@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "deified_crest_shield",
+    "target": "armour",
+    "name": "神尊纹章盾",
+    "sub": "盾牌（纹章盾）",
+    "type": "神尊纹章盾 · 盾牌（纹章盾） · 护甲",
+    "icon": "base_crest11",
+    "ilvl": 82,
+    "order": 1224,
+    "modPool": "Shields_str_int",
+    "stats": [
+      [
+        "格挡几率",
+        "25%"
+      ],
+      [
+        "护甲",
+        "105"
+      ],
+      [
+        "能量护盾",
+        "29"
+      ],
+      [
+        "基础移动速度",
+        "-0.015"
+      ]
+    ],
+    "req": "等级 61 · 力量 48 · 智慧 48",
+    "implicits": [
+      {
+        "text": "获得技能：架盾"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Crest_Shields",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "幻芒圣盾",
+      "en": "Aegis Aurora",
+      "icon": "uniq_aegisaurora",
+      "mods": [
+        {
+          "tmpl": "护甲与能量护盾提高 {v}%",
+          "min": 200,
+          "max": 300
+        },
+        {
+          "tmpl": "+5% 冰霜抗性上限"
+        },
+        {
+          "tmpl": "所有元素抗性 +{v}%",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "格挡时，在 4 秒内回复等同于护甲 2% 的能量护盾"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：架盾"
+        }
+      ]
+    }
+  ]
+}

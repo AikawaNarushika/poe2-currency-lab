@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "shaded_mask",
+    "target": "armour",
+    "name": "影蔽之面",
+    "sub": "头盔",
+    "type": "影蔽之面 · 头盔 · 护甲",
+    "icon": "base_helmetdexint07",
+    "ilvl": 82,
+    "order": 586,
+    "modPool": "Helmets_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "137"
+      ],
+      [
+        "能量护盾",
+        "43"
+      ]
+    ],
+    "req": "等级 54 · 敏捷 42 · 智慧 42",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "费德里奥",
+      "en": "Fidelio",
+      "icon": "uniq_fidelio",
+      "mods": [
+        {
+          "tmpl": "闪避与能量护盾提高 {v}%",
+          "min": 100,
+          "max": 120
+        },
+        {
+          "tmpl": "+{v} 敏捷和智慧",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "若近期打破过潜行状态，受到偏转击中的几率为幸运"
+        },
+        {
+          "tmpl": "打破潜行状态时，使在场的敌人惊愕"
+        },
+        {
+          "tmpl": "你的印记激活时，触发谢幕"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 13 华丽谢幕"
+        }
+      ]
+    }
+  ]
+}

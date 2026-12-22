@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "conscripted_instrument",
+    "target": "martial",
+    "name": "征召之器",
+    "sub": "战弩",
+    "type": "征召之器 · 战弩 · 军用武器",
+    "icon": "base_2hcrossbow06",
+    "ilvl": 82,
+    "order": 374,
+    "modPool": "Crossbows",
+    "stats": [
+      [
+        "物理伤害",
+        "28-96"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.65"
+      ],
+      [
+        "装填时间",
+        "0.7"
+      ]
+    ],
+    "req": "等级 65 · 力量 89 · 敏捷 89",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Crossbows",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "悔恨",
+      "en": "Penance",
+      "icon": "uniq_vampiriccrossbow",
+      "mods": [
+        {
+          "tmpl": "物理伤害提高 {v}%",
+          "min": 250,
+          "max": 300
+        },
+        {
+          "tmpl": "投射物速度提高 {v}%",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "攻击速度降低 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "你可以对目标施加的穿刺上限 +{v}",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "未激活的弹药技能每秒超载一支弩箭"
+        },
+        {
+          "tmpl": "被此武器击败的敌人会爆炸，并且该敌人身上每有一层穿刺，对 2 米范围内的目标造成等同于其生命上限 1% 的物理伤害"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：刻纹尖桩"
+        }
+      ]
+    }
+  ]
+}

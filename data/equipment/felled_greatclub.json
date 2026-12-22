@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "felled_greatclub",
+    "target": "martial",
+    "name": "伐采巨棍",
+    "sub": "双手锤",
+    "type": "伐采巨棍 · 双手锤 · 军用武器",
+    "icon": "base_2hmace01",
+    "ilvl": 82,
+    "order": 489,
+    "modPool": "Two_Hand_Maces",
+    "stats": [
+      [
+        "物理伤害",
+        "11-15"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.2"
+      ],
+      [
+        "武器范围",
+        "1.5"
+      ]
+    ],
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Two_Hand_Maces",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "猎猪大棒",
+      "en": "Hoghunt",
+      "icon": "uniq_hoghunt",
+      "mods": [
+        {
+          "tmpl": "附加 16–20 至 23–27 物理伤害"
+        },
+        {
+          "tmpl": "暴击几率 +15%"
+        },
+        {
+          "tmpl": "攻击速度降低 10%"
+        },
+        {
+          "tmpl": "+10 力量"
+        },
+        {
+          "tmpl": "暴击造成瘫痪"
+        }
+      ]
+    }
+  ]
+}

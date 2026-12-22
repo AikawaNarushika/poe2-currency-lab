@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "mantled_mail",
+    "target": "armour",
+    "name": "斗篷锁甲",
+    "sub": "胸甲",
+    "type": "斗篷锁甲 · 胸甲 · 护甲",
+    "icon": "base_bodystrdex04",
+    "ilvl": 82,
+    "order": 249,
+    "modPool": "Body_Armours_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "230"
+      ],
+      [
+        "闪避值",
+        "208"
+      ],
+      [
+        "基础移动速度",
+        "-0.04"
+      ]
+    ],
+    "req": "等级 54 · 力量 48 · 敏捷 48",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

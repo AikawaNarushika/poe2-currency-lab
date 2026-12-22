@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "blunt_quiver",
+    "target": "martial",
+    "name": "钝矢箭袋",
+    "sub": "箭袋",
+    "type": "钝矢箭袋 · 箭袋 · 军用武器",
+    "icon": "base_quiverblunt",
+    "ilvl": 82,
+    "order": 391,
+    "modPool": "Quivers",
+    "req": "等级 33",
+    "implicits": [
+      {
+        "text": "晕眩积蓄值提高 {v}%",
+        "cur": 25,
+        "min": 25,
+        "max": 40
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Quivers",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "寒锋之卫",
+      "en": "Rearguard",
+      "icon": "uniq_rearguard",
+      "mods": [
+        {
+          "tmpl": "攻击附加 7–11 至 14–20 物理伤害"
+        },
+        {
+          "tmpl": "+{v} 护甲",
+          "min": 150,
+          "max": 200
+        },
+        {
+          "tmpl": "投射物速度提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "格挡几率 +{v}%",
+          "min": 15,
+          "max": 25
+        }
+      ],
+      "implicits": [
+        {
+          "text": "晕眩积蓄值提高 {v}%",
+          "min": 25,
+          "max": 40
+        }
+      ]
+    }
+  ]
+}

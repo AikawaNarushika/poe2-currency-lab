@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "stone_greaves",
+    "target": "armour",
+    "name": "坚石胫甲",
+    "sub": "靴子",
+    "type": "坚石胫甲 · 靴子 · 护甲",
+    "icon": "base_bootsstr05",
+    "ilvl": 82,
+    "order": 937,
+    "modPool": "Boots_str",
+    "stats": [
+      [
+        "护甲",
+        "133"
+      ]
+    ],
+    "req": "等级 33 · 力量 45",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "怒火降生",
+      "en": "Birth of Fury",
+      "icon": "uniq_birthoffury",
+      "mods": [
+        {
+          "tmpl": "移动速度提高 20%"
+        },
+        {
+          "tmpl": "+{v} 护甲",
+          "min": 40,
+          "max": 60
+        },
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 40,
+          "max": 60
+        },
+        {
+          "tmpl": "火焰抗性 +{v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "+25% 的护甲同样作用于火焰伤害"
+        },
+        {
+          "tmpl": "你不被易燃影响"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 9 火焰行者"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "death_mask",
+    "target": "armour",
+    "name": "死神之面",
+    "sub": "头盔",
+    "type": "死神之面 · 头盔 · 护甲",
+    "icon": "base_helmetdexint08",
+    "ilvl": 82,
+    "order": 638,
+    "modPool": "Helmets_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "153"
+      ],
+      [
+        "能量护盾",
+        "47"
+      ]
+    ],
+    "req": "等级 61 · 敏捷 48 · 智慧 48",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "智者之秘",
+      "en": "Mind of the Council",
+      "icon": "uniq_mindofthecouncil",
+      "mods": [
+        {
+          "tmpl": "闪避与能量护盾提高 {v}%",
+          "min": 150,
+          "max": 200
+        },
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 60,
+          "max": 90
+        },
+        {
+          "tmpl": "闪电抗性 +{v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "攻击额外消耗 6% 的魔力上限"
+        },
+        {
+          "tmpl": "攻击附加闪电伤害上限，数值相当于魔力上限的 {v}%",
+          "min": 6,
+          "max": 9
+        }
+      ]
+    }
+  ]
+}

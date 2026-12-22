@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_wrapped_quarterstaff",
+    "target": "martial",
+    "name": "符文裹布节杖",
+    "sub": "长棍",
+    "type": "符文裹布节杖 · 长棍 · 军用武器",
+    "icon": "base_warstaff01",
+    "ilvl": 82,
+    "order": 497,
+    "modPool": "Quarterstaves",
+    "stats": [
+      [
+        "物理伤害",
+        "85-141"
+      ],
+      [
+        "暴击率",
+        "10%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.4"
+      ],
+      [
+        "武器范围",
+        "1.4"
+      ]
+    ],
+    "req": "等级 38 · 敏捷 54 · 智慧 23",
+    "implicits": [
+      {
+        "text": "你造成的流血强度提高 50%"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Quarterstaves",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

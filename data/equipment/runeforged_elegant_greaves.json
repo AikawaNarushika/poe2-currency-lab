@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_elegant_greaves",
+    "target": "armour",
+    "name": "符文雅致胫甲",
+    "sub": "靴子",
+    "type": "符文雅致胫甲 · 靴子 · 护甲",
+    "icon": "base_bootsstr04",
+    "ilvl": 82,
+    "order": 1000,
+    "modPool": "Boots_str",
+    "stats": [
+      [
+        "护甲",
+        "189"
+      ],
+      [
+        "符文结界",
+        "45"
+      ]
+    ],
+    "req": "等级 54 · 力量 72",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

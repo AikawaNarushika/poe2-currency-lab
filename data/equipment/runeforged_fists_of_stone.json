@@ -1,0 +1,30 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_fists_of_stone",
+    "target": "armour",
+    "name": "符文石拳",
+    "sub": "手套",
+    "type": "符文石拳 · 手套 · 护甲",
+    "icon": "base_glovesdexint01",
+    "ilvl": 82,
+    "order": 2017,
+    "modPool": "Gloves_dex_int",
+    "implicits": [
+      {
+        "text": "每有 2 级玩家等级，+2 闪避值"
+      },
+      {
+        "text": "每有 2 级玩家等级，+1 能量护盾上限"
+      },
+      {
+        "text": "每有 2 级玩家等级，+1 符文结界上限"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史护甲聚合页补全的底材（细分分类页未收录）"
+  }
+}

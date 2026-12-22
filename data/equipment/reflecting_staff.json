@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "reflecting_staff",
+    "target": "caster",
+    "name": "反射长杖",
+    "sub": "长杖",
+    "type": "反射长杖 · 长杖 · 法系武器",
+    "icon": "base_staff02",
+    "ilvl": 82,
+    "order": 131,
+    "modPool": "Staves",
+    "req": "等级 70 · 智慧 114",
+    "implicits": [
+      {
+        "text": "获得技能：折射之镜"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Staves",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "阿兹里的统治",
+      "en": "Atziris Rule",
+      "icon": "uniq_atziristaff",
+      "mods": [
+        {
+          "tmpl": "生命上限提高 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "所有被腐化法术技能宝石等级提高 +{v}",
+          "min": 3,
+          "max": 5
+        },
+        {
+          "tmpl": "施法速度提高 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "+{v} 智慧",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "消耗生命的法术获得 {v}% 的额外物理伤害",
+          "min": 80,
+          "max": 120
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：折射之镜"
+        }
+      ]
+    }
+  ]
+}

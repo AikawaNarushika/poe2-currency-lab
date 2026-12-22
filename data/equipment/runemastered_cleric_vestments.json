@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runemastered_cleric_vestments",
+    "target": "armour",
+    "name": "符文师匠圣徒长衣",
+    "sub": "胸甲",
+    "type": "符文师匠圣徒长衣 · 胸甲 · 护甲",
+    "icon": "base_bodyintstr07",
+    "ilvl": 82,
+    "order": 270,
+    "modPool": "Body_Armours_str_int",
+    "stats": [
+      [
+        "护甲",
+        "187"
+      ],
+      [
+        "能量护盾",
+        "53"
+      ],
+      [
+        "基础移动速度",
+        "-0.04"
+      ],
+      [
+        "符文结界",
+        "75"
+      ]
+    ],
+    "req": "等级 55 · 力量 49 · 智慧 49",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

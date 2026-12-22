@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "feathered_tiara",
+    "target": "armour",
+    "name": "羽饰冠冕",
+    "sub": "头盔",
+    "type": "羽饰冠冕 · 头盔 · 护甲",
+    "icon": "base_helmetint05",
+    "ilvl": 82,
+    "order": 513,
+    "modPool": "Helmets_int",
+    "stats": [
+      [
+        "能量护盾",
+        "54"
+      ]
+    ],
+    "req": "等级 33 · 智慧 48",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "缝合恶魔面罩",
+      "en": "Mask of the Stitched Demon",
+      "icon": "uniq_maskofthestitcheddemon",
+      "mods": [
+        {
+          "tmpl": "能量护盾提高 {v}%",
+          "min": 120,
+          "max": 160
+        },
+        {
+          "tmpl": "混沌抗性 +{v}%",
+          "min": 17,
+          "max": 23
+        },
+        {
+          "tmpl": "无法拥有能量护盾"
+        },
+        {
+          "tmpl": "每点能量护盾上限每秒再生 0.05 生命"
+        }
+      ]
+    }
+  ]
+}

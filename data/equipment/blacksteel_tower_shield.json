@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "blacksteel_tower_shield",
+    "target": "armour",
+    "name": "黑钢塔盾",
+    "sub": "盾牌（塔盾）",
+    "type": "黑钢塔盾 · 盾牌（塔盾） · 护甲",
+    "icon": "base_tower13",
+    "ilvl": 82,
+    "order": 1133,
+    "modPool": "Shields_str",
+    "stats": [
+      [
+        "格挡几率",
+        "26%"
+      ],
+      [
+        "护甲",
+        "192"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ]
+    ],
+    "req": "等级 61 · 力量 86",
+    "implicits": [
+      {
+        "text": "获得技能：架盾"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Tower_Shields",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "五芒屏障",
+      "en": "Chernobogs Pillar",
+      "icon": "uniq_chernobogspillar",
+      "mods": [
+        {
+          "tmpl": "护甲提高 {v}%",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "每 1% 格挡几率获得相当于伤害 1% 的火焰伤害"
+        },
+        {
+          "tmpl": "火焰抗性 +{v}%",
+          "min": 30,
+          "max": 40
+        },
+        {
+          "tmpl": "混沌抗性 +{v}%",
+          "min": 23,
+          "max": 29
+        },
+        {
+          "tmpl": "+{v} 晕眩阈值",
+          "min": 150,
+          "max": 200
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：架盾"
+        }
+      ]
+    }
+  ]
+}

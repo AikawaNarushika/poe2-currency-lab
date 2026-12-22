@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "tonal_focus",
+    "target": "caster",
+    "name": "音调法器",
+    "sub": "法器",
+    "type": "音调法器 · 法器 · 法系武器",
+    "icon": "base_focus05",
+    "ilvl": 82,
+    "order": 152,
+    "modPool": "Foci",
+    "stats": [
+      [
+        "能量护盾",
+        "26"
+      ]
+    ],
+    "req": "等级 22 · 智慧 33",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Foci",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "毒蛇的训诫",
+      "en": "Serpents Lesson",
+      "icon": "uniq_tonesoffate",
+      "mods": [
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "达到或低于魔力上限的 35% 时将你视作低血"
+        },
+        {
+          "tmpl": "达到或低于生命上限的 35% 时将你视作低魔"
+        }
+      ]
+    }
+  ]
+}

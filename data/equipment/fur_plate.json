@@ -1,0 +1,68 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "fur_plate",
+    "target": "armour",
+    "name": "覆皮之铠",
+    "sub": "胸甲",
+    "type": "覆皮之铠 · 胸甲 · 护甲",
+    "icon": "base_bodystr02",
+    "ilvl": 82,
+    "order": 103,
+    "modPool": "Body_Armours_str",
+    "stats": [
+      [
+        "护甲",
+        "66"
+      ],
+      [
+        "基础移动速度",
+        "-0.05"
+      ]
+    ],
+    "req": "等级 4 · 力量 10",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "黑髻",
+      "en": "Blackbraid",
+      "icon": "uniq_blackbraid",
+      "mods": [
+        {
+          "tmpl": "+{v} 护甲",
+          "min": 40,
+          "max": 60
+        },
+        {
+          "tmpl": "+{v} 力量",
+          "min": 5,
+          "max": 15
+        },
+        {
+          "tmpl": "+{v} 智慧",
+          "min": 5,
+          "max": 15
+        },
+        {
+          "tmpl": "所有元素抗性 +10%"
+        },
+        {
+          "tmpl": "+{v}% 的护甲同样作用于元素伤害",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "+{v} 晕眩阈值",
+          "min": 40,
+          "max": 60
+        }
+      ]
+    }
+  ]
+}

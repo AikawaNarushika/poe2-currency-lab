@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "jade_talisman",
+    "target": "martial",
+    "name": "翡翠魔符",
+    "sub": "魔符",
+    "type": "翡翠魔符 · 魔符 · 军用武器",
+    "icon": "base_lumberingtalisman",
+    "ilvl": 82,
+    "order": 312,
+    "modPool": "Talismans",
+    "stats": [
+      [
+        "物理伤害",
+        "92-138"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.1"
+      ],
+      [
+        "武器范围",
+        "1.2"
+      ]
+    ],
+    "req": "等级 78 · 力量 109 · 智慧 65",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Talismans",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

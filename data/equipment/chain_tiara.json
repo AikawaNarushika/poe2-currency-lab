@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "chain_tiara",
+    "target": "armour",
+    "name": "锁链冠冕",
+    "sub": "头盔",
+    "type": "锁链冠冕 · 头盔 · 护甲",
+    "icon": "base_helmetint04",
+    "ilvl": 82,
+    "order": 496,
+    "modPool": "Helmets_int",
+    "stats": [
+      [
+        "能量护盾",
+        "47"
+      ]
+    ],
+    "req": "等级 26 · 智慧 38",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "禁域面容",
+      "en": "Sandstorm Visage",
+      "icon": "uniq_sandstormvisage",
+      "mods": [
+        {
+          "tmpl": "+{v} 能量护盾上限",
+          "min": 80,
+          "max": 120
+        },
+        {
+          "tmpl": "+{v} 敏捷",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "在场的敌人被致盲"
+        },
+        {
+          "tmpl": "每秒对在场的敌人施加暴击弱点，持续 {v} 秒",
+          "min": 15,
+          "max": 20
+        }
+      ]
+    }
+  ]
+}

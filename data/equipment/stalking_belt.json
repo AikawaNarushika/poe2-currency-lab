@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "stalking_belt",
+    "target": "belt",
+    "name": "追踪腰带",
+    "sub": "腰带",
+    "type": "追踪腰带 · 腰带 · 饰品",
+    "icon": "base_stalkingbelt",
+    "ilvl": 80,
+    "order": 104,
+    "modPool": "Belts",
+    "req": "等级 50",
+    "implicits": [
+      {
+        "text": "具有 {v} 个咒符位",
+        "cur": 1,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "text": "具有 1 个咒符位"
+      },
+      {
+        "text": "此物品可作为鞋子获得镶嵌物的加成"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Belts",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

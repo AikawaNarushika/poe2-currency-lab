@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "grasping_ring",
+    "target": "jewel",
+    "name": "贪婪戒指",
+    "sub": "戒指",
+    "type": "贪婪戒指 · 戒指 · 饰品",
+    "icon": "base_breachlordringformless",
+    "ilvl": 80,
+    "order": 108,
+    "modPool": "Rings",
+    "req": "等级 40",
+    "implicits": [
+      {
+        "text": "此物品可作为手套获得镶嵌物的加成"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Rings",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

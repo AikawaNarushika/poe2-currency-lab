@@ -1,0 +1,49 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "bladed_spear",
+    "target": "martial",
+    "name": "剑刃长矛",
+    "sub": "长矛",
+    "type": "剑刃长矛 · 长矛 · 军用武器",
+    "icon": "base_1hspear11",
+    "ilvl": 82,
+    "order": 226,
+    "modPool": "Spears",
+    "stats": [
+      [
+        "物理伤害",
+        "33-62"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.5"
+      ],
+      [
+        "武器范围",
+        "1.5"
+      ]
+    ],
+    "req": "等级 54 · 力量 30 · 敏捷 75",
+    "implicits": [
+      {
+        "text": "获得技能：战矛飞掷"
+      },
+      {
+        "text": "造成致命一击时，敌人身上 {v}% 的失血转化为生命偷取",
+        "cur": 15,
+        "min": 15,
+        "max": 20
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Spears",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "refined_breach_ring",
+    "target": "jewel",
+    "name": "精炼裂隙戒指",
+    "sub": "戒指",
+    "type": "精炼裂隙戒指 · 戒指 · 饰品",
+    "icon": "base_breachring",
+    "ilvl": 80,
+    "order": 105,
+    "modPool": "Rings",
+    "req": "等级 40",
+    "implicits": [
+      {
+        "text": "品质上限 +25%"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Rings",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

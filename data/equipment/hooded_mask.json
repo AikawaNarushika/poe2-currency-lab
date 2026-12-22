@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "hooded_mask",
+    "target": "armour",
+    "name": "兜帽之面",
+    "sub": "头盔",
+    "type": "兜帽之面 · 头盔 · 护甲",
+    "icon": "base_helmetdexint03",
+    "ilvl": 82,
+    "order": 479,
+    "modPool": "Helmets_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "46"
+      ],
+      [
+        "能量护盾",
+        "19"
+      ]
+    ],
+    "req": "等级 16 · 敏捷 15 · 智慧 15",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "共鸣之面",
+      "en": "Leer Cast",
+      "icon": "uniq_leercast",
+      "mods": [
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "在场的友军造成的伤害提高 50%"
+        },
+        {
+          "tmpl": "+{v} 敏捷",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "伤害降低 25%"
+        }
+      ]
+    }
+  ]
+}

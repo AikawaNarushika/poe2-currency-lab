@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "amethyst_charm",
+    "target": "flask",
+    "name": "紫晶咒符",
+    "sub": "咒符",
+    "type": "紫晶咒符 · 咒符 · 药剂",
+    "icon": "base_amethystcharm",
+    "ilvl": 80,
+    "order": 126,
+    "modPool": "flask",
+    "stats": [
+      [
+        "持续",
+        "4 秒"
+      ],
+      [
+        "充能",
+        "40 上限 · 每次消耗 30"
+      ]
+    ],
+    "req": "等级 40",
+    "implicits": [
+      {
+        "text": "当你受到击中混沌伤害时使用"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Charms",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "遗弃手镯",
+      "en": "Forsaken Bangle",
+      "icon": "uniq_chaosuniquecharm",
+      "mods": [
+        {
+          "tmpl": "持续时间延长 {v}%",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "效果期间，你被击中时阻挡的混沌伤害的 50% 吸纳为生命和魔力"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "当你受到击中混沌伤害时使用"
+        }
+      ]
+    }
+  ]
+}

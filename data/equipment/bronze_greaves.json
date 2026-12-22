@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "bronze_greaves",
+    "target": "armour",
+    "name": "青铜胫甲",
+    "sub": "靴子",
+    "type": "青铜胫甲 · 靴子 · 护甲",
+    "icon": "base_bootsstr03",
+    "ilvl": 82,
+    "order": 930,
+    "modPool": "Boots_str",
+    "stats": [
+      [
+        "护甲",
+        "74"
+      ]
+    ],
+    "req": "等级 16 · 力量 23",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "无尽之距",
+      "en": "The Infinite Pursuit",
+      "icon": "uniq_theinfinitepursuit",
+      "mods": [
+        {
+          "tmpl": "移动速度提高 15%"
+        },
+        {
+          "tmpl": "护甲提高 {v}%",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 80,
+          "max": 100
+        },
+        {
+          "tmpl": "危害暴击率提高 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "危害暴击伤害加成提高 50%"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 5 骨矛大阵"
+        }
+      ]
+    }
+  ]
+}

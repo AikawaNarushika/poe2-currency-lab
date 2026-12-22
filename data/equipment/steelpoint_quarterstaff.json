@@ -1,0 +1,69 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "steelpoint_quarterstaff",
+    "target": "martial",
+    "name": "钢缘节杖",
+    "sub": "长棍",
+    "type": "钢缘节杖 · 长棍 · 军用武器",
+    "icon": "base_warstaff06",
+    "ilvl": 82,
+    "order": 493,
+    "modPool": "Quarterstaves",
+    "stats": [
+      [
+        "物理伤害",
+        "27-49"
+      ],
+      [
+        "暴击率",
+        "10%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.35"
+      ],
+      [
+        "武器范围",
+        "1.4"
+      ]
+    ],
+    "req": "等级 28 · 敏捷 41 · 智慧 18",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Quarterstaves",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "纳吉尔的审判",
+      "en": "Nazirs Judgement",
+      "icon": "uniq_nazirsjudgement",
+      "mods": [
+        {
+          "tmpl": "附加 30–36 至 75–81 物理伤害"
+        },
+        {
+          "tmpl": "+{v} 命中值",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "tmpl": "晕眩持续时间延长 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "击中时使目标恍惚"
+        },
+        {
+          "tmpl": "对重度晕眩的敌人的近战伤害提高 {v}%",
+          "min": 35,
+          "max": 50
+        }
+      ]
+    }
+  ]
+}

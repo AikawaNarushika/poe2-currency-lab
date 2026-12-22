@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "omen_sceptre",
+    "target": "caster",
+    "name": "预兆权杖",
+    "sub": "权杖",
+    "type": "预兆权杖 · 权杖 · 法系武器",
+    "icon": "base_sceptre04",
+    "ilvl": 82,
+    "order": 135,
+    "modPool": "Sceptres",
+    "stats": [
+      [
+        "投掷时间",
+        "0.80 秒"
+      ],
+      [
+        "引爆类型",
+        "邻近"
+      ],
+      [
+        "精魂",
+        "100"
+      ]
+    ],
+    "req": "等级 16 · 力量 12 · 智慧 25",
+    "implicits": [
+      {
+        "text": "获得技能：怨毒"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Sceptres",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "力量的源泉",
+      "en": "Font of Power",
+      "icon": "uniq_fontofpower",
+      "mods": [
+        {
+          "tmpl": "该装备精魂提高 {v}%",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 40,
+          "max": 60
+        },
+        {
+          "tmpl": "魔力再生率提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "在场的队伍成员施放法术时， 你献祭 20% 的魔力并使其偷取等量的魔力"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：怨毒"
+        }
+      ]
+    }
+  ]
+}

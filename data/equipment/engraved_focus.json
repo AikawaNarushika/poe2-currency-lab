@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "engraved_focus",
+    "target": "caster",
+    "name": "铭刻法器",
+    "sub": "法器",
+    "type": "铭刻法器 · 法器 · 法系武器",
+    "icon": "base_focus04",
+    "ilvl": 82,
+    "order": 150,
+    "modPool": "Foci",
+    "stats": [
+      [
+        "能量护盾",
+        "22"
+      ]
+    ],
+    "req": "等级 16 · 智慧 25",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Foci",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "不洁召唤",
+      "en": "Carrion Call",
+      "icon": "uniq_carrioncall",
+      "mods": [
+        {
+          "tmpl": "+{v} 能量护盾上限",
+          "min": 30,
+          "max": 40
+        },
+        {
+          "tmpl": "召唤生物的生命上限提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "魔力再生率提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "召唤生物的伤害提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "召唤生物的抗性与你相同"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "khanda",
+    "target": "martial",
+    "name": "坎达之剑",
+    "sub": "双手剑",
+    "type": "坎达之剑 · 双手剑 · 军用武器",
+    "icon": "base_2hsword05",
+    "ilvl": 82,
+    "order": 422,
+    "modPool": "Two_Hand_Swords",
+    "stats": [
+      [
+        "物理伤害",
+        "72-133"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.2"
+      ],
+      [
+        "武器范围",
+        "1.6"
+      ]
+    ],
+    "req": "等级 77 · 力量 100 · 敏捷 71",
+    "implicits": [
+      {
+        "text": "击中时粉碎敌人 {v} 点护甲",
+        "cur": 100,
+        "min": 100,
+        "max": 150
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Two_Hand_Swords",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

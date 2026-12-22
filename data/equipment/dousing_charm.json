@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "dousing_charm",
+    "target": "flask",
+    "name": "浸润咒符",
+    "sub": "咒符",
+    "type": "浸润咒符 · 咒符 · 药剂",
+    "icon": "base_dousingcharm",
+    "ilvl": 80,
+    "order": 124,
+    "modPool": "flask",
+    "stats": [
+      [
+        "持续",
+        "3 秒"
+      ],
+      [
+        "充能",
+        "40 上限 · 每次消耗 30"
+      ]
+    ],
+    "req": "等级 32",
+    "implicits": [
+      {
+        "text": "被点燃时自动使用"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Charms",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "贝拉的苦楚",
+      "en": "Beiras Anguish",
+      "icon": "uniq_dousinguniquecharm",
+      "mods": [
+        {
+          "tmpl": "击败敌人时有 {v}% 的几率获得一点充能",
+          "min": 20,
+          "max": 25
+        },
+        {
+          "tmpl": "使用时造成持续 4 秒的燃烧地面，地面点燃敌人时造成等同你生命上限 500% 的火焰伤害"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "被点燃时自动使用"
+        }
+      ]
+    }
+  ]
+}

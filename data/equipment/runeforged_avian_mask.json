@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_avian_mask",
+    "target": "armour",
+    "name": "符文飞羽面具",
+    "sub": "头盔",
+    "type": "符文飞羽面具 · 头盔 · 护甲",
+    "icon": "base_helmetdexint05",
+    "ilvl": 82,
+    "order": 632,
+    "modPool": "Helmets_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "125"
+      ],
+      [
+        "能量护盾",
+        "39"
+      ],
+      [
+        "符文结界",
+        "91"
+      ]
+    ],
+    "req": "等级 59 · 敏捷 46 · 智慧 46",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

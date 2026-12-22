@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "wicker_tiara",
+    "target": "armour",
+    "name": "柳枝冠冕",
+    "sub": "头盔",
+    "type": "柳枝冠冕 · 头盔 · 护甲",
+    "icon": "base_helmetint02",
+    "ilvl": 82,
+    "order": 467,
+    "modPool": "Helmets_int",
+    "stats": [
+      [
+        "能量护盾",
+        "29"
+      ]
+    ],
+    "req": "等级 10 · 智慧 17",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "吞噬者王冠",
+      "en": "The Devouring Diadem",
+      "icon": "uniq_devouringdiadem",
+      "mods": [
+        {
+          "tmpl": "能量护盾提高 {v}%",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 40,
+          "max": 60
+        },
+        {
+          "tmpl": "+{v} 智慧",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "混沌抗性 +{v}%",
+          "min": 13,
+          "max": 19
+        },
+        {
+          "tmpl": "每 3 秒消耗附近的一个灵柩，并恢复 20% 的生命"
+        }
+      ]
+    }
+  ]
+}

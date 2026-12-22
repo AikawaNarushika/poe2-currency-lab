@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "veteran_sabatons",
+    "target": "armour",
+    "name": "老兵战靴",
+    "sub": "靴子",
+    "type": "老兵战靴 · 靴子 · 护甲",
+    "icon": "base_bootsstrdex01",
+    "ilvl": 82,
+    "order": 1048,
+    "modPool": "Boots_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "134"
+      ],
+      [
+        "闪避值",
+        "122"
+      ]
+    ],
+    "req": "等级 65 · 力量 47 · 敏捷 47",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

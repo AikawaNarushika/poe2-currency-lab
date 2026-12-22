@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "giant_mana_flask",
+    "target": "flask",
+    "name": "巨型魔力药剂",
+    "sub": "魔力药剂",
+    "type": "巨型魔力药剂 · 魔力药剂 · 药剂",
+    "icon": "base_flaskmana05",
+    "ilvl": 80,
+    "order": 110,
+    "modPool": "flask",
+    "stats": [
+      [
+        "回复",
+        "3.5 秒内回复 165 魔力"
+      ],
+      [
+        "充能",
+        "75 上限 · 每次消耗 10"
+      ]
+    ],
+    "req": "等级 23",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Mana_Flasks",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

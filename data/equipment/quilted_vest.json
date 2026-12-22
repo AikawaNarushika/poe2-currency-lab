@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "quilted_vest",
+    "target": "armour",
+    "name": "菱纹背心",
+    "sub": "胸甲",
+    "type": "菱纹背心 · 胸甲 · 护甲",
+    "icon": "base_bodydex02",
+    "ilvl": 82,
+    "order": 102,
+    "modPool": "Body_Armours_dex",
+    "stats": [
+      [
+        "闪避值",
+        "49"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ]
+    ],
+    "req": "等级 4 · 敏捷 10",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "狐毛铠",
+      "en": "Foxshade",
+      "icon": "uniq_foxform",
+      "mods": [
+        {
+          "tmpl": "+{v} 点闪避值",
+          "min": 80,
+          "max": 120
+        },
+        {
+          "tmpl": "+{v} 敏捷",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "满血时移动速度提高 20%"
+        },
+        {
+          "tmpl": "满血时闪避值提高 100%"
+        }
+      ]
+    }
+  ]
+}
