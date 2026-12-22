@@ -196,6 +196,19 @@
   .bp-search-wrap:focus-within{border-color:rgba(201,164,92,.6)}
   .bp-search{flex:1;min-width:0;background:transparent;border:0;outline:none;color:#ead9ab;font-family:var(--mono);font-size:11px;letter-spacing:.02em}
   .bp-search::placeholder{color:#5f5748}
+  .bp-modes{display:flex;gap:0;margin-bottom:8px;border:1px solid #2b251c;background:#0c0a07}
+  .bp-modes[hidden]{display:none}
+  .bp-mode{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;padding:7px 10px;border:0;background:transparent;color:#8f8370;font-family:var(--mono);font-size:10px;letter-spacing:.08em;cursor:pointer;transition:.15s}
+  .bp-mode+.bp-mode{border-left:1px solid #2b251c}
+  .bp-mode:hover{color:#e4d8bd;background:rgba(201,164,92,.05)}
+  .bp-mode.on{color:#f6e6bd;background:linear-gradient(180deg,rgba(201,164,92,.22),rgba(201,164,92,.06));box-shadow:inset 0 -2px 0 #d8b86a}
+  .bp-mode em{font-style:normal;font-size:9px;color:#7b7059}
+  .bp-mode.on em{color:#c9a45c}
+  .bp-item.bp-uniq{border-color:rgba(170,100,50,.55)}
+  .bp-item.bp-uniq:hover{border-color:rgba(214,130,62,.85);background:rgba(190,110,50,.1)}
+  .bp-item.bp-uniq.active{border-color:#d6843e;background:linear-gradient(180deg,rgba(200,115,52,.24),rgba(200,115,52,.07))}
+  .bp-item.bp-uniq b{color:#e6b07a}
+  .bp-item.bp-uniq.active b{color:#ffd9a8}
   .bp-total{font-family:var(--mono);font-size:8.5px;color:#7b7059;white-space:nowrap;letter-spacing:.04em}
   .bp-subchips{display:flex;flex-wrap:wrap;gap:5px;max-height:68px;overflow-y:auto;padding-bottom:7px;margin-bottom:7px;border-bottom:1px dashed rgba(255,255,255,.06);scrollbar-width:thin;scrollbar-color:#4a4030 transparent}
   .bp-subchips[hidden]{display:none}
@@ -1033,6 +1046,7 @@
               <span class="bp-caret" aria-hidden="true"></span>
             </button>
             <div class="bp-pop" id="bpPop" hidden>
+              <div class="bp-modes" id="bpModes" role="tablist" aria-label="切换底材 / 传奇装备"></div>
               <div class="bp-search-wrap">
                 <input type="text" class="bp-search" id="bpSearch" placeholder="搜索底材名称 / 类型（如 鞋子 / 护手 / 盾）…" autocomplete="off" spellcheck="false" aria-label="搜索底材">
                 <span class="bp-total" id="bpTotal"></span>
@@ -2199,7 +2213,7 @@
     foreseen:null,
     clone:null,
     pick:null,   /* 手动选词缀状态：{actionId, kind:"forgemark"} */
-    bpOpen:false, bpQuery:"", bpSub:"all",   /* 底材选择器：弹层开合、搜索词与子类筛选 */
+    bpOpen:false, bpQuery:"", bpSub:"all", bpMode:"base",   /* 底材选择器：弹层开合、搜索词、子类筛选与模式（底材 / 传奇装备） */
     wb:"craft",  /* 当前工作台：craft / reforge / forge / salvage / souls / custom */
     soulOptions:null, soulTarget:null,   /* 灵魂之井揭示出的三个候选 */
     editMod:null,   /* 自定义词缀表单：{kind:"add"|"edit", type, index, tmpl, tier, values:[...]} */
@@ -3673,11 +3687,28 @@
     });
     return order.map(function(s){ return {sub:s, list:map[s]}; });
   }
+  /* 当前目标下所有「底材 + 传奇」组合条目 */
+  function uniqueEntries(target){
+    const out = [];
+    (BASES[target] || []).forEach(function(b){
+      uniquesOf(b.id).forEach(function(u){ out.push({b:b, u:u}); });
+    });
+    return out;
+  }
   function filteredBases(){
-    const bases = BASES[state.target] || [];
     const q = String(state.bpQuery || "").trim().toLowerCase();
     const sub = state.bpSub || "all";
-    let list = bases;
+    if(state.bpMode === "unique"){
+      let ulist = uniqueEntries(state.target);
+      if(sub !== "all") ulist = ulist.filter(function(x){ return (x.b.sub || "其他") === sub; });
+      if(!q) return ulist;
+      return ulist.filter(function(x){
+        const b = x.b, u = x.u;
+        const hay = (u.name + " " + (u.en || "") + " " + b.name + " " + (b.sub || "") + " " + (b.type || "") + " " + b.id + " " + subAlias(b.sub || "其他")).toLowerCase();
+        return hay.indexOf(q) !== -1;
+      });
+    }
+    let list = BASES[state.target] || [];
     if(sub !== "all") list = list.filter(function(b){ return (b.sub || "其他") === sub; });
     if(!q) return list;
     return list.filter(function(b){
@@ -3690,18 +3721,46 @@
     if(!grid) return;
     const it = state.item;
     const curBase = it ? it.baseId : null;
+    const curUnique = uniqueOfItem(it);
+    const mode = state.bpMode === "unique" ? "unique" : "base";
     const all = BASES[state.target] || [];
+    const allU = uniqueEntries(state.target);
     const list = filteredBases();
-    const total = all.length;
-    const groups = subGroups(all);
-    /* 子类筛选 chips */
+    const total = mode === "unique" ? allU.length : all.length;
+    const unit = mode === "unique" ? " 个传奇" : " 件";
+    /* 模式切换：底材 / 传奇装备（当前目标没有传奇时隐藏） */
+    const modesEl = $("#bpModes");
+    if(modesEl){
+      if(allU.length){
+        modesEl.hidden = false;
+        modesEl.innerHTML =
+          '<button type="button" class="bp-mode' + (mode === "base" ? " on" : "") + '" data-bp-mode="base" role="tab" aria-selected="' + (mode === "base") + '">底材<em>' + all.length + '</em></button>' +
+          '<button type="button" class="bp-mode' + (mode === "unique" ? " on" : "") + '" data-bp-mode="unique" role="tab" aria-selected="' + (mode === "unique") + '">传奇装备<em>' + allU.length + '</em></button>';
+      } else {
+        modesEl.hidden = true;
+        modesEl.innerHTML = "";
+      }
+    }
+    /* 子类筛选 chips（传奇模式按传奇条目计数） */
+    let groups;
+    if(mode === "unique"){
+      const map = {}, order = [];
+      allU.forEach(function(x){
+        const s = x.b.sub || "其他";
+        if(!map[s]){ map[s] = 0; order.push(s); }
+        map[s]++;
+      });
+      groups = order.map(function(s){ return {sub:s, n:map[s]}; });
+    } else {
+      groups = subGroups(all).map(function(g){ return {sub:g.sub, n:g.list.length}; });
+    }
     const chipsEl = $("#bpSubChips");
     if(chipsEl){
       if(groups.length > 1){
         chipsEl.hidden = false;
         chipsEl.innerHTML = '<button type="button" class="bp-subchip' + (state.bpSub === "all" ? " on" : "") + '" data-bp-sub="all" role="tab" aria-selected="' + (state.bpSub === "all") + '">全部<em>' + total + '</em></button>' +
           groups.map(function(g){
-            return '<button type="button" class="bp-subchip' + (state.bpSub === g.sub ? " on" : "") + '" data-bp-sub="' + escAttr(g.sub) + '" role="tab" aria-selected="' + (state.bpSub === g.sub) + '">' + escAttr(g.sub) + '<em>' + g.list.length + '</em></button>';
+            return '<button type="button" class="bp-subchip' + (state.bpSub === g.sub ? " on" : "") + '" data-bp-sub="' + escAttr(g.sub) + '" role="tab" aria-selected="' + (state.bpSub === g.sub) + '">' + escAttr(g.sub) + '<em>' + g.n + '</em></button>';
           }).join("");
       } else {
         chipsEl.hidden = true;
@@ -3710,9 +3769,29 @@
     }
     if(!list.length){
       const msg = state.bpQuery
-        ? ('没有匹配「' + escAttr(state.bpQuery) + '」的底材' + (state.bpSub !== "all" ? '（当前子类：' + escAttr(state.bpSub) + '，点上方「全部」可搜索所有子类）' : '') + '<br>换个关键词试试，比如「鞋子」「护手」「盾」')
-        : '该子类下暂无底材。';
+        ? ('没有匹配「' + escAttr(state.bpQuery) + '」的' + (mode === "unique" ? "传奇装备" : "底材") + (state.bpSub !== "all" ? '（当前子类：' + escAttr(state.bpSub) + '，点上方「全部」可搜索所有子类）' : '') + '<br>' + (mode === "unique" ? '换个关键词试试，比如「猎首」「无尽之衣」「Headhunter」' : '换个关键词试试，比如「鞋子」「护手」「盾」'))
+        : (mode === "unique" ? '当前子类下暂无传奇装备。' : '该子类下暂无底材。');
       grid.innerHTML = '<div class="bp-empty">' + msg + '</div>';
+    } else if(mode === "unique"){
+      /* 传奇模式：按子类分组，直接列出每个传奇（点选即切换底材并套用该传奇） */
+      const order = [], map = {};
+      list.forEach(function(x){
+        const s = x.b.sub || "其他";
+        if(!map[s]){ map[s] = []; order.push(s); }
+        map[s].push(x);
+      });
+      grid.innerHTML = order.map(function(s){
+        const arr = map[s];
+        return '<div class="bp-group">' + escAttr(s) + '<em>' + arr.length + '</em></div>' + arr.map(function(x){
+          const b = x.b, u = x.u;
+          const active = !!(it && it.rarity === "unique" && it.baseId === b.id && curUnique && curUnique.name === u.name);
+          const meta = b.name + (u.en ? " · " + u.en : "");
+          const title = u.name + (u.en ? "（" + u.en + "）" : "") + " · 底材 " + b.name + " · " + (u.mods ? u.mods.length : 0) + " 条传奇词缀";
+          return '<button type="button" class="bp-item bp-uniq' + (active ? " active" : "") + '" data-base="' + b.id + '" data-uniq="' + escAttr(u.name) + '" role="option" aria-selected="' + (active ? "true" : "false") + '" title="' + escAttr(title) + '">' +
+            '<img src="icons/' + u.icon + '.webp" alt="" loading="lazy">' +
+            '<span class="bp-item-txt"><b>' + escAttr(u.name) + '</b><em>' + escAttr(meta) + '</em></span></button>';
+        }).join("");
+      }).join("");
     } else {
       /* 按子类分组显示（组标题跨两列） */
       const shown = subGroups(list);
@@ -3726,9 +3805,16 @@
       }).join("");
     }
     const totalEl = $("#bpTotal");
-    if(totalEl) totalEl.textContent = list.length === total ? ("共 " + total + " 件") : (list.length + " / " + total + " 件");
+    if(totalEl) totalEl.textContent = list.length === total ? ("共 " + total + unit) : (list.length + " / " + total + unit);
     const foot = $("#bpFoot");
-    if(foot) foot.innerHTML = "支持名称 / 类型搜索（如 鞋子 / 护手 / 盾）· 点上方子类筛选 · 点击选择 · <kbd>Esc</kbd> 关闭";
+    if(foot) foot.innerHTML = mode === "unique"
+      ? "点击直接选中该传奇并套用其词缀 · 支持中文名 / 英文名 / 底材名搜索 · 切回「底材」可选普通底材 · <kbd>Esc</kbd> 关闭"
+      : "支持名称 / 类型搜索（如 鞋子 / 护手 / 盾）· 点上方子类筛选 · 点击选择 · 切到「传奇装备」可直接选传奇 · <kbd>Esc</kbd> 关闭";
+    const searchEl = $("#bpSearch");
+    if(searchEl){
+      const ph = mode === "unique" ? "搜索传奇名称 / 英文名 / 底材（如 猎首 / Headhunter）…" : "搜索底材名称 / 类型（如 鞋子 / 护手 / 盾）…";
+      if(searchEl.placeholder !== ph) searchEl.placeholder = ph;
+    }
   }
   function renderBasePicker(bases, curBase){
     const b = bases.filter(function(x){ return x.id === curBase; })[0] || bases[0] || null;
@@ -3761,7 +3847,7 @@
   }
   function toggleBasePicker(open){
     state.bpOpen = !!open;
-    if(open){ state.bpQuery = ""; state.bpSub = "all"; }
+    if(open){ state.bpQuery = ""; state.bpSub = "all"; state.bpMode = "base"; }
     const picker = $("#basePicker"), pop = $("#bpPop"), trig = $("#bpTrigger"), search = $("#bpSearch");
     if(picker) picker.classList.toggle("open", state.bpOpen);
     if(pop) pop.hidden = !state.bpOpen;
@@ -5068,7 +5154,7 @@
 
   function setTarget(target){
     cancelPending();
-    state.bpOpen = false; state.bpQuery = ""; state.bpSub = "all";
+    state.bpOpen = false; state.bpQuery = ""; state.bpSub = "all"; state.bpMode = "base";
     const prev = state.item;
     // 切换目标时保留已选的稀有度（普通 / 魔法 / 稀有），方便先选稀有度再选装备
     let keep = "normal";
@@ -5088,7 +5174,7 @@
   /* 切换底材：保留当前稀有度（传奇不跨底材，回落到普通） */
   function setBase(baseId){
     cancelPending();
-    state.bpOpen = false; state.bpQuery = ""; state.bpSub = "all";
+    state.bpOpen = false; state.bpQuery = ""; state.bpSub = "all"; state.bpMode = "base";
     const prev = state.item;
     let keep = "normal";
     if(prev && state.target !== "gem" && (prev.rarity === "magic" || prev.rarity === "rare")) keep = prev.rarity;
@@ -5102,6 +5188,26 @@
     renderAll();
     const b = getBase(state.target, baseId);
     log("已切换底材：" + b.name + "（" + b.sub + "）" + (keep !== "normal" ? " · " + RARITY_LABEL[keep] : ""), "info");
+  }
+
+  /* 直接从底材选择器选中某件传奇：切换到底材并套用指定传奇（词缀 / 隐含 / 名称） */
+  function setUnique(baseId, uniqName){
+    cancelPending();
+    state.bpOpen = false; state.bpQuery = ""; state.bpSub = "all"; state.bpMode = "base";
+    state.omen = null;
+    state.foreseen = null;
+    state.clone = null;
+    state.busy = false;
+    const list = uniquesOf(baseId);
+    const def = list.filter(function(u){ return u.name === uniqName; })[0] || list[0];
+    const it = createItem(state.target, baseId, "normal", state.item ? state.item.ilvl : null);
+    if(def) applyUniqueMods(it, def);
+    state.item = it;
+    clearHistory();
+    $("#dockGrid").classList.remove("disabled");
+    renderAll();
+    const b = getBase(state.target, baseId);
+    log("已选择传奇：" + it.name + (def && def.en ? "（" + def.en + "）" : "") + " · 底材 " + b.name + "（" + b.sub + "）", "ok");
   }
 
   /* 直接设定物品稀有度（提前选稀有度） */
@@ -6532,16 +6638,34 @@
       if(e.key === "Enter"){
         e.preventDefault();
         const first = document.querySelector("#bpGrid .bp-item");
-        if(first) setBase(first.dataset.base);
+        if(first){
+          if(first.dataset.uniq) setUnique(first.dataset.base, first.dataset.uniq);
+          else setBase(first.dataset.base);
+        }
       } else if(e.key === "Escape"){
         e.preventDefault();
         toggleBasePicker(false);
       }
     });
+    const bpModesEl = $("#bpModes");
+    if(bpModesEl) bpModesEl.addEventListener("click", function(e){
+      const btn = e.target.closest("[data-bp-mode]");
+      if(!btn) return;
+      e.stopPropagation();
+      state.bpMode = btn.dataset.bpMode === "unique" ? "unique" : "base";
+      state.bpSub = "all";
+      state.bpQuery = "";
+      const s = $("#bpSearch");
+      if(s){ s.value = ""; s.focus(); }
+      renderBaseGrid();
+      const grid = $("#bpGrid");
+      if(grid) grid.scrollTop = 0;
+    });
     $("#bpGrid").addEventListener("click", function(e){
       const btn = e.target.closest(".bp-item");
       if(!btn) return;
-      setBase(btn.dataset.base);
+      if(btn.dataset.uniq) setUnique(btn.dataset.base, btn.dataset.uniq);
+      else setBase(btn.dataset.base);
     });
     const bpSubEl = $("#bpSubChips");
     if(bpSubEl) bpSubEl.addEventListener("click", function(e){
