@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "silver_charm",
+    "target": "flask",
+    "name": "真银咒符",
+    "sub": "咒符",
+    "type": "真银咒符 · 咒符 · 药剂",
+    "icon": "base_silvercharm",
+    "ilvl": 80,
+    "order": 119,
+    "modPool": "flask",
+    "stats": [
+      [
+        "持续",
+        "3 秒"
+      ],
+      [
+        "充能",
+        "40 上限 · 每次消耗 20"
+      ]
+    ],
+    "req": "等级 10",
+    "implicits": [
+      {
+        "text": "当你受到减速影响时使用"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Charms",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "落刃时刻",
+      "en": "The Fall of the Axe",
+      "icon": "uniq_silveruniquecharm",
+      "mods": [
+        {
+          "tmpl": "效果期间获得猛攻"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "当你受到减速影响时使用"
+        }
+      ]
+    }
+  ]
+}

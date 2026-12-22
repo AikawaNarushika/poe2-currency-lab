@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_corvus_mantle",
+    "target": "armour",
+    "name": "符文灵鸦斗篷",
+    "sub": "胸甲",
+    "type": "符文灵鸦斗篷 · 胸甲 · 护甲",
+    "icon": "base_bodyintstr12",
+    "ilvl": 82,
+    "order": 374,
+    "modPool": "Body_Armours_str_int",
+    "stats": [
+      [
+        "护甲",
+        "223"
+      ],
+      [
+        "能量护盾",
+        "62"
+      ],
+      [
+        "基础移动速度",
+        "-0.04"
+      ],
+      [
+        "符文结界",
+        "172"
+      ]
+    ],
+    "req": "等级 67 · 力量 67 · 智慧 67",
+    "implicits": [
+      {
+        "text": "临时召唤生物技能的召唤生物上限 +{v}",
+        "cur": 1,
+        "min": 1,
+        "max": 2
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

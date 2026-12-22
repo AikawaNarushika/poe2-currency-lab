@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_corsair_cap",
+    "target": "armour",
+    "name": "符文海贼帽",
+    "sub": "头盔",
+    "type": "符文海贼帽 · 头盔 · 护甲",
+    "icon": "base_helmetdex07",
+    "ilvl": 82,
+    "order": 557,
+    "modPool": "Helmets_dex",
+    "stats": [
+      [
+        "闪避值",
+        "210"
+      ],
+      [
+        "符文结界",
+        "56"
+      ]
+    ],
+    "req": "等级 45 · 敏捷 64",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

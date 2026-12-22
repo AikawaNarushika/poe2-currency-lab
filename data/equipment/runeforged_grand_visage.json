@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_grand_visage",
+    "target": "armour",
+    "name": "符文恢弘面罩",
+    "sub": "头盔",
+    "type": "符文恢弘面罩 · 头盔 · 护甲",
+    "icon": "base_helmetstr01",
+    "ilvl": 82,
+    "order": 2010,
+    "modPool": "Helmets_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "113"
+      ],
+      [
+        "闪避值",
+        "103"
+      ],
+      [
+        "能量护盾",
+        "31"
+      ],
+      [
+        "符文结界",
+        "56"
+      ]
+    ],
+    "req": "等级 65 · 力量 36 · 敏捷 36 · 智慧 36",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史护甲聚合页补全的底材（细分分类页未收录）"
+  }
+}

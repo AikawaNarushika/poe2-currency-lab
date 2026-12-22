@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "golden_blade",
+    "target": "martial",
+    "name": "金色之刃",
+    "sub": "单手剑",
+    "type": "金色之刃 · 单手剑 · 军用武器",
+    "icon": "base_demigodsauthority",
+    "ilvl": 82,
+    "order": 124,
+    "modPool": "One_Hand_Swords",
+    "stats": [
+      [
+        "物理伤害",
+        "3-28"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.1"
+      ],
+      [
+        "武器范围",
+        "1.3"
+      ]
+    ],
+    "implicits": [
+      {
+        "text": "+{v} 全属性",
+        "cur": 16,
+        "min": 16,
+        "max": 24
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/One_Hand_Swords",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

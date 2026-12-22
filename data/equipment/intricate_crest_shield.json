@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "intricate_crest_shield",
+    "target": "armour",
+    "name": "精巧纹章盾",
+    "sub": "盾牌（纹章盾）",
+    "type": "精巧纹章盾 · 盾牌（纹章盾） · 护甲",
+    "icon": "base_crest02",
+    "ilvl": 82,
+    "order": 1230,
+    "modPool": "Shields_str_int",
+    "stats": [
+      [
+        "格挡几率",
+        "25%"
+      ],
+      [
+        "护甲",
+        "112"
+      ],
+      [
+        "能量护盾",
+        "31"
+      ],
+      [
+        "基础移动速度",
+        "-0.015"
+      ]
+    ],
+    "req": "等级 65 · 力量 50 · 智慧 50",
+    "implicits": [
+      {
+        "text": "获得技能：架盾"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Crest_Shields",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "元素的庇护",
+      "en": "Prism Guardian",
+      "icon": "uniq_prismguardian",
+      "mods": [
+        {
+          "tmpl": "护甲与能量护盾提高 {v}%",
+          "min": 150,
+          "max": 200
+        },
+        {
+          "tmpl": "+50 精魂"
+        },
+        {
+          "tmpl": "+{v} 敏捷",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "所有元素抗性 +{v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "每 100 点生命上限使增益技能的精魂保留效能提高 1%"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：架盾"
+        }
+      ]
+    }
+  ]
+}

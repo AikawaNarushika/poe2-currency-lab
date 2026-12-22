@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "exquisite_vest",
+    "target": "armour",
+    "name": "浮华背心",
+    "sub": "胸甲",
+    "type": "浮华背心 · 胸甲 · 护甲",
+    "icon": "base_bodydex13",
+    "ilvl": 82,
+    "order": 309,
+    "modPool": "Body_Armours_dex",
+    "stats": [
+      [
+        "闪避值",
+        "425"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ]
+    ],
+    "req": "等级 61 · 敏捷 113",
+    "implicits": [
+      {
+        "text": "无视护甲所带来的移动速度降低效果"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "占星师",
+      "en": "The Auspex",
+      "icon": "uniq_the20auspex",
+      "mods": [
+        {
+          "tmpl": "闪避值提高 {v}%",
+          "min": 210,
+          "max": 240
+        },
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 70,
+          "max": 120
+        },
+        {
+          "tmpl": "属性需求提高 100%"
+        },
+        {
+          "tmpl": "低血状态时偏转为幸运"
+        },
+        {
+          "tmpl": "你在场范围内的敌人每秒获得 1 点煎熬疯狂"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 14 雾鸦"
+        },
+        {
+          "text": "无视护甲所带来的移动速度降低效果"
+        }
+      ]
+    }
+  ]
+}

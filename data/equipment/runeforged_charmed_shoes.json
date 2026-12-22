@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_charmed_shoes",
+    "target": "armour",
+    "name": "符文魅力便鞋",
+    "sub": "靴子",
+    "type": "符文魅力便鞋 · 靴子 · 护甲",
+    "icon": "base_bootsdexint02",
+    "ilvl": 82,
+    "order": 1058,
+    "modPool": "Boots_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "81"
+      ],
+      [
+        "能量护盾",
+        "25"
+      ],
+      [
+        "符文结界",
+        "116"
+      ]
+    ],
+    "req": "等级 70 · 敏捷 51 · 智慧 51",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "hallowed_focus",
+    "target": "caster",
+    "name": "神圣法器",
+    "sub": "法器",
+    "type": "神圣法器 · 法器 · 法系武器",
+    "icon": "base_focus08",
+    "ilvl": 82,
+    "order": 183,
+    "modPool": "Foci",
+    "stats": [
+      [
+        "能量护盾",
+        "57"
+      ]
+    ],
+    "req": "等级 61 · 智慧 86",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Foci",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

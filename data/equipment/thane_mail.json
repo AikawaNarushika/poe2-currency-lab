@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "thane_mail",
+    "target": "armour",
+    "name": "领主锁甲",
+    "sub": "胸甲",
+    "type": "领主锁甲 · 胸甲 · 护甲",
+    "icon": "base_bodystrdex08",
+    "ilvl": 82,
+    "order": 445,
+    "modPool": "Body_Armours_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "273"
+      ],
+      [
+        "闪避值",
+        "248"
+      ],
+      [
+        "基础移动速度",
+        "-0.04"
+      ]
+    ],
+    "req": "等级 80 · 力量 67 · 敏捷 67",
+    "implicits": [
+      {
+        "text": "对你的击中的暴击伤害加成降低 {v}%",
+        "cur": 15,
+        "min": 15,
+        "max": 25
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

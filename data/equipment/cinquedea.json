@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "cinquedea",
+    "target": "martial",
+    "name": "五指短剑",
+    "sub": "匕首",
+    "type": "五指短剑 · 匕首 · 军用武器",
+    "icon": "base_dagger13",
+    "ilvl": 82,
+    "order": 182,
+    "modPool": "Daggers",
+    "stats": [
+      [
+        "物理伤害",
+        "15-45"
+      ],
+      [
+        "暴击率",
+        "15%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.75"
+      ],
+      [
+        "武器范围",
+        "1.4"
+      ]
+    ],
+    "req": "等级 61 · 敏捷 69 · 智慧 49",
+    "implicits": [
+      {
+        "text": "击中时额外提取最多 1 层穿刺"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Daggers",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

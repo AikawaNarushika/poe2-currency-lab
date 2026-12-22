@@ -11,16 +11,110 @@
     "order": 0,
     "modPool": "Belts",
     "req": "等级 54",
-    "implicits": [{"text": "具有 {v} 个咒符位", "cur": 1, "min": 1, "max": 3}, {"text": "20% 的药剂回复量立即生效"}]
+    "implicits": [
+      {
+        "text": "具有 {v} 个咒符位",
+        "cur": 1,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "text": "20% 的药剂回复量立即生效"
+      }
+    ]
   },
   "unique": {
     "name": "法师之血",
     "en": "Mageblood",
     "icon": "uniq_utility_belt",
-    "mods": [{"tmpl": "继承 4 条法师遗产（Mage's Legacy）"}, {"tmpl": "你每拥有一个重复的法师遗产，所有法师遗产效果提高 {v}%", "min": 25, "max": 50}]
+    "mods": [
+      {
+        "tmpl": "继承 4 条法师遗产（Mage's Legacy）"
+      },
+      {
+        "tmpl": "你每拥有一个重复的法师遗产，所有法师遗产效果提高 {v}%",
+        "min": 25,
+        "max": 50
+      }
+    ]
   },
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "九尾灵猫",
+      "en": "Cat O Nine Tails",
+      "icon": "uniq_catoninetails",
+      "mods": [
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 120,
+          "max": 200
+        },
+        {
+          "tmpl": "若你近期内被击中，则每秒回复 5% 生命"
+        },
+        {
+          "tmpl": "生命回复率提高 {v}%",
+          "min": 25,
+          "max": 50
+        },
+        {
+          "tmpl": "除药剂外的生命回复无法将生命回复至低血以上"
+        },
+        {
+          "tmpl": "获得相当于生命上限 8% - 12% 的 物理荆棘伤害"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "具有 {v} 个咒符位",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "text": "20% 的药剂回复量立即生效"
+        }
+      ]
+    },
+    {
+      "name": "奇思妙想",
+      "en": "Ingenuity",
+      "icon": "uniq_widowmaker",
+      "mods": [
+        {
+          "tmpl": "获得的咒符充能降低 {v}%",
+          "min": -20,
+          "max": 20
+        },
+        {
+          "tmpl": "使用的咒符充能降低 {v}%",
+          "min": -10,
+          "max": 10
+        },
+        {
+          "tmpl": "装备左边戒指获得的加成提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "装备右边戒指获得的加成提高 {v}%",
+          "min": 20,
+          "max": 30
+        }
+      ],
+      "implicits": [
+        {
+          "text": "具有 {v} 个咒符位",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "text": "20% 的药剂回复量立即生效"
+        }
+      ]
+    }
+  ]
 }

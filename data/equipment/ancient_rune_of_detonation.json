@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "ancient_rune_of_detonation",
+    "target": "martial",
+    "name": "引爆之远古符文",
+    "sub": "战弩",
+    "type": "引爆之远古符文 · 战弩 · 军用武器",
+    "icon": "base_endgamerune12",
+    "ilvl": 82,
+    "order": 354,
+    "modPool": "Crossbows",
+    "req": "等级 30",
+    "implicits": [
+      {
+        "text": "战弩: 榴弹有 10% 的几率再次激活"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Crossbows",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

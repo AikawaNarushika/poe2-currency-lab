@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "transcendent_mana_flask",
+    "target": "flask",
+    "name": "非凡魔力药剂",
+    "sub": "魔力药剂",
+    "type": "非凡魔力药剂 · 魔力药剂 · 药剂",
+    "icon": "base_flaskmana08",
+    "ilvl": 80,
+    "order": 112,
+    "modPool": "flask",
+    "stats": [
+      [
+        "回复",
+        "3.5 秒内回复 285 魔力"
+      ],
+      [
+        "充能",
+        "75 上限 · 每次消耗 10"
+      ]
+    ],
+    "req": "等级 50",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Mana_Flasks",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "乌崔德圣杯",
+      "en": "Uhtreds Chalice",
+      "icon": "uniq_uhtredslegacy",
+      "mods": [
+        {
+          "tmpl": "回复量提高 {v}%",
+          "min": 200,
+          "max": 300
+        },
+        {
+          "tmpl": "回复速度降低 70%"
+        },
+        {
+          "tmpl": "充能上限降低 {v}%",
+          "min": 50,
+          "max": 60
+        },
+        {
+          "tmpl": "效果期间没有符文结界时，每秒损失 5% 的生命"
+        },
+        {
+          "tmpl": "效果期间来自药剂的魔力回复可溢出魔力上限"
+        }
+      ]
+    }
+  ]
+}

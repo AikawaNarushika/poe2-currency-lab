@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_deerstalker_hood",
+    "target": "armour",
+    "name": "符文猎踪兜帽",
+    "sub": "头盔",
+    "type": "符文猎踪兜帽 · 头盔 · 护甲",
+    "icon": "base_helmetdex05",
+    "ilvl": 82,
+    "order": 629,
+    "modPool": "Helmets_dex",
+    "stats": [
+      [
+        "闪避值",
+        "227"
+      ],
+      [
+        "符文结界",
+        "91"
+      ]
+    ],
+    "req": "等级 59 · 敏捷 83",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

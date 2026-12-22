@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "saw_blade",
+    "target": "martial",
+    "name": "锯刃长剑",
+    "sub": "双手剑",
+    "type": "锯刃长剑 · 双手剑 · 军用武器",
+    "icon": "base_2hsword08",
+    "ilvl": 82,
+    "order": 403,
+    "modPool": "Two_Hand_Swords",
+    "stats": [
+      [
+        "物理伤害",
+        "49-73"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.15"
+      ],
+      [
+        "武器范围",
+        "1.6"
+      ]
+    ],
+    "req": "等级 37 · 力量 44 · 敏捷 32",
+    "implicits": [
+      {
+        "text": "蓄势状态下使用的技能效果区域提高 {v}%",
+        "cur": 20,
+        "min": 20,
+        "max": 25
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Two_Hand_Swords",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

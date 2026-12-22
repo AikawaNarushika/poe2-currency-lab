@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "imperial_greathelm",
+    "target": "armour",
+    "name": "帝国巨盔",
+    "sub": "头盔",
+    "type": "帝国巨盔 · 头盔 · 护甲",
+    "icon": "base_helmetstr07",
+    "ilvl": 82,
+    "order": 698,
+    "modPool": "Helmets_str",
+    "stats": [
+      [
+        "护甲",
+        "374"
+      ]
+    ],
+    "req": "等级 80 · 力量 115",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

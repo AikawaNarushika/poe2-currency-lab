@@ -11,16 +11,201 @@
     "order": 13,
     "modPool": "Amulets",
     "req": "等级 25",
-    "implicits": [{"text": "+{v} 全属性", "cur": 5, "min": 5, "max": 7}]
+    "implicits": [
+      {
+        "text": "+{v} 全属性",
+        "cur": 5,
+        "min": 5,
+        "max": 7
+      }
+    ]
   },
   "unique": {
     "name": "均衡之符",
     "en": "Astramentis",
     "icon": "uniq_stellar_amulet",
-    "mods": [{"tmpl": "+{v} 全属性", "min": 50, "max": 100}, {"tmpl": "攻击击中承受 -4 物理伤害"}]
+    "mods": [
+      {
+        "tmpl": "+{v} 全属性",
+        "min": 50,
+        "max": 100
+      },
+      {
+        "tmpl": "攻击击中承受 -4 物理伤害"
+      }
+    ]
   },
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "伊克斯的专注",
+      "en": "Fixation of Yix",
+      "icon": "uniq_fixationofyix",
+      "mods": [
+        {
+          "tmpl": "+100 生命上限"
+        },
+        {
+          "tmpl": "在场的友军的暴击几率提高 {v}%",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "在场的友军的暴击伤害加成提高 {v}%",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "在场的友军的攻击速度提高 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "在场的友军的施法速度提高 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "在场范围降低 50%"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v} 全属性",
+          "min": 5,
+          "max": 7
+        }
+      ]
+    },
+    {
+      "name": "困苦尖啸",
+      "en": "Strugglescream",
+      "icon": "uniq_deliriumamulet",
+      "mods": [
+        {
+          "tmpl": "可以有额外 3 个附魔词缀"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v} 全属性",
+          "min": 5,
+          "max": 7
+        }
+      ]
+    },
+    {
+      "name": "辛格拉的凝视",
+      "en": "Hinekoras Sight",
+      "icon": "uniq_hinekorassight",
+      "mods": [
+        {
+          "tmpl": "+{v} 命中值",
+          "min": 500,
+          "max": 1000
+        },
+        {
+          "tmpl": "+{v} 点闪避值",
+          "min": 500,
+          "max": 1000
+        },
+        {
+          "tmpl": "免疫致盲"
+        },
+        {
+          "tmpl": "命定攻击暴击"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v} 全属性",
+          "min": 5,
+          "max": 7
+        }
+      ]
+    },
+    {
+      "name": "凶影掠空",
+      "en": "Fellflight",
+      "icon": "uniq_fellflight",
+      "mods": [
+        {
+          "tmpl": "攻击附加 5–8 至 11–15 基础火焰伤害"
+        },
+        {
+          "tmpl": "攻击附加 1 - {v} 基础闪电伤害",
+          "min": 17,
+          "max": 21
+        },
+        {
+          "tmpl": "易燃强度提高 {v}%",
+          "min": 30,
+          "max": 40
+        },
+        {
+          "tmpl": "感电几率提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "冲刺时每 3 秒获得一个暴击球"
+        },
+        {
+          "tmpl": "冲刺时每秒获得 2 点怒火"
+        },
+        {
+          "tmpl": "狂野"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 11 龙爪撕裂"
+        },
+        {
+          "text": "+{v} 全属性",
+          "min": 5,
+          "max": 7
+        }
+      ]
+    },
+    {
+      "name": "辛格拉的旨意",
+      "en": "Hinekoras Will",
+      "icon": "uniq_hinekorasfarsight",
+      "mods": [
+        {
+          "tmpl": "所有法术技能等级 +1"
+        },
+        {
+          "tmpl": "将所受伤害的{v}%吸纳为生命",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "将所受伤害的{v}%吸纳为魔力",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "使用技能时有 33% 的几率不消耗冷却次数"
+        },
+        {
+          "tmpl": "有 33% 的几率使吸纳的生命或魔力的吸纳速度提高 1000%"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 11 未来的过去"
+        },
+        {
+          "text": "+{v} 全属性",
+          "min": 5,
+          "max": 7
+        }
+      ]
+    }
+  ]
 }

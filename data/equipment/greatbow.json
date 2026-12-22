@@ -1,0 +1,87 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "greatbow",
+    "target": "martial",
+    "name": "巨弓",
+    "sub": "弓",
+    "type": "巨弓 · 弓 · 军用武器",
+    "icon": "base_bow12",
+    "ilvl": 82,
+    "order": 335,
+    "modPool": "Bows",
+    "stats": [
+      [
+        "物理伤害",
+        "33-68"
+      ],
+      [
+        "暴击率",
+        "6.5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.1"
+      ]
+    ],
+    "req": "等级 58 · 力量 66 · 敏捷 66",
+    "implicits": [
+      {
+        "text": "品质上限 +20%投射物射程降低 50%"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Bows",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "裂风",
+      "en": "Windripper",
+      "icon": "uniq_windripper",
+      "mods": [
+        {
+          "tmpl": "物理伤害提高 {v}%",
+          "min": 80,
+          "max": 120
+        },
+        {
+          "tmpl": "获得等同于{v}%伤害的额外闪电伤害",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "获得等同于{v}%伤害的额外冰霜伤害",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 12,
+          "max": 18
+        },
+        {
+          "tmpl": "使用该武器击中时无限穿透感电怪物的闪电抗性"
+        },
+        {
+          "tmpl": "使用该武器击中时无限穿透冰缓怪物的冰霜抗性"
+        },
+        {
+          "tmpl": "你造成的非伤害性异常状态强度提高 {v}%",
+          "min": 30,
+          "max": 50
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 14 完美风暴"
+        },
+        {
+          "text": "品质上限 +20% 投射物射程降低 50%"
+        }
+      ]
+    }
+  ]
+}

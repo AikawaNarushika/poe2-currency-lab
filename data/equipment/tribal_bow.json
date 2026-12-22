@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "tribal_bow",
+    "target": "martial",
+    "name": "部族弓",
+    "sub": "弓",
+    "type": "部族弓 · 弓 · 军用武器",
+    "icon": "base_bow10",
+    "ilvl": 82,
+    "order": 327,
+    "modPool": "Bows",
+    "stats": [
+      [
+        "物理伤害",
+        "37-55"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.15"
+      ]
+    ],
+    "req": "等级 50 · 敏捷 89",
+    "implicits": [
+      {
+        "text": "目标可以同时受到你造成的 +1 个中毒效果影响"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Bows",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "希望之火",
+      "en": "The Flame of Hope",
+      "icon": "uniq_theflameofhope",
+      "mods": [
+        {
+          "tmpl": "附加 152–195 至 449–517 火焰伤害"
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 13,
+          "max": 18
+        },
+        {
+          "tmpl": "使用该战斗武器施加的点燃会扩散至 在 2 米范围内停留 0.5 秒的其他敌人身上"
+        },
+        {
+          "tmpl": "修正点燃并使其造成伤害速度更快的词缀同样影响其扩散速度"
+        },
+        {
+          "tmpl": "你造成的点燃的伤害生效速度加快 {v}%",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "tmpl": "火之化身"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 12 炽焰漩涡"
+        },
+        {
+          "text": "目标可以同时受到你造成的 +1 个中毒效果影响"
+        }
+      ]
+    }
+  ]
+}

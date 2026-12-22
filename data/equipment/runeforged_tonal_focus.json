@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_tonal_focus",
+    "target": "caster",
+    "name": "符文音调法器",
+    "sub": "法器",
+    "type": "符文音调法器 · 法器 · 法系武器",
+    "icon": "base_focus05",
+    "ilvl": 82,
+    "order": 151,
+    "modPool": "Foci",
+    "stats": [
+      [
+        "能量护盾",
+        "26"
+      ],
+      [
+        "符文结界",
+        "24"
+      ]
+    ],
+    "req": "等级 22 · 智慧 33",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Foci",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

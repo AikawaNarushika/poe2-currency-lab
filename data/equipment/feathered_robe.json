@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "feathered_robe",
+    "target": "armour",
+    "name": "羽饰长袍",
+    "sub": "胸甲",
+    "type": "羽饰长袍 · 胸甲 · 护甲",
+    "icon": "base_bodyint02",
+    "ilvl": 82,
+    "order": 105,
+    "modPool": "Body_Armours_int",
+    "stats": [
+      [
+        "能量护盾",
+        "35"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ]
+    ],
+    "req": "等级 5 · 智慧 11",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "苦涩之花",
+      "en": "Bitterbloom",
+      "icon": "uniq_darkwoodperianth",
+      "mods": [
+        {
+          "tmpl": "能量护盾提高 {v}%",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "tmpl": "能量护盾充能率提高 50%"
+        },
+        {
+          "tmpl": "当你使用魔力药剂时能量护盾开始充能"
+        }
+      ]
+    }
+  ]
+}

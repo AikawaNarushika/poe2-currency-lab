@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "vicious_talisman",
+    "target": "martial",
+    "name": "凶恶魔符",
+    "sub": "魔符",
+    "type": "凶恶魔符 · 魔符 · 军用武器",
+    "icon": "base_vicioustalisman",
+    "ilvl": 82,
+    "order": 293,
+    "modPool": "Talismans",
+    "stats": [
+      [
+        "物理伤害",
+        "43-72"
+      ],
+      [
+        "暴击率",
+        "8%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.25"
+      ],
+      [
+        "武器范围",
+        "1.2"
+      ]
+    ],
+    "req": "等级 40 · 力量 47 · 智慧 34",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Talismans",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "血肉傀儡",
+      "en": "The Flesh Poppet",
+      "icon": "uniq_theskinthief",
+      "mods": [
+        {
+          "tmpl": "物理伤害提高 {v}%",
+          "min": 90,
+          "max": 120
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 7,
+          "max": 13
+        },
+        {
+          "tmpl": "+{v} 全属性",
+          "min": 7,
+          "max": 13
+        },
+        {
+          "tmpl": "在场范围降低 {v}%",
+          "min": 30,
+          "max": 40
+        },
+        {
+          "tmpl": "当你变形成动物形态时，从在场的每 敌人处随机复制一个词缀 该类词缀在 30 秒后或在你再次变形时消失"
+        }
+      ]
+    }
+  ]
+}

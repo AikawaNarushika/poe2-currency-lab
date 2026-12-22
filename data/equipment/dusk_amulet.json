@@ -1,0 +1,24 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "dusk_amulet",
+    "target": "jewel",
+    "name": "暮色项链",
+    "sub": "项链",
+    "type": "暮色项链 · 项链 · 饰品",
+    "icon": "base_heistamulet1",
+    "ilvl": 80,
+    "order": 129,
+    "modPool": "Amulets",
+    "implicits": [
+      {
+        "text": "允许的前缀 +1允许的后缀 -1"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Amulets",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "iron_greaves",
+    "target": "armour",
+    "name": "铁锻胫甲",
+    "sub": "靴子",
+    "type": "铁锻胫甲 · 靴子 · 护甲",
+    "icon": "base_bootsstr02",
+    "ilvl": 82,
+    "order": 918,
+    "modPool": "Boots_str",
+    "stats": [
+      [
+        "护甲",
+        "57"
+      ]
+    ],
+    "req": "等级 11 · 力量 17",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "涉灵",
+      "en": "Corpsewade",
+      "icon": "uniq_corpsewade",
+      "mods": [
+        {
+          "tmpl": "移动速度提高 10%"
+        },
+        {
+          "tmpl": "护甲提高 {v}%",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "+{v} 力量",
+          "min": 5,
+          "max": 10
+        },
+        {
+          "tmpl": "获得技能：降解"
+        },
+        {
+          "tmpl": "每移动 1.2 米触发一次降解"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 13 降解"
+        },
+        {
+          "text": "获得技能：等级 13 降解"
+        }
+      ]
+    }
+  ]
+}

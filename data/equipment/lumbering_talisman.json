@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "lumbering_talisman",
+    "target": "martial",
+    "name": "蹒跚魔符",
+    "sub": "魔符",
+    "type": "蹒跚魔符 · 魔符 · 军用武器",
+    "icon": "base_lumberingtalisman",
+    "ilvl": 82,
+    "order": 295,
+    "modPool": "Talismans",
+    "stats": [
+      [
+        "物理伤害",
+        "65-98"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.1"
+      ],
+      [
+        "武器范围",
+        "1.2"
+      ]
+    ],
+    "req": "等级 52 · 力量 60 · 智慧 43",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Talismans",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "奔涌潮汐",
+      "en": "Surge of the Tide",
+      "icon": "uniq_tawhoasdominion",
+      "mods": [
+        {
+          "tmpl": "物理伤害提高 {v}%",
+          "min": 250,
+          "max": 300
+        },
+        {
+          "tmpl": "护甲提高 {v}%",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "攻击速度降低 {v}%",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "+{v} 力量",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "变形时，你每次使用的第二个猛击技能会获得先祖加持 变形时，你每次使用的第二个打击技能会获得先祖加持"
+        }
+      ]
+    }
+  ]
+}

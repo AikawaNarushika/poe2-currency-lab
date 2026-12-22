@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "ascetic_garb",
+    "target": "armour",
+    "name": "苦修束衣",
+    "sub": "胸甲",
+    "type": "苦修束衣 · 胸甲 · 护甲",
+    "icon": "base_bodydexint08",
+    "ilvl": 82,
+    "order": 240,
+    "modPool": "Body_Armours_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "197"
+      ],
+      [
+        "能量护盾",
+        "63"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ]
+    ],
+    "req": "等级 51 · 敏捷 45 · 智慧 45",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "哀痛裹纱",
+      "en": "Sorrowshroud",
+      "icon": "uniq_sorrowshroud",
+      "mods": [
+        {
+          "tmpl": "闪避与能量护盾提高 {v}%",
+          "min": 180,
+          "max": 240
+        },
+        {
+          "tmpl": "+{v} 敏捷",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "伏击技能的暴击率提高 {v}%",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "当你没有已装备的头盔时，幽影不会受到敌人伤害"
+        },
+        {
+          "tmpl": "幽影持续时间为无限"
+        }
+      ]
+    }
+  ]
+}

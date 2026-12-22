@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "grand_visage",
+    "target": "armour",
+    "name": "恢弘面罩",
+    "sub": "头盔",
+    "type": "恢弘面罩 · 头盔 · 护甲",
+    "icon": "base_helmetstr01",
+    "ilvl": 82,
+    "order": 2008,
+    "modPool": "Helmets_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "119"
+      ],
+      [
+        "闪避值",
+        "109"
+      ],
+      [
+        "能量护盾",
+        "33"
+      ]
+    ],
+    "req": "等级 65 · 力量 36 · 敏捷 36 · 智慧 36",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史护甲聚合页补全的底材（细分分类页未收录）"
+  },
+  "uniques": [
+    {
+      "name": "形单影只",
+      "en": "Solus Ipse",
+      "icon": "uniq_solusipse",
+      "mods": [
+        {
+          "tmpl": "护甲、闪避和能量护盾提高 {v}%",
+          "min": 150,
+          "max": 200
+        },
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "照亮范围提高 25%"
+        },
+        {
+          "tmpl": "装备和技能宝石的属性需求提高 25%"
+        },
+        {
+          "tmpl": "你可以在不同技能中额外镶嵌 2 颗每种血脉辅助宝石的复制品"
+        }
+      ]
+    }
+  ]
+}

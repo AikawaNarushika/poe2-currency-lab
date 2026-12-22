@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_shrouded_vest",
+    "target": "armour",
+    "name": "符文蔽影背心",
+    "sub": "胸甲",
+    "type": "符文蔽影背心 · 胸甲 · 护甲",
+    "icon": "base_bodydex04",
+    "ilvl": 82,
+    "order": 124,
+    "modPool": "Body_Armours_dex",
+    "stats": [
+      [
+        "闪避值",
+        "128"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ],
+      [
+        "符文结界",
+        "53"
+      ]
+    ],
+    "req": "等级 16 · 敏捷 28",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "decorated_helm",
+    "target": "armour",
+    "name": "华饰之盔",
+    "sub": "头盔",
+    "type": "华饰之盔 · 头盔 · 护甲",
+    "icon": "base_helmetstrdex07",
+    "ilvl": 82,
+    "order": 583,
+    "modPool": "Helmets_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "151"
+      ],
+      [
+        "闪避值",
+        "137"
+      ]
+    ],
+    "req": "等级 54 · 力量 42 · 敏捷 42",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "祭礼之雨",
+      "en": "The Bringer of Rain",
+      "icon": "uniq_bringerofrain",
+      "mods": [
+        {
+          "tmpl": "护甲与闪避提高 {v}%",
+          "min": 600,
+          "max": 800
+        },
+        {
+          "tmpl": "+{v} 命中值",
+          "min": 200,
+          "max": 300
+        },
+        {
+          "tmpl": "暴击率提高 100%"
+        },
+        {
+          "tmpl": "生命每秒再生 {v}",
+          "min": 30,
+          "max": 60
+        },
+        {
+          "tmpl": "不能使用胸甲"
+        },
+        {
+          "tmpl": "你可以单手装备一把双手斧类、锤类或剑类武器"
+        },
+        {
+          "tmpl": "此物品可作为胸甲获得镶嵌物的加成"
+        }
+      ]
+    }
+  ]
+}

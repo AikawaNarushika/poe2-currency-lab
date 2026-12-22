@@ -1,0 +1,34 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runemastered_veridical_chain",
+    "target": "jewel",
+    "name": "符文师匠真相之链",
+    "sub": "项链",
+    "type": "符文师匠真相之链 · 项链 · 饰品",
+    "icon": "base_bloodstoneamulet",
+    "ilvl": 80,
+    "order": 125,
+    "modPool": "Amulets",
+    "req": "等级 65",
+    "implicits": [
+      {
+        "text": "+{v} 符文结界上限",
+        "cur": 30,
+        "min": 30,
+        "max": 40
+      },
+      {
+        "text": "+{v}% 冰霜抗性上限",
+        "cur": 2,
+        "min": 2,
+        "max": 3
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Amulets",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

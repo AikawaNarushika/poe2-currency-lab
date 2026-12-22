@@ -1,0 +1,162 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "knight_armour",
+    "target": "armour",
+    "name": "骑士护甲",
+    "sub": "胸甲",
+    "type": "骑士护甲 · 胸甲 · 护甲",
+    "icon": "base_bodystrdex07",
+    "ilvl": 82,
+    "order": 219,
+    "modPool": "Body_Armours_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "195"
+      ],
+      [
+        "闪避值",
+        "176"
+      ],
+      [
+        "基础移动速度",
+        "-0.04"
+      ]
+    ],
+    "req": "等级 45 · 力量 41 · 敏捷 41",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "铁腕",
+      "en": "Irongrasp",
+      "icon": "uniq_irongrasp",
+      "mods": [
+        {
+          "tmpl": "护甲与闪避提高 {v}%",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "+100 力量"
+        },
+        {
+          "tmpl": "+{v} 晕眩阈值",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "钢铁之握"
+        },
+        {
+          "tmpl": "钢铁意志"
+        }
+      ]
+    },
+    {
+      "name": "寡妇的统治",
+      "en": "Widows Reign",
+      "icon": "uniq_widowsreign",
+      "mods": [
+        {
+          "tmpl": "护甲与闪避提高 {v}%",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "混沌抗性 +{v}%",
+          "min": 17,
+          "max": 23
+        },
+        {
+          "tmpl": "异常状态阈值 +{v}",
+          "min": 200,
+          "max": 300
+        },
+        {
+          "tmpl": "失去的生命被保留起来， 直到你的生命在 3 秒内没有再受到伤害"
+        }
+      ]
+    },
+    {
+      "name": "背信弃义",
+      "en": "Perfidy",
+      "icon": "uniq_perfidy",
+      "mods": [
+        {
+          "tmpl": "护甲与闪避提高 {v}%",
+          "min": 300,
+          "max": 450
+        },
+        {
+          "tmpl": "被击中时有 {v}% 的几率避免物理伤害",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "tmpl": "被击中时有 {v}% 的几率避免火焰伤害",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "tmpl": "被击中时有 {v}% 的几率避免冰霜伤害",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "tmpl": "被击中时有 {v}% 的几率避免闪电伤害",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "tmpl": "被击中时有 {v}% 的几率避免混沌伤害",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "tmpl": "在场的敌人被威吓"
+        }
+      ]
+    },
+    {
+      "name": "沉没之舟",
+      "en": "The Sunken Vessel",
+      "icon": "uniq_thesunkenvessel",
+      "mods": [
+        {
+          "tmpl": "护甲与闪避提高 {v}%",
+          "min": 120,
+          "max": 180
+        },
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 80,
+          "max": 120
+        },
+        {
+          "tmpl": "生命回复率降低 30%"
+        },
+        {
+          "tmpl": "33% 的几率免疫投射物"
+        },
+        {
+          "tmpl": "敌人击中你时造成的物理伤害为不幸"
+        },
+        {
+          "tmpl": "将所有护甲转化为闪避值"
+        }
+      ]
+    }
+  ]
+}

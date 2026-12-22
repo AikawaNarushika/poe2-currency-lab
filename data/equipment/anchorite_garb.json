@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "anchorite_garb",
+    "target": "armour",
+    "name": "隐士束衣",
+    "sub": "胸甲",
+    "type": "隐士束衣 · 胸甲 · 护甲",
+    "icon": "base_bodydexint05",
+    "ilvl": 82,
+    "order": 160,
+    "modPool": "Body_Armours_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "132"
+      ],
+      [
+        "能量护盾",
+        "46"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ]
+    ],
+    "req": "等级 33 · 敏捷 31 · 智慧 31",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "赫耀导体",
+      "en": "Redflare Conduit",
+      "icon": "uniq_redflareconduit",
+      "mods": [
+        {
+          "tmpl": "闪避与能量护盾提高 {v}%",
+          "min": 80,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 50,
+          "max": 70
+        },
+        {
+          "tmpl": "闪电抗性 +{v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "暴击球数量上限 +3"
+        },
+        {
+          "tmpl": "击中时有 20% 的几率获得暴击球"
+        },
+        {
+          "tmpl": "暴击球达到上限时，失去所有的暴击球"
+        },
+        {
+          "tmpl": "暴击球达到上限时，你被感电"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "gauze_wraps",
+    "target": "armour",
+    "name": "薄纱裹手",
+    "sub": "手套",
+    "type": "薄纱裹手 · 手套 · 护甲",
+    "icon": "base_glovesdexint01",
+    "ilvl": 82,
+    "order": 714,
+    "modPool": "Gloves_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "9"
+      ],
+      [
+        "能量护盾",
+        "6"
+      ]
+    ],
+    "req": "等级 4 · 敏捷 6 · 智慧 6",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "毒疫之指",
+      "en": "Plaguefinger",
+      "icon": "uniq_plaguefinger",
+      "mods": [
+        {
+          "tmpl": "闪避与能量护盾提高 {v}%",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 4,
+          "max": 6
+        },
+        {
+          "tmpl": "无法施加元素异常状态"
+        },
+        {
+          "tmpl": "击中造成的所有伤害作用于中毒强度"
+        },
+        {
+          "tmpl": "击中时有 {v}% 的几率使目标中毒",
+          "min": 20,
+          "max": 30
+        }
+      ]
+    }
+  ]
+}

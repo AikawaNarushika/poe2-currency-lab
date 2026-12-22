@@ -1,0 +1,80 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "heroic_armour",
+    "target": "armour",
+    "name": "英武护甲",
+    "sub": "胸甲",
+    "type": "英武护甲 · 胸甲 · 护甲",
+    "icon": "base_bodystrdex11",
+    "ilvl": 82,
+    "order": 317,
+    "modPool": "Body_Armours_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "257"
+      ],
+      [
+        "闪避值",
+        "234"
+      ],
+      [
+        "基础移动速度",
+        "-0.04"
+      ]
+    ],
+    "req": "等级 61 · 力量 62 · 敏捷 62",
+    "implicits": [
+      {
+        "text": "战旗技能的光环强度提高 {v}%",
+        "cur": 12,
+        "min": 12,
+        "max": 20
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "灵魂甲胄",
+      "en": "The Coming Calamity",
+      "icon": "uniq_thecomingcalamity",
+      "mods": [
+        {
+          "tmpl": "所有元素抗性 +{v}%",
+          "min": 30,
+          "max": 40
+        },
+        {
+          "tmpl": "捷技能造成的伤害提高 {v}%",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "tmpl": "在场的敌人没有元素抗性"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 14 灰烬之捷"
+        },
+        {
+          "text": "获得技能：等级 14 寒冰之捷"
+        },
+        {
+          "text": "获得技能：等级 14 闪电之捷"
+        },
+        {
+          "text": "战旗技能的光环强度提高 {v}%",
+          "min": 12,
+          "max": 20
+        }
+      ]
+    }
+  ]
+}

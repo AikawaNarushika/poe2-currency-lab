@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "martyr_crown",
+    "target": "armour",
+    "name": "英烈之冠",
+    "sub": "头盔",
+    "type": "英烈之冠 · 头盔 · 护甲",
+    "icon": "base_helmetintstr04",
+    "ilvl": 82,
+    "order": 501,
+    "modPool": "Helmets_str_int",
+    "stats": [
+      [
+        "护甲",
+        "85"
+      ],
+      [
+        "能量护盾",
+        "27"
+      ]
+    ],
+    "req": "等级 28 · 力量 23 · 智慧 23",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "夜幕",
+      "en": "Veil of the Night",
+      "icon": "uniq_veilofthenight",
+      "mods": [
+        {
+          "tmpl": "生命上限提高 50%"
+        },
+        {
+          "tmpl": "+{v} 全属性",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "照亮范围降低 40%"
+        },
+        {
+          "tmpl": "你不具有元素抗性"
+        }
+      ]
+    }
+  ]
+}

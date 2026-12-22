@@ -15,5 +15,27 @@
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "聚光之石",
+      "en": "Grand Spectrum",
+      "icon": "uniq_grandspectrumsapphire",
+      "mods": [
+        {
+          "tmpl": "所有元素抗性都按照每个聚光之石 +6%"
+        }
+      ]
+    },
+    {
+      "name": "天神之音",
+      "en": "Voices",
+      "icon": "uniq_voices",
+      "mods": [
+        {
+          "tmpl": "配置 2 个恶劣之珠宝插槽"
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "volant_quiver",
+    "target": "martial",
+    "name": "飞矢箭袋",
+    "sub": "箭袋",
+    "type": "飞矢箭袋 · 箭袋 · 军用武器",
+    "icon": "base_quivervolant",
+    "ilvl": 82,
+    "order": 396,
+    "modPool": "Quivers",
+    "req": "等级 58",
+    "implicits": [
+      {
+        "text": "箭矢速度提高 {v}%",
+        "cur": 20,
+        "min": 20,
+        "max": 30
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Quivers",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "奇术引弦",
+      "en": "The Thaumic Draw",
+      "icon": "uniq_thethaumicdraw",
+      "mods": [
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 150,
+          "max": 250
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 10,
+          "max": 16
+        },
+        {
+          "tmpl": "物理伤害的 {v}% 转化为魔力偷取",
+          "min": 8,
+          "max": 10
+        },
+        {
+          "tmpl": "药剂的魔力回复提高 {v}%",
+          "min": 80,
+          "max": 100
+        },
+        {
+          "tmpl": "大法师提供的加成同样作用于攻击"
+        },
+        {
+          "tmpl": "魔力偷取回复量由闪电伤害和物理伤害决定"
+        },
+        {
+          "tmpl": "魔力风暴提供的加成同样作用于攻击"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 14 大法师"
+        },
+        {
+          "text": "获得技能：等级 14 魔力风暴"
+        },
+        {
+          "text": "箭矢速度提高 {v}%",
+          "min": 20,
+          "max": 30
+        }
+      ]
+    }
+  ]
+}

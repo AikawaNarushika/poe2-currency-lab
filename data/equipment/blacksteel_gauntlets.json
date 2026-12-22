@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "blacksteel_gauntlets",
+    "target": "armour",
+    "name": "黑钢手甲",
+    "sub": "手套",
+    "type": "黑钢手甲 · 手套 · 护甲",
+    "icon": "base_glovesstrdex04",
+    "ilvl": 82,
+    "order": 901,
+    "modPool": "Gloves_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "103"
+      ],
+      [
+        "闪避值",
+        "94"
+      ]
+    ],
+    "req": "等级 80 · 力量 55 · 敏捷 55",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "hardwood_targe",
+    "target": "armour",
+    "name": "硬木圆盾",
+    "sub": "盾牌（圆盾）",
+    "type": "硬木圆盾 · 盾牌（圆盾） · 护甲",
+    "icon": "base_shield01",
+    "ilvl": 82,
+    "order": 1192,
+    "modPool": "Shields_str_dex",
+    "stats": [
+      [
+        "格挡几率",
+        "25%"
+      ],
+      [
+        "护甲",
+        "10"
+      ],
+      [
+        "闪避值",
+        "7"
+      ],
+      [
+        "基础移动速度",
+        "-0.015"
+      ]
+    ],
+    "implicits": [
+      {
+        "text": "获得技能：招架"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Targes",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "阿维尔之轮",
+      "en": "Arvils Wheel",
+      "icon": "uniq_arvilswheel",
+      "mods": [
+        {
+          "tmpl": "护甲与闪避提高 {v}%",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 40,
+          "max": 60
+        },
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 40,
+          "max": 60
+        },
+        {
+          "tmpl": "生命在击败敌人时失去 1%"
+        },
+        {
+          "tmpl": "魔力在击败敌人时失去 1%"
+        },
+        {
+          "tmpl": "技能效果持续时间延长 {v}%",
+          "min": 30,
+          "max": 50
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：招架"
+        }
+      ]
+    }
+  ]
+}

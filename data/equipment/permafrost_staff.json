@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "permafrost_staff",
+    "target": "caster",
+    "name": "永霜法杖",
+    "sub": "长杖",
+    "type": "永霜法杖 · 长杖 · 法系武器",
+    "icon": "base_staff02",
+    "ilvl": 82,
+    "order": 132,
+    "modPool": "Staves",
+    "req": "等级 75 · 智慧 114",
+    "implicits": [
+      {
+        "text": "获得技能：冰雪之心"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Staves",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "冰点低语",
+      "en": "The Whispering Ice",
+      "icon": "uniq_whisperingice",
+      "mods": [
+        {
+          "tmpl": "所有冰霜法术技能等级 +{v}",
+          "min": 5,
+          "max": 7
+        },
+        {
+          "tmpl": "施法速度降低 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "智慧提高 {v}%",
+          "min": 5,
+          "max": 10
+        },
+        {
+          "tmpl": "每 10 点智慧会使法术伤害提高 2%"
+        },
+        {
+          "tmpl": "击中时施加元素曝露，使总元素抗性降低 {v}%",
+          "min": 50,
+          "max": 60
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：冰雪之心"
+        },
+        {
+          "text": "获得技能：等级 17 冰风暴"
+        }
+      ]
+    }
+  ]
+}

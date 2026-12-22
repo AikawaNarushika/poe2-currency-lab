@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "charged_dirk",
+    "target": "martial",
+    "name": "充能短剑",
+    "sub": "匕首",
+    "type": "充能短剑 · 匕首 · 军用武器",
+    "icon": "base_dagger12",
+    "ilvl": 82,
+    "order": 181,
+    "modPool": "Daggers",
+    "stats": [
+      [
+        "物理伤害",
+        "9.1-49.7"
+      ],
+      [
+        "闪电伤害",
+        "3.9-21.3"
+      ],
+      [
+        "暴击率",
+        "15%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.7"
+      ],
+      [
+        "武器范围",
+        "1.4"
+      ]
+    ],
+    "req": "等级 58 · 敏捷 66 · 智慧 47",
+    "implicits": [
+      {
+        "text": "使用此武器施加的穿刺为电化穿刺"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Daggers",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

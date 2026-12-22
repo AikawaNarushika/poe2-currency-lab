@@ -1,0 +1,76 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "warpick",
+    "target": "martial",
+    "name": "战镐",
+    "sub": "单手锤",
+    "type": "战镐 · 单手锤 · 军用武器",
+    "icon": "base_1hmace05",
+    "ilvl": 82,
+    "order": 140,
+    "modPool": "One_Hand_Maces",
+    "stats": [
+      [
+        "物理伤害",
+        "19-25"
+      ],
+      [
+        "暴击率",
+        "7%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.4"
+      ],
+      [
+        "武器范围",
+        "1.3"
+      ]
+    ],
+    "req": "等级 22 · 力量 41",
+    "implicits": [
+      {
+        "text": "+{v}% 暴击伤害加成",
+        "cur": 5,
+        "min": 5,
+        "max": 10
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/One_Hand_Maces",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "雕琢的苦难",
+      "en": "Sculpted Suffering",
+      "icon": "uniq_sculptedsuffering",
+      "mods": [
+        {
+          "tmpl": "附加 21–26 至 25–31 物理伤害"
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "此武器粉碎相当于击中伤害 40% 的护甲"
+        },
+        {
+          "tmpl": "你用击中击败的护甲完全破损敌人会击碎"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v}% 暴击伤害加成",
+          "min": 5,
+          "max": 10
+        }
+      ]
+    }
+  ]
+}

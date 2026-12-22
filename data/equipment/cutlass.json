@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "cutlass",
+    "target": "martial",
+    "name": "军用长刀",
+    "sub": "单手剑",
+    "type": "军用长刀 · 单手剑 · 军用武器",
+    "icon": "base_1hsword09",
+    "ilvl": 82,
+    "order": 106,
+    "modPool": "One_Hand_Swords",
+    "stats": [
+      [
+        "物理伤害",
+        "33-49"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.5"
+      ],
+      [
+        "武器范围",
+        "1.3"
+      ]
+    ],
+    "req": "等级 45 · 力量 37 · 敏捷 52",
+    "implicits": [
+      {
+        "text": "获得技能：招架"
+      },
+      {
+        "text": "预备姿态的移动速度惩罚总降 25%"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/One_Hand_Swords",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

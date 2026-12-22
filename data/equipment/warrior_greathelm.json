@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "warrior_greathelm",
+    "target": "armour",
+    "name": "战士巨盔",
+    "sub": "头盔",
+    "type": "战士巨盔 · 头盔 · 护甲",
+    "icon": "base_helmetstr06",
+    "ilvl": 82,
+    "order": 515,
+    "modPool": "Helmets_str",
+    "stats": [
+      [
+        "护甲",
+        "191"
+      ]
+    ],
+    "req": "等级 36 · 力量 52",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "赤红艳阳之冠",
+      "en": "Corona of the Red Sun",
+      "icon": "uniq_coronaoftheredsun",
+      "mods": [
+        {
+          "tmpl": "护甲提高 {v}%",
+          "min": 40,
+          "max": 60
+        },
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 60,
+          "max": 80
+        },
+        {
+          "tmpl": "火焰抗性 +{v}%",
+          "min": 20,
+          "max": 25
+        },
+        {
+          "tmpl": "照亮范围提高 25%"
+        },
+        {
+          "tmpl": "敌人被点燃时，对其造成的物理攻击伤害的 {v}% 转化为生命偷取",
+          "min": 5,
+          "max": 15
+        },
+        {
+          "tmpl": "生命偷取回复量由你的火焰伤害和物理伤害决定"
+        },
+        {
+          "tmpl": "从击中偷取生命时使你在场的友军也偷取同样数量的生命"
+        }
+      ]
+    }
+  ]
+}

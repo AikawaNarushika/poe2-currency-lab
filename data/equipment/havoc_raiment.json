@@ -1,0 +1,72 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "havoc_raiment",
+    "target": "armour",
+    "name": "劫难之衣",
+    "sub": "胸甲",
+    "type": "劫难之衣 · 胸甲 · 护甲",
+    "icon": "base_bodyint13",
+    "ilvl": 82,
+    "order": 307,
+    "modPool": "Body_Armours_int",
+    "stats": [
+      [
+        "能量护盾",
+        "131"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ]
+    ],
+    "req": "等级 61 · 智慧 113",
+    "implicits": [
+      {
+        "text": "奉献技能的增益效果提高 {v}%",
+        "cur": 20,
+        "min": 20,
+        "max": 30
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "卫道之袍",
+      "en": "Cloak of Defiance",
+      "icon": "uniq_cloakofdefiance",
+      "mods": [
+        {
+          "tmpl": "能量护盾提高 {v}%",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "魔力再生率提高 {v}%",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "tmpl": "50% 的伤害优先从魔力扣除"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "奉献技能的增益效果提高 {v}%",
+          "min": 20,
+          "max": 30
+        }
+      ]
+    }
+  ]
+}

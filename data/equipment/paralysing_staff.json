@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "paralysing_staff",
+    "target": "caster",
+    "name": "麻痹长杖",
+    "sub": "长杖",
+    "type": "麻痹长杖 · 长杖 · 法系武器",
+    "icon": "base_staff11",
+    "ilvl": 82,
+    "order": 124,
+    "modPool": "Staves",
+    "req": "等级 54 · 智慧 96",
+    "implicits": [
+      {
+        "text": "获得技能：衰颓新星"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Staves",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

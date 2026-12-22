@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "transcendent_life_flask",
+    "target": "flask",
+    "name": "非凡生命药剂",
+    "sub": "生命药剂",
+    "type": "非凡生命药剂 · 生命药剂 · 药剂",
+    "icon": "base_flasklife08",
+    "ilvl": 80,
+    "order": 105,
+    "modPool": "flask",
+    "stats": [
+      [
+        "回复",
+        "4 秒内回复 840 生命"
+      ],
+      [
+        "充能",
+        "75 上限 · 每次消耗 10"
+      ]
+    ],
+    "req": "等级 50",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Life_Flasks",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

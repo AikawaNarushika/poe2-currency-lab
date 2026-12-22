@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_blacksteel_sabatons",
+    "target": "armour",
+    "name": "符文黑钢战靴",
+    "sub": "靴子",
+    "type": "符文黑钢战靴 · 靴子 · 护甲",
+    "icon": "base_bootsstrdex04",
+    "ilvl": 82,
+    "order": 1081,
+    "modPool": "Boots_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "64"
+      ],
+      [
+        "闪避值",
+        "59"
+      ],
+      [
+        "符文结界",
+        "190"
+      ]
+    ],
+    "req": "等级 80 · 力量 59 · 敏捷 59",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

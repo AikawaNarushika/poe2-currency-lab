@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "torn_gloves",
+    "target": "armour",
+    "name": "破碎手套",
+    "sub": "手套",
+    "type": "破碎手套 · 手套 · 护甲",
+    "icon": "base_glovesint01",
+    "ilvl": 82,
+    "order": 904,
+    "modPool": "Gloves_int",
+    "stats": [
+      [
+        "能量护盾",
+        "9"
+      ]
+    ],
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "画师之侍",
+      "en": "Painters Servant",
+      "icon": "uniq_paintersservant",
+      "mods": [
+        {
+          "tmpl": "获得相当于元素伤害 {v}% 的额外火焰伤害",
+          "min": 5,
+          "max": 10
+        },
+        {
+          "tmpl": "获得相当于元素伤害 {v}% 的额外闪电伤害",
+          "min": 5,
+          "max": 10
+        },
+        {
+          "tmpl": "获得相当于元素伤害 {v}% 的额外冰霜伤害",
+          "min": 5,
+          "max": 10
+        },
+        {
+          "tmpl": "元素伤害的 33% 转化为火焰伤害"
+        },
+        {
+          "tmpl": "元素伤害的 33% 转化为闪电伤害"
+        },
+        {
+          "tmpl": "元素伤害的 33% 转化为冰霜伤害"
+        }
+      ]
+    }
+  ]
+}

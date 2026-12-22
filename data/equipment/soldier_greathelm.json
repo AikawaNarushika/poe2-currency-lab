@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "soldier_greathelm",
+    "target": "armour",
+    "name": "兵卒巨盔",
+    "sub": "头盔",
+    "type": "兵卒巨盔 · 头盔 · 护甲",
+    "icon": "base_helmetstr02",
+    "ilvl": 82,
+    "order": 477,
+    "modPool": "Helmets_str",
+    "stats": [
+      [
+        "护甲",
+        "80"
+      ]
+    ],
+    "req": "等级 12 · 力量 19",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "艾兹麦的荣光",
+      "en": "Ezomyte Peak",
+      "icon": "uniq_ezomytepeak",
+      "mods": [
+        {
+          "tmpl": "护甲提高 {v}%",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 50,
+          "max": 80
+        },
+        {
+          "tmpl": "生命每秒再生 {v}",
+          "min": 3,
+          "max": 6
+        },
+        {
+          "tmpl": "效果区域提高 {v}%",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "烈士意志"
+        }
+      ]
+    }
+  ]
+}

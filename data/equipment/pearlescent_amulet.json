@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "pearlescent_amulet",
+    "target": "jewel",
+    "name": "珠光项链",
+    "sub": "项链",
+    "type": "珠光项链 · 项链 · 饰品",
+    "icon": "base_pearlescentamulet",
+    "ilvl": 80,
+    "order": 116,
+    "modPool": "Amulets",
+    "req": "等级 8",
+    "implicits": [
+      {
+        "text": "所有元素抗性 +{v}%",
+        "cur": 7,
+        "min": 7,
+        "max": 10
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Amulets",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

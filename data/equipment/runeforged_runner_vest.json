@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_runner_vest",
+    "target": "armour",
+    "name": "符文跑者背心",
+    "sub": "胸甲",
+    "type": "符文跑者背心 · 胸甲 · 护甲",
+    "icon": "base_bodydex07",
+    "ilvl": 82,
+    "order": 303,
+    "modPool": "Body_Armours_dex",
+    "stats": [
+      [
+        "闪避值",
+        "362"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ],
+      [
+        "符文结界",
+        "119"
+      ]
+    ],
+    "req": "等级 59 · 敏捷 94",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

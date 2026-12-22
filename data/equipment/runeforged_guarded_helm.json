@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_guarded_helm",
+    "target": "armour",
+    "name": "符文守护之盔",
+    "sub": "头盔",
+    "type": "符文守护之盔 · 头盔 · 护甲",
+    "icon": "base_helmetstrdex02",
+    "ilvl": 82,
+    "order": 476,
+    "modPool": "Helmets_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "42"
+      ],
+      [
+        "闪避值",
+        "34"
+      ],
+      [
+        "符文结界",
+        "32"
+      ]
+    ],
+    "req": "等级 11 · 力量 11 · 敏捷 11",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

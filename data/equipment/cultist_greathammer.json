@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "cultist_greathammer",
+    "target": "martial",
+    "name": "教徒大锤",
+    "sub": "双手锤",
+    "type": "教徒大锤 · 双手锤 · 军用武器",
+    "icon": "base_2hmace05",
+    "ilvl": 82,
+    "order": 453,
+    "modPool": "Two_Hand_Maces",
+    "stats": [
+      [
+        "物理伤害",
+        "35-48"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.05"
+      ],
+      [
+        "武器范围",
+        "1.5"
+      ]
+    ],
+    "req": "等级 22 · 力量 41",
+    "implicits": [
+      {
+        "text": "打击造成溅射伤害"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Two_Hand_Maces",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "空荡怒吼",
+      "en": "The Empty Roar",
+      "icon": "uniq_theemptyroar",
+      "mods": [
+        {
+          "tmpl": "附加 25–35 至 40–50 物理伤害"
+        },
+        {
+          "tmpl": "物理伤害的 10% 转化为生命偷取"
+        },
+        {
+          "tmpl": "击中有 {v}% 的几率造成流血",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "所有攻击视作强化攻击"
+        },
+        {
+          "tmpl": "无法使用战吼"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "打击造成溅射伤害"
+        }
+      ]
+    }
+  ]
+}

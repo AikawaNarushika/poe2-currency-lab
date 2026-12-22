@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "tenebrous_crown",
+    "target": "armour",
+    "name": "阴暗王冠",
+    "sub": "头盔",
+    "type": "阴暗王冠 · 头盔 · 护甲",
+    "icon": "base_helmetintstr08",
+    "ilvl": 82,
+    "order": 671,
+    "modPool": "Helmets_str_int",
+    "stats": [
+      [
+        "护甲",
+        "179"
+      ],
+      [
+        "能量护盾",
+        "50"
+      ]
+    ],
+    "req": "等级 65 · 力量 59 · 智慧 59",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "黑暗残迹",
+      "en": "Vestige of Darkness",
+      "icon": "uniq_crownofthewendigo",
+      "mods": [
+        {
+          "tmpl": "护甲与能量护盾提高 {v}%",
+          "min": 150,
+          "max": 200
+        },
+        {
+          "tmpl": "+{v} 力量和智慧",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "击中造成的物理伤害作用于冰缓强度和冻结积蓄"
+        },
+        {
+          "tmpl": "在场的敌人被致盲"
+        },
+        {
+          "tmpl": "博达赫萦绕于你的在场范围内"
+        }
+      ]
+    }
+  ]
+}

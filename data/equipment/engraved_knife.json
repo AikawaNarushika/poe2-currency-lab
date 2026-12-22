@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "engraved_knife",
+    "target": "martial",
+    "name": "雕纹小刀",
+    "sub": "匕首",
+    "type": "雕纹小刀 · 匕首 · 军用武器",
+    "icon": "base_dagger06",
+    "ilvl": 82,
+    "order": 175,
+    "modPool": "Daggers",
+    "stats": [
+      [
+        "物理伤害",
+        "8-33"
+      ],
+      [
+        "暴击率",
+        "15%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.6"
+      ],
+      [
+        "武器范围",
+        "1.4"
+      ]
+    ],
+    "req": "等级 27 · 敏捷 33 · 智慧 24",
+    "implicits": [
+      {
+        "text": "伏击使用该武器击中造成的伤害为幸运"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Daggers",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

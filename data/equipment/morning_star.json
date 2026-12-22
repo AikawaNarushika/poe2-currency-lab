@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "morning_star",
+    "target": "martial",
+    "name": "流星锤",
+    "sub": "单手锤",
+    "type": "流星锤 · 单手锤 · 军用武器",
+    "icon": "base_1hmace09",
+    "ilvl": 82,
+    "order": 149,
+    "modPool": "One_Hand_Maces",
+    "stats": [
+      [
+        "物理伤害",
+        "34-51"
+      ],
+      [
+        "暴击率",
+        "6.5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.35"
+      ],
+      [
+        "武器范围",
+        "1.3"
+      ]
+    ],
+    "req": "等级 45 · 力量 80",
+    "implicits": [
+      {
+        "text": "击中时有 {v}% 的几率对护甲完全破损的目标造成大地震击",
+        "cur": 15,
+        "min": 15,
+        "max": 20
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/One_Hand_Maces",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "布鲁特斯的刑具",
+      "en": "Brutus Lead Sprinkler",
+      "icon": "uniq_brutusleadsprinkler",
+      "mods": [
+        {
+          "tmpl": "每有 25 点力量，使用该武器击中时有 5% 的几率触发熔岩骤雨"
+        },
+        {
+          "tmpl": "物理伤害提高 {v}%",
+          "min": 80,
+          "max": 120
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 5,
+          "max": 10
+        },
+        {
+          "tmpl": "+{v} 力量",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "每有 25 点力量，附加 5 - 10 攻击火焰伤害"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 11 熔岩骤雨"
+        },
+        {
+          "text": "击中时有 {v}% 的几率对护甲完全破损的目标造成大地震击",
+          "min": 15,
+          "max": 20
+        }
+      ]
+    }
+  ]
+}

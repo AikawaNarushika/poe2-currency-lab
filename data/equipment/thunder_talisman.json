@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "thunder_talisman",
+    "target": "martial",
+    "name": "雷霆魔符",
+    "sub": "魔符",
+    "type": "雷霆魔符 · 魔符 · 军用武器",
+    "icon": "base_voltfangtalisman",
+    "ilvl": 82,
+    "order": 310,
+    "modPool": "Talismans",
+    "stats": [
+      [
+        "物理伤害",
+        "27.3-155.4"
+      ],
+      [
+        "闪电伤害",
+        "11.7-66.6"
+      ],
+      [
+        "暴击率",
+        "8%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.2"
+      ],
+      [
+        "武器范围",
+        "1.2"
+      ]
+    ],
+    "req": "等级 77 · 力量 102 · 智慧 72",
+    "implicits": [
+      {
+        "text": "你造成的感电强度提高 {v}%",
+        "cur": 20,
+        "min": 20,
+        "max": 30
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Talismans",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

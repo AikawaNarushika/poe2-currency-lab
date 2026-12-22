@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_silk_slippers",
+    "target": "armour",
+    "name": "符文丝绸便鞋",
+    "sub": "靴子",
+    "type": "符文丝绸便鞋 · 靴子 · 护甲",
+    "icon": "base_bootsint04",
+    "ilvl": 82,
+    "order": 932,
+    "modPool": "Boots_int",
+    "stats": [
+      [
+        "能量护盾",
+        "36"
+      ],
+      [
+        "符文结界",
+        "31"
+      ]
+    ],
+    "req": "等级 27 · 智慧 38",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

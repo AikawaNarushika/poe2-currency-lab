@@ -1,0 +1,77 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "reckoner_jacket",
+    "target": "armour",
+    "name": "清算外衣",
+    "sub": "胸甲",
+    "type": "清算外衣 · 胸甲 · 护甲",
+    "icon": "base_bodydexint11",
+    "ilvl": 82,
+    "order": 310,
+    "modPool": "Body_Armours_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "234"
+      ],
+      [
+        "能量护盾",
+        "72"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ]
+    ],
+    "req": "等级 61 · 敏捷 62 · 智慧 62",
+    "implicits": [
+      {
+        "text": "进入潜行状态时获得 1 层提速尾流"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "泽佛伊的毛披肩",
+      "en": "Zerphis Serape",
+      "icon": "uniq_zerphisserape",
+      "mods": [
+        {
+          "tmpl": "闪避与能量护盾提高 {v}%",
+          "min": 210,
+          "max": 270
+        },
+        {
+          "tmpl": "当你有灵魂时，每秒失去生命上限的 1%"
+        },
+        {
+          "tmpl": "生命再生可以溢出生命上限"
+        },
+        {
+          "tmpl": "生命再生速度总降 {v}%",
+          "min": 0,
+          "max": 50
+        },
+        {
+          "tmpl": "每点灵魂使生命再生速度提高 {v}%",
+          "min": 2,
+          "max": 4
+        },
+        {
+          "tmpl": "噬魂者"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "进入潜行状态时获得 1 层提速尾流"
+        }
+      ]
+    }
+  ]
+}

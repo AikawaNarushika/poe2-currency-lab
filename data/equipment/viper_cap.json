@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "viper_cap",
+    "target": "armour",
+    "name": "毒蝰帽",
+    "sub": "头盔",
+    "type": "毒蝰帽 · 头盔 · 护甲",
+    "icon": "base_helmetdex06",
+    "ilvl": 82,
+    "order": 517,
+    "modPool": "Helmets_dex",
+    "stats": [
+      [
+        "闪避值",
+        "179"
+      ]
+    ],
+    "req": "等级 38 · 敏捷 54",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "收缩指令",
+      "en": "Constricting Command",
+      "icon": "uniq_constrictingcommand",
+      "mods": [
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 80,
+          "max": 120
+        },
+        {
+          "tmpl": "+{v} 全属性",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "生命每秒再生 {v}",
+          "min": 8,
+          "max": 12
+        },
+        {
+          "tmpl": "被包围需要的敌人减少 {v} 名",
+          "min": 2,
+          "max": 4
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "signet_cuffs",
+    "target": "armour",
+    "name": "纹饰袖带",
+    "sub": "手套",
+    "type": "纹饰袖带 · 手套 · 护甲",
+    "icon": "base_glovesintstr06",
+    "ilvl": 82,
+    "order": 847,
+    "modPool": "Gloves_str_int",
+    "stats": [
+      [
+        "护甲",
+        "84"
+      ],
+      [
+        "能量护盾",
+        "24"
+      ]
+    ],
+    "req": "等级 61 · 力量 42 · 智慧 42",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_str_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

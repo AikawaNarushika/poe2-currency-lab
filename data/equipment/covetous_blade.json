@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "covetous_blade",
+    "target": "martial",
+    "name": "贪欲之刃",
+    "sub": "双手剑",
+    "type": "贪欲之刃 · 双手剑 · 军用武器",
+    "icon": "base_2hsword15",
+    "ilvl": 82,
+    "order": 414,
+    "modPool": "Two_Hand_Swords",
+    "stats": [
+      [
+        "物理伤害",
+        "62-104"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.25"
+      ],
+      [
+        "武器范围",
+        "1.6"
+      ]
+    ],
+    "req": "等级 65 · 力量 84 · 敏捷 59",
+    "implicits": [
+      {
+        "text": "物理伤害的 {v}% 转化为生命偷取",
+        "cur": 15,
+        "min": 15,
+        "max": 20
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Two_Hand_Swords",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "玄锋",
+      "en": "Sable Edge",
+      "icon": "uniq_reachofnight",
+      "mods": [
+        {
+          "tmpl": "物理伤害提高 {v}%",
+          "min": 250,
+          "max": 350
+        },
+        {
+          "tmpl": "所有近战技能等级 +{v}",
+          "min": 2,
+          "max": 3
+        },
+        {
+          "tmpl": "+{v} 力量和敏捷",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "你造成的流血伤害生效速度加快 100%"
+        },
+        {
+          "tmpl": "生命偷取时攻击速度提高 25%"
+        },
+        {
+          "tmpl": "未保留的生命全满时不移除生命偷取效果"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 15 噬血之刃"
+        },
+        {
+          "text": "物理伤害的 {v}% 转化为生命偷取",
+          "min": 15,
+          "max": 20
+        }
+      ]
+    }
+  ]
+}

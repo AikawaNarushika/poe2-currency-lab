@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "leaden_greathammer",
+    "target": "martial",
+    "name": "灌铅大锤",
+    "sub": "双手锤",
+    "type": "灌铅大锤 · 双手锤 · 军用武器",
+    "icon": "base_2hmace07",
+    "ilvl": 82,
+    "order": 455,
+    "modPool": "Two_Hand_Maces",
+    "stats": [
+      [
+        "物理伤害",
+        "53-72"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.1"
+      ],
+      [
+        "武器范围",
+        "1.5"
+      ]
+    ],
+    "req": "等级 33 · 力量 60",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Two_Hand_Maces",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "忠诚之锤",
+      "en": "Chober Chaber",
+      "icon": "uniq_choberchaber",
+      "mods": [
+        {
+          "tmpl": "+100 智慧需求"
+        },
+        {
+          "tmpl": "附加 58–65 至 102–110 物理伤害"
+        },
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 80,
+          "max": 100
+        },
+        {
+          "tmpl": "+50 精魂"
+        },
+        {
+          "tmpl": "所有召唤生物技能等级 +{v}",
+          "min": 2,
+          "max": 3
+        },
+        {
+          "tmpl": "召唤生物伤害提高或降低，将同样作用于自身"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,67 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "hewn_mask",
+    "target": "armour",
+    "name": "凿制之面",
+    "sub": "头盔",
+    "type": "凿制之面 · 头盔 · 护甲",
+    "icon": "base_helmetdexint01",
+    "ilvl": 82,
+    "order": 461,
+    "modPool": "Helmets_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "20"
+      ],
+      [
+        "能量护盾",
+        "13"
+      ]
+    ],
+    "req": "等级 5 · 敏捷 7 · 智慧 7",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "空洞面罩",
+      "en": "The Hollow Mask",
+      "icon": "uniq_maskofthehollow",
+      "mods": [
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 60,
+          "max": 80
+        },
+        {
+          "tmpl": "15% 额外物理伤害减免"
+        },
+        {
+          "tmpl": "所有元素抗性 -10%"
+        },
+        {
+          "tmpl": "混沌抗性 +13%"
+        },
+        {
+          "tmpl": "你收集生成的残片影响你在场范围的友军"
+        },
+        {
+          "tmpl": "残片技能的保留效能提高 {v}%",
+          "min": 80,
+          "max": 100
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 2 荒林之赐"
+        }
+      ]
+    }
+  ]
+}

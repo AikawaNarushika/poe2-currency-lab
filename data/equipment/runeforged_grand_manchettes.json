@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_grand_manchettes",
+    "target": "armour",
+    "name": "符文恢弘袖口",
+    "sub": "手套",
+    "type": "符文恢弘袖口 · 手套 · 护甲",
+    "icon": "base_glovesstr01",
+    "ilvl": 82,
+    "order": 2015,
+    "modPool": "Gloves_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "15"
+      ],
+      [
+        "闪避值",
+        "14"
+      ],
+      [
+        "能量护盾",
+        "4"
+      ],
+      [
+        "符文结界",
+        "123"
+      ]
+    ],
+    "req": "等级 65 · 力量 32 · 敏捷 32 · 智慧 32",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史护甲聚合页补全的底材（细分分类页未收录）"
+  }
+}

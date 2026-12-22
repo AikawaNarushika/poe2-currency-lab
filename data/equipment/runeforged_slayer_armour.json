@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_slayer_armour",
+    "target": "armour",
+    "name": "符文惩罚者护甲",
+    "sub": "胸甲",
+    "type": "符文惩罚者护甲 · 胸甲 · 护甲",
+    "icon": "base_bodystrdex01",
+    "ilvl": 82,
+    "order": 453,
+    "modPool": "Body_Armours_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "218"
+      ],
+      [
+        "闪避值",
+        "199"
+      ],
+      [
+        "基础移动速度",
+        "-0.04"
+      ],
+      [
+        "符文结界",
+        "107"
+      ]
+    ],
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2.site/",
+    "contributor": "poe2db-harvest",
+    "note": "poe2.site 补充底材（旧版 / 额外底材）"
+  }
+}

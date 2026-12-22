@@ -1,0 +1,26 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "grand_mitts",
+    "target": "armour",
+    "name": "堂皇护手",
+    "sub": "手套",
+    "type": "堂皇护手 · 手套 · 护甲",
+    "icon": "base_glovesstr01",
+    "ilvl": 82,
+    "order": 902,
+    "modPool": "Gloves_str",
+    "stats": [
+      [
+        "护甲",
+        "162"
+      ]
+    ],
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2.site/",
+    "contributor": "poe2db-harvest",
+    "note": "poe2.site 补充底材（旧版 / 额外底材）"
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "golden_bracers",
+    "target": "armour",
+    "name": "黄金臂甲",
+    "sub": "手套",
+    "type": "黄金臂甲 · 手套 · 护甲",
+    "icon": "base_demigodstouch",
+    "ilvl": 82,
+    "order": 2011,
+    "modPool": "Gloves_str",
+    "req": "等级 12",
+    "implicits": [
+      {
+        "text": "+{v} 生命上限",
+        "cur": 20,
+        "min": 20,
+        "max": 30
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史护甲聚合页补全的底材（细分分类页未收录）"
+  }
+}

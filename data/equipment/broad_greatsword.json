@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "broad_greatsword",
+    "target": "martial",
+    "name": "阔刃巨剑",
+    "sub": "双手剑",
+    "type": "阔刃巨剑 · 双手剑 · 军用武器",
+    "icon": "base_2hsword04",
+    "ilvl": 82,
+    "order": 436,
+    "modPool": "Two_Hand_Swords",
+    "stats": [
+      [
+        "物理伤害",
+        "25-42"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.25"
+      ],
+      [
+        "武器范围",
+        "1.6"
+      ]
+    ],
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2.site/",
+    "contributor": "poe2db-harvest",
+    "note": "poe2.site 补充底材（旧版 / 额外底材）"
+  }
+}

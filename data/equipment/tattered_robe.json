@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "tattered_robe",
+    "target": "armour",
+    "name": "破烂长袍",
+    "sub": "胸甲",
+    "type": "破烂长袍 · 胸甲 · 护甲",
+    "icon": "base_bodyint01",
+    "ilvl": 82,
+    "order": 450,
+    "modPool": "Body_Armours_int",
+    "stats": [
+      [
+        "能量护盾",
+        "28"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ]
+    ],
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "代笔人",
+      "en": "Ghostwrithe",
+      "icon": "uniq_ghostwrithe",
+      "mods": [
+        {
+          "tmpl": "+100 能量护盾上限"
+        },
+        {
+          "tmpl": "混沌抗性 +{v}%",
+          "min": 29,
+          "max": 37
+        },
+        {
+          "tmpl": "生命上限的 35% 转化为能量护盾"
+        }
+      ]
+    }
+  ]
+}

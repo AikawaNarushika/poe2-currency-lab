@@ -11,16 +11,106 @@
     "order": 4,
     "modPool": "Rings",
     "req": "等级 16",
-    "implicits": [{"text": "+{v}% 闪电抗性", "cur": 20, "min": 20, "max": 30}]
+    "implicits": [
+      {
+        "text": "+{v}% 闪电抗性",
+        "cur": 20,
+        "min": 20,
+        "max": 30
+      }
+    ]
   },
   "unique": {
     "name": "意志呼唤",
     "en": "Call of the Brotherhood",
     "icon": "uniq_topaz_ring",
-    "mods": [{"tmpl": "100% 的闪电伤害转化为冰霜伤害"}, {"tmpl": "+{v} 智慧", "min": 10, "max": 20}, {"tmpl": "魔力再生率提高 {v}%", "min": 25, "max": 35}, {"tmpl": "冻结积蓄值提高 {v}%", "min": 20, "max": 30}]
+    "mods": [
+      {
+        "tmpl": "100% 的闪电伤害转化为冰霜伤害"
+      },
+      {
+        "tmpl": "+{v} 智慧",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "tmpl": "魔力再生率提高 {v}%",
+        "min": 25,
+        "max": 35
+      },
+      {
+        "tmpl": "冻结积蓄值提高 {v}%",
+        "min": 20,
+        "max": 30
+      }
+    ]
   },
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "挖掘者",
+      "en": "The Burrower",
+      "icon": "uniq_theburrower",
+      "mods": [
+        {
+          "tmpl": "冰霜抗性 -10%"
+        },
+        {
+          "tmpl": "闪电抗性 +{v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "魔力再生率提高 {v}%",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "敌人对你的击中闪电伤害不幸"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "闪电抗性 +{v}%",
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "name": "电光之石",
+      "en": "Levinstone",
+      "icon": "uniq_stoneofondar",
+      "mods": [
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 40,
+          "max": 60
+        },
+        {
+          "tmpl": "感电几率提高 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "闪电技能连锁 +1 次"
+        },
+        {
+          "tmpl": "你造成的感电强度提高 {v}%",
+          "min": 10,
+          "max": 20
+        }
+      ],
+      "implicits": [
+        {
+          "text": "闪电抗性 +{v}%",
+          "min": 20,
+          "max": 30
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "heartwood_shortbow",
+    "target": "martial",
+    "name": "心木短弓",
+    "sub": "弓",
+    "type": "心木短弓 · 弓 · 军用武器",
+    "icon": "base_bow02",
+    "ilvl": 82,
+    "order": 339,
+    "modPool": "Bows",
+    "stats": [
+      [
+        "物理伤害",
+        "41-76"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.25"
+      ]
+    ],
+    "req": "等级 67 · 敏捷 134",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Bows",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "边缘",
+      "en": "Periphery",
+      "icon": "uniq_fluttermoth",
+      "mods": [
+        {
+          "tmpl": "附加 48–59 至 75–97 火焰伤害"
+        },
+        {
+          "tmpl": "附加 35–53 至 65–80 冰霜伤害"
+        },
+        {
+          "tmpl": "附加 1–8 至 123–152 闪电伤害"
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 8,
+          "max": 14
+        },
+        {
+          "tmpl": "击中造成的元素伤害作用于易燃，点燃和冰缓强度、冻结积蓄和感电几率"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 16 阿兹莫里虫群"
+        }
+      ]
+    }
+  ]
+}

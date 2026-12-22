@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "arced_blade",
+    "target": "martial",
+    "name": "弧刃长剑",
+    "sub": "双手剑",
+    "type": "弧刃长剑 · 双手剑 · 军用武器",
+    "icon": "base_2hsword06",
+    "ilvl": 82,
+    "order": 401,
+    "modPool": "Two_Hand_Swords",
+    "stats": [
+      [
+        "物理伤害",
+        "30-55"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.3"
+      ],
+      [
+        "武器范围",
+        "1.6"
+      ]
+    ],
+    "req": "等级 27 · 力量 33 · 敏捷 24",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Two_Hand_Swords",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "无击",
+      "en": "Hiltless",
+      "icon": "uniq_hiltless",
+      "mods": [
+        {
+          "tmpl": "物理伤害提高 {v}%",
+          "min": 90,
+          "max": 130
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 8,
+          "max": 12
+        },
+        {
+          "tmpl": "你处于浸血状态"
+        },
+        {
+          "tmpl": "你每有 10 点失血，消耗浸血的攻击 附加 3 到 6 点物理伤害"
+        },
+        {
+          "tmpl": "你使用攻击时，受到等同于你生命上限 8% 的物理伤害 以此方式受到的物理伤害会造成失血"
+        }
+      ]
+    },
+    {
+      "name": "汇流之锋",
+      "en": "Edge of Confluence",
+      "icon": "uniq_edgeofconfluence",
+      "mods": [
+        {
+          "tmpl": "物理伤害提高 {v}%",
+          "min": 80,
+          "max": 120
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "你的沙盘击中时会施加 1 层疾风刃"
+        },
+        {
+          "tmpl": "击中传奇目标并施加风刃时会施加 +1 层风刃"
+        },
+        {
+          "tmpl": "总共施加 50 层风刃后获得沙袭"
+        }
+      ]
+    }
+  ]
+}

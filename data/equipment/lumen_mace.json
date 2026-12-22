@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "lumen_mace",
+    "target": "martial",
+    "name": "流明之锤",
+    "sub": "单手锤",
+    "type": "流明之锤 · 单手锤 · 军用武器",
+    "icon": "base_1hmace11",
+    "ilvl": 82,
+    "order": 154,
+    "modPool": "One_Hand_Maces",
+    "stats": [
+      [
+        "物理伤害",
+        "37-62"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.45"
+      ],
+      [
+        "武器范围",
+        "1.3"
+      ]
+    ],
+    "req": "等级 54 · 力量 96",
+    "implicits": [
+      {
+        "text": "你造成的打击每 8 秒获得一次圣焰加持"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/One_Hand_Maces",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

@@ -1,0 +1,126 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "two-stone_ring",
+    "target": "jewel",
+    "name": "双玉戒指",
+    "sub": "戒指",
+    "type": "双玉戒指 · 戒指 · 饰品",
+    "icon": "base_ironring",
+    "ilvl": 80,
+    "order": 101,
+    "modPool": "Rings",
+    "req": "等级 35",
+    "implicits": [
+      {
+        "text": "+{v}% 火焰与冰霜抗性",
+        "cur": 12,
+        "min": 12,
+        "max": 16
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Rings",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "贝雷克的冰与火之歌",
+      "en": "Bereks Pass",
+      "icon": "uniq_berekspass",
+      "mods": [
+        {
+          "tmpl": "+{v} 力量和智慧",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "+{v}% 火焰与冰霜抗性",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "被点燃时，每秒再生生命上限的 {v}%",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "tmpl": "可被元素地面效果加持的风系技能视作 被冰缓地面加持"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v}% 火焰与冰霜抗性",
+          "min": 12,
+          "max": 16
+        }
+      ]
+    },
+    {
+      "name": "贝雷克的火与雷之乐",
+      "en": "Bereks Respite",
+      "icon": "uniq_bereksrespite",
+      "mods": [
+        {
+          "tmpl": "+{v} 力量和敏捷",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "+{v}% 火焰与闪电抗性",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "感电时，暴击伤害加成提高 {v}%",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "可被元素地面效果加持的风系技能视作 被点燃地面加持"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v}% 火焰与闪电抗性",
+          "min": 12,
+          "max": 16
+        }
+      ]
+    },
+    {
+      "name": "贝雷克的冰与雷之曲",
+      "en": "Bereks Grip",
+      "icon": "uniq_bereksgrip",
+      "mods": [
+        {
+          "tmpl": "+{v} 敏捷和智慧",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "+{v}% 冰霜与闪电抗性",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "你处于冰缓状态时，对你造成的击中暴击率降低 {v}%",
+          "min": 35,
+          "max": 50
+        },
+        {
+          "tmpl": "可被元素地面效果加持的风系技能视作 被感电地面加持"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v}% 冰霜与闪电抗性",
+          "min": 12,
+          "max": 16
+        }
+      ]
+    }
+  ]
+}

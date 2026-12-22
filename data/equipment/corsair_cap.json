@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "corsair_cap",
+    "target": "armour",
+    "name": "海贼帽",
+    "sub": "头盔",
+    "type": "海贼帽 · 头盔 · 护甲",
+    "icon": "base_helmetdex07",
+    "ilvl": 82,
+    "order": 551,
+    "modPool": "Helmets_dex",
+    "stats": [
+      [
+        "闪避值",
+        "210"
+      ]
+    ],
+    "req": "等级 45 · 敏捷 64",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "黑盗勋章",
+      "en": "The Black Insignia",
+      "icon": "uniq_theblackcrest",
+      "mods": [
+        {
+          "tmpl": "闪避值提高 {v}%",
+          "min": 70,
+          "max": 100
+        },
+        {
+          "tmpl": "物品稀有度提高 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "闪电抗性 +{v}%",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "暴击时获得提速尾流，每秒只能触发一次"
+        }
+      ]
+    }
+  ]
+}

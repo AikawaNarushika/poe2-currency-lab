@@ -10,16 +10,89 @@
     "ilvl": 80,
     "order": 3,
     "modPool": "Belts",
-    "implicits": [{"text": "具有 {v} 个咒符位", "cur": 1, "min": 1, "max": 3}, {"text": "药剂的魔力回复提高 {v}%", "cur": 30, "min": 30, "max": 40}]
+    "implicits": [
+      {
+        "text": "具有 {v} 个咒符位",
+        "cur": 1,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "text": "药剂的魔力回复提高 {v}%",
+        "cur": 30,
+        "min": 30,
+        "max": 40
+      }
+    ]
   },
   "unique": {
     "name": "午夜穗带",
     "en": "Midnight Braid",
     "icon": "uniq_linen_belt",
-    "mods": [{"tmpl": "+{v} 魔力上限", "min": 30, "max": 50}, {"tmpl": "所有元素抗性 +{v}%", "min": 10, "max": 15}, {"tmpl": "将所受伤害的50%吸纳为魔力"}, {"tmpl": "使用魔力药剂时获得秘术增强"}]
+    "mods": [
+      {
+        "tmpl": "+{v} 魔力上限",
+        "min": 30,
+        "max": 50
+      },
+      {
+        "tmpl": "所有元素抗性 +{v}%",
+        "min": 10,
+        "max": 15
+      },
+      {
+        "tmpl": "将所受伤害的50%吸纳为魔力"
+      },
+      {
+        "tmpl": "使用魔力药剂时获得秘术增强"
+      }
+    ]
   },
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "罪罚拖绳",
+      "en": "Keelhaul",
+      "icon": "uniq_keelhaul",
+      "mods": [
+        {
+          "tmpl": "药剂生命回复速度降低 50%"
+        },
+        {
+          "tmpl": "药剂魔力回复速度降低 50%"
+        },
+        {
+          "tmpl": "生命药剂每秒获得 {v} 次充能",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "tmpl": "魔力药剂每秒获得 {v} 次充能",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "tmpl": "使用药剂时触发地泉技能"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 1 间歇冰泉"
+        },
+        {
+          "text": "具有 {v} 个咒符位",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "text": "药剂的魔力回复提高 {v}%",
+          "min": 30,
+          "max": 40
+        }
+      ]
+    }
+  ]
 }

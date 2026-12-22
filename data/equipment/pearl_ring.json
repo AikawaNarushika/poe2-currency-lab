@@ -11,16 +11,117 @@
     "order": 7,
     "modPool": "Rings",
     "req": "等级 32",
-    "implicits": [{"text": "施法速度提高 {v}%", "cur": 7, "min": 7, "max": 10}]
+    "implicits": [
+      {
+        "text": "施法速度提高 {v}%",
+        "cur": 7,
+        "min": 7,
+        "max": 10
+      }
+    ]
   },
   "unique": {
     "name": "蛇穴",
     "en": "Snakepit",
     "icon": "uniq_pearl_ring",
-    "mods": [{"tmpl": "法术伤害提高 {v}%", "min": 20, "max": 30}, {"tmpl": "施法速度提高 {v}%", "min": 10, "max": 15}, {"tmpl": "左戒指栏位：法术的投射物无法连锁"}, {"tmpl": "左戒指栏位：法术的投射物分叉"}, {"tmpl": "右戒指栏位：法术的投射物会额外连锁 1 次"}, {"tmpl": "右戒指栏位：法术的投射物无法分叉"}, {"tmpl": "法术的投射物无法穿透"}]
+    "mods": [
+      {
+        "tmpl": "法术伤害提高 {v}%",
+        "min": 20,
+        "max": 30
+      },
+      {
+        "tmpl": "施法速度提高 {v}%",
+        "min": 10,
+        "max": 15
+      },
+      {
+        "tmpl": "左戒指栏位：法术的投射物无法连锁"
+      },
+      {
+        "tmpl": "左戒指栏位：法术的投射物分叉"
+      },
+      {
+        "tmpl": "右戒指栏位：法术的投射物会额外连锁 1 次"
+      },
+      {
+        "tmpl": "右戒指栏位：法术的投射物无法分叉"
+      },
+      {
+        "tmpl": "法术的投射物无法穿透"
+      }
+    ]
   },
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "永恒紧缩之戒",
+      "en": "Evergrasping Ring",
+      "icon": "uniq_evergraspingring",
+      "mods": [
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "在场的友军获得等同于{v}%伤害的额外混沌伤害",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "在场的敌人获得等同于{v}%伤害的额外混沌伤害",
+          "min": 6,
+          "max": 12
+        }
+      ],
+      "implicits": [
+        {
+          "text": "施法速度提高 {v}%",
+          "min": 7,
+          "max": 10
+        }
+      ]
+    },
+    {
+      "name": "结魂之环",
+      "en": "Heartbound Loop",
+      "icon": "uniq_heartboundloop",
+      "mods": [
+        {
+          "tmpl": "召唤生物的生命上限提高 {v}%",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "生命每秒再生 {v}",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "魔力再生率提高 {v}%",
+          "min": 20,
+          "max": 40
+        },
+        {
+          "tmpl": "当你的召唤生物死亡时，承受 300 点物理伤害"
+        },
+        {
+          "tmpl": "召唤生物的复活速度加快 {v}%",
+          "min": 10,
+          "max": 15
+        }
+      ],
+      "implicits": [
+        {
+          "text": "施法速度提高 {v}%",
+          "min": 7,
+          "max": 10
+        }
+      ]
+    }
+  ]
 }

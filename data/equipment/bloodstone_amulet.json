@@ -1,0 +1,141 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "bloodstone_amulet",
+    "target": "jewel",
+    "name": "血岩项链",
+    "sub": "项链",
+    "type": "血岩项链 · 项链 · 饰品",
+    "icon": "base_bloodstoneamulet",
+    "ilvl": 80,
+    "order": 117,
+    "modPool": "Amulets",
+    "req": "等级 18",
+    "implicits": [
+      {
+        "text": "+{v} 生命上限",
+        "cur": 30,
+        "min": 30,
+        "max": 40
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Amulets",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "信念之砧",
+      "en": "The Anvil",
+      "icon": "uniq_theanvil",
+      "mods": [
+        {
+          "tmpl": "移动速度降低 10%"
+        },
+        {
+          "tmpl": "技能速度降低 10%"
+        },
+        {
+          "tmpl": "护甲提高 {v}%",
+          "min": 25,
+          "max": 50
+        },
+        {
+          "tmpl": "格挡几率提高 25%"
+        },
+        {
+          "tmpl": "+{v}% 格挡几率上限",
+          "min": 5,
+          "max": 10
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v} 生命上限",
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "name": "苦难羁绊",
+      "en": "Yoke of Suffering",
+      "icon": "uniq_yokeofsuffering",
+      "mods": [
+        {
+          "tmpl": "所有元素抗性 +{v}%",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "元素伤害提高 {v}%",
+          "min": 15,
+          "max": 30
+        },
+        {
+          "tmpl": "敌人每受到一种你施加的元素异常状态类型影响， 其受到的伤害提高 {v}%",
+          "min": 15,
+          "max": 20
+        },
+        {
+          "tmpl": "敌人受到的点燃、感电和冰缓持续时间缩短 {v}%",
+          "min": 30,
+          "max": 40
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v} 生命上限",
+          "min": 30,
+          "max": 40
+        }
+      ]
+    },
+    {
+      "name": "裂胆之吼",
+      "en": "Dreadroar",
+      "icon": "uniq_dreadroar",
+      "mods": [
+        {
+          "tmpl": "攻击附加 8–13 至 17–22 物理伤害"
+        },
+        {
+          "tmpl": "护甲提高 {v}%",
+          "min": 30,
+          "max": 40
+        },
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 60,
+          "max": 80
+        },
+        {
+          "tmpl": "晕眩积蓄值提高 {v}%",
+          "min": 30,
+          "max": 40
+        },
+        {
+          "tmpl": "使用战吼时失去全部怒火，每失去 15 点怒火，额外强化 1 次攻击"
+        },
+        {
+          "tmpl": "处于怒火上限并使用战吼时，每有一点怒火上限，在 4 秒内回复 1% 生命上限"
+        },
+        {
+          "tmpl": "狂野"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 11 重殴"
+        },
+        {
+          "text": "+{v} 生命上限",
+          "min": 30,
+          "max": 40
+        }
+      ]
+    }
+  ]
+}

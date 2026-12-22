@@ -1,0 +1,55 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "stocky_mitts",
+    "target": "armour",
+    "name": "敦实护手",
+    "sub": "手套",
+    "type": "敦实护手 · 手套 · 护甲",
+    "icon": "base_glovesstr01",
+    "ilvl": 82,
+    "order": 903,
+    "modPool": "Gloves_str",
+    "stats": [
+      [
+        "护甲",
+        "15"
+      ]
+    ],
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "毁面者",
+      "en": "Facebreaker",
+      "icon": "uniq_facebreaker",
+      "mods": [
+        {
+          "tmpl": "具有 8 - 12 物理伤害，且每有一层首领破相，+3 到 +4 伤害"
+        },
+        {
+          "tmpl": "晕眩积蓄值提高 {v}%",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "每有 5 点力量，徒手伤害总增 1%"
+        },
+        {
+          "tmpl": "+0.3 米徒手近战打击范围"
+        },
+        {
+          "tmpl": "每点力量使护甲 +1"
+        },
+        {
+          "tmpl": "当你的武器栏位为空时，可视为使用单手锤攻击 会使用已装备单手锤伤害的徒手攻击将视为使用该物品的伤害"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "righteous_cuffs",
+    "target": "armour",
+    "name": "正义袖带",
+    "sub": "手套",
+    "type": "正义袖带 · 手套 · 护甲",
+    "icon": "base_glovesintstr05",
+    "ilvl": 82,
+    "order": 801,
+    "modPool": "Gloves_str_int",
+    "stats": [
+      [
+        "护甲",
+        "75"
+      ],
+      [
+        "能量护盾",
+        "21"
+      ]
+    ],
+    "req": "等级 54 · 力量 37 · 智慧 37",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_str_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

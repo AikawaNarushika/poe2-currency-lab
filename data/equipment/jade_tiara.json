@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "jade_tiara",
+    "target": "armour",
+    "name": "翠玉冠冕",
+    "sub": "头盔",
+    "type": "翠玉冠冕 · 头盔 · 护甲",
+    "icon": "base_helmetint08",
+    "ilvl": 82,
+    "order": 571,
+    "modPool": "Helmets_int",
+    "stats": [
+      [
+        "能量护盾",
+        "73"
+      ]
+    ],
+    "req": "等级 50 · 智慧 71",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "禁语",
+      "en": "Scolds Bridle",
+      "icon": "uniq_scoldsbridle",
+      "mods": [
+        {
+          "tmpl": "+{v} 能量护盾上限",
+          "min": 75,
+          "max": 150
+        },
+        {
+          "tmpl": "法术伤害提高 {v}%",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 80,
+          "max": 100
+        },
+        {
+          "tmpl": "施法速度降低 15%"
+        },
+        {
+          "tmpl": "受到相当于技能消耗魔力的 {v}% 的物理伤害",
+          "min": 25,
+          "max": 100
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "shielded_helm",
+    "target": "armour",
+    "name": "卫护之盔",
+    "sub": "头盔",
+    "type": "卫护之盔 · 头盔 · 护甲",
+    "icon": "base_helmetstrdex05",
+    "ilvl": 82,
+    "order": 503,
+    "modPool": "Helmets_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "97"
+      ],
+      [
+        "闪避值",
+        "87"
+      ]
+    ],
+    "req": "等级 33 · 力量 27 · 敏捷 27",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "厄难骑士",
+      "en": "The Vile Knight",
+      "icon": "uniq_thevileknight",
+      "mods": [
+        {
+          "tmpl": "护甲与闪避提高 {v}%",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 命中值",
+          "min": 75,
+          "max": 125
+        },
+        {
+          "tmpl": "生命每秒再生 {v}",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "稀有或传奇敌人每在场一秒，对其造成的击中伤害提高 4%，上限为 200%"
+        }
+      ]
+    }
+  ]
+}

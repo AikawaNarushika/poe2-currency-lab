@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runemastered_enlightened_robe",
+    "target": "armour",
+    "name": "符文师匠启迪长袍",
+    "sub": "胸甲",
+    "type": "符文师匠启迪长袍 · 胸甲 · 护甲",
+    "icon": "base_bodyint01",
+    "ilvl": 82,
+    "order": 426,
+    "modPool": "Body_Armours_int",
+    "stats": [
+      [
+        "能量护盾",
+        "124"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ],
+      [
+        "符文结界",
+        "86"
+      ]
+    ],
+    "req": "等级 75",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2.site/",
+    "contributor": "poe2db-harvest",
+    "note": "poe2.site 补充底材（旧版 / 额外底材）"
+  }
+}

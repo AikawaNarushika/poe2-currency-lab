@@ -1,0 +1,71 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "barricade_tower_shield",
+    "target": "armour",
+    "name": "障壁塔盾",
+    "sub": "盾牌（塔盾）",
+    "type": "障壁塔盾 · 盾牌（塔盾） · 护甲",
+    "icon": "base_tower04",
+    "ilvl": 82,
+    "order": 1100,
+    "modPool": "Shields_str",
+    "stats": [
+      [
+        "格挡几率",
+        "26%"
+      ],
+      [
+        "护甲",
+        "62"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ]
+    ],
+    "req": "等级 16 · 力量 25",
+    "implicits": [
+      {
+        "text": "获得技能：架盾"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Tower_Shields",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "乐土之窗",
+      "en": "Window to Paradise",
+      "icon": "uniq_windowtoparadise",
+      "mods": [
+        {
+          "tmpl": "护甲提高 {v}%",
+          "min": 60,
+          "max": 120
+        },
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "所有元素抗性 +{v}%",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "举盾时，每 0.25 秒使前方 3 米内的敌人 受到元素曝露，持续 4 秒"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：架盾"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "hook_trap",
+    "target": "martial",
+    "name": "钩式陷阱",
+    "sub": "陷阱",
+    "type": "钩式陷阱 · 陷阱 · 军用武器",
+    "icon": "base_trap09",
+    "ilvl": 82,
+    "order": 274,
+    "modPool": "Daggers",
+    "stats": [
+      [
+        "物理伤害",
+        "40-67"
+      ],
+      [
+        "暴击率",
+        "10%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.7"
+      ]
+    ],
+    "req": "等级 76 · 敏捷 87 · 智慧 87",
+    "implicits": [
+      {
+        "text": "获得技能：破片陷阱"
+      },
+      {
+        "text": "诱捕击中的目标"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Traps",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "scouts_vest",
+    "target": "armour",
+    "name": "斥候背心",
+    "sub": "胸甲",
+    "type": "斥候背心 · 胸甲 · 护甲",
+    "icon": "base_bodydex07",
+    "ilvl": 82,
+    "order": 151,
+    "modPool": "Body_Armours_dex",
+    "stats": [
+      [
+        "闪避值",
+        "240"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ]
+    ],
+    "req": "等级 33 · 敏捷 54",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "疫鼠囚笼",
+      "en": "The Rat Cage",
+      "icon": "uniq_theratcage",
+      "mods": [
+        {
+          "tmpl": "闪避值提高 {v}%",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "+300 生命上限"
+        },
+        {
+          "tmpl": "属性需求降低 25%"
+        },
+        {
+          "tmpl": "受到击中火焰伤害的 100% 转为物理伤害"
+        }
+      ]
+    }
+  ]
+}

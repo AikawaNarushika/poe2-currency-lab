@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "golden_greaves",
+    "target": "armour",
+    "name": "金色护胫",
+    "sub": "靴子",
+    "type": "金色护胫 · 靴子 · 护甲",
+    "icon": "base_bootsstr01",
+    "ilvl": 82,
+    "order": 2023,
+    "modPool": "Boots_str",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史护甲聚合页补全的底材（细分分类页未收录）"
+  }
+}

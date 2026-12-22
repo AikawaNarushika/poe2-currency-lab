@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runemastered_long_quarterstaff",
+    "target": "martial",
+    "name": "符文师匠长柄节杖",
+    "sub": "长棍",
+    "type": "符文师匠长柄节杖 · 长棍 · 军用武器",
+    "icon": "base_warstaff02",
+    "ilvl": 82,
+    "order": 509,
+    "modPool": "Quarterstaves",
+    "stats": [
+      [
+        "冰霜伤害",
+        "37-76"
+      ],
+      [
+        "暴击率",
+        "10%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.5"
+      ],
+      [
+        "武器范围",
+        "1.4"
+      ]
+    ],
+    "req": "等级 55 · 敏捷 76 · 智慧 31",
+    "implicits": [
+      {
+        "text": "此武器的近战打击范围提高 16%"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Quarterstaves",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

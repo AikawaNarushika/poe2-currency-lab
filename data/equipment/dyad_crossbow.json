@@ -1,0 +1,82 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "dyad_crossbow",
+    "target": "martial",
+    "name": "双联战弩",
+    "sub": "战弩",
+    "type": "双联战弩 · 战弩 · 军用武器",
+    "icon": "base_2hcrossbow05",
+    "ilvl": 82,
+    "order": 352,
+    "modPool": "Crossbows",
+    "stats": [
+      [
+        "物理伤害",
+        "10-39"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.55"
+      ],
+      [
+        "装填时间",
+        "0.8"
+      ],
+      [
+        "投掷时间",
+        "0.75 秒"
+      ],
+      [
+        "引爆类型",
+        "邻近"
+      ]
+    ],
+    "req": "等级 20 · 力量 22 · 敏捷 22",
+    "implicits": [
+      {
+        "text": "雨技能额外发射 1 个投射物"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Crossbows",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "双生视界",
+      "en": "Double Vision",
+      "icon": "uniq_doublevision",
+      "mods": [
+        {
+          "tmpl": "附加 14–21 至 25–37 物理伤害"
+        },
+        {
+          "tmpl": "暴击几率 +5%"
+        },
+        {
+          "tmpl": "装填速度提高 {v}%",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "当你装填时，触发双灵涌动 交替获得 2–6 次冰霜涌动或 2–6 次火焰涌动"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 6 双灵涌动"
+        },
+        {
+          "text": "雨技能额外发射 1 个投射物"
+        }
+      ]
+    }
+  ]
+}

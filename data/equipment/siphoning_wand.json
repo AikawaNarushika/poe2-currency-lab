@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "siphoning_wand",
+    "target": "caster",
+    "name": "虹吸法杖",
+    "sub": "法杖",
+    "type": "虹吸法杖 · 法杖 · 法系武器",
+    "icon": "base_wand04",
+    "ilvl": 82,
+    "order": 102,
+    "modPool": "Wands",
+    "req": "等级 11 · 智慧 23",
+    "implicits": [
+      {
+        "text": "获得技能：力量抽取"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Wands",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "阿多尼娅的自我",
+      "en": "Adonias Ego",
+      "icon": "uniq_courtlydiscord",
+      "mods": [
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "所有法术技能等级 +3"
+        },
+        {
+          "tmpl": "施法速度提高 {v}%",
+          "min": 15,
+          "max": 30
+        },
+        {
+          "tmpl": "每个暴击球使所有元素抗性 -10%"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：力量抽取"
+        },
+        {
+          "text": "获得技能：等级 15 力量巅峰"
+        }
+      ]
+    }
+  ]
+}

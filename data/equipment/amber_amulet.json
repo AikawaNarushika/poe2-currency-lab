@@ -11,16 +11,109 @@
     "order": 12,
     "modPool": "Amulets",
     "req": "等级 8",
-    "implicits": [{"text": "+{v} 力量", "cur": 10, "min": 10, "max": 15}]
+    "implicits": [
+      {
+        "text": "+{v} 力量",
+        "cur": 10,
+        "min": 10,
+        "max": 15
+      }
+    ]
   },
   "unique": {
     "name": "索伏之血",
     "en": "Xophs Blood",
     "icon": "uniq_amber_amulet",
-    "mods": [{"tmpl": "生命上限提高 {v}%", "min": 10, "max": 20}, {"tmpl": "火焰抗性 +{v}%", "min": 50, "max": 100}, {"tmpl": "受到的非火焰伤害的 {v}% 视为火焰伤害", "min": 10, "max": 20}, {"tmpl": "在场范围内的敌人的火焰抗性 -25%"}, {"tmpl": "火之化身"}]
+    "mods": [
+      {
+        "tmpl": "生命上限提高 {v}%",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "tmpl": "火焰抗性 +{v}%",
+        "min": 50,
+        "max": 100
+      },
+      {
+        "tmpl": "受到的非火焰伤害的 {v}% 视为火焰伤害",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "tmpl": "在场范围内的敌人的火焰抗性 -25%"
+      },
+      {
+        "tmpl": "火之化身"
+      }
+    ]
   },
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "神圣树脂",
+      "en": "Revered Resin",
+      "icon": "uniq_reveredresin",
+      "mods": [
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 40,
+          "max": 60
+        },
+        {
+          "tmpl": "药剂生命回复速度提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "生命药剂每秒获得 {v} 次充能",
+          "min": 0.3,
+          "max": 0.5
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v} 力量",
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "name": "屠戮之心",
+      "en": "Carnage Heart",
+      "icon": "uniq_carnageheart",
+      "mods": [
+        {
+          "tmpl": "生命上限降低 20%"
+        },
+        {
+          "tmpl": "+{v} 全属性",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "所有元素抗性 +{v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "物理攻击伤害的 25% 转化为生命偷取"
+        },
+        {
+          "tmpl": "偷取时伤害提高 50%"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v} 力量",
+          "min": 10,
+          "max": 15
+        }
+      ]
+    }
+  ]
 }

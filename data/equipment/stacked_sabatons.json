@@ -1,0 +1,73 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "stacked_sabatons",
+    "target": "armour",
+    "name": "层钢战靴",
+    "sub": "靴子",
+    "type": "层钢战靴 · 靴子 · 护甲",
+    "icon": "base_bootsstrdex03",
+    "ilvl": 82,
+    "order": 938,
+    "modPool": "Boots_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "73"
+      ],
+      [
+        "闪避值",
+        "65"
+      ]
+    ],
+    "req": "等级 33 · 力量 26 · 敏捷 26",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "欧本的壁垒",
+      "en": "Oberns Bastion",
+      "icon": "uniq_obernsbastion",
+      "mods": [
+        {
+          "tmpl": "护甲与闪避提高 {v}%",
+          "min": 150,
+          "max": 200
+        },
+        {
+          "tmpl": "生命每秒再生 {v}",
+          "min": 20,
+          "max": 25
+        },
+        {
+          "tmpl": "晕眩回复提高 200%"
+        },
+        {
+          "tmpl": "你被冰缓的持续时间缩短 {v}%",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "你被冻结的持续时间缩短 {v}%",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "你被感电的持续时间缩短 {v}%",
+          "min": 30,
+          "max": 50
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 9 光明堡垒"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,93 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "ashbark_talisman",
+    "target": "martial",
+    "name": "灰烬树皮魔符",
+    "sub": "魔符",
+    "type": "灰烬树皮魔符 · 魔符 · 军用武器",
+    "icon": "base_cinderbarktalisman",
+    "ilvl": 82,
+    "order": 307,
+    "modPool": "Talismans",
+    "stats": [
+      [
+        "物理伤害",
+        "51.8-107.1"
+      ],
+      [
+        "火焰伤害",
+        "22.2-45.9"
+      ],
+      [
+        "暴击率",
+        "8%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.2"
+      ],
+      [
+        "武器范围",
+        "1.2"
+      ]
+    ],
+    "req": "等级 72 · 力量 94 · 智慧 67",
+    "implicits": [
+      {
+        "text": "易燃强度提高 {v}%",
+        "cur": 50,
+        "min": 50,
+        "max": 80
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Talismans",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "君王之怒",
+      "en": "Fury of the King",
+      "icon": "uniq_vesselofwrath",
+      "mods": [
+        {
+          "tmpl": "附加 503–589 至 647–713 火焰伤害"
+        },
+        {
+          "tmpl": "巨熊形态技能将 80% 的物理伤害转化为火焰伤害"
+        },
+        {
+          "tmpl": "攻击速度降低 {v}%",
+          "min": 15,
+          "max": 20
+        },
+        {
+          "tmpl": "+{v} 力量",
+          "min": 30,
+          "max": 40
+        },
+        {
+          "tmpl": "需要荣耀的技能每 2 秒再生 {v} 点荣耀",
+          "min": 2,
+          "max": 5
+        },
+        {
+          "tmpl": "当你在场时，敌人受到曝露效果"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 17 熔岩冲击"
+        },
+        {
+          "text": "易燃强度提高 {v}%",
+          "min": 50,
+          "max": 80
+        }
+      ]
+    }
+  ]
+}

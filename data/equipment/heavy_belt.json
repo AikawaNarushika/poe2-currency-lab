@@ -11,16 +11,135 @@
     "order": 1,
     "modPool": "Belts",
     "req": "等级 50",
-    "implicits": [{"text": "具有 {v} 个咒符位", "cur": 1, "min": 1, "max": 3}, {"text": "晕眩阈值提高 {v}%", "cur": 20, "min": 20, "max": 30}]
+    "implicits": [
+      {
+        "text": "具有 {v} 个咒符位",
+        "cur": 1,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "text": "晕眩阈值提高 {v}%",
+        "cur": 20,
+        "min": 20,
+        "max": 30
+      }
+    ]
   },
   "unique": {
     "name": "猎首",
     "en": "Headhunter",
     "icon": "uniq_heavy_belt",
-    "mods": [{"tmpl": "+{v} 生命上限", "min": 40, "max": 60}, {"tmpl": "+{v} 力量", "min": 10, "max": 20}, {"tmpl": "+{v} 敏捷", "min": 10, "max": 20}, {"tmpl": "当你击败稀有怪物时，获得它的词缀，持续 60 秒"}]
+    "mods": [
+      {
+        "tmpl": "+{v} 生命上限",
+        "min": 40,
+        "max": 60
+      },
+      {
+        "tmpl": "+{v} 力量",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "tmpl": "+{v} 敏捷",
+        "min": 10,
+        "max": 20
+      },
+      {
+        "tmpl": "当你击败稀有怪物时，获得它的词缀，持续 60 秒"
+      }
+    ]
   },
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "腰际之门",
+      "en": "Waistgate",
+      "icon": "uniq_waistgate",
+      "mods": [
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 50,
+          "max": 80
+        },
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 50,
+          "max": 80
+        },
+        {
+          "tmpl": "药剂生命回复速度提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "药剂魔力回复速度提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "生命和魔力药剂可装备于任意药剂栏位内"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "具有 {v} 个咒符位",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "text": "晕眩阈值提高 {v}%",
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "name": "泽佛伊的本源",
+      "en": "Zerphis Genesis",
+      "icon": "uniq_zerphisgenesis",
+      "mods": [
+        {
+          "tmpl": "被腐化咒符的效果持续时间延长 {v}%",
+          "min": 25,
+          "max": 50
+        },
+        {
+          "tmpl": "使用咒符时消耗充能的 50% 会赋予你的生命药剂"
+        },
+        {
+          "tmpl": "使用生命药剂时消耗充能的 50% 会赋予你的咒符"
+        },
+        {
+          "tmpl": "+{v} 力量",
+          "min": 10,
+          "max": 30
+        },
+        {
+          "tmpl": "在任何药剂效果期间，被腐化宝石的技能消耗效能提高 {v}%",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "腐化之血无法施加于你"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "具有 {v} 个咒符位",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "text": "晕眩阈值提高 {v}%",
+          "min": 20,
+          "max": 30
+        }
+      ]
+    }
+  ]
 }

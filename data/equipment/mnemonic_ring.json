@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "mnemonic_ring",
+    "target": "jewel",
+    "name": "记忆戒指",
+    "sub": "戒指",
+    "type": "记忆戒指 · 戒指 · 饰品",
+    "icon": "base_breachlordringesh",
+    "ilvl": 80,
+    "order": 107,
+    "modPool": "Rings",
+    "req": "等级 40",
+    "implicits": [
+      {
+        "text": "魔力上限提高 {v}%",
+        "cur": 4,
+        "min": 4,
+        "max": 6
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Rings",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

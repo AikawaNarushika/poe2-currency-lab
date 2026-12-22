@@ -1,0 +1,61 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "monument_greaves",
+    "target": "armour",
+    "name": "典范胫甲",
+    "sub": "靴子",
+    "type": "典范胫甲 · 靴子 · 护甲",
+    "icon": "base_bootsstr07",
+    "ilvl": 82,
+    "order": 992,
+    "modPool": "Boots_str",
+    "stats": [
+      [
+        "护甲",
+        "206"
+      ]
+    ],
+    "req": "等级 54 · 力量 72",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "冈姆的稳重之靴",
+      "en": "Kaoms Roots",
+      "icon": "uniq_kaomsroots",
+      "mods": [
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 200,
+          "max": 350
+        },
+        {
+          "tmpl": "无法被击退"
+        },
+        {
+          "tmpl": "无法被轻度晕眩"
+        },
+        {
+          "tmpl": "你的速度不受减速效果影响"
+        },
+        {
+          "tmpl": "静止时每 0.25 秒获得 1 层碾迫，最多 15 层"
+        },
+        {
+          "tmpl": "移动时每 0.2 秒消耗 1 层碾迫并触发山岳醒觉"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 13 山岳之醒"
+        }
+      ]
+    }
+  ]
+}

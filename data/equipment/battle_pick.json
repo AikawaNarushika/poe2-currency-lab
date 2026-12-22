@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "battle_pick",
+    "target": "martial",
+    "name": "战镐",
+    "sub": "单手锤",
+    "type": "战镐 · 单手锤 · 军用武器",
+    "icon": "base_1hmace05",
+    "ilvl": 82,
+    "order": 153,
+    "modPool": "One_Hand_Maces",
+    "stats": [
+      [
+        "物理伤害",
+        "36-48"
+      ],
+      [
+        "暴击率",
+        "7%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.4"
+      ],
+      [
+        "武器范围",
+        "1.3"
+      ]
+    ],
+    "req": "等级 51 · 力量 91",
+    "implicits": [
+      {
+        "text": "+{v}% 暴击伤害加成",
+        "cur": 5,
+        "min": 5,
+        "max": 10
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/One_Hand_Maces",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

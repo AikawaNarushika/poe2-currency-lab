@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "golden_mantle",
+    "target": "armour",
+    "name": "黄金战甲",
+    "sub": "胸甲",
+    "type": "黄金战甲 · 胸甲 · 护甲",
+    "icon": "base_demigodsarmour",
+    "ilvl": 82,
+    "order": 132,
+    "modPool": "Body_Armours_str_dex_int",
+    "stats": [
+      [
+        "护甲",
+        "216"
+      ],
+      [
+        "闪避值",
+        "187"
+      ],
+      [
+        "能量护盾",
+        "74"
+      ]
+    ],
+    "req": "等级 20 · 力量 7 · 敏捷 7 · 智慧 7",
+    "implicits": [
+      {
+        "text": "所有元素抗性 +{v}%",
+        "cur": 15,
+        "min": 15,
+        "max": 25
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "acrid_wand",
+    "target": "caster",
+    "name": "刻薄法杖",
+    "sub": "法杖",
+    "type": "刻薄法杖 · 法杖 · 法系武器",
+    "icon": "base_wand07",
+    "ilvl": 82,
+    "order": 105,
+    "modPool": "Wands",
+    "req": "等级 33 · 智慧 60",
+    "implicits": [
+      {
+        "text": "获得技能：降解"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Wands",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "刻咒",
+      "en": "Cursecarver",
+      "icon": "uniq_clawmark",
+      "mods": [
+        {
+          "tmpl": "法术伤害总增 {v}%",
+          "min": 34,
+          "max": 44
+        },
+        {
+          "tmpl": "施法速度提高 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "每击败一名敌人损失 10 点生命"
+        },
+        {
+          "tmpl": "魔力再生率提高 {v}%",
+          "min": 30,
+          "max": 50
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：降解"
+        }
+      ]
+    }
+  ]
+}

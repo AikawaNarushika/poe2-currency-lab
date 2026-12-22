@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "plated_vestments",
+    "target": "armour",
+    "name": "嵌板长衣",
+    "sub": "胸甲",
+    "type": "嵌板长衣 · 胸甲 · 护甲",
+    "icon": "base_bodyintstr05",
+    "ilvl": 82,
+    "order": 297,
+    "modPool": "Body_Armours_str_int",
+    "stats": [
+      [
+        "护甲",
+        "249"
+      ],
+      [
+        "能量护盾",
+        "70"
+      ],
+      [
+        "基础移动速度",
+        "-0.04"
+      ]
+    ],
+    "req": "等级 59 · 力量 52 · 智慧 52",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "福尔的战铠",
+      "en": "Volls Protector",
+      "icon": "uniq_vollsprotector",
+      "mods": [
+        {
+          "tmpl": "护甲与能量护盾提高 {v}%",
+          "min": 150,
+          "max": 200
+        },
+        {
+          "tmpl": "魔力上限降低 25%"
+        },
+        {
+          "tmpl": "混沌抗性 +{v}%",
+          "min": 13,
+          "max": 17
+        },
+        {
+          "tmpl": "暴击时有 25% 的几率获得暴击球"
+        }
+      ]
+    }
+  ]
+}

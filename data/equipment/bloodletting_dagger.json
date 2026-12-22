@@ -1,0 +1,89 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "bloodletting_dagger",
+    "target": "martial",
+    "name": "放血匕首",
+    "sub": "匕首",
+    "type": "放血匕首 · 匕首 · 军用武器",
+    "icon": "base_dagger08",
+    "ilvl": 82,
+    "order": 177,
+    "modPool": "Daggers",
+    "stats": [
+      [
+        "物理伤害",
+        "13-34"
+      ],
+      [
+        "暴击率",
+        "15%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.7"
+      ],
+      [
+        "武器范围",
+        "1.4"
+      ]
+    ],
+    "req": "等级 39 · 敏捷 46 · 智慧 33",
+    "implicits": [
+      {
+        "text": "伏击使用此武器击中会在击中时施加等同于所造成伤害 {v}% 的腐化之血",
+        "cur": 21,
+        "min": 21,
+        "max": 37
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Daggers",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "毒蛇之誓",
+      "en": "Vipers Pledge",
+      "icon": "uniq_theriver",
+      "mods": [
+        {
+          "tmpl": "物理伤害提高 {v}%",
+          "min": 120,
+          "max": 140
+        },
+        {
+          "tmpl": "暴击几率 +{v}%",
+          "min": 3,
+          "max": 6
+        },
+        {
+          "tmpl": "近期你的击中每移除 10 点腐化之血，每秒回复 0.33 点生命"
+        },
+        {
+          "tmpl": "在场范围提高 {v}%",
+          "min": 30,
+          "max": 60
+        },
+        {
+          "tmpl": "击中有 50% 的几率造成流血"
+        },
+        {
+          "tmpl": "匕首技能的投射物可从任意数量的流血目标处连锁"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 10 鲜血献祭"
+        },
+        {
+          "text": "伏击使用此武器击中会在击中时 施加等同于所造成伤害 {v}% 的腐化之血",
+          "min": 21,
+          "max": 37
+        }
+      ]
+    }
+  ]
+}

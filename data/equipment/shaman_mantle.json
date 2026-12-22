@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "shaman_mantle",
+    "target": "armour",
+    "name": "萨满斗篷",
+    "sub": "胸甲",
+    "type": "萨满斗篷 · 胸甲 · 护甲",
+    "icon": "base_bodyintstr04",
+    "ilvl": 82,
+    "order": 147,
+    "modPool": "Body_Armours_str_int",
+    "stats": [
+      [
+        "护甲",
+        "129"
+      ],
+      [
+        "能量护盾",
+        "41"
+      ],
+      [
+        "基础移动速度",
+        "-0.04"
+      ]
+    ],
+    "req": "等级 28 · 力量 26 · 智慧 26",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "幻梦曲",
+      "en": "Reverie",
+      "icon": "uniq_huskofdreams",
+      "mods": [
+        {
+          "tmpl": "护甲与能量护盾提高 {v}%",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "火焰抗性 -10%"
+        },
+        {
+          "tmpl": "混沌抗性 +{v}%",
+          "min": 17,
+          "max": 23
+        },
+        {
+          "tmpl": "无法使用生命药剂 非传奇生命药剂的效果持续生效 生命药剂的回复效果无法瞬间完成 你的生命药剂回复效果仅对你自己生效"
+        },
+        {
+          "tmpl": "生命药剂回复总降 {v}%",
+          "min": 60,
+          "max": 70
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 8 恢复圣仪"
+        }
+      ]
+    }
+  ]
+}

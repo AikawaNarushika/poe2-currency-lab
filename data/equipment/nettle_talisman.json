@@ -1,0 +1,74 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "nettle_talisman",
+    "target": "martial",
+    "name": "荨麻魔符",
+    "sub": "魔符",
+    "type": "荨麻魔符 · 魔符 · 军用武器",
+    "icon": "base_nettletalisman",
+    "ilvl": 82,
+    "order": 284,
+    "modPool": "Talismans",
+    "stats": [
+      [
+        "物理伤害",
+        "12-20"
+      ],
+      [
+        "暴击率",
+        "11%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.25"
+      ],
+      [
+        "武器范围",
+        "1.2"
+      ]
+    ],
+    "req": "等级 5 · 力量 9 · 智慧 8",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Talismans",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "怨毒之花",
+      "en": "Spiteful Floret",
+      "icon": "uniq_crimsonchrysalis",
+      "mods": [
+        {
+          "tmpl": "物理伤害提高 {v}%",
+          "min": 60,
+          "max": 90
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 6,
+          "max": 10
+        },
+        {
+          "tmpl": "+{v} 力量",
+          "min": 7,
+          "max": 14
+        },
+        {
+          "tmpl": "击中有 50% 的几率造成流血"
+        },
+        {
+          "tmpl": "每 5 点怒火使所受伤害的 5% 吸纳为生命"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 2 嗜血狂宴"
+        }
+      ]
+    }
+  ]
+}

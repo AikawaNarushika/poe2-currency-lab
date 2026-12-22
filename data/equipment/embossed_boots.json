@@ -1,0 +1,59 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "embossed_boots",
+    "target": "armour",
+    "name": "浮雕靴",
+    "sub": "靴子",
+    "type": "浮雕靴 · 靴子 · 护甲",
+    "icon": "base_bootsdex03",
+    "ilvl": 82,
+    "order": 920,
+    "modPool": "Boots_dex",
+    "stats": [
+      [
+        "闪避值",
+        "63"
+      ]
+    ],
+    "req": "等级 16 · 敏捷 23",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "博运步伐",
+      "en": "Gamblesprint",
+      "icon": "uniq_gamblesprint",
+      "mods": [
+        {
+          "tmpl": "闪避值提高 {v}%",
+          "min": 100,
+          "max": 140
+        },
+        {
+          "tmpl": "物品稀有度提高 {v}%",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "+{v} 敏捷",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "闪电抗性 +{v}%",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "被击中时移动速度提高0% - 40%，直到被再次击中"
+        }
+      ]
+    }
+  ]
+}

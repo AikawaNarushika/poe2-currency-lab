@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "akoyan_club",
+    "target": "martial",
+    "name": "阿寇亚战棒",
+    "sub": "单手锤",
+    "type": "阿寇亚战棒 · 单手锤 · 军用武器",
+    "icon": "base_1hmace10",
+    "ilvl": 82,
+    "order": 170,
+    "modPool": "One_Hand_Maces",
+    "stats": [
+      [
+        "物理伤害",
+        "50-83"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.4"
+      ],
+      [
+        "武器范围",
+        "1.3"
+      ]
+    ],
+    "req": "等级 78 · 力量 163",
+    "implicits": [
+      {
+        "text": "击败敌人时产生 1 点荣耀"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/One_Hand_Maces",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

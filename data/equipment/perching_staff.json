@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "perching_staff",
+    "target": "caster",
+    "name": "栖鸟长杖",
+    "sub": "长杖",
+    "type": "栖鸟长杖 · 长杖 · 法系武器",
+    "icon": "base_staff07",
+    "ilvl": 82,
+    "order": 129,
+    "modPool": "Staves",
+    "req": "等级 65 · 智慧 114",
+    "implicits": [
+      {
+        "text": "获得技能：鸦群密谋"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Staves",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "渡鸦之群",
+      "en": "The Ravens Flock",
+      "icon": "uniq_roostoftheravenking",
+      "mods": [
+        {
+          "tmpl": "施法速度提高 {v}%",
+          "min": 8,
+          "max": 16
+        },
+        {
+          "tmpl": "+{v} 智慧",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "召唤生物的伤害提高 {v}%",
+          "min": 80,
+          "max": 120
+        },
+        {
+          "tmpl": "召唤生物击中时有 {v}% 的几率造成煎熬疯狂",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "技能的精魂保留效能提高 {v}%",
+          "min": 30,
+          "max": 50
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：鸦群密谋"
+        }
+      ]
+    }
+  ]
+}

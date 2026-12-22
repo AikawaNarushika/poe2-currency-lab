@@ -1,0 +1,58 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "cowled_helm",
+    "target": "armour",
+    "name": "掩面之盔",
+    "sub": "头盔",
+    "type": "掩面之盔 · 头盔 · 护甲",
+    "icon": "base_helmetstrdex04",
+    "ilvl": 82,
+    "order": 491,
+    "modPool": "Helmets_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "80"
+      ],
+      [
+        "闪避值",
+        "70"
+      ]
+    ],
+    "req": "等级 26 · 力量 22 · 敏捷 22",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "笑面骑士",
+      "en": "The Smiling Knight",
+      "icon": "uniq_thesmilingknight",
+      "mods": [
+        {
+          "tmpl": "+{v} 命中值",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "tmpl": "护甲与闪避提高 {v}%",
+          "min": 150,
+          "max": 200
+        },
+        {
+          "tmpl": "暴击率提高 {v}%",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "攻击暴击使目标身上的流血效果变为恶性"
+        }
+      ]
+    }
+  ]
+}

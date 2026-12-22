@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "ceremonial_halberd",
+    "target": "martial",
+    "name": "祭仪长戟",
+    "sub": "双手斧",
+    "type": "祭仪长戟 · 双手斧 · 军用武器",
+    "icon": "base_2haxe11",
+    "ilvl": 82,
+    "order": 447,
+    "modPool": "Two_Hand_Maces",
+    "stats": [
+      [
+        "物理伤害",
+        "50-116"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.2"
+      ],
+      [
+        "武器范围",
+        "1.5"
+      ]
+    ],
+    "req": "等级 54 · 力量 75 · 敏捷 30",
+    "implicits": [
+      {
+        "text": "无法使用投射物攻击"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Two_Hand_Axes",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

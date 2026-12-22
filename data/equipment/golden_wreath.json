@@ -1,0 +1,28 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "golden_wreath",
+    "target": "armour",
+    "name": "金黄花环",
+    "sub": "头盔",
+    "type": "金黄花环 · 头盔 · 护甲",
+    "icon": "base_demigodstriumph",
+    "ilvl": 82,
+    "order": 2006,
+    "modPool": "Helmets_str",
+    "req": "等级 12",
+    "implicits": [
+      {
+        "text": "+{v} 全属性",
+        "cur": 16,
+        "min": 16,
+        "max": 24
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史护甲聚合页补全的底材（细分分类页未收录）"
+  }
+}

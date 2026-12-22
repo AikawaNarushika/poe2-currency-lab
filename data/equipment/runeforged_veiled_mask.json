@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_veiled_mask",
+    "target": "armour",
+    "name": "符文蒙纱之面",
+    "sub": "头盔",
+    "type": "符文蒙纱之面 · 头盔 · 护甲",
+    "icon": "base_helmetdexint04",
+    "ilvl": 82,
+    "order": 500,
+    "modPool": "Helmets_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "75"
+      ],
+      [
+        "能量护盾",
+        "27"
+      ],
+      [
+        "符文结界",
+        "43"
+      ]
+    ],
+    "req": "等级 28 · 敏捷 23 · 智慧 23",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

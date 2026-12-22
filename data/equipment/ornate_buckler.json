@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "ornate_buckler",
+    "target": "armour",
+    "name": "华丽轻盾",
+    "sub": "盾牌（轻盾）",
+    "type": "华丽轻盾 · 盾牌（轻盾） · 护甲",
+    "icon": "base_buckler11",
+    "ilvl": 82,
+    "order": 1266,
+    "modPool": "Bucklers",
+    "stats": [
+      [
+        "格挡几率",
+        "20%"
+      ],
+      [
+        "闪避值",
+        "124"
+      ]
+    ],
+    "req": "等级 54 · 敏捷 77",
+    "implicits": [
+      {
+        "text": "获得技能：招架"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Bucklers",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "凯尔格拉的弧光",
+      "en": "Calgyras Arc",
+      "icon": "uniq_calgyrasarc",
+      "mods": [
+        {
+          "tmpl": "闪避值提高 {v}%",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 智慧",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "无限招架范围"
+        },
+        {
+          "tmpl": "被招架减益状态的持续时间延长 50%"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：招架"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runemastered_threaded_shoes",
+    "target": "armour",
+    "name": "符文师匠线缝便鞋",
+    "sub": "靴子",
+    "type": "符文师匠线缝便鞋 · 靴子 · 护甲",
+    "icon": "base_bootsdexint02",
+    "ilvl": 82,
+    "order": 956,
+    "modPool": "Boots_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "55"
+      ],
+      [
+        "能量护盾",
+        "19"
+      ],
+      [
+        "符文结界",
+        "34"
+      ]
+    ],
+    "req": "等级 38 · 敏捷 29 · 智慧 29",
+    "implicits": [
+      {
+        "text": "移动速度提高 5%"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "ancient_leggings",
+    "target": "armour",
+    "name": "远古护腿",
+    "sub": "靴子",
+    "type": "远古护腿 · 靴子 · 护甲",
+    "icon": "base_bootsintstr06",
+    "ilvl": 82,
+    "order": 1049,
+    "modPool": "Boots_str_int",
+    "stats": [
+      [
+        "护甲",
+        "134"
+      ],
+      [
+        "能量护盾",
+        "37"
+      ]
+    ],
+    "req": "等级 65 · 力量 56 · 智慧 56",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_str_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "飞行法令",
+      "en": "Decree of Flight",
+      "icon": "uniq_boundlessauthority",
+      "mods": [
+        {
+          "tmpl": "移动速度提高 30%"
+        },
+        {
+          "tmpl": "护甲与能量护盾提高 {v}%",
+          "min": 150,
+          "max": 200
+        },
+        {
+          "tmpl": "闪避翻滚速度提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "闪避翻滚时，获得相当于失去的能量护盾 {v}% 的 防卫，持续 4 秒",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "防卫上限改为由能量护盾计算"
+        },
+        {
+          "tmpl": "神圣斗魄"
+        }
+      ]
+    }
+  ]
+}

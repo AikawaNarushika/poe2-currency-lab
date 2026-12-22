@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "winged_spear",
+    "target": "martial",
+    "name": "飞翼长矛",
+    "sub": "长矛",
+    "type": "飞翼长矛 · 长矛 · 军用武器",
+    "icon": "base_1hspear04",
+    "ilvl": 82,
+    "order": 210,
+    "modPool": "Spears",
+    "stats": [
+      [
+        "物理伤害",
+        "12-23"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.6"
+      ],
+      [
+        "武器范围",
+        "1.5"
+      ]
+    ],
+    "req": "等级 16 · 力量 12 · 敏捷 25",
+    "implicits": [
+      {
+        "text": "获得技能：战矛飞掷"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Spears",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "苍穹裂片",
+      "en": "Skysliver",
+      "icon": "uniq_skysliver",
+      "mods": [
+        {
+          "tmpl": "没有物理伤害"
+        },
+        {
+          "tmpl": "附加 1 - {v} 闪电伤害",
+          "min": 80,
+          "max": 120
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 15,
+          "max": 30
+        },
+        {
+          "tmpl": "感电几率提高 {v}%",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "tmpl": "每一种伤害类型只能掷出伤害的下限或上限"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：战矛飞掷"
+        }
+      ]
+    }
+  ]
+}

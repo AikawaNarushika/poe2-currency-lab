@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runemastered_shabby_hood",
+    "target": "armour",
+    "name": "符文师匠破旧兜帽",
+    "sub": "头盔",
+    "type": "符文师匠破旧兜帽 · 头盔 · 护甲",
+    "icon": "base_helmetdex01",
+    "ilvl": 82,
+    "order": 2007,
+    "modPool": "Helmets_dex",
+    "stats": [
+      [
+        "符文结界",
+        "201"
+      ]
+    ],
+    "req": "等级 38 · 敏捷 54",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史护甲聚合页补全的底材（细分分类页未收录）"
+  }
+}

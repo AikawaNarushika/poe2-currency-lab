@@ -75,27 +75,38 @@ def check_implicits(rel, impl):
                 err(rel, "base.implicits[%d].%s 必须是数字" % (i, k))
 
 
-def check_unique(rel, u):
+def check_unique(rel, u, prefix="unique"):
     if not isinstance(u, dict):
-        err(rel, "unique 必须是对象"); return
+        err(rel, "%s 必须是对象" % prefix); return
     for k in ("name", "en", "icon"):
         if not isinstance(u.get(k), str) or not u.get(k).strip():
-            err(rel, "unique.%s 必须是非空字符串" % k)
-    check_icon(rel, u.get("icon"), "unique")
+            err(rel, "%s.%s 必须是非空字符串" % (prefix, k))
+    check_icon(rel, u.get("icon"), prefix)
     mods = u.get("mods")
     if not isinstance(mods, list) or not mods:
-        err(rel, "unique.mods 必须是非空数组"); return
+        err(rel, "%s.mods 必须是非空数组" % prefix); return
     for i, m in enumerate(mods):
         if not isinstance(m, dict) or not isinstance(m.get("tmpl"), str):
-            err(rel, "unique.mods[%d] 必须是含 tmpl 字符串的对象" % i); continue
+            err(rel, "%s.mods[%d] 必须是含 tmpl 字符串的对象" % (prefix, i)); continue
         has_v = "{v}" in m["tmpl"]
         has_min = is_num(m.get("min"))
         has_max = is_num(m.get("max"))
         if has_v and not (has_min and has_max):
-            err(rel, "unique.mods[%d] 含 {v} 时必须同时提供数字 min / max" % i)
+            err(rel, "%s.mods[%d] 含 {v} 时必须同时提供数字 min / max" % (prefix, i))
         for k in ("min", "max"):
             if k in m and not is_num(m[k]):
-                err(rel, "unique.mods[%d].%s 必须是数字" % (i, k))
+                err(rel, "%s.mods[%d].%s 必须是数字" % (prefix, i, k))
+    impl = u.get("implicits")
+    if impl is not None:
+        if not isinstance(impl, list):
+            err(rel, "%s.implicits 必须是数组" % prefix)
+        else:
+            for i, im in enumerate(impl):
+                if not isinstance(im, dict) or not isinstance(im.get("text"), str):
+                    err(rel, "%s.implicits[%d] 必须是含 text 字符串的对象" % (prefix, i)); continue
+                for k in ("cur", "min", "max"):
+                    if k in im and not is_num(im[k]):
+                        err(rel, "%s.implicits[%d].%s 必须是数字" % (prefix, i, k))
 
 
 def check_equipment(path, targets):
@@ -136,7 +147,23 @@ def check_equipment(path, targets):
         check_implicits(rel, base["implicits"])
     check_icon(rel, base.get("icon"), "base")
     if "unique" in eq and eq["unique"] is not None:
-        check_unique(rel, eq["unique"])
+        check_unique(rel, eq["unique"], "unique")
+    if "uniques" in eq and eq["uniques"] is not None:
+        if not isinstance(eq["uniques"], list):
+            err(rel, "uniques 必须是数组")
+        elif not eq["uniques"]:
+            err(rel, "uniques 不能是空数组（没有传奇时应省略该字段）")
+        else:
+            names = set()
+            if isinstance(eq.get("unique"), dict) and isinstance(eq["unique"].get("name"), str):
+                names.add(eq["unique"]["name"])
+            for i, u in enumerate(eq["uniques"]):
+                pre = "uniques[%d]" % i
+                check_unique(rel, u, pre)
+                if isinstance(u, dict) and isinstance(u.get("name"), str):
+                    if u["name"] in names:
+                        err(rel, "%s.name 重复：%s" % (pre, u["name"]))
+                    names.add(u["name"])
     return base
 
 
@@ -168,7 +195,8 @@ def main():
                 seen[base["id"]] = f
             try:
                 eq = json.load(open(os.path.join(eq_dir, f), encoding="utf-8"))
-                if isinstance(eq.get("unique"), dict):
+                has_u = isinstance(eq.get("unique"), dict) or (isinstance(eq.get("uniques"), list) and len(eq["uniques"]) > 0)
+                if has_u:
                     uniques += 1
             except Exception:  # noqa: BLE001
                 pass

@@ -11,16 +11,106 @@
     "order": 14,
     "modPool": "Amulets",
     "req": "等级 30",
-    "implicits": [{"text": "+{v} 精魂", "cur": 10, "min": 10, "max": 15}]
+    "implicits": [
+      {
+        "text": "+{v} 精魂",
+        "cur": 10,
+        "min": 10,
+        "max": 15
+      }
+    ]
   },
   "unique": {
     "name": "烈火繁花",
     "en": "Fireflower",
     "icon": "uniq_solar_amulet",
-    "mods": [{"tmpl": "物品稀有度提高 {v}%", "min": 10, "max": 15}, {"tmpl": "所有火焰技能等级 +{v}", "min": 1, "max": 4}, {"tmpl": "魔力再生率提高 {v}%", "min": 30, "max": 40}, {"tmpl": "每点燃 1 个敌人，则受到 100 火焰伤害"}]
+    "mods": [
+      {
+        "tmpl": "物品稀有度提高 {v}%",
+        "min": 10,
+        "max": 15
+      },
+      {
+        "tmpl": "所有火焰技能等级 +{v}",
+        "min": 1,
+        "max": 4
+      },
+      {
+        "tmpl": "魔力再生率提高 {v}%",
+        "min": 30,
+        "max": 40
+      },
+      {
+        "tmpl": "每点燃 1 个敌人，则受到 100 火焰伤害"
+      }
+    ]
   },
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "阿吉斯的道标",
+      "en": "Beacon of Azis",
+      "icon": "uniq_beaconofazis",
+      "mods": [
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "+30 精魂"
+        },
+        {
+          "tmpl": "照亮范围提高 30%"
+        },
+        {
+          "tmpl": "造成暴击时无视目标的元素抗性"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v} 精魂",
+          "min": 10,
+          "max": 15
+        }
+      ]
+    },
+    {
+      "name": "完美信条",
+      "en": "Immaculate Adherence",
+      "icon": "uniq_chainsofadherence",
+      "mods": [
+        {
+          "tmpl": "100% 的伤害优先从魔力扣除"
+        },
+        {
+          "tmpl": "无法拥有能量护盾"
+        },
+        {
+          "tmpl": "将能量护盾上限的 100% 转化为神性上限"
+        },
+        {
+          "tmpl": "神性上限提高 {v}%",
+          "min": 0,
+          "max": 100
+        },
+        {
+          "tmpl": "每件已装备的被腐化物品使神性上限降低 50%"
+        },
+        {
+          "tmpl": "技能消耗神性而非魔力或生命"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v} 精魂",
+          "min": 10,
+          "max": 15
+        }
+      ]
+    }
+  ]
 }

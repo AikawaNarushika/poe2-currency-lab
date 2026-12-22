@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "bound_cuffs",
+    "target": "armour",
+    "name": "缚革袖带",
+    "sub": "手套",
+    "type": "缚革袖带 · 手套 · 护甲",
+    "icon": "base_glovesintstr01",
+    "ilvl": 82,
+    "order": 861,
+    "modPool": "Gloves_str_int",
+    "stats": [
+      [
+        "护甲",
+        "89"
+      ],
+      [
+        "能量护盾",
+        "25"
+      ]
+    ],
+    "req": "等级 65 · 力量 44 · 智慧 44",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_str_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

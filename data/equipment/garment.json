@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "garment",
+    "target": "armour",
+    "name": "华服装束",
+    "sub": "胸甲",
+    "type": "华服装束 · 胸甲 · 护甲",
+    "icon": "base_bodystr01",
+    "ilvl": 82,
+    "order": 2002,
+    "modPool": "Body_Armours_int",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史护甲聚合页补全的底材（细分分类页未收录）"
+  },
+  "uniques": [
+    {
+      "name": "无尽之衣",
+      "en": "Tabula Rasa",
+      "icon": "uniq_tabularasa",
+      "mods": [
+        {
+          "tmpl": "Has 6 Jewel Sockets (Hidden)"
+        }
+      ]
+    },
+    {
+      "name": "忠诚之肤",
+      "en": "Skin of the Loyal",
+      "icon": "uniq_skinoftheloyal",
+      "mods": [
+        {
+          "tmpl": "所有元素抗性 +{v}%",
+          "min": 5,
+          "max": 40
+        },
+        {
+          "tmpl": "元素异常状态阈值基于绝对混沌抗性提高"
+        },
+        {
+          "tmpl": "护甲值随绝对火焰抗性提高"
+        },
+        {
+          "tmpl": "能量护盾基于绝对冰霜抗性提高"
+        },
+        {
+          "tmpl": "闪避值基于绝对闪电抗性提高"
+        }
+      ]
+    }
+  ]
+}

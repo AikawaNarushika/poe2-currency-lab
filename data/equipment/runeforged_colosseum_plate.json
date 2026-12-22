@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_colosseum_plate",
+    "target": "armour",
+    "name": "符文决斗之铠",
+    "sub": "胸甲",
+    "type": "符文决斗之铠 · 胸甲 · 护甲",
+    "icon": "base_bodystr11",
+    "ilvl": 82,
+    "order": 256,
+    "modPool": "Body_Armours_str",
+    "stats": [
+      [
+        "护甲",
+        "418"
+      ],
+      [
+        "基础移动速度",
+        "-0.05"
+      ],
+      [
+        "符文结界",
+        "66"
+      ]
+    ],
+    "req": "等级 54 · 力量 86",
+    "implicits": [
+      {
+        "text": "无法被轻度晕眩"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

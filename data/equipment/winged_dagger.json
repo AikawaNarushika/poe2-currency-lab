@@ -1,0 +1,79 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "winged_dagger",
+    "target": "martial",
+    "name": "翼形匕首",
+    "sub": "匕首",
+    "type": "翼形匕首 · 匕首 · 军用武器",
+    "icon": "base_dagger13",
+    "ilvl": 82,
+    "order": 183,
+    "modPool": "Daggers",
+    "stats": [
+      [
+        "物理伤害",
+        "23-69"
+      ],
+      [
+        "暴击率",
+        "15%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.4"
+      ],
+      [
+        "武器范围",
+        "1.4"
+      ]
+    ],
+    "req": "等级 61 · 敏捷 69 · 智慧 49",
+    "implicits": [
+      {
+        "text": "投射物攻击额外连锁一次"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Daggers",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "贝尔蒙德之厄",
+      "en": "Belmunds Bane",
+      "icon": "uniq_belmundsbane",
+      "mods": [
+        {
+          "tmpl": "物理伤害提高 {v}%",
+          "min": 200,
+          "max": 300
+        },
+        {
+          "tmpl": "暴击几率 +{v}%",
+          "min": 5,
+          "max": 7.5
+        },
+        {
+          "tmpl": "使用此武器击中时穿刺 5 次"
+        },
+        {
+          "tmpl": "提取穿刺时，你在 4 秒内提取的伤害的 1% 将回复为生命"
+        },
+        {
+          "tmpl": "被你提取穿刺的目标无法回复生命"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 14 蝠翼迷雾"
+        },
+        {
+          "text": "投射物攻击额外连锁一次"
+        }
+      ]
+    }
+  ]
+}

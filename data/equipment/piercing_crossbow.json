@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "piercing_crossbow",
+    "target": "martial",
+    "name": "穿刺战弩",
+    "sub": "战弩",
+    "type": "穿刺战弩 · 战弩 · 军用武器",
+    "icon": "base_2hcrossbow10",
+    "ilvl": 82,
+    "order": 364,
+    "modPool": "Crossbows",
+    "stats": [
+      [
+        "物理伤害",
+        "17-78"
+      ],
+      [
+        "暴击率",
+        "8.5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.55"
+      ],
+      [
+        "装填时间",
+        "0.85"
+      ],
+      [
+        "投掷时间",
+        "0.80 秒"
+      ],
+      [
+        "引爆类型",
+        "邻近"
+      ]
+    ],
+    "req": "等级 50 · 力量 49 · 敏捷 49",
+    "implicits": [
+      {
+        "text": "弩箭穿透 1 个额外目标"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Crossbows",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "先祖劲弩",
+      "en": "Ancestral Arbalest",
+      "icon": "uniq_ironcommander",
+      "mods": [
+        {
+          "tmpl": "物理伤害提高 {v}%",
+          "min": 75,
+          "max": 110
+        },
+        {
+          "tmpl": "+{v} 精魂",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "图腾的生命提高 {v}%",
+          "min": 25,
+          "max": 50
+        },
+        {
+          "tmpl": "使用该武器击中时，每有 10 点精魂，附加 1–2 到 3–4 点物理伤害"
+        },
+        {
+          "tmpl": "图腾技能的保留效能提高 100%"
+        },
+        {
+          "tmpl": "放置弩炮图腾时，可一次放至你的图腾上限。"
+        },
+        {
+          "tmpl": "先祖魂约"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "弩箭穿透 1 个额外目标"
+        }
+      ]
+    }
+  ]
+}

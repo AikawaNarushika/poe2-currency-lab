@@ -1,0 +1,92 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "sickle_sword",
+    "target": "martial",
+    "name": "镰刃剑",
+    "sub": "单手剑",
+    "type": "镰刃剑 · 单手剑 · 军用武器",
+    "icon": "base_1hsword06",
+    "ilvl": 82,
+    "order": 103,
+    "modPool": "One_Hand_Swords",
+    "stats": [
+      [
+        "物理伤害",
+        "17-36"
+      ],
+      [
+        "暴击率",
+        "7%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.4"
+      ],
+      [
+        "武器范围",
+        "1.3"
+      ]
+    ],
+    "req": "等级 27 · 力量 24 · 敏捷 33",
+    "implicits": [
+      {
+        "text": "获得技能：招架"
+      },
+      {
+        "text": "此武器的近战打击范围提高 25%"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/One_Hand_Swords",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "极乐世界",
+      "en": "Elysium",
+      "icon": "uniq_warpedhorizon",
+      "mods": [
+        {
+          "tmpl": "附加 26–32 至 40–48 物理伤害"
+        },
+        {
+          "tmpl": "+{v} 命中值",
+          "min": 200,
+          "max": 300
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "效果区域提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "在准备姿态下使用技能后，获得沙袭"
+        },
+        {
+          "tmpl": "击中时粉碎敌人 {v} 点护甲",
+          "min": 100,
+          "max": 150
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：招架"
+        },
+        {
+          "text": "获得技能：等级 8 沙之围城"
+        },
+        {
+          "text": "此武器的近战打击范围提高 25%"
+        }
+      ]
+    }
+  ]
+}

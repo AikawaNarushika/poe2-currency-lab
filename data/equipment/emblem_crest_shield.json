@@ -1,0 +1,78 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "emblem_crest_shield",
+    "target": "armour",
+    "name": "圣徽纹章盾",
+    "sub": "盾牌（纹章盾）",
+    "type": "圣徽纹章盾 · 盾牌（纹章盾） · 护甲",
+    "icon": "base_crest03",
+    "ilvl": 82,
+    "order": 1196,
+    "modPool": "Shields_str_int",
+    "stats": [
+      [
+        "格挡几率",
+        "25%"
+      ],
+      [
+        "护甲",
+        "34"
+      ],
+      [
+        "能量护盾",
+        "12"
+      ],
+      [
+        "基础移动速度",
+        "-0.015"
+      ]
+    ],
+    "req": "等级 16 · 力量 15 · 智慧 15",
+    "implicits": [
+      {
+        "text": "获得技能：架盾"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Crest_Shields",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "萨费尔的智慧",
+      "en": "Saffells Frame",
+      "icon": "uniq_saffelsframe",
+      "mods": [
+        {
+          "tmpl": "火焰抗性 +{v}%",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "冰霜抗性 +{v}%",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "闪电抗性 +{v}%",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "无法格挡"
+        },
+        {
+          "tmpl": "格挡几率上限词缀改为对抗性上限生效"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：架盾"
+        }
+      ]
+    }
+  ]
+}

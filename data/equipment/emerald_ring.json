@@ -11,16 +11,118 @@
     "order": 6,
     "modPool": "Rings",
     "req": "等级 26",
-    "implicits": [{"text": "+{v} 命中值", "cur": 120, "min": 120, "max": 160}]
+    "implicits": [
+      {
+        "text": "+{v} 命中值",
+        "cur": 120,
+        "min": 120,
+        "max": 160
+      }
+    ]
   },
   "unique": {
     "name": "窃罪",
     "en": "Thiefs Torment",
     "icon": "uniq_emerald_ring",
-    "mods": [{"tmpl": "物品稀有度提高 {v}%", "min": 30, "max": 40}, {"tmpl": "所有元素抗性 +{v}%", "min": 10, "max": 15}, {"tmpl": "攻击每击中一名敌人获得25点生命"}, {"tmpl": "不能使用其他戒指"}, {"tmpl": "攻击每击中一名敌人获得15点魔力"}, {"tmpl": "受到诅咒的持续时间缩短 50%"}]
+    "mods": [
+      {
+        "tmpl": "物品稀有度提高 {v}%",
+        "min": 30,
+        "max": 40
+      },
+      {
+        "tmpl": "所有元素抗性 +{v}%",
+        "min": 10,
+        "max": 15
+      },
+      {
+        "tmpl": "攻击每击中一名敌人获得25点生命"
+      },
+      {
+        "tmpl": "不能使用其他戒指"
+      },
+      {
+        "tmpl": "攻击每击中一名敌人获得15点魔力"
+      },
+      {
+        "tmpl": "受到诅咒的持续时间缩短 50%"
+      }
+    ]
   },
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "警戒凝视",
+      "en": "Vigilant View",
+      "icon": "uniq_vigilantview",
+      "mods": [
+        {
+          "tmpl": "+{v} 命中值",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "+{v} 点闪避值",
+          "min": 100,
+          "max": 150
+        },
+        {
+          "tmpl": "物品稀有度提高 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "+{v} 敏捷",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "敌人根据与你的距离受到命中惩罚"
+        },
+        {
+          "tmpl": "闪避几率上限为 50%"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v} 命中值",
+          "min": 120,
+          "max": 160
+        }
+      ]
+    },
+    {
+      "name": "亡者呼唤",
+      "en": "Death Rush",
+      "icon": "uniq_deathrush",
+      "mods": [
+        {
+          "tmpl": "+{v} 命中值",
+          "min": 75,
+          "max": 125
+        },
+        {
+          "tmpl": "+{v} 点闪避值",
+          "min": 75,
+          "max": 125
+        },
+        {
+          "tmpl": "物理攻击伤害的 5% 转化为生命偷取"
+        },
+        {
+          "tmpl": "击败敌人时获得 4 秒猛攻状态"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "+{v} 命中值",
+          "min": 120,
+          "max": 160
+        }
+      ]
+    }
+  ]
 }

@@ -11,16 +11,95 @@
     "order": 7,
     "modPool": "Belts",
     "req": "等级 31",
-    "implicits": [{"text": "具有 {v} 个咒符位", "cur": 1, "min": 1, "max": 3}, {"text": "使用的咒符充能降低 {v}%", "cur": 10, "min": 10, "max": 15}]
+    "implicits": [
+      {
+        "text": "具有 {v} 个咒符位",
+        "cur": 1,
+        "min": 1,
+        "max": 3
+      },
+      {
+        "text": "使用的咒符充能降低 {v}%",
+        "cur": 10,
+        "min": 10,
+        "max": 15
+      }
+    ]
   },
   "unique": {
     "name": "瑞斯拉萨的线圈",
     "en": "Ryslathas Coil",
     "icon": "uniq_ornate_belt",
-    "mods": [{"tmpl": "+{v} 生命上限", "min": 80, "max": 100}, {"tmpl": "药剂生命回复速度提高 {v}%", "min": 30, "max": 50}, {"tmpl": "物理攻击伤害上限总增 {v}%", "min": 30, "max": 40}, {"tmpl": "物理攻击伤害下限总降 30%"}]
+    "mods": [
+      {
+        "tmpl": "+{v} 生命上限",
+        "min": 80,
+        "max": 100
+      },
+      {
+        "tmpl": "药剂生命回复速度提高 {v}%",
+        "min": 30,
+        "max": 50
+      },
+      {
+        "tmpl": "物理攻击伤害上限总增 {v}%",
+        "min": 30,
+        "max": 40
+      },
+      {
+        "tmpl": "物理攻击伤害下限总降 30%"
+      }
+    ]
   },
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "突围者",
+      "en": "Siegebreaker",
+      "icon": "uniq_siegebreaker",
+      "mods": [
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 力量",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "召唤生物的生命上限提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "召唤生物每秒回复 {v}% 生命",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "tmpl": "施放堡垒粉碎者时，召唤生物复活计时器 -1.5 秒"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 12 地堡克星"
+        },
+        {
+          "text": "具有 {v} 个咒符位",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "text": "使用的咒符充能降低 {v}%",
+          "min": 10,
+          "max": 15
+        }
+      ]
+    }
+  ]
 }

@@ -1,0 +1,62 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "attuned_wand",
+    "target": "caster",
+    "name": "调谐法杖",
+    "sub": "法杖",
+    "type": "调谐法杖 · 法杖 · 法系武器",
+    "icon": "base_wand03",
+    "ilvl": 82,
+    "order": 100,
+    "modPool": "Wands",
+    "req": "等级 2",
+    "implicits": [
+      {
+        "text": "获得技能：魔力吸取"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Wands",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "生机之记",
+      "en": "Lifesprig",
+      "icon": "uniq_lifesprig",
+      "mods": [
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "所有法术技能等级 +{v}",
+          "min": 1,
+          "max": 3
+        },
+        {
+          "tmpl": "施法速度提高 {v}%",
+          "min": 5,
+          "max": 10
+        },
+        {
+          "tmpl": "若近期施放过法术，每秒回复 {v} 点生命",
+          "min": 5,
+          "max": 10
+        },
+        {
+          "tmpl": "消耗 200 点魔力后，你的下一个植物技能将获得蔓生"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：魔力吸取"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runemastered_ancient_visor",
+    "target": "armour",
+    "name": "符文师匠远古面甲",
+    "sub": "头盔",
+    "type": "符文师匠远古面甲 · 头盔 · 护甲",
+    "icon": "base_helmetstrdex08",
+    "ilvl": 82,
+    "order": 663,
+    "modPool": "Helmets_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "168"
+      ],
+      [
+        "闪避值",
+        "153"
+      ],
+      [
+        "符文结界",
+        "59"
+      ]
+    ],
+    "req": "等级 65 · 力量 59 · 敏捷 59",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

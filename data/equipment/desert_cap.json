@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "desert_cap",
+    "target": "armour",
+    "name": "沙漠帽",
+    "sub": "头盔",
+    "type": "沙漠帽 · 头盔 · 护甲",
+    "icon": "base_helmetdex04",
+    "ilvl": 82,
+    "order": 673,
+    "modPool": "Helmets_dex",
+    "stats": [
+      [
+        "闪避值",
+        "311"
+      ]
+    ],
+    "req": "等级 70 · 敏捷 99",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

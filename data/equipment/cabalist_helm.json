@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "cabalist_helm",
+    "target": "armour",
+    "name": "秘法家头盔",
+    "sub": "头盔",
+    "type": "秘法家头盔 · 头盔 · 护甲",
+    "icon": "base_helmetstrdex04",
+    "ilvl": 82,
+    "order": 589,
+    "modPool": "Helmets_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "151"
+      ],
+      [
+        "闪避值",
+        "137"
+      ]
+    ],
+    "req": "等级 54 · 力量 42 · 敏捷 42",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

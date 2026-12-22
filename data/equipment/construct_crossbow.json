@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "construct_crossbow",
+    "target": "martial",
+    "name": "构造战弩",
+    "sub": "战弩",
+    "type": "构造战弩 · 战弩 · 军用武器",
+    "icon": "base_2hcrossbow08",
+    "ilvl": 82,
+    "order": 356,
+    "modPool": "Crossbows",
+    "stats": [
+      [
+        "物理伤害",
+        "16-63"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.55"
+      ],
+      [
+        "装填时间",
+        "1"
+      ],
+      [
+        "投掷时间",
+        "0.80 秒"
+      ],
+      [
+        "引爆类型",
+        "邻近"
+      ]
+    ],
+    "req": "等级 38 · 力量 39 · 敏捷 39",
+    "implicits": [
+      {
+        "text": "冷却回复速度提高 {v}%",
+        "cur": 15,
+        "min": 15,
+        "max": 25
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Crossbows",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

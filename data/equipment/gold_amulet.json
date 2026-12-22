@@ -1,0 +1,124 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "gold_amulet",
+    "target": "jewel",
+    "name": "帝金项链",
+    "sub": "项链",
+    "type": "帝金项链 · 项链 · 饰品",
+    "icon": "base_goldamulet",
+    "ilvl": 80,
+    "order": 118,
+    "modPool": "Amulets",
+    "req": "等级 35",
+    "implicits": [
+      {
+        "text": "物品稀有度提高 {v}%",
+        "cur": 12,
+        "min": 12,
+        "max": 20
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Amulets",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "寻宝者的心眼",
+      "en": "Eye of Chayula",
+      "icon": "uniq_eyeofchayula",
+      "mods": [
+        {
+          "tmpl": "生命上限降低 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "+{v} 全属性",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "无法被轻度晕眩"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "物品稀有度提高 {v}%",
+          "min": 12,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "name": "毒蛇之卵",
+      "en": "Serpents Egg",
+      "icon": "uniq_theserpentsegg",
+      "mods": [
+        {
+          "tmpl": "+{v} 全属性",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "混沌抗性 +{v}%",
+          "min": 17,
+          "max": 23
+        },
+        {
+          "tmpl": "魔力再生率提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "获得一个能量球时，获得一个额外能量球"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "物品稀有度提高 {v}%",
+          "min": 12,
+          "max": 20
+        }
+      ]
+    },
+    {
+      "name": "熔骨",
+      "en": "Bonemeld",
+      "icon": "uniq_bonemeld",
+      "mods": [
+        {
+          "tmpl": "所有召唤生物技能等级 +{v}",
+          "min": 1,
+          "max": 2
+        },
+        {
+          "tmpl": "+{v} 全属性",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "每有一个亡灵召唤生物，格挡几率 +1%"
+        },
+        {
+          "tmpl": "召唤生物的复活速度减慢 {v}%",
+          "min": 30,
+          "max": 50
+        },
+        {
+          "tmpl": "每有一个亡灵召唤生物，护甲 +50"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "物品稀有度提高 {v}%",
+          "min": 12,
+          "max": 20
+        }
+      ]
+    }
+  ]
+}

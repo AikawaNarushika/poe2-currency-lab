@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "portent_amulet",
+    "target": "jewel",
+    "name": "预兆项链",
+    "sub": "项链",
+    "type": "预兆项链 · 项链 · 饰品",
+    "icon": "base_portentamulet",
+    "ilvl": 80,
+    "order": 121,
+    "modPool": "Amulets",
+    "req": "等级 42",
+    "implicits": [
+      {
+        "text": "获得技能：等级 11 狼群"
+      },
+      {
+        "text": "获得技能：等级 11 闪现"
+      },
+      {
+        "text": "获得技能：等级 11 元素祈求"
+      },
+      {
+        "text": "获得技能：等级 11 元素汇流"
+      },
+      {
+        "text": "获得技能：等级 11 替代牺牲"
+      },
+      {
+        "text": "获得技能：等级 11 蜃影射手"
+      },
+      {
+        "text": "获得技能：等级 11 野性召唤"
+      },
+      {
+        "text": "获得技能：等级 11 黑暗交易"
+      },
+      {
+        "text": "获得技能：等级 11 黑暗斗篷"
+      },
+      {
+        "text": "允许的后缀 -1"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Amulets",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

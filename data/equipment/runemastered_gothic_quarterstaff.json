@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runemastered_gothic_quarterstaff",
+    "target": "martial",
+    "name": "符文师匠哥特节杖",
+    "sub": "长棍",
+    "type": "符文师匠哥特节杖 · 长棍 · 军用武器",
+    "icon": "base_warstaff03",
+    "ilvl": 82,
+    "order": 508,
+    "modPool": "Quarterstaves",
+    "stats": [
+      [
+        "火焰伤害",
+        "98-163"
+      ],
+      [
+        "暴击率",
+        "13%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.5"
+      ],
+      [
+        "武器范围",
+        "1.4"
+      ]
+    ],
+    "req": "等级 55 · 敏捷 76 · 智慧 31",
+    "implicits": [
+      {
+        "text": "你造成的点燃的伤害生效速度加快 {v}%",
+        "cur": 30,
+        "min": 30,
+        "max": 40
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Quarterstaves",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

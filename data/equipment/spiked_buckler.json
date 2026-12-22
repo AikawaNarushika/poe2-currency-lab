@@ -1,0 +1,65 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "spiked_buckler",
+    "target": "armour",
+    "name": "尖刺轻盾",
+    "sub": "盾牌（轻盾）",
+    "type": "尖刺轻盾 · 盾牌（轻盾） · 护甲",
+    "icon": "base_buckler06",
+    "ilvl": 82,
+    "order": 1247,
+    "modPool": "Bucklers",
+    "stats": [
+      [
+        "格挡几率",
+        "20%"
+      ],
+      [
+        "闪避值",
+        "64"
+      ]
+    ],
+    "req": "等级 26 · 敏捷 38",
+    "implicits": [
+      {
+        "text": "获得技能：招架"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Bucklers",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "银芒荆棘",
+      "en": "Silverthorne",
+      "icon": "uniq_silverthorne",
+      "mods": [
+        {
+          "tmpl": "闪避值提高 {v}%",
+          "min": 60,
+          "max": 100
+        },
+        {
+          "tmpl": "所有元素抗性 +{v}%",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "招架施加 10 层暴击弱点"
+        },
+        {
+          "tmpl": "招架伤害提高 100%"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：招架"
+        }
+      ]
+    }
+  ]
+}

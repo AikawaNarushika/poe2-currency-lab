@@ -1,0 +1,63 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "scale_mail",
+    "target": "armour",
+    "name": "嵌鳞锁甲",
+    "sub": "胸甲",
+    "type": "嵌鳞锁甲 · 胸甲 · 护甲",
+    "icon": "base_bodystrdex06",
+    "ilvl": 82,
+    "order": 165,
+    "modPool": "Body_Armours_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "164"
+      ],
+      [
+        "闪避值",
+        "147"
+      ],
+      [
+        "基础移动速度",
+        "-0.04"
+      ]
+    ],
+    "req": "等级 37 · 力量 34 · 敏捷 34",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "多里亚尼的试作甲",
+      "en": "Doryanis Prototype",
+      "icon": "uniq_doryanisprototype",
+      "mods": [
+        {
+          "tmpl": "护甲与闪避提高 {v}%",
+          "min": 50,
+          "max": 100
+        },
+        {
+          "tmpl": "+{v} 生命上限",
+          "min": 60,
+          "max": 80
+        },
+        {
+          "tmpl": "+100% 的护甲同样作用于闪电伤害"
+        },
+        {
+          "tmpl": "在场的敌人的闪电抗性与你相同"
+        },
+        {
+          "tmpl": "闪电抗性不对承受的闪电伤害生效"
+        }
+      ]
+    }
+  ]
+}

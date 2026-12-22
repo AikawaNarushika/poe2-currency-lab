@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "spriggan_staff",
+    "target": "caster",
+    "name": "鬼灵长杖",
+    "sub": "长杖",
+    "type": "鬼灵长杖 · 长杖 · 法系武器",
+    "icon": "base_staff04",
+    "ilvl": 82,
+    "order": 117,
+    "modPool": "Staves",
+    "req": "等级 11",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2.site/",
+    "contributor": "poe2db-harvest",
+    "note": "poe2.site 补充底材（旧版 / 额外底材）"
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_grim_gloves",
+    "target": "armour",
+    "name": "符文冷酷手套",
+    "sub": "手套",
+    "type": "符文冷酷手套 · 手套 · 护甲",
+    "icon": "base_glovesint02",
+    "ilvl": 82,
+    "order": 852,
+    "modPool": "Gloves_int",
+    "stats": [
+      [
+        "能量护盾",
+        "42"
+      ],
+      [
+        "符文结界",
+        "28"
+      ]
+    ],
+    "req": "等级 65 · 智慧 80",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

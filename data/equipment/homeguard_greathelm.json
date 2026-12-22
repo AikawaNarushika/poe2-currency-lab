@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "homeguard_greathelm",
+    "target": "armour",
+    "name": "族卫巨盔",
+    "sub": "头盔",
+    "type": "族卫巨盔 · 头盔 · 护甲",
+    "icon": "base_helmetstr03",
+    "ilvl": 82,
+    "order": 574,
+    "modPool": "Helmets_str",
+    "stats": [
+      [
+        "护甲",
+        "260"
+      ]
+    ],
+    "req": "等级 51 · 力量 73",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

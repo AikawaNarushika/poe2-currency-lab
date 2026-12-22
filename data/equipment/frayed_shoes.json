@@ -1,0 +1,66 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "frayed_shoes",
+    "target": "armour",
+    "name": "磨损便鞋",
+    "sub": "靴子",
+    "type": "磨损便鞋 · 靴子 · 护甲",
+    "icon": "base_bootsdexint01",
+    "ilvl": 82,
+    "order": 908,
+    "modPool": "Boots_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "15"
+      ],
+      [
+        "能量护盾",
+        "10"
+      ]
+    ],
+    "req": "等级 5 · 敏捷 7 · 智慧 7",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "循影步",
+      "en": "Nightwalker",
+      "icon": "uniq_shadowstep",
+      "mods": [
+        {
+          "tmpl": "移动速度提高 10%"
+        },
+        {
+          "tmpl": "+{v} 点闪避值",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "+{v} 能量护盾上限",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "伏击技能的伤害提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "潜行时移动速度提高 10%"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 2 暗影步"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,88 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "familial_talisman",
+    "target": "martial",
+    "name": "血亲魔符",
+    "sub": "魔符",
+    "type": "血亲魔符 · 魔符 · 军用武器",
+    "icon": "base_familialtalisman",
+    "ilvl": 82,
+    "order": 286,
+    "modPool": "Talismans",
+    "stats": [
+      [
+        "物理伤害",
+        "22-37"
+      ],
+      [
+        "暴击率",
+        "8%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.2"
+      ],
+      [
+        "武器范围",
+        "1.2"
+      ]
+    ],
+    "req": "等级 16 · 力量 21 · 智慧 16",
+    "implicits": [
+      {
+        "text": "召唤生物的伤害提高 {v}%",
+        "cur": 30,
+        "min": 30,
+        "max": 50
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Talismans",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "西赛格之爪",
+      "en": "Hyssegs Claw",
+      "icon": "uniq_handoftheclan",
+      "mods": [
+        {
+          "tmpl": "物理伤害提高 {v}%",
+          "min": 70,
+          "max": 100
+        },
+        {
+          "tmpl": "移动速度提高 5%"
+        },
+        {
+          "tmpl": "+{v} 力量",
+          "min": 8,
+          "max": 15
+        },
+        {
+          "tmpl": "+{v} 智慧",
+          "min": 8,
+          "max": 15
+        },
+        {
+          "tmpl": "每个召唤生物使伤害提高 {v}%",
+          "min": 5,
+          "max": 8
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 5 鬣狗同伴"
+        },
+        {
+          "text": "召唤生物的伤害提高 {v}%",
+          "min": 30,
+          "max": 50
+        }
+      ]
+    }
+  ]
+}

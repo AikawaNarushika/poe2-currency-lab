@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "elegant_mitts",
+    "target": "armour",
+    "name": "优雅护手",
+    "sub": "手套",
+    "type": "优雅护手 · 手套 · 护甲",
+    "icon": "base_glovesstr03",
+    "ilvl": 82,
+    "order": 790,
+    "modPool": "Gloves_str",
+    "stats": [
+      [
+        "护甲",
+        "130"
+      ]
+    ],
+    "req": "等级 51 · 力量 64",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_str",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

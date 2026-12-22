@@ -1,0 +1,57 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "sapphire_charm",
+    "target": "flask",
+    "name": "蓝玉咒符",
+    "sub": "咒符",
+    "type": "蓝玉咒符 · 咒符 · 药剂",
+    "icon": "base_sapphirecharm",
+    "ilvl": 80,
+    "order": 116,
+    "modPool": "flask",
+    "stats": [
+      [
+        "持续",
+        "4 秒"
+      ],
+      [
+        "充能",
+        "40 上限 · 每次消耗 20"
+      ]
+    ],
+    "req": "等级 5",
+    "implicits": [
+      {
+        "text": "当你受到击中冰霜伤害时使用"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Charms",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "群山之息",
+      "en": "Breath of the Mountains",
+      "icon": "uniq_sapphireuniquecharm",
+      "mods": [
+        {
+          "tmpl": "每次使用消耗的充能次数降低 {v}%",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "使用时给予一个暴击球"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "当你受到击中冰霜伤害时使用"
+        }
+      ]
+    }
+  ]
+}

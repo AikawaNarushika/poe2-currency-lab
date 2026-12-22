@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "scoundrel_armour",
+    "target": "armour",
+    "name": "恶棍护甲",
+    "sub": "胸甲",
+    "type": "恶棍护甲 · 胸甲 · 护甲",
+    "icon": "base_bodystrdex02",
+    "ilvl": 82,
+    "order": 220,
+    "modPool": "Body_Armours_str_dex",
+    "stats": [
+      [
+        "护甲",
+        "207"
+      ],
+      [
+        "闪避值",
+        "187"
+      ],
+      [
+        "基础移动速度",
+        "-0.04"
+      ]
+    ],
+    "req": "等级 48 · 力量 43 · 敏捷 43",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_str_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

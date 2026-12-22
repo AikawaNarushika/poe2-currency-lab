@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "torment_club",
+    "target": "martial",
+    "name": "劫难战棒",
+    "sub": "单手锤",
+    "type": "劫难战棒 · 单手锤 · 军用武器",
+    "icon": "base_1hmace13",
+    "ilvl": 82,
+    "order": 159,
+    "modPool": "One_Hand_Maces",
+    "stats": [
+      [
+        "物理伤害",
+        "41-69"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.45"
+      ],
+      [
+        "武器范围",
+        "1.3"
+      ]
+    ],
+    "req": "等级 61 · 力量 108",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/One_Hand_Maces",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "沉默之雷",
+      "en": "沉默之雷",
+      "icon": "uniq_mjolner",
+      "mods": [
+        {
+          "tmpl": "+200 智慧需求"
+        },
+        {
+          "tmpl": "+100 力量需求"
+        },
+        {
+          "tmpl": "物理伤害提高 {v}%",
+          "min": 250,
+          "max": 350
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "所有闪电技能等级 +{v}",
+          "min": 2,
+          "max": 4
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：等级 14 雷霆神祇之怒"
+        }
+      ]
+    },
+    {
+      "name": "欧罗瓦萨拉",
+      "en": "Olrovasara",
+      "icon": "uniq_olrovasara",
+      "mods": [
+        {
+          "tmpl": "附加 1 - {v} 闪电伤害",
+          "min": 60,
+          "max": 80
+        },
+        {
+          "tmpl": "+{v} 命中值",
+          "min": 300,
+          "max": 400
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 5,
+          "max": 30
+        },
+        {
+          "tmpl": "击中敌人时，获得相当于敌人威力值的 额外闪电伤害上限，最多 500，持续 20 秒"
+        }
+      ]
+    }
+  ]
+}

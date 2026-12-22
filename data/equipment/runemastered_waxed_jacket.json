@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runemastered_waxed_jacket",
+    "target": "armour",
+    "name": "符文师匠防水外衣",
+    "sub": "胸甲",
+    "type": "符文师匠防水外衣 · 胸甲 · 护甲",
+    "icon": "base_bodydexint02",
+    "ilvl": 82,
+    "order": 189,
+    "modPool": "Body_Armours_dex_int",
+    "stats": [
+      [
+        "闪避值",
+        "113"
+      ],
+      [
+        "能量护盾",
+        "38"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ],
+      [
+        "符文结界",
+        "69"
+      ]
+    ],
+    "req": "等级 38 · 敏捷 35 · 智慧 35",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_dex_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

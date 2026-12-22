@@ -1,0 +1,52 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "stone_charm",
+    "target": "flask",
+    "name": "磐石咒符",
+    "sub": "咒符",
+    "type": "磐石咒符 · 咒符 · 药剂",
+    "icon": "base_stonecharm",
+    "ilvl": 80,
+    "order": 118,
+    "modPool": "flask",
+    "stats": [
+      [
+        "持续",
+        "3 秒"
+      ],
+      [
+        "充能",
+        "40 上限 · 每次消耗 20"
+      ]
+    ],
+    "req": "等级 8",
+    "implicits": [
+      {
+        "text": "当你被晕眩时使用"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Charms",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "为了乌托邦",
+      "en": "For Utopia",
+      "icon": "uniq_stoneuniquecharm",
+      "mods": [
+        {
+          "tmpl": "效果期间以 200% 的护甲防御"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "当你被晕眩时使用"
+        }
+      ]
+    }
+  ]
+}

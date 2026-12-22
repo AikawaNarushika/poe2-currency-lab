@@ -1,0 +1,38 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "sacramental_robe",
+    "target": "armour",
+    "name": "圣礼束衣",
+    "sub": "胸甲",
+    "type": "圣礼束衣 · 胸甲 · 护甲",
+    "icon": "base_bodyint08",
+    "ilvl": 82,
+    "order": 418,
+    "modPool": "Body_Armours_int",
+    "stats": [
+      [
+        "能量护盾",
+        "153"
+      ],
+      [
+        "基础移动速度",
+        "-0.03"
+      ]
+    ],
+    "req": "等级 75 · 智慧 121",
+    "implicits": [
+      {
+        "text": "能量护盾充能率提高 {v}%",
+        "cur": 20,
+        "min": 20,
+        "max": 25
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Body_Armours_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

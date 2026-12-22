@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "tasalian_focus",
+    "target": "caster",
+    "name": "塔萨里奥法器",
+    "sub": "法器",
+    "type": "塔萨里奥法器 · 法器 · 法系武器",
+    "icon": "base_focus10",
+    "ilvl": 82,
+    "order": 195,
+    "modPool": "Foci",
+    "stats": [
+      [
+        "能量护盾",
+        "91"
+      ]
+    ],
+    "req": "等级 80 · 智慧 115",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Foci",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

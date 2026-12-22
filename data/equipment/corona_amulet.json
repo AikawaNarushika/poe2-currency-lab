@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "corona_amulet",
+    "target": "jewel",
+    "name": "日冕项链",
+    "sub": "项链",
+    "type": "日冕项链 · 项链 · 饰品",
+    "icon": "base_coronaamulet",
+    "ilvl": 80,
+    "order": 119,
+    "modPool": "Amulets",
+    "req": "等级 40",
+    "implicits": [
+      {
+        "text": "此物品可作为头盔获得镶嵌物的加成"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Amulets",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

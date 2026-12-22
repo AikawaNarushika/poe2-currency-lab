@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "cannonade_crossbow",
+    "target": "martial",
+    "name": "轰鸣战弩",
+    "sub": "战弩",
+    "type": "轰鸣战弩 · 战弩 · 军用武器",
+    "icon": "base_2hcrossbow07",
+    "ilvl": 82,
+    "order": 371,
+    "modPool": "Crossbows",
+    "stats": [
+      [
+        "物理伤害",
+        "19-90"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.55"
+      ],
+      [
+        "装填时间",
+        "0.75"
+      ]
+    ],
+    "req": "等级 59 · 力量 58 · 敏捷 58",
+    "implicits": [
+      {
+        "text": "榴弹技能发射 1 个额外投射物"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Crossbows",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

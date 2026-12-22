@@ -1,0 +1,39 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "icicle_flail",
+    "target": "martial",
+    "name": "冰刺连枷",
+    "sub": "连枷",
+    "type": "冰刺连枷 · 连枷 · 军用武器",
+    "icon": "base_flail10",
+    "ilvl": 82,
+    "order": 252,
+    "modPool": "One_Hand_Maces",
+    "stats": [
+      [
+        "冰霜伤害",
+        "24-55"
+      ],
+      [
+        "暴击率",
+        "10%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.45"
+      ],
+      [
+        "武器范围",
+        "1.3"
+      ]
+    ],
+    "req": "等级 47 · 力量 66 · 智慧 27",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Flails",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

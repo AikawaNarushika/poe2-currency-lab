@@ -11,16 +11,103 @@
     "order": 3,
     "modPool": "Rings",
     "req": "等级 12",
-    "implicits": [{"text": "+{v}% 冰霜抗性", "cur": 20, "min": 20, "max": 30}]
+    "implicits": [
+      {
+        "text": "+{v}% 冰霜抗性",
+        "cur": 20,
+        "min": 20,
+        "max": 30
+      }
+    ]
   },
   "unique": {
     "name": "梦语之痕",
     "en": "Dream Fragments",
     "icon": "uniq_sapphire_ring",
-    "mods": [{"tmpl": "魔力上限提高 {v}%", "min": 10, "max": 15}, {"tmpl": "魔力再生率提高 {v}%", "min": 30, "max": 50}, {"tmpl": "无法被冰缓或冻结"}]
+    "mods": [
+      {
+        "tmpl": "魔力上限提高 {v}%",
+        "min": 10,
+        "max": 15
+      },
+      {
+        "tmpl": "魔力再生率提高 {v}%",
+        "min": 30,
+        "max": 50
+      },
+      {
+        "tmpl": "无法被冰缓或冻结"
+      }
+    ]
   },
   "meta": {
     "source": "https://poe2db.tw/cn/",
     "note": "由 v1.1.0 页面数据导出"
-  }
+  },
+  "uniques": [
+    {
+      "name": "极圈",
+      "en": "Polcirkeln",
+      "icon": "uniq_polcirkeln",
+      "mods": [
+        {
+          "tmpl": "冰霜伤害提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "+{v} 魔力上限",
+          "min": 40,
+          "max": 60
+        },
+        {
+          "tmpl": "+{v} 力量",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "被你的击中攻击冰缓的敌人可以像冻结一样击碎"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "冰霜抗性 +{v}%",
+          "min": 20,
+          "max": 30
+        }
+      ]
+    },
+    {
+      "name": "兄弟会的耳语",
+      "en": "Whisper of the Brotherhood",
+      "icon": "uniq_whisperofthebrotherhood",
+      "mods": [
+        {
+          "tmpl": "技能速度提高 {v}%",
+          "min": 5,
+          "max": 10
+        },
+        {
+          "tmpl": "冰霜伤害的 100% 转化为闪电伤害"
+        },
+        {
+          "tmpl": "+{v} 敏捷",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "魔力再生率提高 {v}%",
+          "min": 25,
+          "max": 35
+        }
+      ],
+      "implicits": [
+        {
+          "text": "冰霜抗性 +{v}%",
+          "min": 20,
+          "max": 30
+        }
+      ]
+    }
+  ]
 }

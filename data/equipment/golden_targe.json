@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "golden_targe",
+    "target": "armour",
+    "name": "耀金圆盾",
+    "sub": "盾牌（圆盾）",
+    "type": "耀金圆盾 · 盾牌（圆盾） · 护甲",
+    "icon": "base_shield10",
+    "ilvl": 82,
+    "order": 1191,
+    "modPool": "Shields_str_dex",
+    "stats": [
+      [
+        "格挡几率",
+        "25%"
+      ],
+      [
+        "护甲",
+        "145"
+      ],
+      [
+        "闪避值",
+        "132"
+      ],
+      [
+        "基础移动速度",
+        "-0.015"
+      ]
+    ],
+    "req": "等级 80 · 力量 63 · 敏捷 63",
+    "implicits": [
+      {
+        "text": "获得技能：招架"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Targes",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

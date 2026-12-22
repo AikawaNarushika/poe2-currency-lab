@@ -1,0 +1,56 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "straw_sandals",
+    "target": "armour",
+    "name": "稻草鞋履",
+    "sub": "靴子",
+    "type": "稻草鞋履 · 靴子 · 护甲",
+    "icon": "base_bootsint01",
+    "ilvl": 82,
+    "order": 1087,
+    "modPool": "Boots_int",
+    "stats": [
+      [
+        "能量护盾",
+        "14"
+      ]
+    ],
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "流光步履",
+      "en": "Luminous Pace",
+      "icon": "uniq_batedpace",
+      "mods": [
+        {
+          "tmpl": "移动速度提高 10%"
+        },
+        {
+          "tmpl": "+{v} 能量护盾上限",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "+{v} 智慧",
+          "min": 5,
+          "max": 10
+        },
+        {
+          "tmpl": "能量护盾充能率降低 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "能量护盾充能时间提前 100%"
+        }
+      ]
+    }
+  ]
+}

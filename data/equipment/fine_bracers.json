@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "fine_bracers",
+    "target": "armour",
+    "name": "精工护腕",
+    "sub": "手套",
+    "type": "精工护腕 · 手套 · 护甲",
+    "icon": "base_glovesdex06",
+    "ilvl": 82,
+    "order": 785,
+    "modPool": "Gloves_dex",
+    "stats": [
+      [
+        "闪避值",
+        "105"
+      ]
+    ],
+    "req": "等级 45 · 敏捷 56",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Gloves_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "马雷格罗的玫红手套",
+      "en": "Maligaros Virtuosity",
+      "icon": "uniq_maligarosvirtuosity",
+      "mods": [
+        {
+          "tmpl": "闪避值提高 {v}%",
+          "min": 60,
+          "max": 80
+        },
+        {
+          "tmpl": "暴击率提高 {v}%",
+          "min": 20,
+          "max": 30
+        },
+        {
+          "tmpl": "攻击速度提高 5%"
+        },
+        {
+          "tmpl": "+{v} 敏捷",
+          "min": 10,
+          "max": 20
+        },
+        {
+          "tmpl": "你的暴击率不能被重置"
+        },
+        {
+          "tmpl": "你的暴击伤害加成为 250%"
+        }
+      ]
+    }
+  ]
+}

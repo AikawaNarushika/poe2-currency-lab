@@ -1,0 +1,99 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "omen_crest_shield",
+    "target": "armour",
+    "name": "噩兆纹章盾",
+    "sub": "盾牌（纹章盾）",
+    "type": "噩兆纹章盾 · 盾牌（纹章盾） · 护甲",
+    "icon": "base_crest06",
+    "ilvl": 82,
+    "order": 1202,
+    "modPool": "Shields_str_int",
+    "stats": [
+      [
+        "格挡几率",
+        "25%"
+      ],
+      [
+        "护甲",
+        "66"
+      ],
+      [
+        "能量护盾",
+        "20"
+      ],
+      [
+        "基础移动速度",
+        "-0.015"
+      ]
+    ],
+    "req": "等级 36 · 力量 30 · 智慧 30",
+    "implicits": [
+      {
+        "text": "获得技能：架盾"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Crest_Shields",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "马赫索托之诈",
+      "en": "Mahuxotls Machination",
+      "icon": "uniq_mahuxotlsmachination",
+      "mods": [
+        {
+          "tmpl": "镶嵌的灵核效果提高 {v}%",
+          "min": 66,
+          "max": 333
+        },
+        {
+          "tmpl": "护甲与能量护盾提高 {v}%",
+          "min": 333,
+          "max": 666
+        },
+        {
+          "tmpl": "永恒献祭"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：架盾"
+        }
+      ]
+    },
+    {
+      "name": "烈炎之翼",
+      "en": "Rise of the Phoenix",
+      "icon": "uniq_crest06",
+      "mods": [
+        {
+          "tmpl": "+5% 火焰抗性上限"
+        },
+        {
+          "tmpl": "火焰抗性 +{v}%",
+          "min": 20,
+          "max": 25
+        },
+        {
+          "tmpl": "低血时 +25% 火焰抗性"
+        },
+        {
+          "tmpl": "生命每秒再生 3%"
+        },
+        {
+          "tmpl": "低血时每秒回复 3% 生命"
+        }
+      ],
+      "implicits": [
+        {
+          "text": "获得技能：架盾"
+        }
+      ]
+    }
+  ]
+}

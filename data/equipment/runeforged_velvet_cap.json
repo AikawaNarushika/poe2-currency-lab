@@ -1,0 +1,31 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_velvet_cap",
+    "target": "armour",
+    "name": "符文丝绒帽",
+    "sub": "头盔",
+    "type": "符文丝绒帽 · 头盔 · 护甲",
+    "icon": "base_helmetdex09",
+    "ilvl": 82,
+    "order": 590,
+    "modPool": "Helmets_dex",
+    "stats": [
+      [
+        "闪避值",
+        "248"
+      ],
+      [
+        "符文结界",
+        "63"
+      ]
+    ],
+    "req": "等级 54 · 敏捷 77",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Helmets_dex",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

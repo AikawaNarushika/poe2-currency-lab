@@ -1,0 +1,35 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "runeforged_pious_leggings",
+    "target": "armour",
+    "name": "符文虔信护腿",
+    "sub": "靴子",
+    "type": "符文虔信护腿 · 靴子 · 护甲",
+    "icon": "base_bootsintstr06",
+    "ilvl": 82,
+    "order": 1031,
+    "modPool": "Boots_str_int",
+    "stats": [
+      [
+        "护甲",
+        "114"
+      ],
+      [
+        "能量护盾",
+        "32"
+      ],
+      [
+        "符文结界",
+        "70"
+      ]
+    ],
+    "req": "等级 61 · 力量 45 · 智慧 45",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Boots_str_int",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

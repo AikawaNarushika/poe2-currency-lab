@@ -1,0 +1,43 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "avian_targe",
+    "target": "armour",
+    "name": "飞羽圆盾",
+    "sub": "盾牌（圆盾）",
+    "type": "飞羽圆盾 · 盾牌（圆盾） · 护甲",
+    "icon": "base_shield06",
+    "ilvl": 82,
+    "order": 1182,
+    "modPool": "Shields_str_dex",
+    "stats": [
+      [
+        "格挡几率",
+        "25%"
+      ],
+      [
+        "护甲",
+        "107"
+      ],
+      [
+        "闪避值",
+        "97"
+      ],
+      [
+        "基础移动速度",
+        "-0.015"
+      ]
+    ],
+    "req": "等级 62 · 力量 48 · 敏捷 48",
+    "implicits": [
+      {
+        "text": "获得技能：招架"
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Targes",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

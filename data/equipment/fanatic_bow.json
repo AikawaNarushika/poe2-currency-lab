@@ -1,0 +1,60 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "fanatic_bow",
+    "target": "martial",
+    "name": "狂热之弓",
+    "sub": "弓",
+    "type": "狂热之弓 · 弓 · 军用武器",
+    "icon": "base_bow07",
+    "ilvl": 82,
+    "order": 348,
+    "modPool": "Bows",
+    "stats": [
+      [
+        "物理伤害",
+        "45-75"
+      ],
+      [
+        "暴击率",
+        "6.5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.2"
+      ]
+    ],
+    "req": "等级 79 · 敏捷 163",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Bows",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "魔暴之痕",
+      "en": "Voltaxic Rift",
+      "icon": "uniq_voltaxicrift",
+      "mods": [
+        {
+          "tmpl": "附加 1 - {v} 闪电伤害",
+          "min": 300,
+          "max": 500
+        },
+        {
+          "tmpl": "闪电伤害的 100% 转化为混沌伤害"
+        },
+        {
+          "tmpl": "攻击速度提高 {v}%",
+          "min": 10,
+          "max": 15
+        },
+        {
+          "tmpl": "击中造成的混沌伤害也会作用于感电几率"
+        }
+      ]
+    }
+  ]
+}

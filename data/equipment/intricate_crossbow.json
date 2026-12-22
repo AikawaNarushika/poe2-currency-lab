@@ -1,0 +1,46 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "intricate_crossbow",
+    "target": "martial",
+    "name": "精工战弩",
+    "sub": "战弩",
+    "type": "精工战弩 · 战弩 · 军用武器",
+    "icon": "base_2hcrossbow06",
+    "ilvl": 82,
+    "order": 380,
+    "modPool": "Crossbows",
+    "stats": [
+      [
+        "物理伤害",
+        "29-101"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.65"
+      ],
+      [
+        "装填时间",
+        "0.7"
+      ]
+    ],
+    "req": "等级 73 · 力量 84 · 敏捷 84",
+    "implicits": [
+      {
+        "text": "移动时使用技能的移动速度惩罚降低 {v}%",
+        "cur": 10,
+        "min": 10,
+        "max": 15
+      }
+    ]
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Crossbows",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  }
+}

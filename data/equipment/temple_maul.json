@@ -1,0 +1,70 @@
+{
+  "schemaVersion": 1,
+  "base": {
+    "id": "temple_maul",
+    "target": "martial",
+    "name": "神殿巨锤",
+    "sub": "双手锤",
+    "type": "神殿巨锤 · 双手锤 · 军用武器",
+    "icon": "base_2hmace06",
+    "ilvl": 82,
+    "order": 454,
+    "modPool": "Two_Hand_Maces",
+    "stats": [
+      [
+        "物理伤害",
+        "32-66"
+      ],
+      [
+        "暴击率",
+        "5%"
+      ],
+      [
+        "每秒攻击次数",
+        "1.2"
+      ],
+      [
+        "武器范围",
+        "1.5"
+      ]
+    ],
+    "req": "等级 28 · 力量 52",
+    "implicits": []
+  },
+  "meta": {
+    "source": "https://poe2db.tw/cn/Two_Hand_Maces",
+    "contributor": "poe2db-harvest",
+    "note": "从流亡2编年史底材列表采集（属性 / 需求 / 隐含 / 武器数值）；图标取自 cdn.poe2db.tw"
+  },
+  "uniques": [
+    {
+      "name": "席亚巴",
+      "en": "Shyaba",
+      "icon": "uniq_shyaba",
+      "mods": [
+        {
+          "tmpl": "+50 敏捷需求"
+        },
+        {
+          "tmpl": "-15 力量需求"
+        },
+        {
+          "tmpl": "物理伤害提高 {v}%",
+          "min": 80,
+          "max": 120
+        },
+        {
+          "tmpl": "攻击速度提高 50%"
+        },
+        {
+          "tmpl": "照亮范围提高 {v}%",
+          "min": 15,
+          "max": 25
+        },
+        {
+          "tmpl": "必定命中"
+        }
+      ]
+    }
+  ]
+}
