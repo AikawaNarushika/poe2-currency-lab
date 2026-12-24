@@ -9,7 +9,7 @@
     "icon": "base_thawingcharm",
     "ilvl": 80,
     "order": 120,
-    "modPool": "flask",
+    "modPool": "Charms",
     "stats": [
       [
         "持续",

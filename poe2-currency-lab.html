@@ -1730,6 +1730,11 @@
   ["flask","waystone","treejewel","gem"].forEach(function(k){
     if(!MOD_POOLS_RT[k]) MOD_POOLS_RT[k] = {prefix:legacyToDefs(k, "prefix"), suffix:legacyToDefs(k, "suffix")};
   });
+  /* 特殊词缀池：亵渎（深渊骨 / 灵魂之井）与腐化附魔（瓦尔宝珠），同样来自 poe2db 编年史各装备类型页面 */
+  const DESEC_POOLS_RAW = (POE2_DATA && POE2_DATA.mods && POE2_DATA.mods.desecrated) ? POE2_DATA.mods.desecrated : {};
+  const CORRUPT_POOLS_RAW = (POE2_DATA && POE2_DATA.mods && POE2_DATA.mods.corrupted) ? POE2_DATA.mods.corrupted : {};
+  const DESEC_POOLS_RT = {};
+  Object.keys(DESEC_POOLS_RAW).forEach(function(k){ DESEC_POOLS_RT[k] = expandRealPool(DESEC_POOLS_RAW[k]); });
 
   function modPoolKeyFor(target, baseId){
     if(target === "gem") return "gem";
@@ -1746,9 +1751,10 @@
 
   /* 当前物等下的可用词缀池：按装备类型取对应真实池；
      每项包含 def、可用档位 tiers（已按物等过滤）、最低门槛 req、当前可出最好阶级 bestTier。 */
-  function poolFor(target, ilvl, baseId){
+  function poolFor(target, ilvl, baseId, source){
     const key = modPoolKeyFor(target, baseId);
-    const pools = MOD_POOLS_RT[key] || {prefix:[], suffix:[]};
+    const table = source === "desecrated" ? DESEC_POOLS_RT : MOD_POOLS_RT;
+    const pools = table[key] || {prefix:[], suffix:[]};
     const lv = ilvl == null ? 100 : ilvl;
     const noTier = isNoTier(target);
     const out = {key:key, prefix:[], suffix:[], total:0, unlocked:0, bestTier:null};
@@ -1804,10 +1810,10 @@
      （淬炼 / 结界 / 充能）、高级特殊符文（领袖 / 奉纳 / 迅捷 / 尊贵）与传奇首领符文。
      同一颗符文嵌在军用武器、法杖或长杖、护甲上的效果不同；效果数值按装备类型真实结算到基底属性。
      注：Lesser 在 poe2db 简中译作「次级」（玩家也常叫「次要」）。 */
-  const RUNE_TIER_ORDER = ["lesser","base","greater","perfect"];
-  const RUNE_TIER_LABEL = {lesser:"次级", base:"普通", greater:"高级", perfect:"完美", unique:"传奇"};
-  const RUNE_TIER_PREFIX = {lesser:"次级", base:"", greater:"高级", perfect:"完美", unique:""};
-  const RUNE_TIER_BADGE = {lesser:"次", base:"", greater:"高", perfect:"完", unique:"传"};
+  const RUNE_TIER_ORDER = ["lesser","base","greater","perfect","ancient","unique"];
+  const RUNE_TIER_LABEL = {lesser:"次级", base:"普通", greater:"高级", perfect:"完美", ancient:"远古", unique:"传奇 / 特殊"};
+  const RUNE_TIER_PREFIX = {lesser:"次级", base:"", greater:"高级", perfect:"完美", ancient:"", unique:""};
+  const RUNE_TIER_BADGE = {lesser:"次", base:"", greater:"高", perfect:"完", ancient:"远", unique:"特"};
   const RUNE_SLOT_LABEL = {martial:"军用武器", caster:"法杖 / 长杖", armour:"护甲"};
 
   function rc(key, mode, value, value2){ return {key:key, mode:mode, value:value, value2:value2}; }
@@ -2077,9 +2083,185 @@
       } }
   ];
 
+  /* ---------- 编年史完整符文数据（data/runes.json，来自 poe2db「符文」226 条） ----------
+     已有 77 颗核心 / 属性 / 防御 / 特殊 / 传奇符文沿用上方手工定义（带精确的属性结算函数）；
+     新增 149 颗（远古、结界、传奇首领、遗产、特殊等）在这里按数据自动注册：
+     每颗符文按槽位标签（战斗武器 / 法杖或长杖 / 护甲 / 头盔 / 手套 / 鞋子 / 盾牌 / 各武器类型…）判定是否适用，
+     展示真实效果文本，并对常见词条做基底属性结算。 */
+  const RUNE_DATA = (POE2_DATA && POE2_DATA.runes) ? POE2_DATA.runes : [];
+  const RUNE_DATA_BY_ID = {};
+  RUNE_DATA.forEach(function(rd){ RUNE_DATA_BY_ID[rd.id] = rd; });
+
+  function runeItemTags(it){
+    const tags = {};
+    if(!it) return tags;
+    const sub = baseSubOf(it);
+    if(it.target === "martial"){ tags.martial = true; tags.weapon = true; }
+    if(it.target === "caster"){ tags.caster = true; tags.weapon = true; }
+    if(it.target === "armour"){ tags.armour = true; }
+    if(sub.indexOf("胸甲") !== -1) tags.body = true;
+    if(sub.indexOf("头盔") !== -1) tags.helmet = true;
+    if(sub.indexOf("手套") !== -1) tags.gloves = true;
+    if(sub.indexOf("靴子") !== -1) tags.boots = true;
+    if(sub.indexOf("盾牌") !== -1){
+      tags.shield = true;
+      if(sub.indexOf("轻盾") !== -1) tags.buckler = true;
+      if(sub.indexOf("圆盾") !== -1) tags.targe = true;
+      if(sub.indexOf("塔盾") !== -1) tags.tower_shield = true;
+      if(sub.indexOf("纹章盾") !== -1) tags.crest_shield = true;
+    }
+    if(sub === "弓") tags.bow = true;
+    if(sub === "战弩") tags.crossbow = true;
+    if(sub === "法杖") tags.wand = true;
+    if(sub === "长杖") tags.staff = true;
+    if(sub === "权杖") tags.sceptre = true;
+    if(sub === "法器") tags.focus = true;
+    if(sub === "匕首") tags.dagger = true;
+    if(sub.indexOf("单手剑") !== -1){ tags.sword = true; tags.one_hand_sword = true; }
+    if(sub.indexOf("双手剑") !== -1){ tags.sword = true; tags.two_hand_sword = true; }
+    if(sub.indexOf("单手斧") !== -1){ tags.axe = true; tags.one_hand_axe = true; }
+    if(sub.indexOf("双手斧") !== -1){ tags.axe = true; tags.two_hand_axe = true; }
+    if(sub.indexOf("单手锤") !== -1){ tags.mace = true; tags.one_hand_mace = true; }
+    if(sub.indexOf("双手锤") !== -1){ tags.mace = true; tags.two_hand_mace = true; }
+    if(sub.indexOf("长棍") !== -1) tags.quarterstaff = true;
+    if(sub.indexOf("长矛") !== -1) tags.spear = true;
+    if(sub.indexOf("连枷") !== -1) tags.flail = true;
+    if(sub.indexOf("爪") !== -1) tags.claw = true;
+    if(sub.indexOf("陷阱") !== -1) tags.trap = true;
+    if(sub.indexOf("魔符") !== -1) tags.talisman = true;
+    if(sub.indexOf("箭袋") !== -1) tags.quiver = true;
+    return tags;
+  }
+  function runeLabelMatch(label, tags){
+    const lb = String(label || "").trim();
+    if(!lb) return true;
+    if(lb === "所有装备") return !!(tags.martial || tags.caster || tags.armour);
+    const parts = lb.split(/[或，,、/]/).map(function(x){ return x.trim(); }).filter(Boolean);
+    function one(t){
+      if(t === "战斗武器") return !!tags.martial;
+      if(t === "武器") return !!tags.weapon;
+      if(t === "施法武器") return !!tags.caster;
+      if(t === "护甲") return !!tags.armour;
+      if(t.indexOf("盾") !== -1) return !!tags.shield;
+      if(t.indexOf("头盔") !== -1) return !!tags.helmet;
+      if(t.indexOf("手套") !== -1) return !!tags.gloves;
+      if(t.indexOf("鞋子") !== -1) return !!tags.boots;
+      if(t === "法杖或长杖") return !!(tags.wand || tags.staff);
+      if(t === "法杖") return !!tags.wand;
+      if(t === "长杖") return !!tags.staff;
+      if(t === "权杖") return !!tags.sceptre;
+      if(t === "法器") return !!tags.focus;
+      if(t === "魔符") return !!tags.talisman;
+      if(t === "匕首") return !!tags.dagger;
+      if(t === "单手剑") return !!tags.one_hand_sword;
+      if(t === "双手剑") return !!tags.two_hand_sword;
+      if(t.indexOf("剑") !== -1) return !!tags.sword;
+      if(t === "节杖") return !!tags.quarterstaff;
+      if(t === "战矛") return !!tags.spear;
+      if(t === "战弩") return !!tags.crossbow;
+      if(t === "弓类" || t === "弓") return !!tags.bow;
+      if(t === "单手锤") return !!tags.one_hand_mace;
+      if(t === "双手锤") return !!tags.two_hand_mace;
+      if(t.indexOf("锤") !== -1) return !!(tags.one_hand_mace || tags.two_hand_mace);
+      if(t.indexOf("斧") !== -1) return !!(tags.one_hand_axe || tags.two_hand_axe);
+      if(t.indexOf("爪") !== -1) return !!tags.claw;
+      if(t.indexOf("连枷") !== -1) return !!tags.flail;
+      if(t.indexOf("陷阱") !== -1) return !!tags.trap;
+      if(t.indexOf("箭袋") !== -1) return !!tags.quiver;
+      if(t.indexOf("轻盾") !== -1) return !!tags.buckler;
+      if(t.indexOf("招架") !== -1) return !!tags.shield;
+      return false;
+    }
+    return parts.some(one);
+  }
+  function runeSlotTags(slot){
+    if(slot === "martial") return {martial:true, weapon:true, bow:true, crossbow:true, one_hand_sword:true, two_hand_sword:true, sword:true, one_hand_axe:true, two_hand_axe:true, axe:true, one_hand_mace:true, two_hand_mace:true, mace:true, quarterstaff:true, spear:true, dagger:true, claw:true, flail:true, trap:true, talisman:true};
+    if(slot === "caster") return {caster:true, weapon:true, wand:true, staff:true, sceptre:true, focus:true};
+    if(slot === "armour") return {armour:true, body:true, helmet:true, gloves:true, boots:true, shield:true, buckler:true};
+    return {};
+  }
+  function parseRuneContribText(raw, out){
+    function add(key, mode, v, v2){ if(v == null || isNaN(v)) return; out.push(rc(key, mode, Number(v), v2 == null ? null : Number(v2))); }
+    String(raw || "").split(/[,，；;]/).forEach(function(seg){
+      seg = seg.trim(); if(!seg) return;
+      /* 条件型词条不做基底结算（只显示真实文本），避免把「满血时 / 被包围时」误算成常驻 */
+      if(/[若时]|每\s*\d|击败|击中|消耗|低血|满血|被包围|范围内|镶嵌时|移动时/.test(seg)) return;
+      let m;
+      if((m = seg.match(/附加\s*(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)\s*(?:基础)?(物理|火焰|冰霜|闪电|混沌)伤害/))){
+        const key = m[3] === "物理" ? "addPhys" : m[3] === "火焰" ? "addFire" : m[3] === "冰霜" ? "addCold" : m[3] === "闪电" ? "addLightning" : "addChaos";
+        add(key, "add", +m[1], +m[2]); return;
+      }
+      if((m = seg.match(/获得等同于\s*(\d+(?:\.\d+)?)\s*%?\s*伤害的额外(火焰|冰霜|闪电)伤害/))){
+        add(m[2] === "火焰" ? "extraFire" : m[2] === "冰霜" ? "extraCold" : "extraLightning", "inc", +m[1]); return;
+      }
+      if((m = seg.match(/(?:护甲、闪避和能量护盾|护甲、闪避与能量护盾)提高\s*(\d+(?:\.\d+)?)%/))){
+        add("armour", "inc", +m[1]); add("evasion", "inc", +m[1]); add("es", "inc", +m[1]); return;
+      }
+      if((m = seg.match(/护甲(?:与|和)闪避(?:值)?提高\s*(\d+(?:\.\d+)?)%/))){ add("armour", "inc", +m[1]); add("evasion", "inc", +m[1]); return; }
+      if((m = seg.match(/护甲提高\s*(\d+(?:\.\d+)?)%/))){ add("armour", "inc", +m[1]); return; }
+      if((m = seg.match(/闪避(?:值)?提高\s*(\d+(?:\.\d+)?)%/))){ add("evasion", "inc", +m[1]); return; }
+      if((m = seg.match(/能量护盾提高\s*(\d+(?:\.\d+)?)%/))){ add("es", "inc", +m[1]); return; }
+      if((m = seg.match(/^物理伤害提高\s*(\d+(?:\.\d+)?)%/))){ add("phys", "inc", +m[1]); return; }
+      if((m = seg.match(/^法术伤害(?:提高|总增)\s*(\d+(?:\.\d+)?)%/))){ add("spellDmg", "inc", +m[1]); return; }
+      if((m = seg.match(/^(火焰|冰霜|闪电|混沌)抗性\s*\+?\s*(\d+(?:\.\d+)?)%/))){
+        add(m[1] === "火焰" ? "resFire" : m[1] === "冰霜" ? "resCold" : m[1] === "闪电" ? "resLightning" : "resChaos", "flat", +m[2]); return;
+      }
+      if((m = seg.match(/^\+?\s*(\d+(?:\.\d+)?)\s*生命上限$/))){ add("life", "flat", +m[1]); return; }
+      if((m = seg.match(/^\+?\s*(\d+(?:\.\d+)?)\s*魔力上限$/))){ add("mana", "flat", +m[1]); return; }
+      if((m = seg.match(/^\+?\s*(\d+(?:\.\d+)?)\s*能量护盾上限$/))){ add("es", "flat", +m[1]); return; }
+      if((m = seg.match(/^\+?\s*(\d+(?:\.\d+)?)\s*精魂$/))){ add("spirit", "flat", +m[1]); return; }
+      if((m = seg.match(/^\+?\s*(\d+(?:\.\d+)?)\s*(力量|敏捷|智慧)$/))){
+        add(m[2] === "力量" ? "attrStr" : m[2] === "敏捷" ? "attrDex" : "attrInt", "flat", +m[1]); return;
+      }
+      if((m = seg.match(/^\+?\s*(\d+(?:\.\d+)?)\s*命中值$/))){ add("accuracy", "flat", +m[1]); return; }
+      if((m = seg.match(/^\+?\s*(\d+(?:\.\d+)?)\s*(?:点)?晕眩(?:和异常状态)?阈值$/))){ add("stunThreshold", "flat", +m[1]); return; }
+      if((m = seg.match(/^\+?\s*(\d+(?:\.\d+)?)\s*护甲$/))){ add("armour", "flat", +m[1]); return; }
+      if((m = seg.match(/^\+?\s*(\d+(?:\.\d+)?)\s*点闪避值$/))){ add("evasion", "flat", +m[1]); return; }
+      if((m = seg.match(/移动速度提高\s*(\d+(?:\.\d+)?)%/))){ add("move", "inc", +m[1]); return; }
+      if((m = seg.match(/攻击速度提高\s*(\d+(?:\.\d+)?)%/))){ add("atkSpeed", "inc", +m[1]); return; }
+      if((m = seg.match(/格挡几率提高\s*(\d+(?:\.\d+)?)%/))){ add("block", "inc", +m[1]); return; }
+      if((m = seg.match(/能量护盾充能率提高\s*(\d+(?:\.\d+)?)%/))){ add("esRecharge", "inc", +m[1]); return; }
+      if((m = seg.match(/魔力再生率提高\s*(\d+(?:\.\d+)?)%/))){ add("manaRegen", "inc", +m[1]); return; }
+      if((m = seg.match(/生命每秒再生\s*(\d+(?:\.\d+)?)%?/))){ add("lifeRegen", "flat", +m[1]); return; }
+      if((m = seg.match(/法术暴击率提高\s*(\d+(?:\.\d+)?)%/))){ add("spellCrit", "inc", +m[1]); return; }
+      if((m = seg.match(/暴击率提高\s*(\d+(?:\.\d+)?)%/))){ add("crit", "inc", +m[1]); return; }
+      if((m = seg.match(/晕眩积蓄值提高\s*(\d+(?:\.\d+)?)%/))){ add("stunBuildup", "inc", +m[1]); return; }
+      if((m = seg.match(/^(\d+(?:\.\d+)?)\s*[-–—]\s*(\d+(?:\.\d+)?)\s*物理荆棘伤害/))){ add("thornsPhys", "flat", +m[1], +m[2]); return; }
+      if((m = seg.match(/物理伤害的\s*(\d+(?:\.\d+)?)\s*%?\s*转化为生命偷取/))){ add("lifeLeech", "flat", +m[1]); return; }
+      if((m = seg.match(/物理伤害的\s*(\d+(?:\.\d+)?)\s*%?\s*转化为魔力偷取/))){ add("manaLeech", "flat", +m[1]); return; }
+      if((m = seg.match(/药剂的生命和魔力回复提高\s*(\d+(?:\.\d+)?)%/))){ add("flaskRecovery", "inc", +m[1]); return; }
+    });
+  }
+  function genericRuneEffect(rd, slot, it){
+    const tags = it ? runeItemTags(it) : runeSlotTags(slot);
+    const matched = (rd.rules || []).filter(function(rule){ return runeLabelMatch(rule.label, tags); });
+    if(!matched.length) return null;
+    const lines = matched.map(function(r){ return r.text; });
+    const contribs = [];
+    lines.forEach(function(t){ parseRuneContribText(t, contribs); });
+    return {lines: lines, contribs: contribs};
+  }
+  RUNE_DATA.forEach(function(rd){
+    if(rd.existing) return;
+    RUNE_FAMILIES.push({
+      id: "gen_" + rd.id,
+      name: rd.name,
+      fullName: rd.name,
+      short: rd.short || rd.name.replace(/^(次级|高级|完美|远古|传奇)/, "").slice(0, 1) || "符",
+      icon: rd.icon,
+      tone: rd.tone || "violet",
+      group: rd.group,
+      allowedSlots: (rd.allowedSlots || ["martial", "caster", "armour"]).slice(),
+      unique: !!rd.unique,
+      dataRune: rd,
+      tiers: [{tier: rd.tier, req: rd.req, name: rd.name, icon: rd.icon}],
+      effect: function(slot, v, it){ return genericRuneEffect(rd, slot, it); }
+    });
+  });
+
   const RUNE_FAMILY_BY_ID = {};
-  const RUNE_GROUP_LABEL = {core:"核心十系", attr:"属性符文", def:"防御符文", special:"高级特殊", legendary:"传奇 / 首领"};
-  const RUNE_GROUP_ORDER = ["core","attr","def","special","legendary"];
+  const RUNE_GROUP_LABEL = {core:"核心十系", attr:"属性符文", def:"防御符文", special:"特殊符文", ancient:"远古符文", warding:"结界符文", legendary:"传奇 / 首领", legacy:"传奇遗产符文"};
+  const RUNE_GROUP_ORDER = ["core","attr","def","ancient","warding","special","legendary","legacy"];
   const RUNES = [];
   const RUNE_BY_ID = {};
   RUNE_FAMILIES.forEach(function(fam){
@@ -2092,9 +2274,9 @@
         familyName: fam.name,
         tier: tier,
         tierLabel: RUNE_TIER_LABEL[tier] || "",
-        name: fam.fullName || ((RUNE_TIER_PREFIX[tier] || "") + fam.name + "符文"),
+        name: tv.name || fam.fullName || ((RUNE_TIER_PREFIX[tier] || "") + fam.name + "符文"),
         short: fam.short,
-        icon: fam.icon,
+        icon: tv.icon || fam.icon,
         tone: fam.tone,
         group: fam.group,
         allowedSlots: fam.allowedSlots.slice(),
@@ -2109,6 +2291,8 @@
       RUNE_BY_ID[def.id] = def;
     });
   });
+  /* 已有 77 颗沿用上方手工定义，仅用编年史数据里的真实图标覆盖 */
+  RUNE_DATA.forEach(function(rd){ if(rd.existing && rd.icon && RUNE_BY_ID[rd.id]){ RUNE_BY_ID[rd.id].icon = rd.icon; RUNE_BY_ID[rd.id].dataRune = rd; } });
   function runeSlotKey(it){
     if(!it) return null;
     if(it.target === "martial" || it.target === "caster" || it.target === "armour") return it.target;
@@ -2369,9 +2553,9 @@
   function itemHasGroup(item, group, exceptIndex){
     return (item.mods || []).some(function(m, i){ return i !== exceptIndex && modGroupKey(m) === group; });
   }
-  function makeMod(target,type,maxTier,ilvl,minLevel,exclude,baseId){
+  function makeMod(target,type,maxTier,ilvl,minLevel,exclude,baseId,source){
     const lv = ilvl == null ? 100 : ilvl;
-    let pool = poolFor(target, lv, baseId)[type] || [];
+    let pool = poolFor(target, lv, baseId, source)[type] || [];
     if(!pool.length) return null;
     if(exclude){
       pool = pool.filter(function(x){
@@ -2409,13 +2593,14 @@
     const def = chosen.def, tr = chosen.tr;
     const vals = tr.r.map(function(rg){ return rollRange(rg[0], rg[1]); });
     const text = fillTemplate(def.t, vals, tr.r);
+    const r0 = tr.r[0] || [null, null];
     const out = {
       id: ++MOD_ID,
       type: type,
       tier: tr.tier,
-      value: vals[0],
-      min: tr.r[0][0],
-      max: tr.r[0][1],
+      value: vals.length ? vals[0] : null,
+      min: r0[0],
+      max: r0[1],
       values: vals,
       ranges: tr.r.map(function(r){ return [r[0], r[1]]; }),
       value2: vals.length > 1 ? vals[1] : null,
@@ -2446,14 +2631,14 @@
     return m;
   }
 
-  function makeModForItem(item,type,maxTier,minLevel){
+  function makeModForItem(item,type,maxTier,minLevel,source){
     const groups = {}, tmpls = {};
     (item.mods || []).forEach(function(m){
       if(m.tmpl) tmpls[m.tmpl] = 1;
       groups[modGroupKey(m)] = 1;
     });
     /* 只从「尚未占用词缀组」的词缀里挑；没有可用条目就返回 null，绝不绕过同组唯一 */
-    return makeMod(item.target,type,maxTier,item.ilvl,minLevel,{groups:groups, tmpls:tmpls},item.baseId);
+    return makeMod(item.target,type,maxTier,item.ilvl,minLevel,{groups:groups, tmpls:tmpls},item.baseId,source);
   }
 
   function removable(item, filter){
@@ -3260,7 +3445,8 @@
         if(it.mods.some(function(m){ return m.desecrated; })) return fail("该物品已有亵渎词缀（每件物品只能亵渎一次）");
         if(it.mods.length >= 6) return fail("词缀已满，先移除 1 条再加亵渎");
         const type = pickType(it) || "prefix";
-        const m = makeModForItem(it, type, 3);
+        /* 优先使用编年史的亵渎词缀池（每类装备独立的 desecrated 池）；该部位没有时回退普通池 */
+        const m = makeModForItem(it, type, 3, null, "desecrated") || makeModForItem(it, type, 3);
         if(!m) return fail("没有可添加的亵渎词缀位置");
         m.desecrated = true;
         m.unrevealed = true;
@@ -4113,7 +4299,7 @@
     const on = state.tab === "rune";
     bar.hidden = !on;
     if(!on){ bar.innerHTML = ""; return; }
-    const tiers = [["all","全部品阶"],["lesser","次级"],["base","普通"],["greater","高级"],["perfect","完美"]];
+    const tiers = [["all","全部品阶"],["lesser","次级"],["base","普通"],["greater","高级"],["perfect","完美"],["ancient","远古"],["unique","特殊 / 传奇"]];
     let html = '<div class="rune-tiers">' + tiers.map(function(t){
       return '<button type="button" class="rune-chip' + (state.runeTier === t[0] ? " active" : "") + '" data-rune-tier="' + t[0] + '">' + t[1] + '</button>';
     }).join("") + '</div>';
@@ -4393,16 +4579,27 @@
     it.mods.forEach(function(x){ if(x !== m) baseGroups[modGroupKey(x)] = 1; });
     /* 优先给出三条词缀组互不相同的候选（与装备已有词缀组也不冲突） */
     for(let i=0;i<60 && out.length<3;i++){
-      const c = makeMod(it.target, type, 3, it.ilvl, null, {groups:usedGroups, tmpls:usedTmpls}, it.baseId);
+      const c = makeMod(it.target, type, 3, it.ilvl, null, {groups:usedGroups, tmpls:usedTmpls}, it.baseId, "desecrated");
       if(!c) break;
       usedGroups[c.group] = 1;
       usedTmpls[c.tmpl] = 1;
       out.push(c);
     }
+    /* 亵渎池没有可揭示项时退回普通池，保证灵魂之井始终能给出候选 */
+    if(!out.length){
+      for(let i=0;i<60 && out.length<3;i++){
+        const c = makeMod(it.target, type, 3, it.ilvl, null, {groups:usedGroups, tmpls:usedTmpls}, it.baseId);
+        if(!c) break;
+        usedGroups[c.group] = 1;
+        usedTmpls[c.tmpl] = 1;
+        out.push(c);
+      }
+    }
     /* 词缀池较小的底材：允许候选之间同组，但仍不能与装备已有词缀组冲突 */
     let guard = 0;
     while(out.length < 3 && guard++ < 60){
-      const c = makeMod(it.target, type, 3, it.ilvl, null, {groups:baseGroups, tmpls:usedTmpls}, it.baseId);
+      const c = makeMod(it.target, type, 3, it.ilvl, null, {groups:baseGroups, tmpls:usedTmpls}, it.baseId, "desecrated") ||
+                makeMod(it.target, type, 3, it.ilvl, null, {groups:baseGroups, tmpls:usedTmpls}, it.baseId);
       if(!c) break;
       usedTmpls[c.tmpl] = 1;
       out.push(c);
@@ -4486,7 +4683,7 @@
   function modTierRange(it, def, tierNo){
     const lv = it.ilvl == null ? 100 : it.ilvl;
     const tr = (def.tiers || []).filter(function(t){ return t.tier === tierNo && (isNoTier(it.target) || t.lv <= lv); })[0];
-    if(!tr) return [0, 0];
+    if(!tr || !tr.r || !tr.r.length) return [0, 0];
     return [tr.r[0][0], tr.r[0][1]];
   }
   function tierObjFor(it, def, tierNo){
@@ -4649,7 +4846,7 @@
             '<input type="number" class="ce-input" id="ceValNum' + i + '" data-ce-var="' + i + '" min="' + rg[0] + '" max="' + rg[1] + '" step="' + step + '" value="' + e.values[i] + '">' +
             '</div></div>';
         });
-        html += '<div class="ce-hint">T' + selTier.tier + ' 数值区间 ' + ceRangesText(selTier.r) + '（物等门槛 ' + selTier.lv + '）；当前物等可用阶级 T' + curTiers.map(function(t){ return t.tier; }).join(' / T') + ' · <span id="cePreview">' + gloss(cePreviewText()) + '</span></div>';
+        html += '<div class="ce-hint">' + (selTier.r.length ? ('T' + selTier.tier + ' 数值区间 ' + ceRangesText(selTier.r)) : '固定效果（无随机数值）') + '（物等门槛 ' + selTier.lv + '）；当前物等可用阶级 T' + curTiers.map(function(t){ return t.tier; }).join(' / T') + ' · <span id="cePreview">' + gloss(cePreviewText()) + '</span></div>';
         html += '<div class="ce-actions"><button type="button" class="ce-btn primary" id="ceApply">' + (e.kind === "add" ? "添加词缀" : "保存修改") + '</button><button type="button" class="ce-btn" id="ceCancel">取消</button></div>';
         html += '</div>';
       }
@@ -4774,7 +4971,7 @@
     const text = fillTemplate(cur.def.t, vals, ranges);
     const composite = vals.length > 1;
     const fields = {
-      tier: tierObj.tier, value: vals[0], min: ranges[0][0], max: ranges[0][1],
+      tier: tierObj.tier, value: vals.length ? vals[0] : null, min: ranges.length ? ranges[0][0] : null, max: ranges.length ? ranges[0][1] : null,
       values: vals, ranges: ranges,
       value2: composite ? vals[1] : null,
       min2: composite ? ranges[1][0] : null,
@@ -5027,6 +5224,10 @@
       const x = bImp[i], y = aImp[i];
       if(x && y && x.cur !== y.cur){
         lines.push({k:"implicit", html:"隐含 · " + diffText(x.text.replace("{v}", x.cur), y.text.replace("{v}", y.cur))});
+      } else if(!x && y){
+        lines.push({k:"implicit", html:"新增腐化附魔 · " + y.text});
+      } else if(x && !y){
+        lines.push({k:"implicit", html:"移除隐含 · " + String(x.text).replace("{v}", x.cur)});
       }
     }
     const bMods = b.mods || [], aMods = a.mods || [];
@@ -5176,6 +5377,19 @@
           if(!cap || it.sockets >= cap) return "没有发生明显变化，但物品已被腐化";
           it.sockets += 1;
           return "腐化出额外符文插槽（" + it.sockets + "/" + cap + "）";
+        },
+        function(){
+          /* 瓦尔宝珠腐化附魔：取自编年史各装备类型的 corrupted 池 */
+          const key = modPoolKeyFor(it.target, it.baseId);
+          const list = CORRUPT_POOLS_RAW[key] || [];
+          if(!list.length) return "没有发生明显变化，但物品已被腐化";
+          const c = pick(list);
+          const ranges = (c.r || []).map(function(r){ return [r[0], r[1]]; });
+          const vals = ranges.map(function(rg){ return rollRange(rg[0], rg[1]); });
+          const text = fillTemplate(c.t, vals, ranges);
+          it.implicits = it.implicits || [];
+          it.implicits.push({text: text, cur: vals.length ? vals[0] : null, corrupted: true});
+          return "获得腐化附魔「" + text + "」";
         },
         function(){
           return "没有发生明显变化，但物品已被腐化";

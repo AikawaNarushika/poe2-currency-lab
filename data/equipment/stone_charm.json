@@ -9,7 +9,7 @@
     "icon": "base_stonecharm",
     "ilvl": 80,
     "order": 118,
-    "modPool": "flask",
+    "modPool": "Charms",
     "stats": [
       [
         "持续",

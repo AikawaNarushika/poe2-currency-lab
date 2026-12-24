@@ -32,7 +32,12 @@ def build_bundle():
     if os.path.exists(mods_path):
         with open(mods_path, encoding="utf-8") as fh:
             mods = json.load(fh)
-    return {"schemaVersion": 1, "targets": targets, "equipment": equipment, "mods": mods}
+    runes = []
+    runes_path = os.path.join(DATA, "runes.json")
+    if os.path.exists(runes_path):
+        with open(runes_path, encoding="utf-8") as fh:
+            runes = json.load(fh)
+    return {"schemaVersion": 1, "targets": targets, "equipment": equipment, "mods": mods, "runes": runes}
 
 
 def bundle_js(bundle):

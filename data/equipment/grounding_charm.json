@@ -9,7 +9,7 @@
     "icon": "base_groundingcharm",
     "ilvl": 80,
     "order": 123,
-    "modPool": "flask",
+    "modPool": "Charms",
     "stats": [
       [
         "持续",

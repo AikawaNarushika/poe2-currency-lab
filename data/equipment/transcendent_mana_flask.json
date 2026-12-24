@@ -9,7 +9,7 @@
     "icon": "base_flaskmana08",
     "ilvl": 80,
     "order": 112,
-    "modPool": "flask",
+    "modPool": "Mana_Flasks",
     "stats": [
       [
         "回复",
