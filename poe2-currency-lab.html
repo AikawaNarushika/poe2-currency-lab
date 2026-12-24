@@ -591,6 +591,9 @@
   .ce-val{font-family:var(--mono);font-size:10px;color:#e0cf9f;min-width:34px;text-align:right}
   .ce-hint{font-size:9px;color:#6f6655;line-height:1.6}
   .ce-actions{display:flex;gap:6px;margin-top:8px}
+  .ce-srcbar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 10px;padding:8px 10px;border:1px solid rgba(255,255,255,.07);border-radius:8px;background:rgba(255,255,255,.025)}
+  .ce-srcbar .ce-sel{max-width:280px}
+  .ce-srcbar .ce-hint{margin-top:0;flex:1;min-width:180px}
   .ce-basetable{display:flex;flex-direction:column;gap:5px}
   .ce-baserow{display:flex;align-items:center;gap:8px}
   .ce-baserow .ce-k{width:86px;flex:0 0 86px;font-size:10px;color:#a99d87;letter-spacing:.02em}
@@ -1188,7 +1191,7 @@
             </tbody>
           </table>
         </div>
-        <p>词缀池按<b>具体装备类型</b>分开（不再让军用武器、护甲、法系共用一套演示池）。真实数据来自 poe2.site 的「基础前缀 / 基础后缀」词缀表：每条词缀（modifier）有真实词缀组、多个阶级（Tier，<b>T1 最强</b>），每个阶级都有独立的<b>物品等级门槛 lv</b> 与<b>权重 w</b>。</p>
+        <p>词缀池按<b>具体装备类型</b>分开（不再让军用武器、护甲、法系共用一套演示池）。真实数据来自流亡2编年史（poe2db）各装备类型页的 ModsView（0.5.5）：63 套基础池 / 1950 条词缀族，另有 3 套路径石真实池 / 87 条。每条词缀（modifier）有真实词缀组、多个阶级（Tier，<b>T1 最强</b>），每个阶级都有独立的<b>物品等级门槛 lv</b> 与<b>权重 w</b>。编年史里的特殊分类也已入库：<b>亵渎</b> 891 条（深渊骨 / 灵魂之井）、<b>腐化附魔</b> 598 条（瓦尔宝珠）、<b>腐化附魔升级</b> 566 条（献祭宝珠）、<b>鲜血印记</b> 194 条（仅后缀 · 重铸台）、<b>液化情感</b> 96 条（珠宝）、<b>起源之树</b> 67 条（戒指 / 腰带 / 项链），以及 6 颗特殊灵核启用的额外池 591 条。自定义编辑顶部可在「词缀来源」切换查看这些池（例如项链的亵渎前缀「装备身体护甲的能量护盾提高」）。</p>
         <ul class="rule-list">
           <li><b>物等门槛</b>：roll 词缀时只保留 <b>lv ≤ 物品等级</b> 的 (词缀, 阶级) 组合。例如胸甲「+10–19 生命上限」物等 1 就能出（T13），「+200–214 生命上限」要物等 80（T1）；单手剑「物理伤害提高 40–49%」物等 1 解锁（T8），「170–179%」要物等 82（T1）。</li>
           <li><b>权重加权</b>：满足物等的候选按 w 加权随机，权重越高的词缀越常见。例如胸甲后缀火焰/冰霜/闪电抗性 w=1000、力量 w=500、混沌抗性 w=250；前缀精魂从物等 16 的 w=500 逐步降到物等 78 的 w=100。</li>
@@ -1196,7 +1199,7 @@
           <li><b>数值变量</b>：复合词缀的每个数值变量都在该阶级的 [min, max] 内独立 roll，小数区间保留同样精度（如暴击几率 +1.01–1.50%）。</li>
         </ul>
         <p>物等<b>只影响新生成的词缀</b>：蜕变、增幅、富豪、崇高、混沌、精髓等 roll 词缀时才会查池子。调低物等不会把已有词缀降级或删掉；隐含词缀、传奇固定词缀、品质与腐化结果都不吃物等，词缀名额也与物等无关。面板上的滑动条可把物等设为 1–100，「词缀池 X/Y 条 · 最高 T? · 下一档」会随底材与物等实时变化。</p>
-        <p><b>未收录真实数据的底材</b>：药剂、路径石仍用本页简化池（4 档：T4 ≥ 1、T3 ≥ 25、T2 ≥ 50、T1 ≥ 75，等权）；<b>天赋树珠宝</b>不按物等分阶，所有词缀恒可用、只有一档 T1（poe2db Jewel Mods 等级全为 1），物等滑动条自动隐藏。单手剑 / 双手剑 / 连枷在 poe2.site 暂无独立数据，按同系近战武器池近似，并补入剑类的敏捷后缀。</p>
+        <p><b>特殊池与未收录真实数据的底材</b>：技能宝石仍用本页简化池；<b>天赋树珠宝</b>不按物等分阶，所有词缀恒可用、只有一档 T1（poe2db Jewel Mods 等级全为 1），物等滑动条自动隐藏；液化情感词缀也各自只有一档 T1。药剂 / 咒符、路径石（Waystones_top_tier）、单手剑 / 双手剑 / 单手斧 / 双手斧 / 连枷 / 陷阱均已接入编年史真实池。</p>
       </div>
 
       <div class="rule-card wide">
@@ -1682,23 +1685,32 @@
     gem: {prefix:[], suffix:[]}
   };
 
-  /* ---------- 真实词缀池（data/mods.json，来自 poe2.site 基础前缀 / 基础后缀） ----------
+  /* ---------- 真实词缀池（data/mods.json，来自 poe2db 编年史各装备类型页 ModsView，0.5.5 数据） ----------
      每个底材通过 base.modPool 指向对应装备类型（如 Body_Armours_str_dex、One_Hand_Maces、Rings）；
      每个词缀（def）带真实词缀组 group 与多档 tiers：[{lv 物品等级门槛, tier 游戏内阶级(T1 最好), w 权重, r 各数值变量[min,max]}]。
+     除基础池 pools 外，还包含：
+       desecrated 亵渎词缀（深渊骨 / 灵魂之井）、bloodmark 鲜血印记（后缀，重铸台）、
+       liquid 液化情感（珠宝）、genesis 起源之树（戒指 / 腰带 / 项链）、
+       runePools 六种特殊灵核在对应部位启用的额外词缀池、corruption_upgrade 献祭宝珠升级腐化附魔。
      roll 规则与游戏一致：
        1) 先过滤掉物品等级 < 词缀阶级门槛的档位；
        2) 同一词缀组（mod group）全装备只能出现一条；
        3) 在剩余 (词缀, 阶级) 组合中按权重 w 加权随机（高物等池更大，也更容易出高阶）；
        4) 每个数值变量在对应区间内独立 roll，保留区间的小数精度。
-     未收录真实数据的底材（药剂 / 路径石 / 天赋树珠宝 / 技能宝石）回退到下方简化的 MOD_POOLS。 */
+     未收录真实数据的底材（天赋树珠宝 / 技能宝石）回退到下方简化的 MOD_POOLS。 */
   const REAL_MOD_POOLS_RAW = (POE2_DATA && POE2_DATA.mods && POE2_DATA.mods.pools) ? POE2_DATA.mods.pools : {};
   const MOD_POOLS_RT = {};
 
   function expandRealPool(raw){
     function convDef(d){
-      return { t:d.t, group:d.g, tiers:(d.tiers || []).map(function(x){ return {lv:x[0], tier:x[1], w:x[2], r:x[3]}; }) };
+      return { t:d.t, group:d.g, tiers:(d.tiers || []).map(function(x){ return {lv:x[0], tier:x[1], w:x[2], r:x[3]}; }), src:d.src || "" };
     }
     return { prefix:(raw.prefix || []).map(convDef), suffix:(raw.suffix || []).map(convDef) };
+  }
+  function expandPoolTable(rawTable){
+    const out = {};
+    Object.keys(rawTable || {}).forEach(function(k){ out[k] = expandRealPool(rawTable[k]); });
+    return out;
   }
   function legacyToDefs(target, type){
     const pools = MOD_POOLS[target] || {};
@@ -1723,18 +1735,33 @@
           tiers.push({lv:lv, tier:tier, w:1000, r:r});
         });
       }
-      return { t:tmpl, group:d.group || ("legacy:" + target + ":" + type + ":" + d.t), tiers:tiers };
+      return { t:tmpl, group:d.group || ("legacy:" + target + ":" + type + ":" + d.t), tiers:tiers, src:"" };
     });
   }
   Object.keys(REAL_MOD_POOLS_RAW).forEach(function(k){ MOD_POOLS_RT[k] = expandRealPool(REAL_MOD_POOLS_RAW[k]); });
   ["flask","waystone","treejewel","gem"].forEach(function(k){
     if(!MOD_POOLS_RT[k]) MOD_POOLS_RT[k] = {prefix:legacyToDefs(k, "prefix"), suffix:legacyToDefs(k, "suffix")};
   });
-  /* 特殊词缀池：亵渎（深渊骨 / 灵魂之井）与腐化附魔（瓦尔宝珠），同样来自 poe2db 编年史各装备类型页面 */
-  const DESEC_POOLS_RAW = (POE2_DATA && POE2_DATA.mods && POE2_DATA.mods.desecrated) ? POE2_DATA.mods.desecrated : {};
-  const CORRUPT_POOLS_RAW = (POE2_DATA && POE2_DATA.mods && POE2_DATA.mods.corrupted) ? POE2_DATA.mods.corrupted : {};
-  const DESEC_POOLS_RT = {};
-  Object.keys(DESEC_POOLS_RAW).forEach(function(k){ DESEC_POOLS_RT[k] = expandRealPool(DESEC_POOLS_RAW[k]); });
+  /* 特殊词缀池（全部来自 poe2db 各装备类型页 ModsView） */
+  const MODS_DATA = (POE2_DATA && POE2_DATA.mods) ? POE2_DATA.mods : {};
+  const DESEC_POOLS_RAW = MODS_DATA.desecrated || {};
+  const CORRUPT_POOLS_RAW = MODS_DATA.corrupted || {};
+  const BLOOD_POOLS_RAW = MODS_DATA.bloodmark || {};
+  const LIQUID_POOLS_RAW = MODS_DATA.liquid || {};
+  const GENESIS_POOLS_RAW = MODS_DATA.genesis || {};
+  const RUNE_POOLS_RAW = MODS_DATA.runePools || {};
+  const CORRUPT_UPGRADE_RAW = MODS_DATA.corruption_upgrade || {};
+  const DESEC_POOLS_RT = expandPoolTable(DESEC_POOLS_RAW);
+  const BLOOD_POOLS_RT = expandPoolTable(BLOOD_POOLS_RAW);
+  const LIQUID_POOLS_RT = expandPoolTable(LIQUID_POOLS_RAW);
+  const GENESIS_POOLS_RT = expandPoolTable(GENESIS_POOLS_RAW);
+  const RUNE_POOLS_RT = {};
+  Object.keys(RUNE_POOLS_RAW).forEach(function(cat){ RUNE_POOLS_RT[cat] = expandPoolTable(RUNE_POOLS_RAW[cat]); });
+  const RUNE_POOL_LABELS = {
+    berserking:"盛怒 / 狂战词缀（沃拉娜的屠戮）", marksman:"神射手词缀（克尔的狩猎）",
+    decay:"腐蚀词缀（卡塔拉的阴霾）", chronomancy:"塑时术师词缀（乌崔德的星辰）",
+    soul:"灵魂词缀（梅德维德的照料）", destruction:"毁灭词缀（斯鲁德的神力）"
+  };
 
   function modPoolKeyFor(target, baseId){
     if(target === "gem") return "gem";
@@ -1748,25 +1775,51 @@
     }
     return target;
   }
+  function poolTableForSource(source){
+    if(!source || source === "normal") return MOD_POOLS_RT;
+    if(source === "desecrated") return DESEC_POOLS_RT;
+    if(source === "bloodmark") return BLOOD_POOLS_RT;
+    if(source === "liquid") return LIQUID_POOLS_RT;
+    if(source === "genesis") return GENESIS_POOLS_RT;
+    if(source.indexOf("rune:") === 0) return RUNE_POOLS_RT[source.slice(5)] || {};
+    return MOD_POOLS_RT;
+  }
+  /* 当前装备已镶嵌的特殊灵核为它开启的额外词缀类别（如头盔上的沃拉娜的屠戮 → berserking） */
+  function activeRuneExtraCats(it){
+    if(!it || !it.runes || !it.runes.length) return [];
+    const out = [];
+    it.runes.forEach(function(r){
+      const def = runeOfStored(r);
+      const rd = def && def.dataRune;
+      if(rd && rd.extraPool && out.indexOf(rd.extraPool) === -1) out.push(rd.extraPool);
+    });
+    return out;
+  }
 
-  /* 当前物等下的可用词缀池：按装备类型取对应真实池；
+  /* 当前物等下的可用词缀池：按装备类型取对应真实池；source 可切换特殊池，normal 时合并已镶嵌灵核的额外池。
      每项包含 def、可用档位 tiers（已按物等过滤）、最低门槛 req、当前可出最好阶级 bestTier。 */
-  function poolFor(target, ilvl, baseId, source){
+  function poolFor(target, ilvl, baseId, source, item){
     const key = modPoolKeyFor(target, baseId);
-    const table = source === "desecrated" ? DESEC_POOLS_RT : MOD_POOLS_RT;
+    const table = poolTableForSource(source);
     const pools = table[key] || {prefix:[], suffix:[]};
+    const extra = (!source || source === "normal") ? activeRuneExtraCats(item).map(function(c){
+      const t = RUNE_POOLS_RT[c];
+      return t && t[key];
+    }).filter(Boolean) : [];
     const lv = ilvl == null ? 100 : ilvl;
     const noTier = isNoTier(target);
     const out = {key:key, prefix:[], suffix:[], total:0, unlocked:0, bestTier:null};
     ["prefix","suffix"].forEach(function(type){
-      const all = pools[type] || [];
-      out.total += all.length;
-      all.forEach(function(def, idx){
-        const tiers = def.tiers.filter(function(t){ return noTier || t.lv <= lv; });
-        if(!tiers.length) return;
-        let best = Infinity, req = Infinity;
-        tiers.forEach(function(t){ if(t.tier < best) best = t.tier; if(t.lv < req) req = t.lv; });
-        out[type].push({def:def, idx:idx, req:req, tiers:tiers, bestTier:best});
+      const lists = [pools[type] || []].concat(extra.map(function(p){ return p[type] || []; }));
+      lists.forEach(function(all, li){
+        out.total += all.length;
+        all.forEach(function(def, idx){
+          const tiers = def.tiers.filter(function(t){ return noTier || t.lv <= lv; });
+          if(!tiers.length) return;
+          let best = Infinity, req = Infinity;
+          tiers.forEach(function(t){ if(t.tier < best) best = t.tier; if(t.lv < req) req = t.lv; });
+          out[type].push({def:def, idx:li * 1000 + idx, req:req, tiers:tiers, bestTier:best});
+        });
       });
     });
     out.unlocked = out.prefix.length + out.suffix.length;
@@ -1776,11 +1829,15 @@
     return out;
   }
   /* 下一档会解锁什么（新词缀或更高阶级），用于滑动条旁提示 */
-  function nextUnlock(target, ilvl, baseId){
+  function nextUnlock(target, ilvl, baseId, item){
     if(isNoTier(target)) return null;
-    const pools = poolFor(target, ilvl, baseId);
+    const pools = poolFor(target, ilvl, baseId, null, item);
     const key = modPoolKeyFor(target, baseId);
-    const raw = MOD_POOLS_RT[key] || {prefix:[],suffix:[]};
+    let raw = MOD_POOLS_RT[key] || {prefix:[],suffix:[]};
+    activeRuneExtraCats(item).forEach(function(c){
+      const t = RUNE_POOLS_RT[c] && RUNE_POOLS_RT[c][key];
+      if(t) raw = {prefix:raw.prefix.concat(t.prefix), suffix:raw.suffix.concat(t.suffix)};
+    });
     const lv = ilvl == null ? 100 : ilvl;
     const cand = [];
     ["prefix","suffix"].forEach(function(type){
@@ -2285,14 +2342,15 @@
         unique: !!fam.unique,
         req: tv.req == null ? 0 : tv.req,
         vals: tv,
+        dataRune: fam.dataRune || null,
         effectFn: fam.effect
       };
       RUNES.push(def);
       RUNE_BY_ID[def.id] = def;
     });
   });
-  /* 已有 77 颗沿用上方手工定义，仅用编年史数据里的真实图标覆盖 */
-  RUNE_DATA.forEach(function(rd){ if(rd.existing && rd.icon && RUNE_BY_ID[rd.id]){ RUNE_BY_ID[rd.id].icon = rd.icon; RUNE_BY_ID[rd.id].dataRune = rd; } });
+  /* 已有 77 颗沿用上方手工定义，仅用编年史数据里的真实图标覆盖并挂上数据引用 */
+  RUNE_DATA.forEach(function(rd){ if(rd.existing && RUNE_BY_ID[rd.id]){ if(rd.icon) RUNE_BY_ID[rd.id].icon = rd.icon; RUNE_BY_ID[rd.id].dataRune = rd; } });
   function runeSlotKey(it){
     if(!it) return null;
     if(it.target === "martial" || it.target === "caster" || it.target === "armour") return it.target;
@@ -2400,7 +2458,8 @@
     bpOpen:false, bpQuery:"", bpSub:"all", bpMode:"base",   /* 底材选择器：弹层开合、搜索词、子类筛选与模式（底材 / 传奇装备） */
     wb:"craft",  /* 当前工作台：craft / reforge / forge / salvage / souls / custom */
     soulOptions:null, soulTarget:null,   /* 灵魂之井揭示出的三个候选 */
-    editMod:null,   /* 自定义词缀表单：{kind:"add"|"edit", type, index, tmpl, tier, values:[...]} */
+    editMod:null,   /* 自定义词缀表单：{kind:"add"|"edit", type, index, tmpl, tier, values:[...], source} */
+    ceSource:"normal",   /* 自定义编辑的词缀来源：normal / desecrated / bloodmark / liquid / genesis / rune:<cat> */
     filter:"all",
     runeTier:"all", runeFamily:"all",   /* 符文页签：品阶 / 系列筛选 */
     history:[],
@@ -2553,9 +2612,9 @@
   function itemHasGroup(item, group, exceptIndex){
     return (item.mods || []).some(function(m, i){ return i !== exceptIndex && modGroupKey(m) === group; });
   }
-  function makeMod(target,type,maxTier,ilvl,minLevel,exclude,baseId,source){
+  function makeMod(target,type,maxTier,ilvl,minLevel,exclude,baseId,source,item){
     const lv = ilvl == null ? 100 : ilvl;
-    let pool = poolFor(target, lv, baseId, source)[type] || [];
+    let pool = poolFor(target, lv, baseId, source, item)[type] || [];
     if(!pool.length) return null;
     if(exclude){
       pool = pool.filter(function(x){
@@ -2638,7 +2697,7 @@
       groups[modGroupKey(m)] = 1;
     });
     /* 只从「尚未占用词缀组」的词缀里挑；没有可用条目就返回 null，绝不绕过同组唯一 */
-    return makeMod(item.target,type,maxTier,item.ilvl,minLevel,{groups:groups, tmpls:tmpls},item.baseId,source);
+    return makeMod(item.target,type,maxTier,item.ilvl,minLevel,{groups:groups, tmpls:tmpls},item.baseId,source,item);
   }
 
   function removable(item, filter){
@@ -3460,20 +3519,38 @@
       name:"液化情感", icon:"drop", tone:"magenta", targets:["jewel","treejewel"],
       desc:"项链涂油注入核心天赋；对稀有珠宝则移除 1 条词缀并添加 1 条必出工艺词缀",
       run: function(it){
-        /* 珠宝用法：右键点稀有珠宝，移除 1 条随机词缀 + 添加 1 条必定出现的工艺词缀 */
+        /* 珠宝用法：右键点稀有珠宝，移除 1 条随机词缀 + 添加 1 条必定出现的液化情感工艺词缀
+           词缀取自编年史各珠宝类型页的 liquid 池（96 条：红玉 / 翡翠 / 蓝玉 / 宝钻 + 四系失落珠宝） */
         if(it.target === "treejewel"){
           if(it.rarity !== "rare") return fail("珠宝用法只作用于稀有珠宝——请先把珠宝点成稀有");
           if(!it.mods.length) return fail("珠宝上没有可移除的词缀");
+          const pool = LIQUID_POOLS_RT[modPoolKeyFor(it.target, it.baseId)];
+          const cands = [];
+          if(pool){
+            ["prefix","suffix"].forEach(function(t){
+              (pool[t] || []).forEach(function(def){
+                def.tiers.forEach(function(tr){ cands.push({def:def, tr:tr, type:t}); });
+              });
+            });
+          }
+          if(!cands.length) return fail("该珠宝底材没有液化情感词缀池");
+          const chosen = pick(cands);
           const idx = rnd(0, it.mods.length - 1);
           const old = it.mods.splice(idx, 1)[0];
+          const ranges = chosen.tr.r.map(function(r){ return [r[0], r[1]]; });
+          const vals = ranges.map(function(rg){ return rollRange(rg[0], rg[1]); });
+          const text = fillTemplate(chosen.def.t, vals, ranges);
           const m = {
-            id: ++MOD_ID, type: old.type, tier: 1, value: 1, min: 1, max: 1,
-            tmpl: "工艺：范围内的核心天赋同时提供 +{v}% 火焰抗性",
-            text: "工艺：范围内的核心天赋同时提供 +1% 火焰抗性",
-            crafted: true
+            id: ++MOD_ID, type: chosen.type, tier: chosen.tr.tier,
+            value: vals.length ? vals[0] : null,
+            min: ranges.length ? ranges[0][0] : null, max: ranges.length ? ranges[0][1] : null,
+            values: vals, ranges: ranges, composite: vals.length > 1,
+            group: chosen.def.group, tmpl: chosen.def.t,
+            text: "液化：" + text, crafted: true, liquid: true,
+            srcName: chosen.def.src || ""
           };
           it.mods.push(m);
-          return ok("液化情感用于稀有珠宝：移除「" + old.text + "」，添加必出工艺词缀「" + m.text + "」", {add:[m], removed:[old]});
+          return ok("液化情感" + (m.srcName ? "「" + m.srcName + "」" : "") + "用于稀有珠宝：移除「" + old.text + "」，添加液化工艺词缀「" + text + "」", {add:[m], removed:[old]});
         }
         if(it.target !== "jewel") return fail("液化情感只能用于「戒指 / 项链」或「珠宝」目标");
         if(it.baseId !== "stellar_amulet") return fail("涂油只能用于项链——请把底材切换为「星辉项链」");
@@ -3713,18 +3790,34 @@
     {id:"vermilion_gold",      name:"赤红之金",   en:"Vermilion Gold",      icon:"forgemark_VermilionGold",      grade:0,  targets:["jewel"],        group:"项链 / 戒指", maxIlvl:64},
     {id:"auric_gold",          name:"纯黄之金",   en:"Auric Gold",          icon:"forgemark_RefinedVermilionGold",grade:35, targets:["jewel"],        group:"项链 / 戒指"},
     {id:"eternal_gold",        name:"永恒之金",   en:"Eternal Gold",        icon:"forgemark_PerfectVermilionGold",grade:50, targets:["jewel"],        group:"项链 / 戒指"},
-    {id:"raw_bloodstone",      name:"原生血石",   en:"Raw Bloodstone",      icon:"forgemark_RawBloodstone",      grade:0,  targets:["treejewel"],    group:"珠宝"}
+    {id:"raw_bloodstone",      name:"原生血石",   en:"Raw Bloodstone",      icon:"forgemark_RawBloodstone",      grade:0,  targets:["treejewel"],    group:"珠宝"},
+    /* 鲜血印记（Bloodmark）：只替换后缀、每件物品最多 1 条，重铸后揭示为各底材专属 bloodmark 池（poe2db：194 条，终局 65+） */
+    {id:"bloodmark",           name:"鲜血印记",   en:"Bloodmark",           icon:"forgemark_RawBloodstone",      grade:0,  targets:EQUIP.concat(["jewel","belt"]), group:"武器 / 护甲 / 饰品", bloodmark:true, suffixOnly:true, maxCount:1, label:"鲜血印记"}
   ];
   function forgeLabel(grade){ return grade === 50 ? "完美熔炉印记" : (grade === 35 ? "强效熔炉印记" : "熔炉印记"); }
+  function forgeName(fm){ return fm.label || forgeLabel(fm.grade); }
+  function forgeCount(it, fm){
+    return (it.mods || []).filter(function(m){
+      if(!m.forgemark) return false;
+      return fm.bloodmark ? !!m.markBlood : !m.markBlood;
+    }).length;
+  }
   /* 检查某件物品能不能被这种材料标记，并返回可标记的词缀池（带原 mods 下标 i） */
   function forgePickPool(it, fm){
-    if(it.rarity !== "rare") return {ok:false, msg:"熔炉印记材料只能用于稀有物品"};
-    if(it.mods.some(function(m){ return m.fractured; })) return {ok:false, msg:"已有分裂词缀的物品无法再添加熔炉印记（每件物品只能重铸一次）"};
+    if(it.rarity !== "rare") return {ok:false, msg:(fm.bloodmark ? "鲜血印记" : "熔炉印记材料") + "只能用于稀有物品"};
+    if(it.mods.some(function(m){ return m.fractured; })) return {ok:false, msg:"已有分裂词缀的物品无法再添加" + (fm.bloodmark ? "鲜血印记" : "熔炉印记") + "（每件物品只能重铸一次）"};
     if(fm.maxIlvl && it.ilvl != null && it.ilvl > fm.maxIlvl){
       return {ok:false, msg:fm.name + " 只能用于物品等级不高于 " + fm.maxIlvl + " 的物品（当前物等 " + it.ilvl + "）；高物等请换强效 / 完美版本"};
     }
-    const pool = removable(it);
-    if(!pool.length) return {ok:false, msg:"没有可替换为熔炉印记的词缀（分裂 / 印记词缀不可替换）"};
+    if(fm.bloodmark){
+      const key = modPoolKeyFor(it.target, it.baseId);
+      const bp = BLOOD_POOLS_RT[key];
+      if(!bp || (!(bp.suffix || []).length)) return {ok:false, msg:"该装备类型没有鲜血印记（bloodmark）词缀池"};
+      if(forgeCount(it, fm) >= (fm.maxCount || 1)) return {ok:false, msg:"每件物品只能有 1 条鲜血印记"};
+    }
+    let pool = removable(it);
+    if(fm.suffixOnly) pool = pool.filter(function(x){ return x.m.type === "suffix"; });
+    if(!pool.length) return {ok:false, msg:fm.suffixOnly ? "没有可替换为鲜血印记的后缀（鲜血印记只能替换后缀）" : "没有可替换为熔炉印记的词缀（分裂 / 印记词缀不可替换）"};
     return {ok:true, pool:pool};
   }
   /* index 为玩家手动点选的那条词缀下标；不传时才退回随机（供演示准备脚本使用） */
@@ -3738,16 +3831,17 @@
     } else {
       c = pick(chk.pool);
     }
-    const label = forgeLabel(fm.grade);
+    const label = forgeName(fm);
     const m = {id:++MOD_ID, type:c.m.type, tier:c.m.tier, value:null,
-      text:"【" + label + "】待重铸", forgemark:true, markMin:fm.grade};
+      text:"【" + label + "】待重铸", forgemark:true, markMin:fm.grade,
+      markSrc: fm.bloodmark ? "bloodmark" : null, markBlood: !!fm.bloodmark};
     it.mods[c.i] = m;
-    return ok("把「" + c.m.text + "」替换为" + label + "（在重铸台揭示后变为分裂词缀）", {add:[m]});
+    return ok("把「" + c.m.text + "」替换为" + label + "（在重铸台揭示后变为" + (fm.bloodmark ? "鲜血印记专属血锻词缀" : "分裂词缀") + "）", {add:[m]});
   }
   FORGEMARK_ITEMS.forEach(function(fm){
     ACTIONS["forgemark_" + fm.id] = {
       name:fm.name, icon:"fracture", tone:"gold", targets:fm.targets,
-      desc:"在" + fm.group + "上，把选择的一条词缀替换为" + forgeLabel(fm.grade),
+      desc:"在" + fm.group + "上，把选择的一条" + (fm.suffixOnly ? "后缀" : "词缀") + "替换为" + forgeName(fm) + (fm.suffixOnly ? " · 每件物品最多 1 条" : ""),
       fm: fm, pickMod: true,
       run: function(it, index){ return applyForgemark(it, fm, index); }
     };
@@ -3765,14 +3859,74 @@
       for(let i=0;i<it.mods.length;i++){
         const m = it.mods[i];
         if(!m.forgemark) continue;
-        const nm = makeModForItem(it, m.type, 4, m.markMin);
-        if(nm){ nm.fractured = true; it.mods[i] = nm; added.push(nm); }
+        const nm = makeModForItem(it, m.type, 4, m.markMin, m.markSrc || null);
+        if(nm){ nm.fractured = true; if(m.markSrc) nm.srcPool = m.markSrc; it.mods[i] = nm; added.push(nm); }
       }
       if(!added.length) return fail("没有可生成的新词缀");
       return ok("重铸完成：" + added.length + " 个熔炉印记揭示为分裂词缀（永久锁定，之后无法再标记或重铸）", {add:added});
     }
   };
   MOD_ACTIONS.push("reforge");
+
+  /* 献祭宝珠（poe2db Runes_of_Aldur_items）：升级一条腐化附魔并移除 1 条随机词缀。
+     corruption_upgrade 池按底材与腐化附魔的 family 一一对应（556 条 / 60 池）。 */
+  function corruptionUpgradeFor(it, group, oldTmpl){
+    if(!group) return null;
+    const key = modPoolKeyFor(it.target, it.baseId);
+    const list = CORRUPT_UPGRADE_RAW[key] || [];
+    /* 同一词缀组可能有多个变体（如 生命药剂 / 魔力药剂 / 咒符 每秒充能），
+       按旧腐化附魔模板的首尾公共文本最长者匹配升级版本 */
+    let best = null, bestScore = -1;
+    list.forEach(function(x){
+      if(x.g !== group) return;
+      let sc = 0;
+      if(oldTmpl && x.t){
+        const a = oldTmpl, b = x.t, n = Math.min(a.length, b.length);
+        while(sc < n && a[sc] === b[sc]) sc++;
+        let tail = 0;
+        while(tail < n - sc && a[a.length - 1 - tail] === b[b.length - 1 - tail]) tail++;
+        sc += tail;
+      }
+      if(sc > bestScore){ bestScore = sc; best = x; }
+    });
+    return best;
+  }
+  const SACRIFICE_ORBS = [
+    {id:"kamasa", name:"卡马萨之献祭宝珠", en:"Kamasa's Orb of Sacrifice", targets:["jewel","belt"], desc:"升级一件稀有项链 / 戒指 / 腰带上的腐化附魔，同时移除 1 条随机词缀"},
+    {id:"yugul",  name:"尤格尔之献祭宝珠", en:"Yugul's Orb of Sacrifice",  targets:["treejewel"], desc:"升级一件稀有珠宝上的腐化附魔，同时移除 1 条随机词缀"},
+    {id:"yomak",  name:"约马克之献祭宝珠", en:"Yomak's Orb of Sacrifice",  targets:["martial","caster"], desc:"升级一件稀有武器 / 箭袋上的腐化附魔，同时移除 1 条随机词缀"},
+    {id:"kopec",  name:"科佩克之献祭宝珠", en:"Kopec's Orb of Sacrifice",  targets:["armour"], desc:"升级一件稀有护甲上的腐化附魔，同时移除 1 条随机词缀"}
+  ];
+  SACRIFICE_ORBS.forEach(function(o){
+    ACTIONS[o.id] = {
+      name:o.name, icon:"vaal", tone:"red", targets:o.targets, allowCorrupted:true,
+      desc:o.desc,
+      run: function(it){
+        if(it.rarity !== "rare") return fail("献祭宝珠只能用于稀有物品");
+        if(!it.corrupted) return fail("只能用于已腐化的物品——先用瓦尔宝珠腐化出腐化附魔");
+        const imps = it.implicits || [];
+        let idx = -1;
+        for(let i=0;i<imps.length;i++){ if(imps[i].corrupted){ idx = i; break; } }
+        if(idx === -1) return fail("该物品没有可升级的腐化附魔（瓦尔宝珠的腐化结果里没出附魔）");
+        const oldImp = imps[idx];
+        const up = corruptionUpgradeFor(it, oldImp.group, oldImp.tmpl);
+        if(!up) return fail("这条腐化附魔没有对应的升级版本，或该装备类型不在献祭宝珠升级池内");
+        const pool = removable(it);
+        if(!pool.length) return fail("物品上没有可被献祭（移除）的随机词缀");
+        const chosen = pick(pool);
+        const ranges = (up.r || []).map(function(r){ return [r[0], r[1]]; });
+        const vals = ranges.map(function(rg){ return rollRange(rg[0], rg[1]); });
+        const text = fillTemplate(up.t, vals, ranges);
+        removeMods(it, [chosen]);
+        const ni = {text:text, cur: vals.length ? vals[0] : null, corrupted: true, upgraded: true,
+          tmpl: up.t, group: up.g, ranges: ranges, values: vals};
+        if(ranges.length){ ni.min = ranges[0][0]; ni.max = ranges[0][1]; }
+        it.implicits[idx] = ni;
+        return ok("升级腐化附魔「" + oldImp.text.replace("{v}", oldImp.cur) + "」→「" + text + "」，并移除「" + chosen.m.text + "」", {implicit:true});
+      }
+    };
+    MOD_ACTIONS.push(o.id);
+  });
 
   /* 未切割宝石属于「基础物品」，同时也能当作给技能宝石用的通货 */
   ACTIONS["uncut_skill"] = {
@@ -3788,10 +3942,10 @@
   };
 
   const DOCK_ITEMS = {
-    orb: ["transmute","aug","alch","regal","exalt","chaos","annul","divine","vaal","chance","mirror","artificer","jeweller_lesser","jeweller_greater","jeweller_perfect","fracturing","hinekora","extraction"],
+    orb: ["transmute","aug","alch","regal","exalt","chaos","annul","divine","vaal","chance","mirror","artificer","jeweller_lesser","jeweller_greater","jeweller_perfect","fracturing","hinekora","extraction","kamasa","yugul","yomak","kopec"],
     tiered: ["transmute_greater","transmute_perfect","aug_greater","aug_perfect","regal_greater","regal_perfect","exalt_greater","exalt_perfect","chaos_greater","chaos_perfect"],
     gem: ["uncut_skill","prism","jeweller_lesser","jeweller_greater","jeweller_perfect","vaal","crystallised"],
-    forgemark: ["forgemark_crimson_iron","forgemark_sanguine_iron","forgemark_sovereign_iron","forgemark_scarlet_hide","forgemark_incurable_hide","forgemark_undying_hide","forgemark_vermilion_gold","forgemark_auric_gold","forgemark_eternal_gold","forgemark_raw_bloodstone","reforge"],
+    forgemark: ["forgemark_crimson_iron","forgemark_sanguine_iron","forgemark_sovereign_iron","forgemark_scarlet_hide","forgemark_incurable_hide","forgemark_undying_hide","forgemark_vermilion_gold","forgemark_auric_gold","forgemark_eternal_gold","forgemark_raw_bloodstone","forgemark_bloodmark","reforge"],
     quality: ["whetstone","scrap","etcher","bauble","prism","catalyst"],
     rune: RUNES.map(function(r){ return "rune_" + r.id; }),
     craft: ["essence_0","essence_1","essence_2","essence_3","essence_4","essence_5","soulcore","idol","bone","emotion",
@@ -3811,7 +3965,8 @@
     exalt_greater:"exalt", exalt_perfect:"exalt", chaos_greater:"chaos", chaos_perfect:"chaos",
     uncut_skill:"base_gem_skill", uncut_support:"base_gem_support", uncut_spirit:"base_gem_spirit",
     skill_gem:"base_gem_skill", support_gem:"base_gem_support", spirit_gem:"base_gem_spirit",
-    reforge:"fracturing",
+    reforge:"fracturing", forgemark_bloodmark:"forgemark_RawBloodstone",
+    kamasa:"vaal", yugul:"vaal", yomak:"vaal", kopec:"vaal",
     forgemark_crimson_iron:"forgemark_CrimsonIron", forgemark_sanguine_iron:"forgemark_RefinedCrimsonIron",
     forgemark_sovereign_iron:"forgemark_PerfectCrimsonIron", forgemark_scarlet_hide:"forgemark_ScarletHide",
     forgemark_incurable_hide:"forgemark_RefinedScarletHide", forgemark_undying_hide:"forgemark_PerfectScarletHide",
@@ -3853,10 +4008,10 @@
     if(range) range.style.setProperty("--ilvl-pct", ((v - 1) / 99 * 100).toFixed(1) + "%");
     if(out) out.textContent = v;
     const baseId = state.item ? state.item.baseId : null;
-    const p = poolFor(state.target, v, baseId);
+    const p = poolFor(state.target, v, baseId, null, state.item);
     if(info) info.innerHTML = "词缀池 <b>" + p.unlocked + "/" + p.total + "</b> 条 · 最高 <b>" + (p.bestTier != null ? "T" + p.bestTier : "—") + "</b>";
     if(next){
-      const n = nextUnlock(state.target, v, baseId);
+      const n = nextUnlock(state.target, v, baseId, state.item);
       next.textContent = n ? "下一档：物等 " + n.req + " " + n.label : "已达上限";
     }
   }
@@ -4190,7 +4345,7 @@
       if(pchk.ok) pchk.pool.forEach(function(x){ pickSet[x.i] = true; });
     }
     html += '<div class="mods">';
-    if(pickAct) html += '<div class="pick-hint">点击要替换的词缀（高亮行）放置' + forgeLabel(pickAct.fm.grade) + '</div>';
+    if(pickAct) html += '<div class="pick-hint">点击要替换的词缀（高亮行）放置' + forgeName(pickAct.fm) + '</div>';
     it.mods.forEach(function(m, mi){
       const cls = ["mod-row", m.type];
       if(m.fractured) cls.push("fractured");
@@ -4579,7 +4734,7 @@
     it.mods.forEach(function(x){ if(x !== m) baseGroups[modGroupKey(x)] = 1; });
     /* 优先给出三条词缀组互不相同的候选（与装备已有词缀组也不冲突） */
     for(let i=0;i<60 && out.length<3;i++){
-      const c = makeMod(it.target, type, 3, it.ilvl, null, {groups:usedGroups, tmpls:usedTmpls}, it.baseId, "desecrated");
+      const c = makeMod(it.target, type, 3, it.ilvl, null, {groups:usedGroups, tmpls:usedTmpls}, it.baseId, "desecrated", it);
       if(!c) break;
       usedGroups[c.group] = 1;
       usedTmpls[c.tmpl] = 1;
@@ -4588,7 +4743,7 @@
     /* 亵渎池没有可揭示项时退回普通池，保证灵魂之井始终能给出候选 */
     if(!out.length){
       for(let i=0;i<60 && out.length<3;i++){
-        const c = makeMod(it.target, type, 3, it.ilvl, null, {groups:usedGroups, tmpls:usedTmpls}, it.baseId);
+        const c = makeMod(it.target, type, 3, it.ilvl, null, {groups:usedGroups, tmpls:usedTmpls}, it.baseId, null, it);
         if(!c) break;
         usedGroups[c.group] = 1;
         usedTmpls[c.tmpl] = 1;
@@ -4598,8 +4753,8 @@
     /* 词缀池较小的底材：允许候选之间同组，但仍不能与装备已有词缀组冲突 */
     let guard = 0;
     while(out.length < 3 && guard++ < 60){
-      const c = makeMod(it.target, type, 3, it.ilvl, null, {groups:baseGroups, tmpls:usedTmpls}, it.baseId, "desecrated") ||
-                makeMod(it.target, type, 3, it.ilvl, null, {groups:baseGroups, tmpls:usedTmpls}, it.baseId);
+      const c = makeMod(it.target, type, 3, it.ilvl, null, {groups:baseGroups, tmpls:usedTmpls}, it.baseId, "desecrated", it) ||
+                makeMod(it.target, type, 3, it.ilvl, null, {groups:baseGroups, tmpls:usedTmpls}, it.baseId, null, it);
       if(!c) break;
       usedTmpls[c.tmpl] = 1;
       out.push(c);
@@ -4671,7 +4826,7 @@
       html += '<div class="wb-state">这件物品还没有未揭露的亵渎词缀。' + (canBone ? '先放入一颗深渊骨：' : '需要稀有装备 / 饰品 / 腰带 / 珠宝，且词缀未满才能亵渎：') + '</div>';
       html += '<button type="button" class="wb-bigbtn green" id="wbBoneBtn"' + (canBone ? '' : ' disabled') + '>放入深渊骨</button>';
     }
-    html += '<p class="wb-note">规则：深渊骨给稀有物品添加 1 条未揭露的亵渎词缀（占 1 个前缀或后缀槽位），到灵魂之井揭示后从<b>三个随机词缀里选 1 个</b>保留。亵渎不锁定物品，之后仍可用通货修改（也能被移除）；<b>每件物品只能亵渎一次</b>，且亵渎词缀不能被破溃。<br>演示说明：终局专属的 Lich 词缀池与深渊预兆（回响 / 左右旋死灵 / 黑血 / 领主 / 至高）未展开，揭示按普通词缀池随机。</p>';
+    html += '<p class="wb-note">规则：深渊骨给稀有物品添加 1 条未揭露的亵渎词缀（占 1 个前缀或后缀槽位），到灵魂之井揭示后从<b>三个随机词缀里选 1 个</b>保留。亵渎不锁定物品，之后仍可用通货修改（也能被移除）；<b>每件物品只能亵渎一次</b>，且亵渎词缀不能被破溃。<br>演示说明：揭示时从该装备类型的真实<b>亵渎词缀池</b>（data/mods.json 的 desecrated，来自编年史 0.5.5 的 891 条亵渎词缀）随机 3 条；池为空时回退普通池。终局专属的阿曼娜姆 / 乌拉曼 / 古加尔亵渎词缀已包含在该池内（需物等 65）。</p>';
     el.innerHTML = html;
   }
 
@@ -4757,8 +4912,34 @@
   }
   function isCompositeMod(m){ return m && (typeof m.value2 === "number" || (m.tmpl && /\{v[2-9]\d*\}/.test(m.tmpl))); }
   /* 自定义编辑开放当前池内全部词缀（含多变量的复合词缀）：表单按变量个数生成对应的数值输入 */
+  /* 自定义编辑可选词缀来源：基础词缀池 + 该底材可用的特殊池（来自编年史 ModsView 的其它分类） */
+  function ceSourcesFor(it){
+    const key = modPoolKeyFor(it.target, it.baseId);
+    function has(tbl){
+      const p = tbl && tbl[key];
+      return !!(p && ((p.prefix && p.prefix.length) || (p.suffix && p.suffix.length)));
+    }
+    function count(tbl){
+      const p = tbl && tbl[key];
+      return p ? ((p.prefix || []).length + (p.suffix || []).length) : 0;
+    }
+    const out = [{id:"normal", label:"基础词缀池", n:count(MOD_POOLS_RT)}];
+    if(has(DESEC_POOLS_RT)) out.push({id:"desecrated", label:"亵渎词缀（深渊骨 / 灵魂之井）", n:count(DESEC_POOLS_RT)});
+    if(has(BLOOD_POOLS_RT)) out.push({id:"bloodmark", label:"鲜血印记（仅后缀 · 重铸台）", n:count(BLOOD_POOLS_RT)});
+    if(has(LIQUID_POOLS_RT)) out.push({id:"liquid", label:"液化情感（珠宝）", n:count(LIQUID_POOLS_RT)});
+    if(has(GENESIS_POOLS_RT)) out.push({id:"genesis", label:"起源之树（戒指 / 腰带 / 项链）", n:count(GENESIS_POOLS_RT)});
+    Object.keys(RUNE_POOL_LABELS).forEach(function(cat){
+      if(RUNE_POOLS_RT[cat] && has(RUNE_POOLS_RT[cat])) out.push({id:"rune:" + cat, label:RUNE_POOL_LABELS[cat], n:count(RUNE_POOLS_RT[cat])});
+    });
+    return out;
+  }
+  function ceSourceLabel(id){
+    const hit = ceSourcesFor(state.item).filter(function(x){ return x.id === id; })[0];
+    return hit ? hit.label : "基础词缀池";
+  }
   function cePoolList(it, type){
-    return (poolFor(it.target, it.ilvl, it.baseId)[type] || []);
+    const src = state.ceSource || "normal";
+    return (poolFor(it.target, it.ilvl, it.baseId, src, it)[type] || []);
   }
   function ceRangesText(ranges){ return ranges.map(function(r){ return r[0] + "–" + r[1]; }).join(" / "); }
   function cePreviewText(){
@@ -4781,13 +4962,20 @@
       el.innerHTML = '<div class="wb-head"><h3>自定义编辑<small>CUSTOM EDIT</small></h3><p>在物等与词缀池允许的范围内改写词缀和基底属性。</p></div><div class="wb-empty">没有可编辑的物品，点右上角「重置物品」重新开始。</div>';
       return;
     }
-    const pool = poolFor(it.target, it.ilvl, it.baseId);
+    const srcs = ceSourcesFor(it);
+    if(!srcs.some(function(x){ return x.id === state.ceSource; })) state.ceSource = "normal";
+    const pool = poolFor(it.target, it.ilvl, it.baseId, state.ceSource, it);
     const noTier = isNoTier(it.target);
     const cap = modCap(it);
     const nPre = it.mods.filter(function(m){ return m.type === "prefix"; }).length;
     const nSuf = it.mods.filter(function(m){ return m.type === "suffix"; }).length;
 
     let html = '<div class="wb-head"><h3>自定义编辑<small>CUSTOM EDIT</small></h3><p>在<b>当前装备与物品等级允许的范围</b>内改写词缀、符文插槽与基底属性：词缀只能从当前底材对应真实词缀池里、物等已解锁的词缀与阶级中选择，数值限制在该阶级区间；插槽数量可在 0–理论最大孔数之间自定义；基底属性以底材原值为基准，下限 50%、上限随物等提高（原值 × (1 + 物等/100)）。</p></div>';
+
+    /* ---- 词缀来源 ---- */
+    html += '<div class="ce-srcbar"><span class="ce-lbl">词缀来源</span><select class="ce-sel" id="ceSource" aria-label="词缀来源">' +
+      srcs.map(function(x){ return '<option value="' + escAttr(x.id) + '"' + (x.id === state.ceSource ? ' selected' : '') + '>' + escAttr(x.label) + '（' + x.n + ' 条）</option>'; }).join("") +
+      '</select><span class="ce-hint">' + (state.ceSource === "normal" ? '与工艺台共用同一套物等门槛与词缀池' : '编年史特殊来源池；可在此对照 / 添加实验，常规混沌 / 崇高不会随机到') + '</span></div>';
 
     /* ---- 词缀列表 ---- */
     html += '<div class="ce-sec"><div class="ce-sec-title"><span>词缀 · 前缀 ' + nPre + '/' + cap + ' · 后缀 ' + nSuf + '/' + cap + '</span><span>物等 ' + (it.ilvl == null ? "—" : it.ilvl) + ' · 最高 T' + (pool.bestTier != null ? pool.bestTier : "—") + '</span></div>';
@@ -4924,7 +5112,7 @@
     const cur = list[0];
     const curTiers = cur.tiers.slice().sort(function(a, b){ return a.tier - b.tier; });
     const pickTier = curTiers[curTiers.length - 1];
-    state.editMod = {kind:"add", type:type, index:null, tmpl:cur.def.t, tier:pickTier.tier, values:pickTier.r.map(function(r){ return r[0]; })};
+    state.editMod = {kind:"add", type:type, index:null, tmpl:cur.def.t, tier:pickTier.tier, values:pickTier.r.map(function(r){ return r[0]; }), source:state.ceSource || "normal"};
     renderCustomPane();
   }
   function startEditMod(i){
@@ -4932,6 +5120,8 @@
     const m = it.mods[i];
     if(!m) return;
     if(m.fractured || m.forgemark || m.unrevealed || m.essence || m.crafted){ log("自定义词缀：这条词缀被锁定，无法编辑", "warn"); return; }
+    const src = m.desecrated ? "desecrated" : (m.srcPool || "normal");
+    state.ceSource = ceSourcesFor(it).some(function(x){ return x.id === src; }) ? src : "normal";
     const list = cePoolList(it, m.type);
     const cur = list.filter(function(x){ return x.def.t === m.tmpl; })[0];
     if(!cur){
@@ -4942,7 +5132,7 @@
     if(tr && vals.length !== tr.r.length){
       vals = tr.r.map(function(rg, k){ return (m.values && m.values[k] != null) ? m.values[k] : rg[0]; });
     }
-    state.editMod = {kind:"edit", type:m.type, index:i, tmpl:m.tmpl, tier:m.tier || 1, values: vals.length ? vals : null};
+    state.editMod = {kind:"edit", type:m.type, index:i, tmpl:m.tmpl, tier:m.tier || 1, values: vals.length ? vals : null, source:state.ceSource};
     renderCustomPane();
   }
   function applyModEdit(){
@@ -4970,20 +5160,23 @@
     });
     const text = fillTemplate(cur.def.t, vals, ranges);
     const composite = vals.length > 1;
+    const src = e.source || state.ceSource || "normal";
+    const isDesec = src === "desecrated";
     const fields = {
       tier: tierObj.tier, value: vals.length ? vals[0] : null, min: ranges.length ? ranges[0][0] : null, max: ranges.length ? ranges[0][1] : null,
       values: vals, ranges: ranges,
       value2: composite ? vals[1] : null,
       min2: composite ? ranges[1][0] : null,
       max2: composite ? ranges[1][1] : null,
-      composite: composite, group: newGroup, tmpl: cur.def.t
+      composite: composite, group: newGroup, tmpl: cur.def.t, srcPool: src, desecrated: isDesec
     };
+    const shownText = (isDesec ? "亵渎：" : "") + text;
     if(e.kind === "add"){
       const snapBefore = pushHistory("自定义 · 添加词缀");
-      const m = Object.assign({id:++MOD_ID, type:e.type, text:text}, fields);
+      const m = Object.assign({id:++MOD_ID, type:e.type, text:shownText}, fields);
       it.mods.push(m);
       state.editMod = null;
-      log("自定义词缀：添加 " + (e.type === "prefix" ? "前缀" : "后缀") + " T" + tierObj.tier + "「" + text + "」", "ok", diffState(snapBefore, currentSnap()));
+      log("自定义词缀" + (src !== "normal" ? "（" + ceSourceLabel(src) + "）" : "") + "：添加 " + (e.type === "prefix" ? "前缀" : "后缀") + " T" + tierObj.tier + "「" + shownText + "」", "ok", diffState(snapBefore, currentSnap()));
       renderItem({add:[m]});
       renderWorkbench();
     } else {
@@ -4991,10 +5184,10 @@
       if(!m || m.fractured || m.forgemark || m.unrevealed || m.essence || m.crafted){ log("自定义词缀：这条词缀被锁定，无法编辑", "warn"); return; }
       const snapBefore = pushHistory("自定义 · 修改词缀");
       Object.assign(m, fields);
-      m.text = (m.desecrated ? "亵渎：" : "") + text;
+      m.text = shownText;
       m.type = e.type;
       state.editMod = null;
-      log("自定义词缀：修改为 T" + e.tier + "「" + text + "」", "ok", diffState(snapBefore, currentSnap()));
+      log("自定义词缀" + (src !== "normal" ? "（" + ceSourceLabel(src) + "）" : "") + "：修改为 T" + e.tier + "「" + shownText + "」", "ok", diffState(snapBefore, currentSnap()));
       renderItem({add:[m]});
       renderWorkbench();
     }
@@ -5388,7 +5581,8 @@
           const vals = ranges.map(function(rg){ return rollRange(rg[0], rg[1]); });
           const text = fillTemplate(c.t, vals, ranges);
           it.implicits = it.implicits || [];
-          it.implicits.push({text: text, cur: vals.length ? vals[0] : null, corrupted: true});
+          it.implicits.push({text: text, cur: vals.length ? vals[0] : null, corrupted: true,
+            tmpl: c.t, group: c.g, ranges: ranges, values: vals});
           return "获得腐化附魔「" + text + "」";
         },
         function(){
@@ -5424,6 +5618,7 @@
   function setTarget(target){
     cancelPending();
     state.bpOpen = false; state.bpQuery = ""; state.bpSub = "all"; state.bpMode = "base";
+    state.ceSource = "normal"; state.editMod = null;
     const prev = state.item;
     // 切换目标时保留已选的稀有度（普通 / 魔法 / 稀有），方便先选稀有度再选装备
     let keep = "normal";
@@ -5444,6 +5639,7 @@
   function setBase(baseId){
     cancelPending();
     state.bpOpen = false; state.bpQuery = ""; state.bpSub = "all"; state.bpMode = "base";
+    state.ceSource = "normal"; state.editMod = null;
     const prev = state.item;
     let keep = "normal";
     if(prev && state.target !== "gem" && (prev.rarity === "magic" || prev.rarity === "rare")) keep = prev.rarity;
@@ -5514,6 +5710,7 @@
 
   function resetItem(){
     cancelPending();
+    state.ceSource = "normal"; state.editMod = null;
     state.omen = null;
     state.foreseen = null;
     state.clone = null;
@@ -6129,7 +6326,7 @@
       "它只管一件事：<b>能 roll 出哪些词缀、这些词缀能到多高的 T 阶</b>。游戏里每条词缀的每个 T 阶都有自己的物等门槛，用通货新生成词缀时只会从 <b>ilvl ≥ 门槛</b> 的组合里随机；物等不够，再点多少混沌石也出不了 T1。<br><br>" +
       "本页按真实词缀表还原这一点：每条词缀的每个阶级都有自己的物等门槛 lv，roll 词缀时只从 <b>lv ≤ 物品等级</b> 的 (词缀, 阶级) 候选中按权重 w 加权随机。例如胸甲「+10–19 生命上限」物等 1 解锁（T13），「+200–214 生命上限」要物等 80（T1）；单手剑「物理伤害提高 40–49%」物等 1 解锁（T8），「170–179%」要物等 82（T1）。拖上面的滑动条就能看到「词缀池 X/Y 条 · 最高 T? · 下一档」实时变化。<br><br>" +
       "注意它<b>只影响新生成的词缀</b>：调低物等不会把已有词缀降级或删掉；<b>隐含词缀、传奇固定词缀、品质、腐化结果</b>都不吃物等，词缀名额（魔法 1+1 / 稀有 3+3）也和物等无关。所以追顶级数值得先挑高物等底材再投入通货，顺序反了就白点。<br><br><b>例外</b>：镶嵌天赋树的珠宝词缀不走这套门槛，等级列全是 1、只有一档，本页「珠宝」目标因此隐藏滑动条并恒记 T1。"},
-    "词缀池": {en:"Modifier Pool", rel:["物品等级","词缀","前缀","后缀","词缀组"], body:"某类装备能随机到的所有基础词缀的集合，按<b>具体装备类型</b>（如胸甲 str_dex、单手剑、法杖、戒指）与<b>前缀 / 后缀</b>分开，数据取自 poe2.site 基础词缀表。每条词缀带真实词缀组与多个阶级；每次用通货 roll 时，先按物等过滤掉门槛 lv 高于物品等级的阶级，再排除装备上已占用的词缀组，最后按阶级权重 w 加权随机并 roll 数值区间。物等不足的阶级根本不进池子，这也是高物等底材更值钱的原因。天赋树珠宝是例外：词缀不按物等分阶，只有一档。"},
+    "词缀池": {en:"Modifier Pool", rel:["物品等级","词缀","前缀","后缀","词缀组"], body:"某类装备能随机到的所有基础词缀的集合，按<b>具体装备类型</b>（如胸甲 str_dex、单手剑、法杖、戒指）与<b>前缀 / 后缀</b>分开，数据取自流亡2编年史（poe2db）各类型页的 ModsView。每条词缀带真实词缀组与多个阶级；每次用通货 roll 时，先按物等过滤掉门槛 lv 高于物品等级的阶级，再排除装备上已占用的词缀组，最后按阶级权重 w 加权随机并 roll 数值区间。物等不足的阶级根本不进池子，这也是高物等底材更值钱的原因。除基础池外还有特殊来源池：亵渎（深渊骨 / 灵魂之井）、腐化附魔（瓦尔宝珠）、鲜血印记（重铸台）、液化情感（珠宝）、起源之树（戒指 / 腰带 / 项链）与特殊灵核启用的额外池。天赋树珠宝是例外：词缀不按物等分阶，只有一档。"},
     "品质": {en:"Quality", long:true, rel:["催化剂","军用武器","物品等级"], body:"装备的 0%–20% 加成（部分通货可突破到 30%）。武器品质提高物理伤害，护甲品质提高防御，药剂 / 宝石品质强化其效果；每类装备只能用对应的品质通货提升。<br><br><b>单颗提升量按物品等级递减</b>：国服与 poe2wiki 都写明「物品等级 1 的装备，一个通货可提升 5% 品质；物品等级越高，提升幅度越低」，<b>不是</b> PoE1 那套按稀有度给的 5 / 2 / 1。所以低级白装几颗就能打满 20%，高物等底材要点很多颗；传奇物品固定 +1%。唯一例外是<b>宝石匠的棱镜</b>，对技能宝石恒定 +5%／颗。<br><br>本页用 5 / 4 / 3 / 2 / 1 五档近似演示（物等 1、10、20、40、60 分界），日志里会写出本次提升量和依据；游戏内没有公开精确公式，具体数值以国服客户端为准。把物等滑动条拉低，就能看到同一颗磨刀石给的品质变多。"},
     "技能宝石": {en:"Skill Gem", long:true, rel:["品质","辅助插槽","未切割的技能宝石"], body:"PoE2 里角色的主动技能不是从地上捡的，而是用<b>未切割的技能宝石</b>铭刻出来的，共 20 个阶级。它有三条独立的成长线：<b>等级</b>（未切割宝石升级）、<b>品质</b>（宝石匠的棱镜，恒定 +5%／颗）、<b>辅助插槽</b>（低等 / 高等 / 完美工匠石设为 3 / 4 / 5 个）。<br><br>品质效果随技能而变，通常改善伤害、范围或异常状态；<b>辅助宝石不能加品质</b>。瓦尔宝珠腐化技能宝石可能提升或降低等级 / 品质 / 插槽数，品质还能突破 20% 上限到 23%；结晶腐化则专门改造已腐化的技能宝石。<br><br>注意与「珠宝」区分：镶嵌在天赋树插槽里的红玉 / 蓝玉等是珠宝（Jewel），不吃品质通货；技能宝石（Skill Gem）走的是上面这套独立规则。"},
     "未切割的技能宝石": {en:"Uncut Skill Gem", rel:["技能宝石","辅助插槽"], body:"一类<b>基础物品</b>，右键铭刻一颗技能宝石，或把已有技能宝石升级到它对应的阶级。技能宝石没有其他获取途径，所以收集未切割宝石是提升技能等级的唯一方式。另有未切割的辅助宝石（5 阶）与未切割的精魂宝石（最低 4 阶）两条支线。"},
@@ -6816,6 +7013,7 @@
     if(dockEl) dockEl.addEventListener("change", function(e){
       const el = e.target;
       if(el.id === "runeFamily"){ state.runeFamily = el.value; renderDock(); return; }
+      if(el.id === "ceSource"){ state.ceSource = el.value; state.editMod = null; renderCustomPane(); return; }
       if(state.editMod){
         if(el.id === "ceTmpl"){
           state.editMod.tmpl = el.value;
@@ -6899,7 +7097,7 @@
         const snapBefore = pushHistory("调整物品等级");
         it.ilvl = v;
         renderAll();
-        const p = poolFor(state.target, v, it.baseId);
+        const p = poolFor(state.target, v, it.baseId, null, it);
         log("物品等级设为 " + v + " · 可用词缀 " + p.unlocked + "/" + p.total + " 条 · 最高可出 T" + (p.bestTier != null ? p.bestTier : "—"), "info",
           diffState(snapBefore, currentSnap()));
       });
