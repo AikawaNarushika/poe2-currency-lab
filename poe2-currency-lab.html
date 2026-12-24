@@ -433,15 +433,50 @@
 
   /* ---------- Dock ---------- */
   .dock{padding:18px 20px 20px;display:flex;flex-direction:column;min-height:540px}
-  .dock-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:14px}
+  .dock-tabs{display:flex;gap:4px;flex-wrap:wrap;margin-bottom:12px}
   .dtab{
-    font-size:10.5px;letter-spacing:.1em;color:var(--muted);padding:5px 10px;
-    border:1px solid var(--rule);transition:.2s;
+    font-size:9.5px;letter-spacing:.02em;color:var(--muted);padding:4px 7px;
+    border:1px solid var(--rule);transition:.2s;white-space:nowrap;
   }
   .dtab:hover{color:var(--ink)}
   .dtab.active{color:var(--accent);border-color:rgba(201,164,92,.55);background:rgba(201,164,92,.07)}
   .dock-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;align-content:start}
   .dock-grid.rune-grid{max-height:356px;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:#4a4130 transparent}
+  .dock-search{position:relative;display:flex;align-items:center;gap:7px;margin-bottom:12px}
+  .dock-search svg{width:14px;height:14px;flex:0 0 auto;color:#7d7360}
+  .dock-search input{flex:1;min-width:0;background:#14110c;border:1px solid #2b251c;color:#d5cbb7;padding:7px 28px 7px 10px;font-size:11px;font-family:inherit;letter-spacing:.02em;transition:.18s}
+  .dock-search input:focus{outline:none;border-color:rgba(201,164,92,.6);background:#18140e}
+  .dock-search input::placeholder{color:#6c6353}
+  .dock-search input::-webkit-search-cancel-button,.pick-search input::-webkit-search-cancel-button{-webkit-appearance:none;display:none}
+  .dock-search-clear{position:absolute;right:6px;top:50%;transform:translateY(-50%);width:20px;height:20px;display:grid;place-items:center;color:#8a7c60;font-size:14px;line-height:1;border:0;background:transparent}
+  .dock-search-clear:hover{color:var(--accent)}
+  .dock-search-clear[hidden]{display:none}
+  .pick-search{position:relative;display:flex;align-items:center;margin-bottom:8px}
+  .pick-search[hidden]{display:none}
+  .pick-search input{flex:1;min-width:0;background:#14110c;border:1px solid #2b251c;color:#d5cbb7;padding:5px 24px 5px 9px;font-size:10.5px;font-family:inherit}
+  .pick-search input:focus{outline:none;border-color:rgba(201,164,92,.6)}
+  .pick-search input::placeholder{color:#6c6353}
+  .pick-search .pick-clear{position:absolute;right:4px;top:50%;transform:translateY(-50%);width:18px;height:18px;display:grid;place-items:center;color:#8a7c60;font-size:13px;background:transparent;border:0}
+  .pick-clear:hover{color:var(--accent)}
+  .pick-clear[hidden]{display:none}
+  .pick-count{font-size:10px;color:#807663;font-family:var(--mono);letter-spacing:.04em}
+  .pick-count b{color:var(--accent);font-weight:500}
+  .dock-grid.ess-grid{grid-template-columns:repeat(2,minmax(0,1fr));max-height:390px;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:#4a4130 transparent}
+  .cur-btn.ess-btn{align-items:flex-start;min-height:54px}
+  .ess-txt{display:flex;flex-direction:column;gap:3px;min-width:0}
+  .ess-txt .cur-btn-name{font-size:11px;color:#e0d5bf}
+  .ess-eff{font-style:normal;font-size:9.5px;line-height:1.45;color:#9a8f7b;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .mini-orb .rt-badge.et-lesser{background:#8fa6b8}
+  .mini-orb .rt-badge.et-base{background:#c9a45c}
+  .mini-orb .rt-badge.et-greater{background:#7fc8a4}
+  .mini-orb .rt-badge.et-perfect{background:#f0d27a;box-shadow:0 0 6px rgba(240,210,122,.55)}
+  .mini-orb .rt-badge.et-corrupt{background:#e07a4f;color:#1a0f08;box-shadow:0 0 6px rgba(224,122,79,.5)}
+  .dock-grid.search-grid{grid-template-columns:1fr;max-height:420px;overflow-y:auto;padding-right:4px;scrollbar-width:thin;scrollbar-color:#4a4130 transparent}
+  .cur-btn.search-btn{min-height:48px;align-items:flex-start}
+  .sb-txt{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+  .sb-txt b{font-size:11.5px;font-weight:500;color:#e5dbc6;letter-spacing:.02em}
+  .sb-txt em{font-style:normal;font-size:9.5px;color:#9a8f7b;line-height:1.45;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+  .sb-cat{flex:0 0 auto;font-size:8.5px;letter-spacing:.08em;color:#a08c63;border:1px solid #3a3123;padding:1px 5px;margin-top:2px}
   .rune-bar{display:flex;flex-direction:column;gap:7px;margin-bottom:10px}
   .rune-bar[hidden]{display:none}
   .rune-tiers{display:flex;gap:5px;flex-wrap:wrap}
@@ -964,7 +999,7 @@
 
     <div class="stats">
       <div class="stat"><b>94</b>通货条目</div>
-      <div class="stat"><b>19</b>种精髓</div>
+      <div class="stat"><b>82</b>颗精华（25 系列）</div>
       <div class="stat"><b>15</b>种深渊骨</div>
       <div class="stat"><b>13</b>种催化剂</div>
     </div>
@@ -1093,17 +1128,28 @@
 
         <div class="dock">
           <div class="ops-pane active" data-ops="craft">
+          <div class="dock-search" id="dockSearchWrap" role="search">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m15.5 15.5 5 5"/></svg>
+            <input id="dockSearch" type="search" placeholder="检索通货 / 精华 / 符文：如 混沌石、身躯精华、钢铁…" autocomplete="off" spellcheck="false" aria-label="检索当前目标可用的通货">
+            <button type="button" class="dock-search-clear" id="dockSearchClear" hidden aria-label="清空检索">×</button>
+          </div>
           <div class="dock-tabs" id="dockTabs">
             <button class="dtab active" data-tab="orb">基础宝珠</button>
-            <button class="dtab" data-tab="tiered">高级 / 完美</button>
+            <button class="dtab" data-tab="tiered">高级/完美</button>
             <button class="dtab" data-tab="gem">技能宝石</button>
             <button class="dtab" data-tab="forgemark">熔炉印记</button>
             <button class="dtab" data-tab="quality">品质</button>
             <button class="dtab" data-tab="rune">符文</button>
+            <button class="dtab" data-tab="essence">精华</button>
             <button class="dtab" data-tab="craft">工艺材料</button>
-            <button class="dtab" data-tab="key">终局 / 其他</button>
+            <button class="dtab" data-tab="key">终局/其他</button>
+          </div>
+          <div class="pick-search" id="pickSearch" hidden>
+            <input id="pickQuery" type="search" placeholder="筛选当前列表…" autocomplete="off" spellcheck="false" aria-label="筛选当前分类">
+            <button type="button" class="pick-clear" id="pickClear" hidden aria-label="清空筛选">×</button>
           </div>
           <div class="rune-bar" id="runeBar" hidden></div>
+          <div class="rune-bar" id="essenceBar" hidden></div>
           <div class="dock-grid" id="dockGrid"></div>
           <div class="dock-hint" id="dockHint">悬停查看说明。点击通货即可作用于左侧物品。</div>
           </div>
@@ -1144,7 +1190,7 @@
         <button class="fbtn" data-filter="gemitem">技能宝石</button>
         <button class="fbtn" data-filter="forgemark">熔炉印记</button>
         <button class="fbtn" data-filter="quality">品质</button>
-        <button class="fbtn" data-filter="essence">精髓</button>
+        <button class="fbtn" data-filter="essence">精华</button>
         <button class="fbtn" data-filter="omen">预兆</button>
         <button class="fbtn" data-filter="rune">符文核心</button>
         <button class="fbtn" data-filter="emotion">液化情感</button>
@@ -1198,7 +1244,7 @@
           <li><b>同组唯一</b>：每个词缀组全装备只能出现一条（见下方「词缀组与复合词缀」）；生成新词缀时会排除已占用的词缀组。</li>
           <li><b>数值变量</b>：复合词缀的每个数值变量都在该阶级的 [min, max] 内独立 roll，小数区间保留同样精度（如暴击几率 +1.01–1.50%）。</li>
         </ul>
-        <p>物等<b>只影响新生成的词缀</b>：蜕变、增幅、富豪、崇高、混沌、精髓等 roll 词缀时才会查池子。调低物等不会把已有词缀降级或删掉；隐含词缀、传奇固定词缀、品质与腐化结果都不吃物等，词缀名额也与物等无关。面板上的滑动条可把物等设为 1–100，「词缀池 X/Y 条 · 最高 T? · 下一档」会随底材与物等实时变化。</p>
+        <p>物等<b>只影响新生成的词缀</b>：蜕变、增幅、富豪、崇高、混沌、精华等 roll 词缀时才会查池子。调低物等不会把已有词缀降级或删掉；隐含词缀、传奇固定词缀、品质与腐化结果都不吃物等，词缀名额也与物等无关。面板上的滑动条可把物等设为 1–100，「词缀池 X/Y 条 · 最高 T? · 下一档」会随底材与物等实时变化。</p>
         <p><b>特殊池与未收录真实数据的底材</b>：技能宝石仍用本页简化池；<b>天赋树珠宝</b>不按物等分阶，所有词缀恒可用、只有一档 T1（poe2db Jewel Mods 等级全为 1），物等滑动条自动隐藏；液化情感词缀也各自只有一档 T1。药剂 / 咒符、路径石（Waystones_top_tier）、单手剑 / 双手剑 / 单手斧 / 双手斧 / 连枷 / 陷阱均已接入编年史真实池。</p>
       </div>
 
@@ -1229,7 +1275,7 @@
         <div class="steps">
           <div class="step"><span class="step-n">1</span><div><b>选底材与物等</b> · 物品等级决定能出哪些词缀与最高阶<span class="mini"><br>用滑动条确认物等，再看基底与隐含词缀</span></div></div>
           <div class="step"><span class="step-n">2</span><div><b>蜕变 → 增幅</b> · 白装变蓝，检查前两条词缀<span class="mini"><br>词缀不对就换底材，别急着投入</span></div></div>
-          <div class="step"><span class="step-n">3</span><div><b>富豪 / 精髓</b> · 蓝装转黄，补上关键一条<span class="mini"><br>精髓可保证指定词缀</span></div></div>
+          <div class="step"><span class="step-n">3</span><div><b>富豪 / 精华</b> · 蓝装转黄，补上关键一条<span class="mini"><br>精华可保证指定词缀</span></div></div>
           <div class="step"><span class="step-n">4</span><div><b>崇高 → 混沌 / 无效</b> · 补词缀，剥废词缀<span class="mini"><br>配合预兆可定向处理前缀/后缀</span></div></div>
           <div class="step"><span class="step-n">5</span><div><b>破溃 → 神圣 → 瓦尔</b> · 先锁词缀，再调数值，最后腐化<span class="mini"><br>腐化后不可逆，务必最后一步</span></div></div>
         </div>
@@ -1258,26 +1304,24 @@
       </div>
 
       <div class="rule-card">
-        <h3>精髓一览<small>19 ESSENCES</small></h3>
+        <h3>精华一览<small>25 SERIES · 82 ESSENCES</small></h3>
         <div class="table-wrap">
           <table>
-            <thead><tr><th>精髓</th><th>保证词缀方向</th></tr></thead>
+            <thead><tr><th>精华系列</th><th>保证词缀方向（按底材略有差异）</th></tr></thead>
             <tbody>
-              <tr><td>身体 / 心灵</td><td>最大生命 / 最大魔力</td></tr>
-              <tr><td>强化</td><td>护甲、闪避或能量护盾</td></tr>
-              <tr><td>磨损</td><td>物理伤害</td></tr>
-              <tr><td>烈焰 / 冰霜 / 闪电</td><td>对应元素伤害</td></tr>
-              <tr><td>绝缘 / 接地 / 融霜</td><td>火 / 电 / 冰抗性</td></tr>
-              <tr><td>毁灭</td><td>混沌抗性</td></tr>
-              <tr><td>战斗 / 迅捷</td><td>命中 / 攻击速度</td></tr>
-              <tr><td>巫术 / 敏捷</td><td>法术伤害 / 施法速度</td></tr>
-              <tr><td>探寻</td><td>暴击几率</td></tr>
-              <tr><td>统御</td><td>召唤物伤害</td></tr>
-              <tr><td>无限 / 丰饶</td><td>全属性 / 物品稀有度</td></tr>
+              <tr><td>身躯 / 心灵</td><td>最大生命 / 最大魔力</td></tr>
+              <tr><td>强化 / 永恒 / 迅捷 / 魔法 / 命令</td><td>护甲闪避护盾 / 全属性 / 施法速度 / 法术伤害 / 友军伤害</td></tr>
+              <tr><td>磨蚀</td><td>物理伤害</td></tr>
+              <tr><td>烈焰 / 冰霜 / 电光</td><td>对应元素伤害</td></tr>
+              <tr><td>绝缘 / 接地 / 熔解</td><td>火 / 电 / 冰抗性</td></tr>
+              <tr><td>摧灭</td><td>混沌抗性</td></tr>
+              <tr><td>激战 / 急速</td><td>命中 / 攻击速度</td></tr>
+              <tr><td>寻觅 / 丰裕</td><td>暴击 / 物品稀有度</td></tr>
+              <tr><td>腐化：深渊 / 极恐 / 浮夸 / 裂隙 / 谵妄 / 错乱</td><td>特殊腐化词缀（深渊领主的印记、镶嵌增幅、随机核心天赋等）</td></tr>
             </tbody>
           </table>
         </div>
-        <p style="margin-top:10px">同一物品只能有 <b>1 条精髓词缀</b>；完美精髓会先移除 1 条随机词缀再添加保证词缀。</p>
+        <p style="margin-top:10px">前 19 个系列各有 <b>次级 / 普通 / 强效 / 完美</b> 四档，完美档效果通常质变为百分比或特殊机制；另有 6 颗腐化精华。同一物品只能有 <b>1 条精华词缀</b>；同一颗精华用在不同底材上会给出不同词缀，工艺台「精华」页签会按当前底材显示真实效果。</p>
       </div>
 
       <div class="rule-card wide">
@@ -1316,7 +1360,7 @@
           <li><b>不能用于腐化 / 圣化物品</b>：腐化、圣化后的物品无法继续工艺。</li>
           <li><b>重铸后的属性变化</b>：物品会被视为「瓦尔克拉斯征服者」属性物品，名板带特殊图标；该属性取代「亵渎」标记，所以即使已有亵渎词缀，仍可用遗存骨类通货（如遗存颚骨）再加一条亵渎词缀。</li>
           <li><b>鲜血印记</b>：只替换后缀、每件物品最多 1 条，重铸后转为各 Bloodvial 专属的血锻词缀池（终局 75+ 掉落）。</li>
-          <li><b>升阶熔炉印记</b>：不换词缀，而是把标记的词缀 +1 阶（含精髓词缀），可选前缀或后缀；仅第一章 / 第二章产出，且不能用于物等高于 35 的物品。</li>
+          <li><b>升阶熔炉印记</b>：不换词缀，而是把标记的词缀 +1 阶（含精华词缀），可选前缀或后缀；仅第一章 / 第二章产出，且不能用于物等高于 35 的物品。</li>
         </ul>
         <p><b>别和经典 3 换 1 重铸台搞混</b>：同名工作台还有「3 件同类物品合成 1 件新物品」的旧配方，限制是 3 件都已鉴定、同稀有度、同基底、非普通，不能腐化或镜像，传奇必须同名；<b>圣化物品可以参与</b>。输出物品的物等取三件中最低，词缀、插槽、品质全部重 roll 不保留，镶嵌物直接丢失。它和上面的印记重铸是两套不同功能。</p>
         <p>演示说明：在左侧「通货工艺台」的「熔炉印记」页签点材料后，物品卡会高亮所有可标记的词缀（前缀 / 后缀都行），<b>点哪条就换哪条</b>；标好后切到左侧「重铸台」工作台点「重铸」，一次性揭示为分裂词缀，可用撤回退回。基础材料在演示时会自动把底材压到物等 64 以内；手动把物等调到 65+ 再点基础材料会按真实规则报错。印记词缀不参与混沌石 / 无效石的移除，分裂词缀同样被锁定。</p>
@@ -1380,7 +1424,7 @@
           <li><b>阶级</b>：只能选当前物等允许的 T 阶（物等 75+ 才可选 T1，25 以下只能 T4）；珠宝不分阶，恒 T1。</li>
           <li><b>数值</b>：限制在所选 T 阶的区间内（T1 取词缀范围最高 1/4，T4 取最低 1/4），滑块与数字框都会按区间截断。</li>
           <li><b>槽位</b>：前缀 / 后缀各 3 条（魔法 1 / 1）；添加时受上限约束，删除后空出槽位。</li>
-          <li><b>锁定词缀</b>：破溃 / 分裂词缀、熔炉印记、未揭露的亵渎词缀、精髓与工艺词缀不可编辑或删除。</li>
+          <li><b>锁定词缀</b>：破溃 / 分裂词缀、熔炉印记、未揭露的亵渎词缀、精华与工艺词缀不可编辑或删除。</li>
           <li><b>基底属性</b>：以底材原值为基准，下限 50%、上限原值 × (1 + 物等/100)（物等 100 最多 2 倍）；区间型（物理伤害）分别限制并保证最小值 ≤ 最大值。</li>
           <li><b>需求</b>：需求等级限制在 1 ~ 物等，力量 / 敏捷 / 智慧限制 0 ~ 200；没有需求的底材不显示需求编辑。</li>
         </ul>
@@ -1423,7 +1467,7 @@
           <li><span class="src-title">游侠网《流放之路2》通货一览表（国服译名与基础效果）</span><a href="https://3g.ali213.net/gl/html/1687585.html" target="_blank" rel="noopener">https://3g.ali213.net/gl/html/1687585.html</a></li>
           <li><span class="src-title">17173《流放之路2》国服通货百科：从入门到精通</span><a href="https://news.17173.com/content/09122025/141201454.shtml" target="_blank" rel="noopener">https://news.17173.com/content/09122025/141201454.shtml</a></li>
           <li><span class="src-title">PoE2DB · Stackable Currency（1.0 通货效果与堆叠）</span><a href="https://poe2db.tw/Stackable_Currency" target="_blank" rel="noopener">https://poe2db.tw/Stackable_Currency</a></li>
-          <li><span class="src-title">Mobalytics · PoE 2 Essences Guide（19 种精髓与阶级）</span><a href="https://mobalytics.gg/poe-2/guides/essences" target="_blank" rel="noopener">https://mobalytics.gg/poe-2/guides/essences</a></li>
+          <li><span class="src-title">PoE2DB · Essences 词缀表（63 个底材池 · 1475 条保证词缀）与 Mobalytics · PoE 2 Essences Guide</span><a href="https://mobalytics.gg/poe-2/guides/essences" target="_blank" rel="noopener">https://mobalytics.gg/poe-2/guides/essences</a></li>
           <li><span class="src-title">poe.ninja · PoE2 Currency（催化剂、情感、预兆等分类）</span><a href="https://poe.ninja/poe2/economy/runesofaldur/currency" target="_blank" rel="noopener">https://poe.ninja/poe2/economy/runesofaldur/currency</a></li>
           <li><span class="src-title">AllThingsHow · Path of Exile 2 Crafting Guide 1.0</span><a href="https://allthings.how/path-of-exile-2-crafting-guide/" target="_blank" rel="noopener">https://allthings.how/path-of-exile-2-crafting-guide/</a></li>
         </ol>
@@ -1463,7 +1507,7 @@
   /* "jewel" = 戒指 / 项链（饰品）；"treejewel" = 镶嵌天赋树插槽的珠宝 */
   const ALL_TARGETS = EQUIP.concat(["jewel","treejewel","belt","flask","gem","waystone"]);
   const CRAFT_TARGETS = EQUIP.concat(["jewel","treejewel","belt","waystone"]);
-  /* JEWEL_TARGETS 沿用旧名，指能吃深渊骨 / 精髓等工艺材料的目标集合 */
+  /* JEWEL_TARGETS 沿用旧名，指能吃深渊骨 / 精华等工艺材料的目标集合 */
   const JEWEL_TARGETS = EQUIP.concat(["jewel","treejewel","belt"]);
   /* 珠宝词缀不按物等分阶（poe2db「Jewel Mods」等级列全为 1），单独走无阶级模型 */
   const NO_TIER_TARGETS = ["treejewel"];
@@ -2387,14 +2431,91 @@
     return rune.req ? ("需求等级 " + rune.req) : "无等级需求";
   }
 
-  const ESSENCE_QUICK = [
-    {name:"身体精髓", text:"+40 点最大生命", type:"prefix"},
-    {name:"烈焰精髓", text:"附加 8–12 点火焰伤害", type:"prefix"},
-    {name:"冰霜精髓", text:"附加 6–9 点冰霜伤害", type:"prefix"},
-    {name:"闪电精髓", text:"附加 1–15 点闪电伤害", type:"prefix"},
-    {name:"毁灭精髓", text:"+7% 混沌抗性", type:"suffix"},
-    {name:"无限精髓", text:"+10 全属性", type:"suffix"}
-  ];
+  /* ====================== 精华（真实词缀池 data/mods.json → essences） ======================
+     编年史 Essence 页按 63 个底材池收录 1475 条保证词缀；同一颗精华在不同底材池给出不同词缀。
+     共 82 颗完整精华 = 19 个四档系列（次级 / 普通 / 强效 / 完美）+ 6 颗腐化精华。 */
+  const ESSENCE_RAW = MODS_DATA.essences || {};
+  const ESSENCE_TIER_LABEL = {lesser:"次级", base:"普通", greater:"强效", perfect:"完美", corrupt:"腐化"};
+  const ESSENCE_TIER_ORDER = {lesser:0, base:1, greater:2, perfect:3, corrupt:4};
+  const ESSENCE_CORRUPT = {"深渊精华":1, "浮夸精华":1, "极恐精华":1, "谵妄精华":1, "裂隙精华":1, "错乱精华":1};
+  const ESSENCE_ICON = {
+    身躯:"essence_body", 强化:"essence_body", 磨蚀:"essence_body",
+    烈焰:"essence_fire", 绝缘:"essence_fire", 激战:"essence_fire", 急速:"essence_fire", 丰裕:"essence_fire", 寻觅:"essence_fire", 命令:"essence_fire",
+    冰霜:"essence_cold", 熔解:"essence_cold",
+    电光:"essence_lightning", 接地:"essence_lightning", 迅捷:"essence_lightning", 魔法:"essence_lightning",
+    摧灭:"essence_chaos", 心灵:"essence_infinite", 永恒:"essence_life"
+  };
+  const ESSENCE_LIST = [];
+  const ESSENCE_MAP = {};
+  const ESSENCE_FAMILIES = [];
+  (function buildEssenceData(){
+    Object.keys(ESSENCE_RAW).forEach(function(pool){
+      (ESSENCE_RAW[pool] || []).forEach(function(x){
+        let e = ESSENCE_MAP[x.name];
+        if(!e){
+          let tier;
+          if(/^次级/.test(x.name)) tier = "lesser";
+          else if(/^强效/.test(x.name)) tier = "greater";
+          else if(/^完美/.test(x.name)) tier = "perfect";
+          else tier = ESSENCE_CORRUPT[x.name] ? "corrupt" : "base";
+          const family = tier === "corrupt" ? x.name : x.name.replace(/^(次级|强效|完美)/, "");
+          const famShort = family.replace(/精华$/, "");
+          e = {
+            name:x.name, tier:tier, family:family, familyShort:famShort,
+            icon:ESSENCE_ICON[famShort] || (tier === "corrupt" ? "essence_corrupt" : "essence_life"),
+            tone:tier === "corrupt" ? "crimson" : "magenta",
+            pools:[], entries:{}
+          };
+          ESSENCE_MAP[x.name] = e;
+          ESSENCE_LIST.push(e);
+        }
+        if(!e.entries[pool]){ e.entries[pool] = []; e.pools.push(pool); }
+        e.entries[pool].push(x);
+      });
+    });
+    ESSENCE_LIST.sort(function(a,b){
+      return (ESSENCE_TIER_ORDER[a.tier] - ESSENCE_TIER_ORDER[b.tier]) ||
+        a.family.localeCompare(b.family, "zh-Hans-CN") || (a.name.length - b.name.length);
+    });
+    ESSENCE_LIST.forEach(function(e, i){ e.idx = i; e.id = "essence_" + i; });
+    const seen = {};
+    ESSENCE_LIST.forEach(function(e){
+      if(!seen[e.family]){
+        seen[e.family] = {family:e.family, short:e.familyShort, tiers:{}, count:0};
+        ESSENCE_FAMILIES.push(seen[e.family]);
+      }
+      seen[e.family].tiers[e.tier] = 1;
+      seen[e.family].count++;
+    });
+    ESSENCE_FAMILIES.sort(function(a,b){ return a.short.localeCompare(b.short, "zh-Hans-CN"); });
+  })();
+
+  function essencePoolOf(it){ return modPoolKeyFor(it.target, it.baseId); }
+  function essenceEntriesFor(e, it){
+    const pool = it ? essencePoolOf(it) : null;
+    return (pool && e.entries[pool]) ? e.entries[pool] : [];
+  }
+  function essenceFmtRange(rg){ return rg[0] === rg[1] ? String(rg[0]) : (rg[0] + "–" + rg[1]); }
+  function essenceTemplateText(x){
+    const r = x.r || [];
+    return String(x.t).replace(/\{v(\d+)\}/g, function(_, idx){
+      const rg = r[Number(idx) - 1];
+      return rg ? essenceFmtRange(rg) : "";
+    });
+  }
+  function essenceEntryPreview(x, withType){
+    return (withType ? (x.type === "prefix" ? "前缀" : "后缀") + " · " : "") + essenceTemplateText(x);
+  }
+  function essenceEffectFor(e, it){
+    const entries = essenceEntriesFor(e, it);
+    if(!entries.length) return "";
+    const uniq = [];
+    entries.forEach(function(x){
+      const txt = essenceTemplateText(x);
+      if(uniq.indexOf(txt) === -1) uniq.push(txt);
+    });
+    return uniq.join(" / ");
+  }
 
   /* 魔法装备名字：由第一条前缀 / 后缀词缀决定，例如「锋利的短剑·迅捷」 */
   const MAGIC_PRE_WORDS = {
@@ -2462,6 +2583,9 @@
     ceSource:"normal",   /* 自定义编辑的词缀来源：normal / desecrated / bloodmark / liquid / genesis / rune:<cat> */
     filter:"all",
     runeTier:"all", runeFamily:"all",   /* 符文页签：品阶 / 系列筛选 */
+    essTier:"all", essFamily:"all",     /* 精华页签：品阶 / 系列筛选 */
+    pickQuery:"",                       /* 符文 / 精华页签的本地搜索词 */
+    dockQuery:"",                       /* 工艺台通货跨分类检索词 */
     history:[],
     query:"",
     qsIndex:[],
@@ -2796,7 +2920,7 @@
   }
 
   /* ====================== 基底属性结算 ======================
-     以 it.stats 的原始基底值为基准，叠加品质、前缀 / 后缀 / 传奇 / 精髓词缀与已镶嵌符文。
+     以 it.stats 的原始基底值为基准，叠加品质、前缀 / 后缀 / 传奇 / 精华词缀与已镶嵌符文。
      公式： (基底 + 固定加成) × (1 + 品质% + 词缀% + 符文%)；
      百分比来源全部加法叠加；附加点伤先加回基底区间，再吃物理百分比。
      词缀、符文对基底数值的改动会实时显示在物品卡上（悬停可看明细）。 */
@@ -2829,7 +2953,7 @@
       return;
     }
     const kind = m.type === "unique" ? "unique" : "mod";
-    const src = (m.type === "unique" ? "传奇词缀" : (m.essence ? "精髓词缀" : "词缀")) + "「" + txt + "」";
+    const src = (m.type === "unique" ? "传奇词缀" : (m.essence ? "精华词缀" : "词缀")) + "「" + txt + "」";
     function add(key, mode, v, v2){
       if(v == null || isNaN(v)) return;
       if(!v && !v2) return;
@@ -3710,37 +3834,71 @@
     };
   });
 
-  /* 精髓快捷动作 */
-  ESSENCE_QUICK.forEach(function(e,i){
-    ACTIONS["essence_" + i] = {
-      name: e.name, icon:"crystal", tone:"magenta", targets:JEWEL_TARGETS,
-      desc:"保证添加「" + e.text + "」词缀",
-      run: function(it){
-        if(it.rarity !== "magic" && it.rarity !== "rare") return fail("需要魔法或稀有物品（先用蜕变石升级）");
-        if(it.mods.some(function(m){ return m.essence; })) return fail("同一物品只能有 1 条精髓词缀");
-        let removed = null;
-        if(it.rarity === "rare"){
-          const pool = removable(it);
-          if(!pool.length) return fail("没有可替换的词缀");
-          const c = pick(pool);
-          removed = c.m;
-          removeMods(it,[c]);
-        } else {
-          it.rarity = "rare";
-          it.name = rareName(it);
-        }
-        let type = e.type;
-        if(!canAdd(it,type)){
-          type = type === "prefix" ? "suffix" : "prefix";
-        }
-        if(!canAdd(it,type)) return fail("词缀已满，无法加入精髓词缀");
-        const m = {id:++MOD_ID, type:type, tier:1, value:null, text:e.text, essence:true};
-        it.mods.push(m);
-        return ok("保证获得「" + e.text + "」" + (removed ? "，替换了「"+removed.text+"」" : ""),
-          {add:[m], removed: removed ? [removed] : []});
-      }
+  /* 精华动作：全量 82 颗（真实词缀按当前底材池决定）。
+     规则：魔法 → 稀有并保证 1 条词缀；稀有 → 随机移除 1 条可移除词缀后加入保证词缀；
+     同一物品只能有 1 条精华词缀。 */
+  function applyEssence(it, e){
+    if(it.rarity !== "magic" && it.rarity !== "rare") return fail("需要魔法或稀有物品（先用蜕变石把白装变蓝，或先用点金石 / 富豪石）");
+    if(it.mods.some(function(m){ return m.essence; })) return fail("同一物品只能有 1 条精华词缀");
+    const entries = essenceEntriesFor(e, it);
+    if(!entries.length){
+      const b = getBase(it.target, it.baseId);
+      return fail("「" + e.name + "」不适用于当前底材（" + (b ? b.name : TARGETS[it.target].label) + "）");
+    }
+    const wasMagic = it.rarity === "magic";
+    const limit = wasMagic ? 1 : 3;
+    function cnt(t){ return it.mods.filter(function(m){ return m.type === t; }).length; }
+    const ordered = entries.slice().sort(function(a,b){
+      const ca = cnt(a.type) < limit ? 0 : 1;
+      const cb = cnt(b.type) < limit ? 0 : 1;
+      return ca - cb;
+    });
+    const x = ordered[0];
+    const type = (x.type === "suffix") ? "suffix" : "prefix";
+    const removal = [];
+    if(cnt(type) >= limit){
+      const cands = removable(it).filter(function(c){ return c.m.type === type; });
+      if(!cands.length) return fail("该侧词缀已满且全部锁定，无法加入精华词缀");
+      removal.push(pick(cands));
+    } else if(!wasMagic){
+      const all = removable(it);
+      if(!all.length) return fail("没有可移除的词缀，无法使用精华");
+      removal.push(pick(all));
+    }
+    if(removal.length) removeMods(it, removal);
+    if(wasMagic) it.rarity = "rare";
+    const rr = (x.r || []).map(function(rg){ return [rg[0], rg[1]]; });
+    const vals = rr.map(function(rg){ return rollRange(rg[0], rg[1]); });
+    const text = fillTemplate(x.t, vals, rr);
+    const m = {
+      id:++MOD_ID, type:type, tier:1,
+      value: vals.length ? vals[0] : null,
+      min: rr.length ? rr[0][0] : null, max: rr.length ? rr[0][1] : null,
+      values: vals, ranges: rr,
+      value2: vals.length > 1 ? vals[1] : null,
+      min2: rr.length > 1 ? rr[1][0] : null, max2: rr.length > 1 ? rr[1][1] : null,
+      composite: vals.length > 1,
+      group: "essence:" + (x.g || x.t),
+      tmpl: x.t, text: text,
+      essence:true, essenceName: e.name, essenceTier: e.tier
+    };
+    it.mods.push(m);
+    if(wasMagic) it.name = rareName(it);
+    const removed = removal.length ? removal[0].m : null;
+    return ok("保证获得「" + text + "」" + (removed ? "，替换了「" + removed.text + "」" : ""),
+      {add:[m], removed: removal.map(function(c){ return c.m; })});
+  }
+  ESSENCE_LIST.forEach(function(e){
+    ACTIONS[e.id] = {
+      name: e.name, icon: e.icon, tone: e.tone, targets: JEWEL_TARGETS,
+      desc: e.name + " · 保证词缀",
+      essence: e,
+      run: function(it){ return applyEssence(it, e); }
     };
   });
+  /* 图鉴「精华 / 腐化精华」演示入口：选一颗最通用的身躯精华与一颗腐化精华 */
+  const ESSENCE_DEMO_BODY = (ESSENCE_MAP["身躯精华"] || ESSENCE_LIST[0]).id;
+  const ESSENCE_DEMO_CORRUPT = (ESSENCE_MAP["深渊精华"] || ESSENCE_LIST[0]).id;
 
   /* 高级 / 完美宝珠（0.3「第三敕令」加入）：效果与基础版完全相同，
      但生成的词缀有「最低词缀等级」保底，等于提高做装下限，不是新效果。
@@ -3948,10 +4106,12 @@
     forgemark: ["forgemark_crimson_iron","forgemark_sanguine_iron","forgemark_sovereign_iron","forgemark_scarlet_hide","forgemark_incurable_hide","forgemark_undying_hide","forgemark_vermilion_gold","forgemark_auric_gold","forgemark_eternal_gold","forgemark_raw_bloodstone","forgemark_bloodmark","reforge"],
     quality: ["whetstone","scrap","etcher","bauble","prism","catalyst"],
     rune: RUNES.map(function(r){ return "rune_" + r.id; }),
-    craft: ["essence_0","essence_1","essence_2","essence_3","essence_4","essence_5","soulcore","idol","bone","emotion",
+    essence: ESSENCE_LIST.map(function(e){ return e.id; }),
+    craft: ["soulcore","idol","bone","emotion",
             "omen_sin","omen_dex","omen_greater","omen_whittle","omen_erasure_sin","omen_erasure_dex","omen_light","omen_sanctify","omen_amelio"],
     key: ["waystone","breachstone","simulacrum","audience","ultimatum","barya","logbook","tablet","gold"]
   };
+  const DOCK_TAB_LABEL = {orb:"基础宝珠", tiered:"高级 / 完美", gem:"技能宝石", forgemark:"熔炉印记", quality:"品质", rune:"符文", essence:"精华", craft:"工艺材料", key:"终局 / 其他"};
 
   /* 图鉴 / 工艺台图标：全部来自 PoE2DB 官方游戏素材，本地打包在 icons/ 目录 */
   const ICON_MAP = {
@@ -3990,6 +4150,8 @@
   };
   /* 符文动作的图标映射：每颗符文按自己的系列图标显示 */
   RUNES.forEach(function(r){ ICON_MAP["rune_" + r.id] = r.icon; });
+  /* 精华：按系列复用编年史精华图标（身躯 / 烈焰 / 冰霜 / 闪电 / 混沌 / 无限 / 腐化） */
+  ESSENCE_LIST.forEach(function(e){ ICON_MAP[e.id] = e.icon; });
   function iconImg(id, fallback){
     const file = ICON_MAP[id] || fallback;
     return '<img src="icons/' + file + '.webp" alt="" loading="lazy" onerror="this.onerror=null;this.src=\'icons/' + fallback + '.webp\'">';
@@ -4364,7 +4526,7 @@
       if(m.fractured) html += '<span class="badge"><span class="term" data-term="破溃">破溃</span></span>';
       if(m.desecrated && !m.unrevealed) html += '<span class="badge des"><span class="term" data-term="亵渎">亵渎</span></span>';
       if(m.unrevealed) html += '<span class="badge des" style="border-color:rgba(143,216,160,.55);color:#8fd8a0">未揭露</span>';
-      if(m.essence) html += '<span class="badge" style="border-color:rgba(232,201,138,.5);color:#e8c98a"><span class="term" data-term="精髓">精髓</span></span>';
+      if(m.essence) html += '<span class="badge" style="border-color:rgba(232,201,138,.5);color:#e8c98a"><span class="term" data-term="精华">精华</span></span>';
       if(m.forgemark) html += '<span class="badge fm"><span class="term" data-term="熔炉印记">印记</span></span>';
       html += '</div>';
     });
@@ -4448,51 +4610,222 @@
     return '当前底材：<b>' + TARGETS[state.target].label + (b ? ' · ' + b.name : '') + '</b> · 悬停查看说明，点击直接试用。';
   }
 
+  const RUNE_TIER_NAME = {all:"全部品阶", lesser:"次级", base:"普通", greater:"高级", perfect:"完美", ancient:"远古", unique:"特殊 / 传奇"};
+  function runeFamilyLabel(f){ return f ? (f.fullName ? f.fullName : (f.name + "符文")) : ""; }
+  function runeSearchHay(r){
+    const f = RUNE_FAMILY_BY_ID[r.family];
+    const slots = (r.allowedSlots || []).map(function(sl){ return ({martial:"军用武器",caster:"法系武器",armour:"护甲"})[sl] || sl; }).join(" ");
+    return [r.name, runeFamilyLabel(f), RUNE_GROUP_LABEL[r.group] || "", RUNE_TIER_NAME[r.tier] || "", slots, runeSummary(r)].join(" ").toLowerCase();
+  }
+  const RUNE_HAY = {};
+  function runeHay(r){ return RUNE_HAY[r.id] || (RUNE_HAY[r.id] = runeSearchHay(r)); }
+
+  function pickTokens(){ return (state.pickQuery || "").trim().toLowerCase().split(/\s+/).filter(Boolean); }
+  function runeBaseList(){
+    return RUNES.filter(function(r){ return r.allowedSlots.indexOf(state.target) !== -1; });
+  }
+  function runeFiltered(base){
+    const tokens = pickTokens();
+    return base.filter(function(r){
+      if(state.runeTier !== "all" && r.tier !== state.runeTier) return false;
+      if(state.runeFamily !== "all" && r.family !== state.runeFamily) return false;
+      if(!tokens.length) return true;
+      const h = runeHay(r);
+      return tokens.every(function(t){ return h.indexOf(t) !== -1; });
+    });
+  }
   function renderRuneBar(){
     const bar = $("#runeBar");
     if(!bar) return;
     const on = state.tab === "rune";
     bar.hidden = !on;
     if(!on){ bar.innerHTML = ""; return; }
-    const tiers = [["all","全部品阶"],["lesser","次级"],["base","普通"],["greater","高级"],["perfect","完美"],["ancient","远古"],["unique","特殊 / 传奇"]];
+    const base = runeBaseList();
+    const shown = runeFiltered(base).length;
+    const tiers = ["all","lesser","base","greater","perfect","ancient","unique"];
     let html = '<div class="rune-tiers">' + tiers.map(function(t){
-      return '<button type="button" class="rune-chip' + (state.runeTier === t[0] ? " active" : "") + '" data-rune-tier="' + t[0] + '">' + t[1] + '</button>';
+      return '<button type="button" class="rune-chip' + (state.runeTier === t ? " active" : "") + '" data-rune-tier="' + t + '">' + RUNE_TIER_NAME[t] + '</button>';
     }).join("") + '</div>';
     html += '<div class="rune-select-row"><label for="runeFamily">系列</label><select id="runeFamily" class="rune-select">';
-    html += '<option value="all"' + (state.runeFamily === "all" ? " selected" : "") + '>全部系列（' + RUNES.length + ' 颗）</option>';
+    html += '<option value="all"' + (state.runeFamily === "all" ? " selected" : "") + '>全部系列（' + base.length + ' 颗可用）</option>';
     RUNE_GROUP_ORDER.forEach(function(g){
       const fams = RUNE_FAMILIES.filter(function(f){ return f.group === g; });
       if(!fams.length) return;
       html += '<optgroup label="' + RUNE_GROUP_LABEL[g] + '">';
       fams.forEach(function(f){
-        const count = RUNES.filter(function(r){ return r.family === f.id; }).length;
-        const label = f.fullName ? f.fullName : (f.name + "符文");
-        html += '<option value="' + f.id + '"' + (state.runeFamily === f.id ? " selected" : "") + '>' + label + '（' + count + ' 档）</option>';
+        const count = base.filter(function(r){ return r.family === f.id; }).length;
+        html += '<option value="' + f.id + '"' + (state.runeFamily === f.id ? " selected" : "") + '>' + runeFamilyLabel(f) + '（' + count + ' 颗）</option>';
       });
       html += '</optgroup>';
     });
     html += '</select></div>';
+    html += '<div class="pick-count">显示 <b>' + shown + '</b> / ' + base.length + ' 颗可用符文' + (pickTokens().length ? ' · 已按筛选词过滤' : '') + '</div>';
     bar.innerHTML = html;
+  }
+
+  /* ---------- 精华选择器（82 颗真实精华，按当前底材池过滤） ---------- */
+  const ESSENCE_TIER_CHIPS = ["all","lesser","base","greater","perfect","corrupt"];
+  const ESSENCE_TIER_BADGE = {lesser:"次", base:"", greater:"强", perfect:"完", corrupt:"腐"};
+  function essBaseListFor(it){
+    const pool = essencePoolOf(it);
+    if(!pool) return [];
+    return ESSENCE_LIST.filter(function(e){ return e.entries[pool] && e.entries[pool].length; });
+  }
+  function essSearchHay(e, it){
+    return [e.name, e.familyShort + "精华", ESSENCE_TIER_LABEL[e.tier], essenceEffectFor(e, it)].join(" ").toLowerCase();
+  }
+  function essFiltered(base, it){
+    const tokens = pickTokens();
+    return base.filter(function(e){
+      if(state.essTier !== "all" && e.tier !== state.essTier) return false;
+      if(state.essFamily !== "all" && e.family !== state.essFamily) return false;
+      if(!tokens.length) return true;
+      const h = essSearchHay(e, it);
+      return tokens.every(function(t){ return h.indexOf(t) !== -1; });
+    });
+  }
+  function renderEssenceBar(){
+    const bar = $("#essenceBar");
+    if(!bar) return;
+    const on = state.tab === "essence";
+    bar.hidden = !on;
+    if(!on){ bar.innerHTML = ""; return; }
+    const it = state.item;
+    const base = essBaseListFor(it);
+    const shown = essFiltered(base, it).length;
+    let html = '<div class="rune-tiers">' + ESSENCE_TIER_CHIPS.map(function(t){
+      return '<button type="button" class="rune-chip' + (state.essTier === t ? " active" : "") + '" data-ess-tier="' + t + '">' + (t === "all" ? "全部品阶" : ESSENCE_TIER_LABEL[t]) + '</button>';
+    }).join("") + '</div>';
+    html += '<div class="rune-select-row"><label for="essenceFamily">系列</label><select id="essenceFamily" class="rune-select">';
+    const fams = ESSENCE_FAMILIES.filter(function(f){ return base.some(function(e){ return e.family === f.family; }); });
+    html += '<option value="all"' + (state.essFamily === "all" ? " selected" : "") + '>全部系列（' + fams.length + ' 个系列 · ' + base.length + ' 颗可用）</option>';
+    fams.forEach(function(f){
+      const count = base.filter(function(e){ return e.family === f.family; }).length;
+      html += '<option value="' + escAttr(f.family) + '"' + (state.essFamily === f.family ? " selected" : "") + '>' + escAttr(f.short) + '精华（' + count + ' 颗）</option>';
+    });
+    html += '</select></div>';
+    html += '<div class="pick-count">显示 <b>' + shown + '</b> / ' + base.length + ' 颗可用精华 · 全量 ' + ESSENCE_LIST.length + ' 颗' + (pickTokens().length ? ' · 已按筛选词过滤' : '') + '</div>';
+    bar.innerHTML = html;
+  }
+  function essBaseName(){
+    const it = state.item;
+    if(!it) return "";
+    const b = getBase(it.target, it.baseId);
+    return b ? b.name : TARGETS[it.target].label;
+  }
+  function renderEssenceCards(list, grid){
+    grid.innerHTML = list.map(function(e){
+      const eff = essenceEffectFor(e, state.item);
+      const badge = ESSENCE_TIER_BADGE[e.tier];
+      return '<button type="button" class="cur-btn ess-btn" data-id="' + e.id + '" title="' + escAttr(e.name + " · " + eff) + '">' +
+        '<span class="mini-orb ' + e.tone + '">' + iconImg(e.id, "essence_life") + (badge ? '<i class="rt-badge et-badge et-' + e.tier + '">' + badge + '</i>' : '') + '</span>' +
+        '<span class="ess-txt"><b class="cur-btn-name">' + escAttr(e.name) + '</b><em class="ess-eff">' + escAttr(eff) + '</em></span></button>';
+    }).join("");
+  }
+
+  /* ---------- 工艺台通货检索（跨分类，按名称 / 效果 / 系列） ---------- */
+  let DOCK_SEARCH_INDEX = null;
+  function buildDockSearchIndex(){
+    const out = [], seen = {};
+    Object.keys(DOCK_ITEMS).forEach(function(tab){
+      DOCK_ITEMS[tab].forEach(function(id){
+        if(seen[id]) return;
+        const a = ACTIONS[id];
+        if(!a) return;
+        seen[id] = 1;
+        out.push({id:id, tab:tab, a:a});
+      });
+    });
+    DOCK_SEARCH_INDEX = out;
+  }
+  function dockSearchHay(x){
+    const a = x.a;
+    const parts = [a.name, a.desc || "", a.en || "", DOCK_TAB_LABEL[x.tab] || ""];
+    if(a.rune){ parts.push(runeHay(a.rune)); }
+    if(a.essence){
+      parts.push(a.essence.familyShort + "精华", ESSENCE_TIER_LABEL[a.essence.tier], essenceEffectFor(a.essence, state.item));
+    }
+    return parts.join(" ").toLowerCase();
+  }
+  function dockSearchList(q){
+    if(!DOCK_SEARCH_INDEX) buildDockSearchIndex();
+    const tokens = String(q || "").trim().toLowerCase().split(/\s+/).filter(Boolean);
+    if(!tokens.length) return {list:[], off:0};
+    const list = [], off = [];
+    DOCK_SEARCH_INDEX.forEach(function(x){
+      if(x.a.targets.indexOf(state.target) === -1) return;
+      const h = dockSearchHay(x);
+      if(!tokens.every(function(t){ return h.indexOf(t) !== -1; })) return;
+      if(x.a.essence && !essenceEntriesFor(x.a.essence, state.item).length){ off.push(x); return; }
+      list.push(x);
+    });
+    return {list:list, off:off.length};
+  }
+  function renderDockSearchResults(q, grid){
+    const res = dockSearchList(q);
+    const list = res.list;
+    const cap = 80;
+    const shown = list.slice(0, cap);
+    const emptyMsg = res.off
+      ? '没有适用于当前底材「' + escAttr(essBaseName()) + '」的匹配项。<br>另有 <b>' + res.off + '</b> 项匹配但不适用于当前底材；换一个目标或底材再检索。'
+      : '没有找到匹配「' + escAttr(q.trim()) + '」的可用通货。<br>换个关键词（如 精华、符文、混沌、生命），或清空检索回到分类列表。';
+    grid.innerHTML = !list.length
+      ? '<div class="dock-empty">' + emptyMsg + '</div>'
+      : shown.map(function(x){
+          const a = x.a;
+          let summary;
+          if(a.rune) summary = runeSummary(a.rune);
+          else if(a.essence) summary = essenceEffectFor(a.essence, state.item) || a.desc;
+          else summary = a.desc || "";
+          return '<button type="button" class="cur-btn search-btn" data-id="' + x.id + '">' +
+            '<span class="mini-orb ' + (a.rune ? a.rune.tone : (a.tone || "magenta")) + '">' + iconImg(x.id, "transmute") + '</span>' +
+            '<span class="sb-txt"><b>' + escAttr(a.name) + '</b><em>' + escAttr(summary) + '</em></span>' +
+            '<span class="sb-cat">' + (DOCK_TAB_LABEL[x.tab] || "") + '</span></button>';
+        }).join("") + (list.length > cap ? '<div class="dock-empty">匹配 ' + list.length + ' 项，仅显示前 ' + cap + ' 项；继续输入关键词缩小范围。</div>' : "");
+    $("#dockHint").innerHTML = '<b>检索</b> · 找到 ' + list.length + ' 项' + (list.length > cap ? '（显示前 ' + cap + ' 项）' : '') + (res.off ? ' · 另有 ' + res.off + ' 项不适用于当前底材' : '') + ' · 点击直接使用；清空检索回到「' + (DOCK_TAB_LABEL[state.tab] || "当前分类") + '」。';
   }
 
   function renderDock(){
     const grid = $("#dockGrid");
     const isRune = state.tab === "rune";
-    grid.classList.toggle("rune-grid", isRune);
+    const isEss = state.tab === "essence";
+    const q = (state.dockQuery || "").trim();
+    const pickWrap = $("#pickSearch"), pickInput = $("#pickQuery"), pickClear = $("#pickClear");
+    if(pickWrap){
+      pickWrap.hidden = !(isRune || isEss);
+      if(isRune || isEss){
+        if(pickInput){
+          pickInput.placeholder = isRune ? "筛选符文：名称 / 系列 / 效果 / 槽位" : "筛选精华：名称 / 系列 / 效果";
+          if(document.activeElement !== pickInput && pickInput.value !== (state.pickQuery || "")) pickInput.value = state.pickQuery || "";
+        }
+        if(pickClear) pickClear.hidden = !(state.pickQuery);
+      }
+    }
+    const dClear = $("#dockSearchClear");
+    if(dClear) dClear.hidden = !q;
+    grid.classList.remove("rune-grid", "ess-grid", "search-grid");
+    if(q){
+      const rb = $("#runeBar"), eb = $("#essenceBar");
+      if(rb){ rb.hidden = true; rb.innerHTML = ""; }
+      if(eb){ eb.hidden = true; eb.innerHTML = ""; }
+      if(pickWrap) pickWrap.hidden = true;
+      grid.classList.add("search-grid");
+      renderDockSearchResults(q, grid);
+      return;
+    }
     renderRuneBar();
+    renderEssenceBar();
     if(isRune){
+      grid.classList.add("rune-grid");
       if(EQUIP.indexOf(state.target) === -1){
         grid.innerHTML = '<div class="dock-empty">符文只能镶嵌在军用武器、法系武器或护甲上。<br>请先切换左侧目标。</div>';
         $("#dockHint").innerHTML = dockHintDefault();
         return;
       }
-      const list = RUNES.filter(function(r){
-        if(state.runeTier !== "all" && r.tier !== state.runeTier) return false;
-        if(state.runeFamily !== "all" && r.family !== state.runeFamily) return false;
-        return r.allowedSlots.indexOf(state.target) !== -1;
-      });
+      const base = runeBaseList();
+      const list = runeFiltered(base);
       if(!list.length){
-        grid.innerHTML = '<div class="dock-empty">当前筛选条件下没有可用的符文。<br>换一个品阶或系列试试。</div>';
+        grid.innerHTML = '<div class="dock-empty">当前筛选条件下没有可用的符文。<br>换一个品阶、系列或筛选词试试。</div>';
       } else {
         grid.innerHTML = list.map(function(r){
           const badge = RUNE_TIER_BADGE[r.tier] || "";
@@ -4502,6 +4835,22 @@
         }).join("");
       }
       $("#dockHint").innerHTML = '<b>符文</b> · 当前装备：' + escAttr(TARGETS[state.target].label) + '。先用巧匠石开孔，再点符文嵌入；悬停可看它在各类装备上的效果。';
+      return;
+    }
+    if(isEss){
+      grid.classList.add("ess-grid");
+      const base = essBaseListFor(state.item);
+      if(!base.length){
+        grid.innerHTML = '<div class="dock-empty">当前底材没有可用的精华词缀。<br>精华池覆盖大多数装备与饰品部位，换一个底材或目标试试。</div>';
+      } else {
+        const list = essFiltered(base, state.item);
+        if(!list.length){
+          grid.innerHTML = '<div class="dock-empty">当前筛选条件下没有可用的精华。<br>换一个品阶、系列，或清空筛选词试试。</div>';
+        } else {
+          renderEssenceCards(list, grid);
+        }
+      }
+      $("#dockHint").innerHTML = '<b>精华</b> · 当前底材：' + escAttr(essBaseName()) + '。同一物品只能有 1 条精华词缀；对魔法物品使用会把蓝装升为稀有，对稀有物品使用会随机替换 1 条词缀。共收录 ' + ESSENCE_LIST.length + ' 颗真实精华。';
       return;
     }
     const ids = DOCK_ITEMS[state.tab] || [];
@@ -4982,7 +5331,7 @@
     if(!it.mods.length) html += '<div class="ce-empty">暂无词缀，用下面的按钮添加。</div>';
     it.mods.forEach(function(m, i){
       const locked = m.fractured || m.forgemark || m.unrevealed || m.essence || m.crafted;
-      const lockTxt = m.fractured ? "已锁定" : (m.forgemark ? "印记" : (m.unrevealed ? "未揭露" : (m.essence ? "精髓" : "工艺")));
+      const lockTxt = m.fractured ? "已锁定" : (m.forgemark ? "印记" : (m.unrevealed ? "未揭露" : (m.essence ? "精华" : "工艺")));
       html += '<div class="ce-mod">' +
         '<span class="ce-type ' + m.type + '">' + (m.type === "prefix" ? "前缀" : "后缀") + '</span>' +
         '<span class="ce-tier">' + (m.unrevealed ? "?" : (m.tier ? "T" + m.tier : "◆")) + '</span>' +
@@ -5433,7 +5782,7 @@
       if(m.text !== n.text) lines.push({k:"change", html:"重 roll " + diffText(m.text, n.text)});
       if(!m.fractured && n.fractured) lines.push({k:"frac", html:"破溃锁定：" + n.text + "（不再被移除或替换）"});
       if(!m.desecrated && n.desecrated) lines.push({k:"desc", html:"成为亵渎词缀：" + n.text});
-      if(m.essence !== n.essence && n.essence) lines.push({k:"add", html:"精髓词缀：" + n.text});
+      if(m.essence !== n.essence && n.essence) lines.push({k:"add", html:"精华词缀：" + n.text});
     });
     aMods.forEach(function(m){
       if(!bById[m.id]) lines.push({k:"add", html:"新增 " + modLabel(m)});
@@ -5615,8 +5964,15 @@
     }, 2200);
   }
 
+  function resetPickFilters(){
+    state.essTier = "all"; state.essFamily = "all"; state.pickQuery = "";
+    const el = document.getElementById("pickQuery");
+    if(el) el.value = "";
+  }
+
   function setTarget(target){
     cancelPending();
+    resetPickFilters();
     state.bpOpen = false; state.bpQuery = ""; state.bpSub = "all"; state.bpMode = "base";
     state.ceSource = "normal"; state.editMod = null;
     const prev = state.item;
@@ -5638,6 +5994,7 @@
   /* 切换底材：保留当前稀有度（传奇不跨底材，回落到普通） */
   function setBase(baseId){
     cancelPending();
+    resetPickFilters();
     state.bpOpen = false; state.bpQuery = ""; state.bpSub = "all"; state.bpMode = "base";
     state.ceSource = "normal"; state.editMod = null;
     const prev = state.item;
@@ -5658,6 +6015,7 @@
   /* 直接从底材选择器选中某件传奇：切换到底材并套用指定传奇（词缀 / 隐含 / 名称） */
   function setUnique(baseId, uniqName){
     cancelPending();
+    resetPickFilters();
     state.bpOpen = false; state.bpQuery = ""; state.bpSub = "all"; state.bpMode = "base";
     state.omen = null;
     state.foreseen = null;
@@ -5679,6 +6037,7 @@
   function setRarity(r){
     if(state.target === "gem") return;
     cancelPending();
+    resetPickFilters();
     state.omen = null;
     state.foreseen = null;
     state.clone = null;
@@ -5693,6 +6052,7 @@
   /* 从检索结果直接选中某个底材（普通品质） */
   function selectBase(cat, baseId){
     cancelPending();
+    resetPickFilters();
     state.target = cat;
     state.omen = null;
     state.foreseen = null;
@@ -5710,6 +6070,7 @@
 
   function resetItem(){
     cancelPending();
+    resetPickFilters();
     state.ceSource = "normal"; state.editMod = null;
     state.omen = null;
     state.foreseen = null;
@@ -6072,17 +6433,17 @@
      variants:"血肉 · 神经 · 甲壳 · 自适应 · 索弗 · 图尔 · 艾许 · 乌尔-奈托 · 查尤拉 · 掠夺者 · 嘶鸣 · 蛛行 · 凋亡；另有精炼版本",
      use:"先看饰品词缀类型，再选对应催化剂，别用错。"},
 
-    /* --- 精髓 --- */
-    {id:"essence",cat:"essence",icon:"crystal",tone:"magenta",name:"精髓",en:"Essence",action:"essence_0",demoTarget:"martial",
-     desc:"19 种精髓，每种保证 1 条指定词缀；次级 / 普通 / 强效把魔法物品升为稀有，完美精髓替换 1 条随机词缀。同一物品只能有 1 条精髓词缀。",
+    /* --- 精华 --- */
+    {id:"essence",cat:"essence",icon:"crystal",tone:"magenta",name:"精华",en:"Essence",action:ESSENCE_DEMO_BODY,demoTarget:"armour",
+     desc:"全量 82 颗真实精华：19 个四档系列（次级 / 普通 / 强效 / 完美）+ 6 颗腐化精华；每颗精华按底材池保证 1 条指定词缀。对魔法物品使用会升为稀有，对稀有物品使用会随机替换 1 条词缀；同一物品只能有 1 条精华词缀。",
      fx:[["蓝装 2 词缀","magic"],["黄装 + 保证词缀","rare"]],
-     variants:"身体 · 心灵 · 强化 · 磨损 · 烈焰 · 冰霜 · 闪电 · 绝缘 · 接地 · 融霜 · 毁灭 · 战斗 · 迅捷 · 巫术 · 敏捷 · 探寻 · 统御 · 无限 · 丰饶",
-     use:"想稳定拿到某条词缀时使用；先准备词缀干净的魔法底材。"},
-    {id:"corrupted_essence",cat:"essence",icon:"crystal",tone:"crimson",name:"腐化精髓",en:"Corrupted Essence",
-     desc:"6 种腐化精髓：歇斯底里、谵妄、恐惧、疯狂、深渊、裂隙。移除 1 条随机词缀并加入特殊腐化词缀。",
+     variants:"身躯 · 心灵 · 强化 · 永恒 · 绝缘 · 接地 · 熔解 · 摧灭 · 烈焰 · 冰霜 · 电光 · 磨蚀 · 激战 · 急速 · 寻觅 · 丰裕 · 迅捷 · 魔法 · 命令（各 4 档）· 腐化：深渊 · 极恐 · 浮夸 · 裂隙 · 谵妄 · 错乱",
+     use:"在工艺台「精华」页签按品阶 / 系列 / 关键词筛选；卡片直接显示它在当前底材上给出的真实词缀。"},
+    {id:"corrupted_essence",cat:"essence",icon:"crystal",tone:"crimson",name:"腐化精华",en:"Corrupted Essence",action:ESSENCE_DEMO_CORRUPT,demoTarget:"armour",
+     desc:"6 颗腐化精华：深渊、极恐、浮夸、裂隙、谵妄、错乱。和普通精华一样保证 1 条对应词缀，但效果通常带条件或特殊机制；数据取自编年史 Essence 页。",
      fx:[["黄装 -1 词缀","minus"],["+ 腐化词缀","corrupt"]],
-     variants:"歇斯底里 · 谵妄 · 恐惧 · 疯狂 · 深渊 · 裂隙",
-     use:"追求特殊腐化词缀时使用；结果不可控。"},
+     variants:"深渊 · 极恐 · 浮夸 · 裂隙 · 谵妄 · 错乱",
+     use:"追求特殊腐化词缀时使用；结果不可控，先看当前底材对应的确定词缀。"},
 
     /* --- 预兆 --- */
     {id:"omen_sin",cat:"omen",icon:"eye",tone:"violet",name:"左旋剥离预兆",en:"Omen of Sinistral Annulment",action:"omen_sin",
@@ -6307,14 +6668,14 @@
   ];
 
   const CAT_LABELS = {
-    orb:"基础宝珠", tiered:"高级 / 完美", gemitem:"技能宝石", forgemark:"熔炉印记", quality:"品质", essence:"精髓", omen:"预兆", rune:"符文核心",
+    orb:"基础宝珠", tiered:"高级 / 完美", gemitem:"技能宝石", forgemark:"熔炉印记", quality:"品质", essence:"精华", omen:"预兆", rune:"符文核心",
     emotion:"液化情感", bone:"深渊骨", temple:"腐化神庙", league:"赛季材料", key:"终局碎片", misc:"其他"
   };
 
   /* ====================== 术语词典（悬浮解释） ====================== */
   const GLOSSARY = {
     /* —— 做装核心概念 —— */
-    "通货": {en:"Currency", rel:["词缀","品质","预兆"], body:"《流放之路》没有传统金币交易，玩家之间用各种<b>通货</b>以物易物；它们同时是改造装备的材料。本页展示的宝珠、碎片、预兆、精髓等都属于通货。"},
+    "通货": {en:"Currency", rel:["词缀","品质","预兆"], body:"《流放之路》没有传统金币交易，玩家之间用各种<b>通货</b>以物易物；它们同时是改造装备的材料。本页展示的宝珠、碎片、预兆、精华等都属于通货。"},
     "词缀": {en:"Modifier / Affix", rel:["前缀","后缀","T阶"], body:"装备上的一行属性文字，决定这件装备强不强。词缀分为<b>前缀</b>与<b>后缀</b>两类，各有条数上限（魔法 1+1，稀有 3+3）；数值高低由词缀的 <b>T 阶</b>决定。"},
     "前缀": {en:"Prefix", rel:["后缀","词缀"], body:"词缀的两大类之一，多为“增加 / 附加”类效果（伤害、生命、护甲、法术伤害等）。稀有装备最多 3 条前缀，魔法装备最多 1 条。"},
     "后缀": {en:"Suffix", rel:["前缀","词缀"], body:"词缀的另一大类，多为“+数值 / 速度 / 抗性 / 属性”类效果（攻击速度、施法速度、抗性、力量等）。稀有装备最多 3 条后缀，魔法装备最多 1 条。"},
@@ -6331,9 +6692,9 @@
     "技能宝石": {en:"Skill Gem", long:true, rel:["品质","辅助插槽","未切割的技能宝石"], body:"PoE2 里角色的主动技能不是从地上捡的，而是用<b>未切割的技能宝石</b>铭刻出来的，共 20 个阶级。它有三条独立的成长线：<b>等级</b>（未切割宝石升级）、<b>品质</b>（宝石匠的棱镜，恒定 +5%／颗）、<b>辅助插槽</b>（低等 / 高等 / 完美工匠石设为 3 / 4 / 5 个）。<br><br>品质效果随技能而变，通常改善伤害、范围或异常状态；<b>辅助宝石不能加品质</b>。瓦尔宝珠腐化技能宝石可能提升或降低等级 / 品质 / 插槽数，品质还能突破 20% 上限到 23%；结晶腐化则专门改造已腐化的技能宝石。<br><br>注意与「珠宝」区分：镶嵌在天赋树插槽里的红玉 / 蓝玉等是珠宝（Jewel），不吃品质通货；技能宝石（Skill Gem）走的是上面这套独立规则。"},
     "未切割的技能宝石": {en:"Uncut Skill Gem", rel:["技能宝石","辅助插槽"], body:"一类<b>基础物品</b>，右键铭刻一颗技能宝石，或把已有技能宝石升级到它对应的阶级。技能宝石没有其他获取途径，所以收集未切割宝石是提升技能等级的唯一方式。另有未切割的辅助宝石（5 阶）与未切割的精魂宝石（最低 4 阶）两条支线。"},
     "辅助插槽": {en:"Support Gem Socket", rel:["技能宝石","符文插槽"], body:"技能宝石上用来串联辅助宝石的插槽，初始 2 个，由低等 / 高等 / 完美工匠石（Jeweller's Orb）分别设为 3 / 4 / 5 个。它和装备上镶嵌符文的「符文插槽」是两套完全不同的系统：前者由工匠石（Jeweller's Orb）扩张，后者由巧匠石（Artificer's Orb）开孔。"},
-    "熔炉印记": {en:"Forgemark", long:true, rel:["重铸台","分裂词缀","鲜血印记"], body:"1.0「瓦尔克拉斯征服者」联盟的<b>未完成词缀</b>：用赤红之铁 / 猩红之皮 / 赤红之金 / 原生血石等材料，把稀有物品上<b>你手动点选的一条词缀</b>替换成印记；再放进<b>重铸台</b>重铸，印记就会变成该物品正常词缀池里随机的<b>分裂词缀</b>（永久锁定，之后任何通货都改不动）。你只能决定换掉哪条，不能指定换上来什么。<br><br><b>限制</b>：只能用于稀有物品；普通 / 强效 / 完美印记都可以替换<b>前缀或后缀</b>，由你手动点选（游戏内文本只写「你选择的一条词缀」，没有后缀限制）；基础三档只能用于<b>物等 ≤ 64</b> 的物品（原生血石不受限）；已经有分裂词缀的物品不能再加印记；<b>每件物品只能重铸一次</b>，所以要在重铸前一次标好所有想换的后缀。强效印记保证分裂词缀最低词缀等级 35（poe2wiki 记作 Level 30+），完美为 50。<br><br>重铸后的物品属于「瓦尔克拉斯征服者」属性，名板有特殊图标；该属性取代「亵渎」标记，所以仍可用遗存骨类通货再加一条亵渎词缀。<br><br>两种特殊印记：<b>鲜血印记</b>只替换后缀、每件最多 1 条，重铸时转为专属血锻词缀池；<b>升阶熔炉印记</b>不 roll 新词缀，而是把标记词缀升 1 阶（含精髓词缀），可选前缀或后缀，只在第一 / 二章产出且不能用于物等 &gt; 35 的物品。"},
+    "熔炉印记": {en:"Forgemark", long:true, rel:["重铸台","分裂词缀","鲜血印记"], body:"1.0「瓦尔克拉斯征服者」联盟的<b>未完成词缀</b>：用赤红之铁 / 猩红之皮 / 赤红之金 / 原生血石等材料，把稀有物品上<b>你手动点选的一条词缀</b>替换成印记；再放进<b>重铸台</b>重铸，印记就会变成该物品正常词缀池里随机的<b>分裂词缀</b>（永久锁定，之后任何通货都改不动）。你只能决定换掉哪条，不能指定换上来什么。<br><br><b>限制</b>：只能用于稀有物品；普通 / 强效 / 完美印记都可以替换<b>前缀或后缀</b>，由你手动点选（游戏内文本只写「你选择的一条词缀」，没有后缀限制）；基础三档只能用于<b>物等 ≤ 64</b> 的物品（原生血石不受限）；已经有分裂词缀的物品不能再加印记；<b>每件物品只能重铸一次</b>，所以要在重铸前一次标好所有想换的后缀。强效印记保证分裂词缀最低词缀等级 35（poe2wiki 记作 Level 30+），完美为 50。<br><br>重铸后的物品属于「瓦尔克拉斯征服者」属性，名板有特殊图标；该属性取代「亵渎」标记，所以仍可用遗存骨类通货再加一条亵渎词缀。<br><br>两种特殊印记：<b>鲜血印记</b>只替换后缀、每件最多 1 条，重铸时转为专属血锻词缀池；<b>升阶熔炉印记</b>不 roll 新词缀，而是把标记词缀升 1 阶（含精华词缀），可选前缀或后缀，只在第一 / 二章产出且不能用于物等 &gt; 35 的物品。"},
     "重铸台": {en:"Reforging Bench", rel:["熔炉印记","分裂词缀"], body:"完成第一章任务「Forged in Blood」后解锁的工作台，用于揭示熔炉印记：每个印记变成一条随机分裂词缀并锁定，每件物品只能重铸一次。<br><br>同名工作台还有经典的 <b>3 换 1</b> 配方（3 件同类物品合成 1 件新物品）：要求 3 件都已鉴定、同稀有度、同基底、非普通，不能腐化或镜像，传奇必须同名；圣化物品可以参与。输出物等取三件最低，词缀 / 插槽 / 品质全部重 roll 不保留，镶嵌物丢失。别和第三章的「铸造大师工作台」以及旧版重铸台译名搞混。"},
-    "分裂词缀": {en:"Fractured Modifier", rel:["熔炉印记","破溃"], body:"被永久锁定在物品上的词缀，之后混沌石、无效石、精髓等都无法改动或移除。熔炉印记重铸后的产物就是分裂词缀；本页与「破溃宝珠」共用「破溃」标记显示。"},
+    "分裂词缀": {en:"Fractured Modifier", rel:["熔炉印记","破溃"], body:"被永久锁定在物品上的词缀，之后混沌石、无效石、精华等都无法改动或移除。熔炉印记重铸后的产物就是分裂词缀；本页与「破溃宝珠」共用「破溃」标记显示。"},
     "鲜血印记": {en:"Bloodmark", rel:["熔炉印记"], body:"运作方式与熔炉印记相同，但物品重铸时会转化为专属的「血锻词缀」，而不是普通词缀池里的随机词缀。每件物品最多只能有 1 条鲜血印记词缀。"},
     "军用武器": {en:"Martial Weapon", rel:["法系武器","品质"], body:"剑、斧、锤、匕首、爪、矛、连枷、长棍、弓、弩等以武力输出的武器，用<b>磨刀石</b>提升品质。法杖 / 长杖 / 权杖不属于军用武器，它们归为法系武器。"},
     "法系武器": {en:"Caster Weapon", rel:["军用武器","品质"], body:"法杖、长杖、权杖三类。它们吃法术伤害 / 施法速度类词缀，用<b>奥术蚀刻师</b>提升品质，不能用磨刀石。"},
@@ -6360,7 +6721,7 @@
     "破溃": {en:"Fractured", rel:["词缀","预兆"], body:"被<b>破溃宝珠</b>锁定的词缀，会带“破溃”标记。被锁定的词缀不会被混沌石 / 无效石移除或替换，可以围绕它继续做装。"},
     "亵渎": {en:"Desecrated", long:true, rel:["预兆","词缀","灵魂之井"], body:"<b>深渊骨</b>添加的特殊词缀。深渊骨先给稀有物品加一条<b>未揭露</b>的亵渎词缀（占 1 个前缀或后缀槽位），带到第二章的<b>灵魂之井</b>后揭示出三个随机词缀，选 1 个永久保留。同一件装备只能亵渎一次；亵渎不锁定物品，之后仍可用通货修改，也能被移除（光明预兆 + 无效石可精准移除）；亵渎词缀不能被破溃锁定。"},
     "灵魂之井": {en:"Well of Souls", rel:["亵渎","深渊骨"], body:"第二章无光通道尽头的深渊祭坛。把带未揭露亵渎词缀的物品放进去，会给出三个候选词缀让你选一个保留；终局可配合深渊预兆（回响 / 左右旋死灵 / 黑血 / 领主 / 至高）重掷或指定前缀 / 后缀 / Lich 家族。"},
-    "精髓": {en:"Essence", rel:["词缀","稀有"], body:"一类“保底词缀”通货：把魔法装备升为稀有，并保证出现 1 条指定词缀（如身体精髓保证最大生命）。同一物品只能有 1 条精髓词缀。"},
+    "精华": {en:"Essence", rel:["词缀","稀有"], body:"一类“保底词缀”通货：把魔法装备升为稀有，并保证出现 1 条指定词缀（如身体精华保证最大生命）。同一物品只能有 1 条精华词缀。"},
     "预兆": {en:"Omen", rel:["剥离","圣化"], body:"不直接改装备，而是改变“下一次”对应通货结果的消耗品（如左旋剥离预兆让下一次无效石只移除前缀）。预兆只对对应通货生效，用错通货不会消耗它。"},
     "催化剂": {en:"Catalyst", rel:["品质"], body:"用在戒指 / 项链上的品质通货：提升品质的同时，按类型强化某一类词缀（生命、抗性、属性等）。用之前先看饰品走的是哪类词缀。"},
     "天赋树珠宝": {en:"Jewel (Passive Tree)", long:true, rel:["物品等级","词缀池","涂油"], body:
@@ -6563,6 +6924,7 @@
   }
 
   function setDockTab(tab){
+    if(state.tab !== tab){ state.pickQuery = ""; const pq = document.getElementById("pickQuery"); if(pq) pq.value = ""; }
     state.tab = tab;
     document.querySelectorAll("#dockTabs .dtab").forEach(function(b){
       b.classList.toggle("active", b.dataset.tab === tab);
@@ -6583,6 +6945,7 @@
     if(act.special === "waystone") target = "waystone";
     const baseId = forcedBase || (cat && cat.demoBase) || null;
     cancelPending();
+    resetPickFilters();
     state.target = target;
     state.omen = null;
     state.foreseen = null;
@@ -6987,6 +7350,18 @@
       const t = e.target;
       const rt = t.closest("[data-rune-tier]");
       if(rt){ state.runeTier = rt.dataset.runeTier; renderDock(); return; }
+      const et = t.closest("[data-ess-tier]");
+      if(et){ state.essTier = et.dataset.essTier; renderDock(); return; }
+      if(t.closest("#pickClear")){
+        state.pickQuery = "";
+        const pq = $("#pickQuery"); if(pq){ pq.value = ""; pq.focus(); }
+        renderDock(); return;
+      }
+      if(t.closest("#dockSearchClear")){
+        state.dockQuery = "";
+        const ds = $("#dockSearch"); if(ds){ ds.value = ""; ds.focus(); }
+        renderDock(); return;
+      }
       if(t.closest("#wbReforgeBtn")){ useAction("reforge"); return; }
       if(t.closest("#wbForgeBtn")){ doThreeToOne(); return; }
       if(t.closest("#wbSalvageBtn")){ doSalvage(); return; }
@@ -7013,6 +7388,7 @@
     if(dockEl) dockEl.addEventListener("change", function(e){
       const el = e.target;
       if(el.id === "runeFamily"){ state.runeFamily = el.value; renderDock(); return; }
+      if(el.id === "essenceFamily"){ state.essFamily = el.value; renderDock(); return; }
       if(el.id === "ceSource"){ state.ceSource = el.value; state.editMod = null; renderCustomPane(); return; }
       if(state.editMod){
         if(el.id === "ceTmpl"){
@@ -7037,6 +7413,8 @@
     });
     if(dockEl) dockEl.addEventListener("input", function(e){
       const el = e.target;
+      if(el.id === "dockSearch"){ state.dockQuery = el.value; renderDock(); return; }
+      if(el.id === "pickQuery"){ state.pickQuery = el.value; renderDock(); return; }
       if(el.id === "ceSockRange" || el.id === "ceSockNum"){
         const other = document.getElementById(el.id === "ceSockRange" ? "ceSockNum" : "ceSockRange");
         if(other) other.value = el.value;
@@ -7054,6 +7432,24 @@
         if(other) other.value = String(v);
         const pv = document.querySelector("#cePreview");
         if(pv) pv.textContent = cePreviewText();
+      }
+    });
+
+    if(dockEl) dockEl.addEventListener("keydown", function(e){
+      const id = e.target && e.target.id;
+      if(id !== "dockSearch" && id !== "pickQuery") return;
+      if(e.key === "Escape"){
+        e.preventDefault();
+        if(id === "dockSearch"){ state.dockQuery = ""; e.target.value = ""; }
+        else { state.pickQuery = ""; e.target.value = ""; }
+        renderDock();
+        e.target.blur();
+        return;
+      }
+      if(e.key === "Enter" && id === "dockSearch"){
+        e.preventDefault();
+        const first = $("#dockGrid .cur-btn");
+        if(first) first.click();
       }
     });
 
@@ -7195,6 +7591,10 @@
     $("#dockTabs").addEventListener("click", function(e){
       const btn = e.target.closest(".dtab");
       if(!btn) return;
+      if(state.dockQuery){
+        state.dockQuery = "";
+        const ds = $("#dockSearch"); if(ds) ds.value = "";
+      }
       setDockTab(btn.dataset.tab);
       renderDock();
     });
@@ -7203,6 +7603,7 @@
     dockGrid.addEventListener("click", function(e){
       const btn = e.target.closest(".cur-btn");
       if(!btn) return;
+      if((state.dockQuery || "").trim()) setDockTabFor(btn.dataset.id);
       useAction(btn.dataset.id);
     });
     dockGrid.addEventListener("mouseover", function(e){
@@ -7214,6 +7615,16 @@
         const cur = runeEffectOn(a.rune, state.item);
         const curTxt = cur ? ('当前装备：' + cur.lines.join("；")) : ('当前装备不可用（' + runeRequirementText(a.rune) + '）');
         $("#dockHint").innerHTML = '<b>' + a.rune.name + '</b>（' + runeReqText(a.rune) + '）· ' + gloss(curTxt) + '<br>' + gloss(runeSummary(a.rune));
+      } else if(a.essence){
+        const es = a.essence;
+        const entries = essenceEntriesFor(es, state.item);
+        const lines = [];
+        entries.forEach(function(x){
+          const t = (x.type === "prefix" ? "前缀" : "后缀") + " · " + essenceTemplateText(x);
+          if(lines.indexOf(t) === -1) lines.push(t);
+        });
+        const head = '<b>' + escAttr(es.name) + '</b>（' + ESSENCE_TIER_LABEL[es.tier] + ' · ' + escAttr(es.familyShort) + '系列' + (entries[0] && entries[0].reqlvl ? ' · 需求等级 ' + entries[0].reqlvl : '') + '）';
+        $("#dockHint").innerHTML = head + (lines.length ? ' · ' + gloss(lines.join("；")) : '') + '<br>保证 1 条精华词缀；同一物品只能有 1 条。魔法物品会升为稀有，稀有物品会随机替换 1 条词缀。';
       } else {
         $("#dockHint").innerHTML = '<b>' + a.name + '</b> · ' + gloss(a.desc);
       }
