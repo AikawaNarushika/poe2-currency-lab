@@ -2920,9 +2920,11 @@
   }
 
   /* ====================== 基底属性结算 ======================
-     以 it.stats 的原始基底值为基准，叠加品质、前缀 / 后缀 / 传奇 / 精华词缀与已镶嵌符文。
-     公式： (基底 + 固定加成) × (1 + 品质% + 词缀% + 符文%)；
-     百分比来源全部加法叠加；附加点伤先加回基底区间，再吃物理百分比。
+     以 it.stats 的原始基底值为基准，叠加前缀 / 后缀 / 传奇 / 精华词缀与已镶嵌符文，最后乘品质。
+     公式： (基底 + 固定加成) × (1 + 词缀% + 符文% 等提高合计) × (1 + 品质%)；
+     品质是独立乘区（poe2wiki：Quality is multiplicative to affected stats, applied after runes and local modifiers）：
+     护甲 / 闪避 / 能量护盾 / 符文结界、军用武器物理伤害、权杖精魂、药剂回复都按乘法吃品质；
+     其余百分比来源加法叠加；附加点伤先加回基底区间，再吃物理百分比。
      词缀、符文对基底数值的改动会实时显示在物品卡上（悬停可看明细）。 */
   const STAT_ADD_LABEL = {addPhys:"物理伤害", addFire:"火焰伤害", addCold:"冰霜伤害", addLightning:"闪电伤害", addChaos:"混沌伤害"};
   function fmtNum(v, dec){
@@ -3062,12 +3064,13 @@
     function byKey(key, mode){ return contribs.filter(function(c){ return c.key === key && c.mode === mode; }); }
     function sum(list){ return list.reduce(function(a, c){ return a + (c.value || 0); }, 0); }
     function addSum(list){ return list.reduce(function(a, c){ return a + (c.value2 == null ? c.value : c.value2); }, 0); }
-    function incList(key, withQ){
+    function incList(key){
       const out = [];
-      if(withQ && q) out.push({src:"品质", value:q, kind:"quality"});
       byKey(key, "inc").forEach(function(c){ if(c.value) out.push({src:c.src, value:c.value, kind:c.kind}); });
       return out;
     }
+    function qualitySrc(){ return q ? [{src:"品质", value:q, kind:"quality"}] : []; }
+    function qFactor(qVal){ return qVal ? " × (1 + 品质 " + fmtNum(qVal, 1) + "%)" : ""; }
     function srcText(incs, flats){
       const out = [];
       (flats || []).forEach(function(c){ out.push(c.src + " " + signedNum(c.value, 1)); });
@@ -3085,28 +3088,32 @@
       if(isNaN(rawN)){ rows.push({label:label, rawText:raw, text:raw, changed:false}); return; }
       const flats = byKey(key, "flat").filter(function(c){ return c.value; });
       const flat = sum(flats);
-      const incs = incList(key, true);
+      const incs = incList(key);
       const inc = sum(incs);
-      const val = (rawN + flat) * (1 + inc / 100);
+      const val = (rawN + flat) * (1 + inc / 100) * (1 + q / 100);
       const out = fmtNum(val, 1);
-      const changed = (flat !== 0 || inc !== 0) && out !== fmtNum(rawN, 1);
-      const formula = (flat !== 0 ? "(" + fmtNum(rawN, 1) + " + " + fmtNum(flat, 1) + ")" : fmtNum(rawN, 1)) + " × (1 + " + fmtNum(inc, 1) + "%) = " + out;
-      rows.push({label:label, rawText:raw, text:out, changed:changed, title:changed ? titleFor(label, formula, srcText(incs, flats)) : ""});
+      const changed = (flat !== 0 || inc !== 0 || q !== 0) && out !== fmtNum(rawN, 1);
+      const formula = (flat !== 0 ? "(" + fmtNum(rawN, 1) + " + " + fmtNum(flat, 1) + ")" : fmtNum(rawN, 1)) +
+        " × (1 + " + fmtNum(inc, 1) + "%)" + qFactor(q) + " = " + out;
+      rows.push({label:label, rawText:raw, text:out, changed:changed, title:changed ? titleFor(label, formula, srcText(incs.concat(qualitySrc()), flats)) : ""});
     }
     function calcWeaponDamage(label, raw){
       const rg = parseStatRange(raw);
       if(!rg){ rows.push({label:label, rawText:raw, text:raw, changed:false}); return; }
-      const incs = incList("phys", true);
+      const incs = incList("phys");
       const inc = sum(incs);
       const adds = byKey("addPhys", "add");
       const addMin = sum(adds), addMax = addSum(adds);
-      const a = (rg[0] + addMin) * (1 + inc / 100);
-      const b = (rg[1] + addMax) * (1 + inc / 100);
+      /* 品质：军用武器每 1% 品质总增 1% 物理伤害；法杖 / 长杖 / 权杖的品质作用于技能或精魂，不乘物理 */
+      const qPhys = it.target === "martial" ? q : 0;
+      const a = (rg[0] + addMin) * (1 + inc / 100) * (1 + qPhys / 100);
+      const b = (rg[1] + addMax) * (1 + inc / 100) * (1 + qPhys / 100);
       const out = fmtRange(a, b, 2);
-      const changed = (inc !== 0 || adds.length > 0) && out !== raw;
+      const changed = (inc !== 0 || adds.length > 0 || qPhys !== 0) && out !== raw;
       let formula = (addMin || addMax ? "(" + fmtRange(rg[0], rg[1], 2) + " + " + fmtRange(addMin, addMax, 2) + ")" : fmtRange(rg[0], rg[1], 2)) +
-        " × (1 + " + fmtNum(inc, 1) + "%) = " + out;
+        " × (1 + " + fmtNum(inc, 1) + "%)" + qFactor(qPhys) + " = " + out;
       const srcs = srcText(incs, []);
+      if(qPhys) srcs.push("品质 +" + fmtNum(qPhys, 1) + "%");
       adds.forEach(function(c){ srcs.push(c.src + " " + fmtRange(c.value, c.value2 == null ? c.value : c.value2, 2)); });
       rows.push({label:label, rawText:raw, text:out, changed:changed, title:changed ? titleFor(label, formula, srcs) : ""});
     }
@@ -3179,25 +3186,29 @@
       const rawN = parseFloat(raw);
       if(isNaN(rawN)){ rows.push({label:"精魂", rawText:raw, text:raw, changed:false}); return; }
       const fl = byKey("spirit", "flat").filter(function(c){ return c.value; });
-      const flat = sum(fl), incs = incList("spirit", true), inc = sum(incs);
-      const val = (rawN + flat) * (1 + inc / 100);
+      const flat = sum(fl), incs = incList("spirit"), inc = sum(incs);
+      /* 品质：权杖每 1% 品质总增 1% 精魂（法杖 / 法器的品质不加精魂） */
+      const qSpirit = (getBase(it.target, it.baseId).sub || "") === "权杖" ? q : 0;
+      const val = (rawN + flat) * (1 + inc / 100) * (1 + qSpirit / 100);
       const out = fmtNum(val, 1);
-      const changed = (flat !== 0 || inc !== 0) && out !== fmtNum(rawN, 1);
+      const changed = (flat !== 0 || inc !== 0 || qSpirit !== 0) && out !== fmtNum(rawN, 1);
       const formula = (flat !== 0 ? "(" + fmtNum(rawN, 1) + " + " + fmtNum(flat, 1) + ")" : fmtNum(rawN, 1)) +
-        " × (1 + " + fmtNum(inc, 1) + "%) = " + out;
-      rows.push({label:"精魂", rawText:raw, text:out, changed:changed, title:changed ? titleFor("精魂", formula, srcText(incs, fl)) : ""});
+        " × (1 + " + fmtNum(inc, 1) + "%)" + qFactor(qSpirit) + " = " + out;
+      const srcs = srcText(incs, fl);
+      if(qSpirit) srcs.push("品质 +" + fmtNum(qSpirit, 1) + "%");
+      rows.push({label:"精魂", rawText:raw, text:out, changed:changed, title:changed ? titleFor("精魂", formula, srcs) : ""});
     }
     function calcFlask(raw){
       const mm = String(raw).match(/^(.*?)(\d+)(\s*(?:生命|魔力))$/);
       if(!mm){ rows.push({label:"回复", rawText:raw, text:raw, changed:false}); return; }
       const baseN = parseInt(mm[2], 10);
-      const incs = incList("flaskHeal", true);
+      const incs = incList("flaskHeal");
       const inc = sum(incs);
-      const val = Math.round(baseN * (1 + inc / 100));
+      const val = Math.round(baseN * (1 + inc / 100) * (1 + q / 100));
       const out = mm[1] + val + mm[3];
-      const changed = inc !== 0 && val !== baseN;
-      const formula = baseN + " × (1 + " + fmtNum(inc, 1) + "%) = " + val;
-      rows.push({label:"回复", rawText:raw, text:out, changed:changed, title:changed ? titleFor("回复", formula, srcText(incs, [])) : ""});
+      const changed = (inc !== 0 || q !== 0) && val !== baseN;
+      const formula = baseN + " × (1 + " + fmtNum(inc, 1) + "%)" + qFactor(q) + " = " + val;
+      rows.push({label:"回复", rawText:raw, text:out, changed:changed, title:changed ? titleFor("回复", formula, srcText(incs.concat(qualitySrc()), [])) : ""});
     }
 
     const handled = {};
@@ -3206,6 +3217,7 @@
       if(label === "护甲"){ handled[label] = true; return calcDefense(label, raw, "armour"); }
       if(label === "闪避值"){ handled[label] = true; return calcDefense(label, raw, "evasion"); }
       if(label === "能量护盾"){ handled[label] = true; return calcDefense(label, raw, "es"); }
+      if(label === "符文结界"){ handled[label] = true; return calcDefense(label, raw, "runicWard"); }
       if(label === "物理伤害"){ handled[label] = true; return calcWeaponDamage(label, raw); }
       if(label === "暴击率"){ handled[label] = true; return calcCrit(raw); }
       if(label === "每秒攻击次数"){ handled[label] = true; return calcPct(label, raw, "atkSpeed", 2, ""); }
@@ -6688,7 +6700,7 @@
       "本页按真实词缀表还原这一点：每条词缀的每个阶级都有自己的物等门槛 lv，roll 词缀时只从 <b>lv ≤ 物品等级</b> 的 (词缀, 阶级) 候选中按权重 w 加权随机。例如胸甲「+10–19 生命上限」物等 1 解锁（T13），「+200–214 生命上限」要物等 80（T1）；单手剑「物理伤害提高 40–49%」物等 1 解锁（T8），「170–179%」要物等 82（T1）。拖上面的滑动条就能看到「词缀池 X/Y 条 · 最高 T? · 下一档」实时变化。<br><br>" +
       "注意它<b>只影响新生成的词缀</b>：调低物等不会把已有词缀降级或删掉；<b>隐含词缀、传奇固定词缀、品质、腐化结果</b>都不吃物等，词缀名额（魔法 1+1 / 稀有 3+3）也和物等无关。所以追顶级数值得先挑高物等底材再投入通货，顺序反了就白点。<br><br><b>例外</b>：镶嵌天赋树的珠宝词缀不走这套门槛，等级列全是 1、只有一档，本页「珠宝」目标因此隐藏滑动条并恒记 T1。"},
     "词缀池": {en:"Modifier Pool", rel:["物品等级","词缀","前缀","后缀","词缀组"], body:"某类装备能随机到的所有基础词缀的集合，按<b>具体装备类型</b>（如胸甲 str_dex、单手剑、法杖、戒指）与<b>前缀 / 后缀</b>分开，数据取自流亡2编年史（poe2db）各类型页的 ModsView。每条词缀带真实词缀组与多个阶级；每次用通货 roll 时，先按物等过滤掉门槛 lv 高于物品等级的阶级，再排除装备上已占用的词缀组，最后按阶级权重 w 加权随机并 roll 数值区间。物等不足的阶级根本不进池子，这也是高物等底材更值钱的原因。除基础池外还有特殊来源池：亵渎（深渊骨 / 灵魂之井）、腐化附魔（瓦尔宝珠）、鲜血印记（重铸台）、液化情感（珠宝）、起源之树（戒指 / 腰带 / 项链）与特殊灵核启用的额外池。天赋树珠宝是例外：词缀不按物等分阶，只有一档。"},
-    "品质": {en:"Quality", long:true, rel:["催化剂","军用武器","物品等级"], body:"装备的 0%–20% 加成（部分通货可突破到 30%）。武器品质提高物理伤害，护甲品质提高防御，药剂 / 宝石品质强化其效果；每类装备只能用对应的品质通货提升。<br><br><b>单颗提升量按物品等级递减</b>：国服与 poe2wiki 都写明「物品等级 1 的装备，一个通货可提升 5% 品质；物品等级越高，提升幅度越低」，<b>不是</b> PoE1 那套按稀有度给的 5 / 2 / 1。所以低级白装几颗就能打满 20%，高物等底材要点很多颗；传奇物品固定 +1%。唯一例外是<b>宝石匠的棱镜</b>，对技能宝石恒定 +5%／颗。<br><br>本页用 5 / 4 / 3 / 2 / 1 五档近似演示（物等 1、10、20、40、60 分界），日志里会写出本次提升量和依据；游戏内没有公开精确公式，具体数值以国服客户端为准。把物等滑动条拉低，就能看到同一颗磨刀石给的品质变多。"},
+    "品质": {en:"Quality", long:true, rel:["催化剂","军用武器","物品等级"], body:"装备的 0%–20% 加成（部分通货可突破到 30%）。武器品质提高物理伤害，护甲品质提高防御，药剂 / 宝石品质强化其效果；每类装备只能用对应的品质通货提升。<br><br><b>品质独立乘算</b>：按「(基底 + 固定值) × (1 + 词缀 / 符文等提高合计) × (1 + 品质%)」结算，品质在符文与所有局部词缀之后乘上去——例如基底 171 能量护盾、+79 固定能量护盾、+148% 提高、+20% 品质 = (171+79) × 2.48 × 1.2 = 744，而不是把 20% 并入 148% 变成 2.68。护甲 / 闪避 / 能量护盾 / 符文结界吃防具品质；军用武器品质 = 1% 更多物理伤害；权杖品质 = 1% 更多精魂；药剂品质 = 1% 更多回复。<br><br><b>单颗提升量按物品等级递减</b>：国服与 poe2wiki 都写明「物品等级 1 的装备，一个通货可提升 5% 品质；物品等级越高，提升幅度越低」，<b>不是</b> PoE1 那套按稀有度给的 5 / 2 / 1。所以低级白装几颗就能打满 20%，高物等底材要点很多颗；传奇物品固定 +1%。唯一例外是<b>宝石匠的棱镜</b>，对技能宝石恒定 +5%／颗。<br><br>本页用 5 / 4 / 3 / 2 / 1 五档近似演示（物等 1、10、20、40、60 分界），日志里会写出本次提升量和依据；游戏内没有公开精确公式，具体数值以国服客户端为准。把物等滑动条拉低，就能看到同一颗磨刀石给的品质变多。"},
     "技能宝石": {en:"Skill Gem", long:true, rel:["品质","辅助插槽","未切割的技能宝石"], body:"PoE2 里角色的主动技能不是从地上捡的，而是用<b>未切割的技能宝石</b>铭刻出来的，共 20 个阶级。它有三条独立的成长线：<b>等级</b>（未切割宝石升级）、<b>品质</b>（宝石匠的棱镜，恒定 +5%／颗）、<b>辅助插槽</b>（低等 / 高等 / 完美工匠石设为 3 / 4 / 5 个）。<br><br>品质效果随技能而变，通常改善伤害、范围或异常状态；<b>辅助宝石不能加品质</b>。瓦尔宝珠腐化技能宝石可能提升或降低等级 / 品质 / 插槽数，品质还能突破 20% 上限到 23%；结晶腐化则专门改造已腐化的技能宝石。<br><br>注意与「珠宝」区分：镶嵌在天赋树插槽里的红玉 / 蓝玉等是珠宝（Jewel），不吃品质通货；技能宝石（Skill Gem）走的是上面这套独立规则。"},
     "未切割的技能宝石": {en:"Uncut Skill Gem", rel:["技能宝石","辅助插槽"], body:"一类<b>基础物品</b>，右键铭刻一颗技能宝石，或把已有技能宝石升级到它对应的阶级。技能宝石没有其他获取途径，所以收集未切割宝石是提升技能等级的唯一方式。另有未切割的辅助宝石（5 阶）与未切割的精魂宝石（最低 4 阶）两条支线。"},
     "辅助插槽": {en:"Support Gem Socket", rel:["技能宝石","符文插槽"], body:"技能宝石上用来串联辅助宝石的插槽，初始 2 个，由低等 / 高等 / 完美工匠石（Jeweller's Orb）分别设为 3 / 4 / 5 个。它和装备上镶嵌符文的「符文插槽」是两套完全不同的系统：前者由工匠石（Jeweller's Orb）扩张，后者由巧匠石（Artificer's Orb）开孔。"},
