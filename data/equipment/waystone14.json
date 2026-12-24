@@ -9,7 +9,7 @@
     "icon": "base_waystone14",
     "ilvl": 78,
     "order": 1,
-    "modPool": "waystone",
+    "modPool": "Waystones_top_tier",
     "stats": [["怪物等级", "78"], ["物品等级", "78"]],
     "implicits": [{"text": "物品数量 +{v}%", "cur": 12, "min": 5, "max": 20}]
   },

@@ -9,6 +9,7 @@
 """
 import json
 import os
+import re
 import sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -167,6 +168,124 @@ def check_equipment(path, targets):
     return base
 
 
+def check_mods():
+    """校验 data/mods.json 的词缀池结构与 data/runes.json 的基本字段。"""
+    path = os.path.join(DATA, "mods.json")
+    if not os.path.exists(path):
+        return 0
+    try:
+        mods = json.load(open(path, encoding="utf-8"))
+    except Exception as e:  # noqa: BLE001
+        err("data/mods.json", "JSON 解析失败：%s" % e)
+        return 0
+    vph = re.compile(r"\{v\d+\}")
+
+    def check_defs(rel, pool_obj):
+        for key, pool in (pool_obj or {}).items():
+            if not isinstance(pool, dict):
+                err(rel, "%s 必须是对象" % key); continue
+            for pos in ("prefix", "suffix"):
+                for i, d in enumerate(pool.get(pos) or []):
+                    pre = "%s.%s[%d]" % (key, pos, i)
+                    if not isinstance(d, dict): err(rel, pre + " 必须是对象"); continue
+                    t = d.get("t")
+                    if not isinstance(t, str) or not t.strip():
+                        err(rel, pre + " 缺少非空模板 t"); continue
+                    if not isinstance(d.get("g"), str) or not d.get("g"):
+                        err(rel, pre + " 缺少词缀组 g")
+                    tiers = d.get("tiers")
+                    if not isinstance(tiers, list) or not tiers:
+                        err(rel, pre + " 缺少 tiers"); continue
+                    nv = len(vph.findall(t))
+                    seen_lv, seen_tier = set(), set()
+                    for tr in tiers:
+                        if not isinstance(tr, list) or len(tr) != 4:
+                            err(rel, pre + " 的 tier 必须是 [lv, tier, w, ranges]"); continue
+                        lv, tier, w, ranges = tr
+                        if not isinstance(lv, int) or isinstance(lv, bool) or not 1 <= lv <= 100:
+                            err(rel, pre + " 的 lv 必须是 1–100 的整数")
+                        if not isinstance(tier, int) or isinstance(tier, bool) or tier < 1:
+                            err(rel, pre + " 的 tier 必须 >= 1")
+                        if not isinstance(w, (int, float)) or isinstance(w, bool) or w < 0:
+                            err(rel, pre + " 的权重 w 必须是非负数字")
+                        if lv in seen_lv: err(rel, pre + " 存在重复 lv %s" % lv)
+                        if tier in seen_tier: err(rel, pre + " 存在重复 tier T%s" % tier)
+                        seen_lv.add(lv); seen_tier.add(tier)
+                        if not isinstance(ranges, list) or len(ranges) != nv:
+                            err(rel, pre + " 的数值区间个数与模板变量不匹配（%d 个变量）" % nv); continue
+                        for rg in ranges:
+                            if (not isinstance(rg, list) or len(rg) != 2 or
+                                any(not isinstance(x, (int, float)) or isinstance(x, bool) for x in rg) or rg[0] > rg[1]):
+                                err(rel, pre + " 的数值区间非法：%r" % (rg,))
+
+    pools = mods.get("pools") or {}
+    for name in ("pools", "desecrated", "liquid", "bloodmark", "genesis"):
+        check_defs("data/mods.json:" + name, mods.get(name) or {})
+    for cat, obj in (mods.get("runePools") or {}).items():
+        check_defs("data/mods.json:runePools." + cat, obj or {})
+    flat = 0
+    for name in ("corrupted", "essences", "corruption_upgrade"):
+        for key, lst in (mods.get(name) or {}).items():
+            if not isinstance(lst, list):
+                err("data/mods.json:%s.%s" % (name, key), "必须是数组"); continue
+            for i, d in enumerate(lst):
+                flat += 1
+                if not isinstance(d, dict) or not isinstance(d.get("t"), str) or not d.get("t").strip():
+                    err("data/mods.json:%s.%s[%d]" % (name, key, i), "缺少非空模板 t"); continue
+                nv = len(vph.findall(d["t"]))
+                r = d.get("r")
+                if not isinstance(r, list) or len(r) != nv:
+                    err("data/mods.json:%s.%s[%d]" % (name, key, i), "区间个数与模板变量不匹配")
+                if name in ("corrupted", "corruption_upgrade") and (not isinstance(d.get("g"), str) or not d.get("g")):
+                    err("data/mods.json:%s.%s[%d]" % (name, key, i), "缺少词缀组 g")
+    pool_keys = set(pools.keys())
+    for name in ("liquid", "bloodmark", "genesis", "corruption_upgrade"):
+        for k in (mods.get(name) or {}):
+            if k not in pool_keys:
+                err("data/mods.json:" + name, "词缀池键 %s 不在 pools 中" % k)
+    for cat, obj in (mods.get("runePools") or {}).items():
+        for k in (obj or {}):
+            if k not in pool_keys:
+                err("data/mods.json:runePools." + cat, "词缀池键 %s 不在 pools 中" % k)
+
+    # 装备 modPool 必须能在 pools 中找到（gem 走简化回退池，允许例外）
+    eq_dir = os.path.join(DATA, "equipment")
+    if os.path.isdir(eq_dir):
+        for f in sorted(os.listdir(eq_dir)):
+            if not f.endswith(".json"): continue
+            try:
+                b = json.load(open(os.path.join(eq_dir, f), encoding="utf-8")).get("base") or {}
+            except Exception:  # noqa: BLE001
+                continue
+            mp = b.get("modPool")
+            if mp and mp not in pool_keys and mp != "gem":
+                err("data/equipment/" + f, "base.modPool=%r 不在 data/mods.json 的 pools 中" % mp)
+
+    # 符文数据基本字段
+    rpath = os.path.join(DATA, "runes.json")
+    runes_n = 0
+    if os.path.exists(rpath):
+        try:
+            runes = json.load(open(rpath, encoding="utf-8"))
+        except Exception as e:  # noqa: BLE001
+            err("data/runes.json", "JSON 解析失败：%s" % e); runes = []
+        if not isinstance(runes, list):
+            err("data/runes.json", "必须是数组"); runes = []
+        seen = set()
+        for i, r in enumerate(runes):
+            runes_n += 1
+            if not isinstance(r, dict) or not isinstance(r.get("id"), str) or not r.get("id"):
+                err("data/runes.json[%d]" % i, "缺少 id"); continue
+            if r["id"] in seen: err("data/runes.json", "id 重复：%s" % r["id"])
+            seen.add(r["id"])
+            for k in ("name", "icon"):
+                if not isinstance(r.get(k), str) or not r.get(k).strip():
+                    err("data/runes.json[%s]" % r["id"], "%s 必须是非空字符串" % k)
+            if not isinstance(r.get("rules"), list):
+                err("data/runes.json[%s]" % r["id"], "rules 必须是数组")
+    return len(pools), flat, runes_n
+
+
 def main():
     targets_path = os.path.join(DATA, "targets.json")
     targets = load_json(targets_path) if os.path.exists(targets_path) else None
@@ -201,12 +320,17 @@ def main():
             except Exception:  # noqa: BLE001
                 pass
 
+    mod_stats = check_mods()
+
     if errors:
         print("校验失败，共 %d 个问题：" % len(errors))
         for e in errors:
             print("  - " + e)
         sys.exit(1)
-    print("校验通过：%d 件装备（其中 %d 件带传奇）、%d 个目标分类、图标齐全。" % (bases, uniques, len(targets)))
+    extra = ""
+    if mod_stats:
+        extra = "、词缀池 %d 套（含路径石）、腐化/升级/精髓附魔 %d 条、符文 %d 颗" % mod_stats
+    print("校验通过：%d 件装备（其中 %d 件带传奇）、%d 个目标分类、图标齐全%s。" % (bases, uniques, len(targets), extra))
 
 
 if __name__ == "__main__":
