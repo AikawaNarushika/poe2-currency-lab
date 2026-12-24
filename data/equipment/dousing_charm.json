@@ -9,7 +9,7 @@
     "icon": "base_dousingcharm",
     "ilvl": 80,
     "order": 124,
-    "modPool": "flask",
+    "modPool": "Charms",
     "stats": [
       [
         "持续",

@@ -9,7 +9,7 @@
     "icon": "base_gargantuan_life_flask",
     "ilvl": 80,
     "order": 1,
-    "modPool": "flask",
+    "modPool": "Life_Flasks",
     "stats": [["回复", "5 秒内回复 710 生命"], ["充能", "75 上限 · 每次消耗 10"]],
     "req": "等级 40",
     "implicits": []

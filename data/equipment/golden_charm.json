@@ -9,7 +9,7 @@
     "icon": "base_goldencharm",
     "ilvl": 80,
     "order": 127,
-    "modPool": "flask",
+    "modPool": "Charms",
     "stats": [
       [
         "持续",

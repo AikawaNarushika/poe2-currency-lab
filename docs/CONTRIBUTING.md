@@ -87,7 +87,7 @@ poe2-currency-lab.html      # 页面（通过 <script src="data/bundle.js"> 读�
 | `ilvl` | 整数或 `null` | 默认物品等级 1–100；不吃物等的底材（技能宝石 / 珠宝）填 `null` |
 | `order` | 整数 | 同目标内的排序，越小越靠前；新装备填大一点的数排在后面 |
 | `stats` | 数组（可选） | 基底属性，每项 `[标签, 数值字符串]`；区间写 `"6-9"`，百分比写 `"5%"`，带数字的长文本也支持（如药剂回复） |
-| `modPool` | 字符串（可选） | 对应 `data/mods.json` 的词缀池键，如 `One_Hand_Swords` / `Body_Armours_str_dex` / `Rings`；未填或未收录时回退到按 `target` 的简化池（`flask` / `waystone` / `treejewel` / `gem`） |
+| `modPool` | 字符串（可选） | 对应 `data/mods.json` 的词缀池键，如 `One_Hand_Swords` / `Body_Armours_str_dex` / `Rings` / `Diamond` / `Life_Flasks`；未填或未收录时回退到按 `target` 的简化池（目前仅 `waystone` / `gem` 仍使用回退池） |
 | `req` | 字符串（可选） | 需求，如 `"等级 10 · 力量 11 · 敏捷 15"` |
 | `implicits` | 数组（可选） | 隐含词缀。固定文字写 `{"text": "获得技能：招架"}`；可重 roll 的写 `{"text": "…{v}…", "cur": 8, "min": 8, "max": 12}` |
 

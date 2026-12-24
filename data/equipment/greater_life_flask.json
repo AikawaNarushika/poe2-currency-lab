@@ -9,7 +9,7 @@
     "icon": "base_flasklife03",
     "ilvl": 80,
     "order": 101,
-    "modPool": "flask",
+    "modPool": "Life_Flasks",
     "stats": [
       [
         "回复",
